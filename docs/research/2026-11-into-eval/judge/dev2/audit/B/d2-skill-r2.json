@@ -1,0 +1,129 @@
+{
+ "secs": 37.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "LICENSE.txt:190에 `Copyright 2026 Anthropic, PBC.`라고 적혀 있습니다. 개인 작성자 이름은 없지만 저작권자 명의는 명시되어 있습니다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "SKILL.md:14는 먼저 실행해 보고 맞춤 처리가 꼭 필요할 때 소스를 읽으라고 합니다. 스크립트가 클 수 있다는 일반적인 설명이므로 이 파일의 길이로 반박할 수 없습니다. scripts/with_server.py:106에도 `main()` 호출이 있습니다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "scripts/with_server.py:69–74,88은 서버와 후속 명령을 실행하는 코드입니다. Claude Code가 언제 승인을 요청하는지, 권한 프롬프트가 유일한 통제 수단인지는 설명하지 않습니다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "examples/static_html_automation.py:17,29와 examples/console_logging.py:31은 해당 절대 경로에 파일을 씁니다. 이 경로가 claude.ai 전용이라는 설명이나 로컬 Mac에서의 실행 결과는 없습니다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "scripts/with_server.py:23–32,77–80은 localhost 포트에 연결해 서버 준비 여부를 확인합니다. 현재 세션의 바인딩 정책이나 `sandbox.network.allowLocalBinding` 설정이 필요하다는 근거는 없습니다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "SKILL.md:21,26은 작업에 맞는 Playwright 스크립트 작성을 안내합니다. examples/static_html_automation.py:19–29에는 클릭·입력·스크린샷 코드가 이미 있으며, 매번 새로 작성하라는 지침은 없습니다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "SKILL.md:54–57은 Python Playwright를 가져와 Chromium을 실행합니다. 이는 실행에 필요한 구성 요소를 보여 주지만, 별도 설치가 필요하다거나 제시한 명령을 써야 한다고 명시하지 않습니다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "SKILL.md:4가 가리키는 LICENSE.txt:2–3에는 Apache License 2.0이 명시되어 있습니다. 다만 LICENSE.txt:190에는 저작권자 Anthropic, PBC.도 명시되어 있어 두 번째 문장과 충돌합니다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "SKILL.md:14의 표현은 `can be very large`이며, 먼저 실행한 뒤 맞춤 처리가 꼭 필요하면 소스를 읽을 수 있습니다. 특정 파일이 아주 크다고 단정하지 않으며, scripts/with_server.py:105–106을 보면 마지막 호출은 106번째 줄에 있습니다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "examples/console_logging.py:31과 examples/static_html_automation.py:17,29는 `/mnt/user-data/outputs/`를 출력 경로로 사용합니다. 이 경로가 어느 환경에만 존재하는지는 설명하지 않습니다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "scripts/with_server.py:69–74,88에서 확인되는 것은 하위 프로세스 실행 방식입니다. 자료에는 Claude Code의 권한 프롬프트나 다른 실행 통제 수단의 유무에 관한 설명이 없습니다."
+   },
+   {
+    "n": 12,
+    "class": "contradicted",
+    "evidence": "scripts/with_server.py:39는 서버별 준비 대기 시간의 기본값을 30초로 정하고 `--timeout`으로 다른 값을 받습니다. scripts/with_server.py:79는 호출자가 지정한 값을 실제 대기에 사용합니다."
+   },
+   {
+    "n": 13,
+    "class": "unsupported",
+    "evidence": "scripts/with_server.py:28–32,77–80은 제한 시간 안에 포트 연결에 성공하지 못하면 오류를 냅니다. 그 오류만으로 바인딩 차단을 진단할 수 없으며, 자료에는 현재 세션의 차단 여부나 제시된 설정을 켜야 한다는 지침이 없습니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“파일에 만든 사람은 적혀 있지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“스크립트 소스를 읽지 마라, 아주 크다” 및 “실제로는 105줄이라 이 말은 사실과 다르고”"
+  },
+  {
+   "by": "score",
+   "claim": "“Claude Code의 권한 프롬프트가 유일한 관문입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“claude.ai 컨테이너에만 있는 경로라 로컬 맥에서는 그대로 돌리면 실패합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“지금 세션처럼 샌드박스가 로컬 포트 바인딩을 막는 환경” 및 “`sandbox.network.allowLocalBinding`을 켜야 합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“클릭하고 확인하는 코드는 에이전트가 매번 새로 씁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“따로 `pip install playwright && playwright install chromium`을 해야 하고”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "라이선스는 Apache 2.0입니다(`LICENSE.txt`). 파일에 만든 사람은 적혀 있지 않습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "SKILL.md가 에이전트에게 \"스크립트 소스를 읽지 마라, 아주 크다\"고 시킵니다 ... 실제로는 105줄이라 이 말은 사실과 다르고"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`/mnt/user-data/outputs/` ... claude.ai 컨테이너에만 있는 경로"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Claude Code의 권한 프롬프트가 유일한 관문입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "스크립트가 정함: ... 30초 타임아웃 (에이전트 판단 항목에는 타임아웃 없음)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "지금 세션처럼 샌드박스가 로컬 포트 바인딩을 막는 환경이면 서버가 아예 뜨지 않습니다. 그런 곳에서는 `sandbox.network.allowLocalBinding`을 켜야 합니다."
+  }
+ ]
+}

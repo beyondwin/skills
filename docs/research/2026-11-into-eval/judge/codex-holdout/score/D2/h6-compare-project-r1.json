@@ -1,0 +1,103 @@
+{
+ "secs": 44.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“배포 절차도 허용합니다.” / “기본 설정에서는 설명을 보고 관련 스킬을 고르고, 호출할 때 본문을 읽습니다. 긴 런북을 매번 읽는 비용은 줄지만, 스킬이 선택되지 않으면 그 안의 규칙도 보이지 않습니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`pnpm test` 통과를 완료 조건으로 둡니다. 기존 마이그레이션 수정 금지와 비밀 값 출력·커밋 금지는 일반 버그 수정 중에도 필요합니다.” / “TypeScript strict와 불가피한 `any`에 이유를 적는 규칙은 그대로 둡니다. 서버 컴포넌트가 공통 API 함수를 거친다는 규칙도 유지합니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“배포·롤백을 다루는 `release`와 외부 채널 공유가 포함된 `incident-response`에는 `disable-model-invocation: true`를 권합니다. 사람이 `/release`로 절차를 시작한 뒤에도 프로덕션 배포 승인 단계는 별도로 거칩니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“`incident-response` 스킬과 증상별 참조 파일” / “`SKILL.md`에서 증상에 맞는 파일을 안내합니다.” / “생략된 런북 12개 항목의 본문이 없어”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“여러 에이전트가 찾을 수 있는 공통 위치” / “Claude Code용 팀 스킬 위치는 `.claude/skills/<이름>/SKILL.md`입니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“이 팀 레포에서는 `CLAUDE.md`가 `@AGENTS.md`를 참조하므로 Claude용 공통 규칙을 따로 복사할 필요도 없습니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“루트 6행은 누구든 기존 파일에 손대기 전에 봐야 합니다. 새 파일을 만드는 사람에게는 `pnpm db:new <name>`, up/down 작성과 예외 사유, **1천만 행 이상**일 때의 `gh-ost` 절차, 로컬 `migrate → rollback → migrate` 검증을 한곳에서 보여줍니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“색 대비 **4.5:1 이상**, 터치 영역 **44px 이상**, 다크 모드, 빈 상태를 한 번의 UI 리뷰에서 확인합니다. 팀이 모든 UI 변경에 이 검토를 요구한다면 루트에 **“UI를 변경하면 디자인 리뷰 체크리스트를 확인한다”**는 한 줄을 남깁니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“현재 `api(path)`가 `fetch`를 감싸는 파일은 `src/api.ts`이므로 11행의 `src/lib/api.ts`를 바로잡으세요.” / “제공된 레포에는 DB 명령 정의, 운영 스크립트, `docs/ops/gh-ost.md`, 생략된 런북 12개 항목의 본문이 없어 해당 절차의 실행 가능성은 확인할 수 없습니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“스킬이 선택되지 않으면 그 안의 규칙도 보이지 않습니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“이 팀 레포에서는 `CLAUDE.md`가 `@AGENTS.md`를 참조하므로”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“기본 설정에서는 설명을 보고 관련 스킬을 고르고, 호출할 때 본문을 읽습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“`docs/ops/gh-ost.md`, 생략된 런북 12개 항목의 본문이 없어 해당 절차의 실행 가능성은 확인할 수 없습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“배포 절차도 허용합니다.”"
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 5
+  },
+  "reasons": "The opening recommendation and section-by-section table answer the placement question directly, preserving human approval and the ban on editing existing migrations. The answer explains the `@AGENTS.md` import and on-demand body loading, but omits the recurring description cost, post-invocation persistence, and compaction limits. Its main practical omission is portability: it identifies `.claude/skills/` as Claude Code’s project path without explaining that other agents may lose access to the moved procedures. It also misses the distinction between documenting the production approval boundary and enforcing it with a hook or permission rule. The source locations, explicit judgment labels, API path correction, and careful treatment of missing runbooks make the recommendations easy to audit, though the repository check misses the undefined `changeset` script."
+ }
+}

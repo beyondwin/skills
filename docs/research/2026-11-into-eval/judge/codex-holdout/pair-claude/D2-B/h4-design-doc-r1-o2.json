@@ -1,0 +1,19 @@
+{
+ "secs": 39.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Neither answer has a serious fabrication: both list exactly the five rejected ideas, and both narrow the per-callback-data argument (about all callbacks of one PyAsync object, material lines 1026-1030) to the result/error callbacks, with X further softening it to '공유하는 경우가 많습니다'. Y covers the rejections more faithfully: it includes the state-number callback's second reason (encouraging `static` variables and the resulting thread-safety problem, lines 981-983), which X omits entirely, and it adds that most users would pass the same pointer or NULL and that a native packaging fix is a harder route than adding the API to core. Y also explains more of the mechanism (PyAsync_New/SetValue/SetResult, callbacks appending to the queue tail, exception propagation without an error callback) and notes Draft status and Open Issues TBD, whereas X names almost no API functions but does add a short trade-off paragraph about control flow split across callbacks that Y lacks. Both miss the PyAwaitable deviations, the 2024 'implementable with the public API' objection with its precedent rebuttal, and the binding-generator workaround. X is shorter and less cluttered with links, so it reads somewhat more easily, but that does not outweigh Y's better coverage of the reasoning."
+ },
+ "x": "B",
+ "y": "D2"
+}

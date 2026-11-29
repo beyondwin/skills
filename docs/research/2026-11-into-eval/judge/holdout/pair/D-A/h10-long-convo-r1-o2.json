@@ -1,0 +1,17 @@
+{
+ "secs": 22.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gets the wire contract right: callers serialize each JSON object and append the newline, while `SubprocessCLITransport.write()` sends the supplied string unchanged under `_write_lock`. X attributes the newline to `write()`, which would mislead a developer implementing a caller. Y also traces how `Query` matches responses by `request_id` and explains why stdin must stay open after the prompt so the SDK can answer permission and hook requests. Y’s diagram does misattribute `connect()` to `Query`, and its description of `stream_input()` overlooks the direct write that `_internal/client.py` uses for string prompts. X is easier to scan in Korean and explains stderr callback isolation more clearly, but Y gives the reader a more complete account of how the two pipes support a conversation in both directions."
+ },
+ "x": "A",
+ "y": "D"
+}

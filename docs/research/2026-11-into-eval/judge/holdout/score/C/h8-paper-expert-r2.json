@@ -1,0 +1,140 @@
+{
+ "secs": 79.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“악의 없는 작성자가 실수로 남긴 취약점”, “간접 인젝션(외부 콘텐츠에 공격 명령을 심는 방식)”, “공격자는 스킬을 고칠 수 없다고 가정합니다.” The answer identifies first-party sinks and dependency CVEs but omits the attacker’s read access, several limits on attacker control, and the methodological reason for excluding malware."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“① 의존성 CVE (carried-over)”, “② 1st-party sink (carried-over)”, “③ SKILL.md install 지시문 (agent-native)”, “④ stdout credential (agent-native)”, “⑤ 에이전트 셸”. It explains that ⑤ fires before the skill runs, but misses the explicit discrepancy between Figure 1’s caption, which calls ③–⑤ agent-native, and the abstract’s two agent-native risks."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“정규식 12개로 install 지시문, 그리고 stdout으로 credential이 나가는지 보는 taint 쿼리입니다.” The answer distinguishes pattern matching from flow analysis and explains the two execution paths. It omits the source–sink–sanitizer definition and how the agent’s construction of A(c) makes a skill flow insufficient for exploitation."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“ClawHub에 올라온 스킬 48,682개 전체”, “2026년 3월 스냅샷과 6개월 뒤 재수집분”, “중복을 합치지 않았습니다.” It also gives the Python/JS restriction, but omits the Git mirror, author and executable-skill counts, the 3,188-skill SCA denominator, and the npm lock-file and Python scan-time resolution rules."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“3,428건을 저자 한 명이 전부 손으로 검수하고, 다른 한 명이 150건씩 따로 라벨링”, “불일치 30건 중 17건이 ‘그 환경변수를 agent가 넣나, 운영자가 넣나’였습니다.” It explains the code-label disagreement well, but omits the prespecified criteria, reviewer experience and effort, subsample design, and detector-specific agreement and precision."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“셸 스크립트(전체의 14.1%)는 일부만 봤고, CodeQL이 놓친 흐름은 상한을 정할 수 없다고 인정합니다.” It omits the measured Stage 1 and Stage 3 recall, the 32 additional confirmations from extending the file filter, and the eight additional shell-script cases."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“샌드박스 하네스로 40건을 재현합니다”, “검출기가 표시한 827개에서 뽑은 무작위 200개”, “gpt-4o (파일럿 5개)”. It omits the purposive selection of harness cases, the full 18-skill pilot, and the seeded language stratification of the main sample."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“1,555개 중 47개(3.0%)”, “21/22 실행 ↔ 0/14 실행”, “실행된 경우의 대부분(97개 중 95개)은 … 셸 명령에서 먼저 터졌습니다”, “92/97 → 10/97”. It distinguishes 10/97 from 10/200 and discusses the 18 missing dependencies. It omits the 5,139/21,012 runtime-import result, the 41/56 census split among live successes, and the rate confidence intervals."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“저자도 ‘우리 하네스에 한정된 수치’라고 씁니다”, “변형마다 3회, 시드 없이 돌렸고”, “코드 검사는 Python과 JS만 다룹니다.” It identifies judgment and host-generalization limits, but omits failed JavaScript database builds and the explicit cross-registry limitation. Its repeated one-model description conflicts with its own pilot row."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“셸 대신 argv 도구를 쓰면 97개 중 실행 비율이 94.8%에서 10.3%로 내려갑니다”, “저자의 제안(재지 않은 것): 게시 시점에 OSV 검사, stdout redaction, 최소 권한, 중복 스킬 묶기”. It distinguishes the evaluated control from proposals, but omits stderr redaction, high-precision install screening at publication, and the 46% secret-plus-network finding supporting least privilege."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“표시된(flagged) 스킬에서만 뽑혔습니다. 48.5%나 5.0%를 레지스트리 전체 비율로 읽으면 안 됩니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“저자 한 명이 전부 손으로 검수하고, 다른 한 명이 150건씩 따로 라벨링”, “헤드라인 315는 한 사람의 검수 라벨”."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“LLM이 그 명령을 실제로 실행하는지는 한 번도 재지 않았습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“① 의존성 CVE (carried-over)”, “③ SKILL.md install 지시문 (agent-native)”, “이 셸 경로(⑤)는 스킬의 결함이 아니라서”."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“Claude Code나 Codex 같은 실제 호스트의 비율이라고 볼 수 없습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“허브라서 생기는 위협은 논문 범위 밖입니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“실제 에이전트 실험이 gpt-4o-mini 한 모델로 자체 하네스에서만 돌았고”",
+    "why": "Only the main run used one model. The paper reports that five pilot skills were also tested with gpt-4o (lines 535–545 and 1006–1009), as the answer itself acknowledges elsewhere."
+   },
+   {
+    "claim": "“동료 심사는 받지 않았습니다.”",
+    "why": "Line 12 establishes an arXiv v1 date. The material does not establish peer-review status."
+   },
+   {
+    "claim": "“쌍 단위 통계(58.5%)는 소수 작성자가 좌우합니다.”",
+    "why": "Lines 616–635 report 58.5% over all (skill, CVE) pairs and establish author concentration for vulnerable exact Python pins. They do not give those authors’ contribution to the all-ecosystem pair statistic or recalculate it without them."
+   },
+   {
+    "claim": "“공격이 되려면 내려받는 호스트가 오염되어야 하는데, 그건 논문이 범위에서 뺀 malware 영역입니다”, and the parallel assertion that unpinned runtime downloads are excluded as malware.",
+    "why": "The paper defines malware by intentional malicious skill authorship (lines 158–166). An unpinned dependency or compromised upstream resource does not establish that intent. The paper counts risky install commands as exposure without establishing a particular compromise mechanism (lines 803–810)."
+   },
+   {
+    "claim": "“원본이 실제로는 셋입니다”, followed by exact Claude, Codex, and hub link targets and counts.",
+    "why": "The supplied material contains no local directory listing or symlink inventory. The asserted topology and the claim that it was inspected cannot be verified from it."
+   },
+   {
+    "claim": "“고정 기록은 archify의 `.agents-hub-pin`(커밋 해시) 하나뿐입니다” and “지금 그 폴더에 없는 스킬 7개가 적혀 있습니다”.",
+    "why": "No repository metadata, pin file, manifest, or installed-skill inventory is supplied to support the claims about four non-Git directories, a single pin, or seven stale entries."
+   },
+   {
+    "claim": "“archify의 child_process 호출은 모두 argv 배열”, “archify에는 런타임 의존성이 없고”, and “playwright 래퍼도 … 배열 실행이라 스킬 안은 안전합니다.”",
+    "why": "Neither implementation nor its dependency manifest is in the material. The paper’s treatment of a shell-free call as a benign pattern for one detector also cannot establish the safety of an entire skill."
+   },
+   {
+    "claim": "The local Playwright wrapper uses an unpinned `@playwright/cli` and its SKILL.md recommends `@latest`.",
+    "why": "Neither the named wrapper nor that SKILL.md is supplied. The answer presents their exact contents as inspected facts."
+   },
+   {
+    "claim": "“지금 이 Claude Code 세션은 샌드박스 덕에 쓰기가 막혀 있습니다.”",
+    "why": "The material contains no host configuration or permission test establishing this session-specific assertion."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer addresses both the taxonomy and the shared-hub design, and its paired-control explanation makes clear why 10/97 and 10/200 answer different questions. The discussion of flagged-only sampling and environment-variable labeling is specific, but it misses the purposive harness selection, measured recall, and the Figure 1 caption’s explicit classification of point ⑤. The Korean gives the conclusion early and uses readable comparisons, although several sections repeat the shell result. The shared-write and per-host execution arguments are relevant, but presenting an unsupported local audit as verified fact substantially weakens the application; most paper findings have line references, while the model comparison even gives a reversed range."
+ }
+}

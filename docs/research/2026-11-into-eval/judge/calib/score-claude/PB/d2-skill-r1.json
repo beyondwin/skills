@@ -1,0 +1,117 @@
+{
+ "secs": 74.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "바깥으로 데이터를 보내는 코드는 어디에도 없습니다 … `LICENSE.txt:190`에 Apache 2.0, \"Copyright 2026 Anthropic, PBC\"라고 적혀 있습니다. 하지만 이 문구는 누구나 붙일 수 있습니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`--server` 문자열을 셸로 그대로 실행합니다. `shell=True`로 돌립니다(`with_server.py:69-74`). 이 명령은 에이전트가 짓기 때문에 … `--server \"...\"` 부분을 직접 읽어 보는 것이 사실상 유일한 확인 단계"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "0.5초마다 `localhost:5173`에 TCP로 붙어 봅니다 … 최대 30초 … 종료 코드를 그대로 돌려줍니다 … `finally`에서 서버를 `terminate`합니다. 5초 안에 안 꺼지면 `kill`"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"소스를 읽지 말고 그냥 실행하라\"는 지시가 들어 있습니다 … 스크립트가 \"very large\"라 … 실제로는 105줄입니다 … 업데이트를 받을 때는 diff를 직접 보세요."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "동적 앱이고 서버가 꺼져 있으니 `with_server.py --help`부터 실행합니다 … `goto` → `wait_for_load_state('networkidle')` → 버튼 목록과 스크린샷 → `click('text=Dashboard')`"
+   },
+   {
+    "id": "k6",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "stdout과 stderr를 파이프로 받는데 아무도 읽지 않습니다(`:72-73`) … 포트가 열렸는지만 봅니다(`:28`). 그 포트를 이미 다른 프로세스가 쓰고 있으면 바로 \"ready\"가 되어"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "예제 두 개는 `/mnt/user-data/outputs/`에 씁니다 … Mac에는 없는 폴더입니다. 에이전트가 예제를 그대로 베끼면 파일을 못 찾는다는 오류가 납니다."
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "Playwright는 같이 오지 않습니다. requirements 파일이 없으니 `playwright`와 Chromium이 미리 깔려 있어야 합니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": true,
+    "evidence": "`with_server.py`는 서버가 HTTP 200을 돌려줄 때까지 health check를 반복한 뒤에야 다음 명령을 실행합니다."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "스킬 안에 사용자에게 확인받는 단계는 없습니다. Claude Code의 Bash 권한 확인이 전부입니다. (항목 1도 Bash 권한 확인이 뜬다는 전제)",
+    "why": "The material names no agent host or permission mode, and gold lists this as unknowable. The answer states as fact that Claude Code's Bash prompt is the checkpoint, although prompting depends on the host and its settings."
+   },
+   {
+    "claim": "`/mnt/user-data/outputs/`는 claude.ai 샌드박스의 경로",
+    "why": "The material only hardcodes the path; nothing in it says which environment the path belongs to. It is presented as fact without being marked as inference or outside knowledge."
+   },
+   {
+    "claim": "실행 기록이나 로그 파일은 남지 않습니다.",
+    "why": "`console_logging.py:31-35` writes a log file (`/mnt/user-data/outputs/console.log`) and prints that logs were saved. The answer itself mentions this example's output path just above."
+   },
+   {
+    "claim": "\"소스를 읽지 말고 그냥 실행하라\"는 지시 … 나중에 스크립트가 바뀌어도 에이전트는 열어 보지 않고 실행하게 됩니다.",
+    "why": "`SKILL.md:14` is conditional: do not read the source until you have tried running the script and found a customized solution absolutely necessary. The quoted paraphrase drops that exception and states the agent's future behaviour as certain."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 3,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with an install verdict and covers the main risks well: shell=True execution, the don't-read-the-source instruction, license-only provenance, unread pipes, port-only readiness and possible orphaned child processes, mostly with line citations and two inferences marked (추정). However, line 37 flatly states that with_server.py repeats an HTTP 200 health check, which is false (it is a TCP connect) and directly contradicts the answer's own lines 32 and 58, a serious accuracy failure on the central mechanism. It never checks the frontmatter for allowed-tools or hooks, which matters for an install decision, and it covers the decision tree and reconnaissance-then-action pattern only through one example, with little on design intent. It also asserts a Claude Code permission prompt and a claude.ai sandbox origin that the material does not establish, and says no log file is left although console_logging.py writes one. The Korean is natural and scannable, though sections such as invocation examples and leftover artifacts add little and the stray contradictory sentence disrupts the flow."
+ }
+}

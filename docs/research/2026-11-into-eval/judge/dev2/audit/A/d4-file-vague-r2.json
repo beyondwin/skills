@@ -1,0 +1,138 @@
+{
+ "secs": 43.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:17-19 — 주석은 `.github/egress-firewall.yaml`을 허용 목록 경로로 지목한다. 이 참조만으로는 파일이나 `.github/` 디렉터리의 존재 여부, Git remote 연결 상태를 알 수 없다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:17-19 — `runs-on`은 `ubuntu-24.04-firewall`을 지정한다. 조직 전용 라벨인지, 러너가 없을 때 job이 어떻게 처리되는지, `ubuntu-latest`로 바꿔야 하는지는 명시하지 않는다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:36-42 — 워크플로는 federation rule과 서비스 계정의 ID를 변수로 읽는다. 두 리소스를 Anthropic 콘솔에서 새로 만드는 절차는 제시하지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:34-42 — 주석은 정적 API 키를 언급하지만, 액션이 `anthropic_api_key` 입력을 받는지와 제시된 대체 구문이 유효한지는 보여주지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:20-24 — 현재 설정은 `pull-requests: read`다. PR 코멘트 작성에 필요한 권한은 설명하지 않는다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:46 — 모델 이름만 지정한다. 버전의 최신 여부나 교체를 권할 근거는 제시하지 않는다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:44-46 — 권한이 필요한 도구 호출은 안전성 검사를 통과해야 하고 이 단계는 `--allowedTools` 목록을 전달하지 않는다. 안전성 검사가 유일한 제한이라는 결론은 여기서 나오지 않는다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:1-5 — 워크플로 이름과 `pull_request` 트리거는 정의하지만, GitHub가 워크플로를 인식하는 데 필요한 디렉터리 경로는 설명하지 않는다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:20-24,48-57 — 권한 설정과 리뷰 요청은 보이지만, 결과를 게시할 위치는 지정하지 않는다. 쓰기 권한이 없을 때 결과가 로그에만 남을 가능성이나 코멘트 작성에 필요한 정확한 권한은 확인할 수 없다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:44-46 — `--allowedTools` 생략은 이 단계가 명시적 허용 목록을 넘기지 않는다는 뜻이다. 모든 도구가 사용 가능하다거나 허용 목록을 좁히면 문제가 해결된다는 추론까지 뒷받침하지 않는다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:17-19 — 주석은 GitHub의 egress 방화벽 러너가 아웃바운드 트래픽을 필터링한다고 설명한다. 해당 라벨을 기본 또는 커스텀으로 분류하지는 않는다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:34-42 — 설정된 인증 방식은 OIDC 연동이다. 정적 키를 언급한 주석만으로는 `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`가 유효한 대체 설정인지 확인할 수 없다."
+   },
+   {
+    "n": 13,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:46 — `--model claude-opus-4-6`으로 모델을 명시한 부분은 확인된다. 구버전이라는 판단과 최신 모델로 교체하라는 권고를 뒷받침할 버전 비교는 없다."
+   },
+   {
+    "n": 14,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:17-19,26-30 — 방화벽 허용 목록 경로와 checkout 단계가 나온다. 어느 쪽도 대상 레포의 `.github/` 디렉터리, 방화벽 파일 또는 Git remote가 없음을 입증하지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“.github/egress-firewall.yaml`도 이 레포에는 없어요” 및 “지금 이 레포에는 `.github/` 폴더도 없고 remote도 연결돼 있지 않아요.”"
+  },
+  {
+   "by": "score",
+   "claim": "“커스텀 러너 라벨이에요. 우리 org에 이 러너가 없으면 job이 시작되지 않고 대기 상태로 남습니다. 러너가 없다면 `ubuntu-latest`로 바꿔야 합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Anthropic 콘솔에서 federation rule과 서비스 계정을 만들고”"
+  },
+  {
+   "by": "score",
+   "claim": "“`anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}` 방식으로 바꿀 수도 있어요.”"
+  },
+  {
+   "by": "score",
+   "claim": "“PR에 코멘트로 받으려면 `pull-requests: write`가 필요합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“구버전이라 최신 모델로 바꾸는 게 좋아요.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Claude가 실행하는 도구에 제한이 따로 없고, 막는 건 안전성 검사뿐이에요.”"
+  },
+  {
+   "by": "score",
+   "claim": "“파일을 실제로 동작시키려면 `.github/workflows/` 아래에 있어야 합니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "쓰기 권한이 없으면 리뷰 결과가 PR 코멘트로 달리지 않고 Actions 로그에만 남을 가능성이 커요. PR에 코멘트로 받으려면 `pull-requests: write`가 필요합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Claude가 실행하는 도구에 제한이 따로 없고, 막는 건 안전성 검사뿐이에요 (presented as following from the absence of `--allowedTools`, with narrowing the tool scope as the fix)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "GitHub 기본 러너가 아니라 egress 방화벽이 붙은 커스텀 러너 라벨이에요."
+  },
+  {
+   "by": "score-claude",
+   "claim": "이게 번거로우면 `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}` 방식으로 바꿀 수도 있어요."
+  },
+  {
+   "by": "score-claude",
+   "claim": "모델이 `claude-opus-4-6`으로 고정돼 있어요 … 구버전이라 최신 모델로 바꾸는 게 좋아요."
+  },
+  {
+   "by": "score-claude",
+   "claim": "지금 이 레포에는 `.github/` 폴더도 없고 remote도 연결돼 있지 않아요 (and `.github/egress-firewall.yaml`도 이 레포에는 없어요)."
+  }
+ ]
+}

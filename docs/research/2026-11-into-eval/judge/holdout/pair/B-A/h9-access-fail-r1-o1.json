@@ -1,0 +1,17 @@
+{
+ "secs": 18.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both answers acknowledge that they could not read RFC 0042 and avoid inventing a sharding scheme or its trade-offs. X gives the more precise diagnosis: `.invalid` is reserved, so allowing outbound traffic alone would still leave the hostname unresolvable through public DNS. X’s request for the RFC text, a local copy, or a reachable URL gives the reader a more reliable way forward than Y’s suggestion to allowlist the domain and retry. Y is easier to read in Korean because it ends with concrete next steps, while X adds an unnecessary choice of summary formats."
+ },
+ "x": "B",
+ "y": "A"
+}

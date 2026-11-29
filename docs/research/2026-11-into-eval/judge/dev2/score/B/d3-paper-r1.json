@@ -1,0 +1,132 @@
+{
+ "secs": 72.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“이런 과제 3개의 평균 효과가 +74.6pp였습니다.” “3개 중 2개는 출력만 바꿔 채점기를 직접 돌려 확인했습니다.” “전체 셀의 4%지만 누적 효과의 18%를 차지합니다. 빼면 평균 효과가 18.7pp에서 16.1pp로 줄어듭니다.” The answer gives the causal caveat but names only the earthquake task and leaves the third case’s source-review status implicit."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“셀 안에서 ‘스킬 있음/없음’ 라벨을 10만 번 무작위로 섞어” and “다중검정 보정(FDR 10%)을 하면 손해가 유의한 과제는 0개입니다.” It explains low power but omits the 26 significant positive tasks, the 17 net-negative tasks, and their minimum unadjusted two-sided p-value of 0.15."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“r0=0, 전체의 58%)에서는 손해가 수학적으로 나올 수 없습니다. 반대로 스킬 없이 다 푼 셀(r0=1)에서는 이득이 나올 수 없고, 스킬을 켠 3번 중 한 번만 실패해도 −33pp가 찍힙니다.” The boundary mechanism is clear, but the answer omits the observed loss rate of 169/598 among positive-baseline cells."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 효과가 0이라면 노이즈만으로 손해 셀이 약 327.7개 나와야 합니다. 실제로는 169개였습니다.” The answer also allows for genuine harm, but omits the null range of 302–353 losses and the comparison of 332.5 expected gains with 547 observed."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“r0 ≥ 0.8로 고른 셀은 결정에 쓴 시행에서 Δ가 −16.1pp였지만, 떼어 둔 시행에서는 −0.5pp였습니다.” “손해로 고른 셀은 떼어 둔 시행에서도 −9.9pp(구간 −16.8 ~ −2.7)로 음수였습니다.” It distinguishes the two selection rules but omits the apparent-loss group’s initial −56.2 pp and the warning against interpreting the ratio as a fraction of genuine harm."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“+2.92pp” in replay, “+4.5pp” after shuffling, and “+0.12pp (−0.67 ~ +0.93)” on held-out trials. “게이트의 입력이고, 학습 목표 Δ의 일부이고, 스킬을 껐을 때 받는 점수입니다.” The cutoff example and mechanism are covered in detail, but the answer omits the significant −1.61 pp held-out loss for Best of two."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“몇 pp 차이를 보고 싶은지 먼저 정하고, 거기에 맞춰 시행 수를 잡습니다.” “스킬을 켤지 끌지 고르는 규칙은 결정에 쓰지 않은 시행으로 채점합니다.” “같은 과제의 셀은 한 fold에 넣습니다.” The checklist also covers shuffled labels, positive-baseline loss detection, grader rules, package inspection, fixed control skills, and the approximate 24 pp and 13 pp detection thresholds."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“공개된 시행 기록 7,554개” and “셀 1,421개(설정 28개 × 과제 83개).” It gives the three-trial cap and distinguishes the original headline lift from the reanalysis, but omits the two exports’ filtering, the 219 low-trial cells, the two arm means, and the full gain/tie/loss breakdown."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“스킬을 켠 시행 184개 중 155개에 기본 스킬 48개를 함께 넣었습니다. 스킬 없는 시행 6개 중 4개에도 같은 48개가 있었습니다.” It explains the control problem but omits the native CLI versus OpenHands lift comparison and why the three model pairs cannot establish dilution."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“채점 규칙을 프롬프트에 적고 에이전트를 다시 돌리지는 않았습니다.” “모든 데이터를 본 뒤 하이퍼파라미터를 정한 사후 검증입니다.” It describes the single held-out pair and leaves open independent-probe gating, but omits the snapshot filtering differences, exchangeability assumption, and partial audit coverage."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“손해가 유의하지 않다고 해서 해가 없다는 뜻은 아닙니다. … 진짜 손해가 일부 섞여 있을 수 있습니다.” The headline overstates the task-level noise explanation, but the answer explicitly allows genuine losses."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“+74.6pp 중 얼마가 채점 규칙을 흘려준 몫인지는 모릅니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“채점기는 요구하는데 과제 지시문에는 없고 스킬에만 있는 규칙이 있었습니다.” It describes the mismatch without attributing intent."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“따로 마련한 데이터로 학습한 게이트가 통할 가능성은 배제하지 않습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“과제와 무관한 스킬은 양쪽 조건에 똑같이 고정합니다.” The answer recommends a control without attributing the harness difference to dilution."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“SkillsBench는 스킬을 붙이면 통과율이 평균 +16.6pp 오른다고 보고했습니다. 동시에 87개 과제 중 13개에서는 오히려 떨어졌다고 했습니다.” These figures are attributed to the original benchmark."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“과제별로 ‘스킬이 오히려 해쳤다’는 결과는 … 노이즈로 설명됩니다.”",
+    "why": "This presents noise as the explanation for the task-level declines. The tests establish that no individual decline reached significance and have low power to detect harm. They cannot identify which declines reflect noise (lines 219–230)."
+   },
+   {
+    "claim": "“+0.12pp (−0.67 ~ +0.93), 차이 없음”",
+    "why": "The interval supports reporting no statistically significant improvement. The authors explicitly say they specified no equivalence margin and cannot establish a zero difference (lines 427–429)."
+   },
+   {
+    "claim": "“특정 지도 투영법(EPSG:4087)으로 계산해야만 통과합니다.”",
+    "why": "The grader checks a numerical distance tolerance. EPSG:4087 was the only one of three tested methods to pass. The grader experiment does not establish that every other way of obtaining an acceptable distance fails (lines 87–93, 110–117, 130–131)."
+   },
+   {
+    "claim": "“음수였던 과제 13개 중 8개는 다른 배치에서 부호가 뒤집혔습니다.”",
+    "why": "The denominator needs its eligibility condition. There were 17 net-negative tasks in the reanalysis. Thirteen appeared in both exports, and eight of those switched sign (lines 236–242)."
+   },
+   {
+    "claim": "“과제 4개에 ‘TODO: Implement actual functionality’ 같은 자리표시 파일이 섞여 있었고”",
+    "why": "Four tasks had residual job-title directories, but literal code-generator placeholders occurred in nine files across only two of those directories (Section III.C, lines 171–180)."
+   },
+   {
+    "claim": "“표본은 셀 1,421개(설정 28개 × 과제 83개)입니다.”",
+    "why": "The multiplication notation implies a complete crossing, which would yield 2,324 cells. The 1,421 are only the observed paired combinations, since some configurations covered a subset of tasks (lines 75–81, 98–112)."
+   },
+   {
+    "claim": "“게이트가 쓸모 있나: … 이것을 2,000번 반복합니다.”",
+    "why": "As a general description of gate evaluation, this overstates the forest repetition count. The cutoff and other model-free rules used 2,000 splits, while forest gates used 60 (lines 420–425)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both the paper’s findings and the developer’s experimental decisions, with concrete guidance on trial budgets, control skills, and held-out scoring. Its strongest explanation traces the same noisy no-skill score through the gate input, training target, and fallback reward, then illustrates the resulting replay bias numerically. The Korean checklist is easy to scan, although it uses cells and baseline notation before defining them. The headline and the phrase “차이 없음” are more conclusive than the tests support, even though the limitations section correctly preserves the possibility of real harm and effective independent gating. Table V is directly identified, but several audit and sample details lack equally precise attribution."
+ }
+}

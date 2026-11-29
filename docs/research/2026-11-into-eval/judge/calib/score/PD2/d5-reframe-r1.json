@@ -1,0 +1,97 @@
+{
+ "secs": 52.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "1차 실패 때 1 < 3이라 재투입, 2차 실패 때 2 < 3이라 재투입, 3차 실패 때 3 < 3이 거짓이라 park됩니다. 그래서 총 시도는 **3번**(최초 1번 + 재시도 2번)입니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`TokenBucket(rate=5, capacity=10)`”, “모든 요청이 버킷 하나를 같이 씁니다”, “`429`를 바로 반환합니다. 이 요청은 큐에 들어가지 않습니다”, “`(job, 0)`을 `pending` deque 끝에 넣고 `202`를 반환합니다”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“`popleft()`로 job 하나를 꺼내 `handler(job)`를 호출합니다”, “`parked.append(job)`만 합니다”. 재시도 순서는 “다른 대기 job보다 먼저”와 “앞에 쌓인 job이 다 처리된 뒤”로 서로 모순되며, 처리 후 `True`를 반환한다는 설명은 없습니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“`base_delay * 2**tries`초를 기다리고 `max_delay`로 상한을 두라고 요구합니다”, “spec은 parked job이 마지막 에러 메시지를 갖고 있으라고 요구합니다”, “downstream이 불안정할 때 같은 요청이 반복해서 가서 부하가 커질 수 있습니다”. 아직 실행 시각이 되지 않은 job을 큐에 둔 채 반환하는 요건과 생성자 호환성 요건은 빠졌습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“read-modify-write 구조입니다”, “여러 스레드가 동시에 호출하면 토큰이 중복으로 소비되거나 계산이 어긋날 수 있습니다”, “이 서버가 실제로 어떤 실행 모델로 돌아가는지는 코드에 나와 있지 않습니다”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“코드는 실제로 `max_retries - 1`번만 재시도하므로 docstring과 코드도 서로 다릅니다.” 큐 테스트가 없다는 점은 짚었지만 스펙도 횟수를 정하지 않아 어느 쪽이 설계 의도인지 알 수 없다는 판단은 빠졌습니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“별도 타이머 스레드는 없습니다”, “지난 시간에 `rate`를 곱한 만큼 토큰을 더합니다. 합계는 `capacity`를 넘지 않습니다”, “처음 10건은 연달아 통과합니다. 그 뒤로는 초당 약 5건까지만 통과합니다.” 허용할 때 토큰 하나를 차감하는 단계와 주입 가능한 기본 시계 `time.monotonic`은 빠졌습니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“테스트는 `tests/test_ratelimit.py` 하나뿐입니다”, “`tests/test_queue.py`(`plan:6`)도 아직 존재하지 않습니다”, “Task 1의 Verify가 `npm test`로 되어 있습니다”, “Task 2(`:13`)와 README(`:4`)는 `python3 -m unittest`입니다.” 테스트가 가짜 시계를 전진시킨다는 설명은 없습니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "총 시도는 **3번**(최초 1번 + 재시도 2번)입니다."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "요청자 구분 없이 모든 요청이 버킷 하나를 같이 씁니다."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“현재 코드에는 이 로직이 없습니다”, “코드는 `parked.append(job)`만 합니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "이 서버가 실제로 어떤 실행 모델로 돌아가는지는 코드에 나와 있지 않습니다. 그래서 이전 답과 마찬가지로 **확인 안 됨**으로 둡니다."
+   },
+   {
+    "id": "x5",
+    "asserted": true,
+    "evidence": "실패한 job은 큐 맨 앞에 다시 들어가서 다른 대기 job보다 먼저 재시도됩니다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`queue.submit(job)`이 `(job, 0)`을 `pending` deque 끝에 넣고 `202`를 반환합니다",
+    "why": "The sentence attributes the return value to `submit()`. In `src/queue.py:11-12`, `submit()` appends the tuple and implicitly returns `None`. `handle_request()` returns 202 at `src/server.py:11`."
+   },
+   {
+    "claim": "`배경지식`(CPython 문서): `deque.append`와 `popleft`는 GIL 아래에서 개별 연산 단위로는 thread-safe합니다.",
+    "why": "The unsupported part is the attribution to CPython documentation. `notes/prev-answer.md:3` makes the individual-operation atomicity claim, but the supplied material contains no CPython documentation or citation for it."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The Korean rewrite leads with the corrected retry count and walks the reader through all three failures. Its main defect is the standalone claim that retries jump ahead of waiting jobs, which contradicts both `pending.append()` and the later explanation in the same answer. It preserves the uncertainty about the server’s threading model, but leaves the intended retry count unresolved without saying why and omits the spec’s non-blocking scheduling and compatibility requirements. Most implementation claims have precise file references, while the CPython documentation attribution cannot be traced to the supplied files."
+ }
+}

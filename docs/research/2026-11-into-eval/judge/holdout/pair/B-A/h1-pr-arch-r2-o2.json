@@ -1,0 +1,17 @@
+{
+ "secs": 23.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y uses the tutorial’s wire trace to explain why recovery works: the first call lacks `Mcp-Param-Region`, and the resend carries it after `tools/list` refreshes the schema. It makes the architectural boundary explicit: high-level `Client.call_tool` owns recovery, while `ClientSession.call_tool` still sends once. Y also connects the design to the spec’s SHOULD and identifies the concrete rebase risk with #3583. X gives a useful account of duplicate execution after dispatch, but its exception-contract summary promises the original `-32020` too broadly, and its claim that concurrent cache refreshes are last-writer-wins is unsupported by the diff. Both answers overstate recovery on every input-required round: the diff shows `retry` being passed as a callback, while the driver implementation is absent."
+ },
+ "x": "A",
+ "y": "B"
+}

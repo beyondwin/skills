@@ -1,0 +1,156 @@
+{
+ "secs": 106.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“공격자는 스킬과 레지스트리를 수정할 수 없다”고 가정하고 악성 스킬도 제외합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "표에서 ① 의존성 CVE와 ② 1st-party sink를 “carried-over”, ③~⑤를 “agent-native”로 분류하고, ⑤를 “호스트 런타임의 결함”으로 구분합니다. 초록과 Figure 1 캡션에서 agent-native 위협의 수가 다르다는 점은 짚지 않습니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“①②④를 taint triple τ=(S,K,N) 하나로 정식화했고, ‘flow 존재’와 ‘에이전트에 의한 exploitation’(Def 2.1)을 나눴습니다.” 각 flow의 source·sink와 에이전트가 명령 A(c)를 구성하는 과정은 생략합니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“Python은 bare 패키지명을 *스캔 시점*에 resolve합니다”, “중복 제거(2,538개 클러스터)를 하지 않아서”, “레지스트리는 ClawHub 한 곳뿐입니다.” 수집 시점, 모집단 크기, SCA·SAST별 분석 분모와 6개월 뒤 재수집은 제시하지 않습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“코드 취약점의 κ는 **0.62~0.645**에 그칩니다. 그런데 confirmed count는 1차 라벨러의 라벨을 그대로 씁니다.” 전체 3,428건과 탐지기별 독립 표본 150건의 구분, 다른 탐지기의 일치도·정밀도는 빠졌습니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“재현율 주장(~89%)”, “Stage 3 재현율 벤치마크는 Stage 2 출력에서 뽑았습니다”, “CodeQL(Stage 2)이 놓친 flow는 측정하지 않았습니다.” Stage 3의 103/104, .mjs/.cjs 추가 검사에서 확정한 32건, 셸 스크립트 부분 검사는 생략합니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“harness 40건은 무작위가 아니라 의도적으로 고른 표본입니다.” 파일럿 18개와, harness에 포함되지 않은 flagged 스킬 827개에서 언어별 층화 무작위 추출한 본실험 200개는 설명하지 않습니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“48.5% of flagged skills exploited”, “census FP 56개도 exploit됐습니다”, “21/22”. 셸 경로와 스킬 결함을 구분하지만, 의존성 경로 47/1,555, paired control의 92/97 대 10/97, 본표본의 skill-sink 결과 10/200은 제시하지 않습니다."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“시행은 seed 없이 3회입니다”, “Claude Code를 런타임 예시로 들지만 실제로 실험하지는 않았습니다”, “레지스트리는 ClawHub 한 곳뿐입니다.” 외적 타당성의 한계는 설명하지만 gpt-4o 파일럿과 분석 도구의 언어·빌드 제약은 빠졌습니다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“고치면 모든 에이전트에 한 번에 적용된다는 것입니다(논문 권고 ❺와 같은 효과)”, “버전 고정 + lockfile 존재 확인”, “stdout 마스킹”. 호스트가 문서화된 명령을 argv 도구로 실행하는 것이 직접 비교 검증된 권고라는 점과 그 효과 크기는 전달하지 않습니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“비플래그 스킬 대조군이 없습니다. 셸 경로는 스킬과 무관하게 터집니다(census FP 56개도 exploit됐습니다).”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“코드 취약점의 κ는 **0.62~0.645**에 그칩니다. 그런데 confirmed count는 1차 라벨러의 라벨을 그대로 씁니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“LLM이 문서에 적힌 설치 명령을 실제로 얼마나 실행하는지는 측정하지 않았습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "표에서 ①을 “carried-over”, ③을 “agent-native”로 분류하고, “⑤는 아예 스킬의 결함이 아닙니다”라고 씁니다."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“논문은 Claude Code를 런타임 예시로 들지만 실제로 실험하지는 않았습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "공유 배치의 효과를 “논문 권고 ❺와 같은 효과”라고 유추합니다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“① 의존성 CVE | carried-over | 스킬 코드의 결함”",
+    "why": "Section 2.2 distinguishes a flaw in the author's own scripts (Model I) from a known vulnerability in a declared third-party dependency (Model II). A dependency can be declared without its vulnerable code ever running."
+   },
+   {
+    "claim": "“agent-native 위협을 설치 명령 regex 12개로 좁혔습니다.”",
+    "why": "The twelve regexes cover the install-instruction detector in §3.2. The paper also studies credential-to-stdout flows with CodeQL and measures shell expansion by execution, as the answer itself recognizes elsewhere."
+   },
+   {
+    "claim": "“논문은 공격자 콘텐츠가 이미 에이전트에 들어와 있다고 전제할 뿐, 스킬이 그 주입 경로가 되는 경우는 다루지 않습니다.”",
+    "why": "The narrower observation about stdout as an injection channel is reasonable. The blanket exclusion conflicts with the §4.2 e-book case study, where the skill itself sends attacker-influenced excerpts to an LLM and executes the returned code."
+   },
+   {
+    "claim": "“플로팅 버전(`@latest`, `npx --yes`) … 이 모두 빠집니다.”",
+    "why": "The paper does not test an upstream takeover through those commands, but it does discuss floating versus pinning in §6.2 and explicitly analyzes names resolved at scan time in §3.2 and §4.1. Complete omission overstates the gap."
+   },
+   {
+    "claim": "“blinding도 없습니다.”",
+    "why": "Section 3.3 describes independent labeling, prespecified criteria and disagreement resolution. It does not report enough about blinding to assert that none was used."
+   },
+   {
+    "claim": "“모델은 **gpt-4o-mini 하나**”",
+    "why": "This is accurate for the main run only. Sections 3.5 and 5.2 report that five live-agent pilot skills were also tested with gpt-4o."
+   },
+   {
+    "claim": "“실행 기반 선행연구는 17,022개 중 352건을 찾았는데, 이 격차를 설명하지 않습니다.”",
+    "why": "Section 4.4 gives at least a partial explanation. The other study used a different registry and execution could detect secrets appearing only at runtime. The paper also shows why a window near the print misses credentials read in another function or file."
+   },
+   {
+    "claim": "“다운로드 수 상관은 r=0.14”",
+    "why": "Section 4.5 reports a Mann–Whitney rank-biserial effect size comparing download distributions for confirmed skills and an unflagged code-bearing baseline. Calling it a download-count correlation omits the group contrast that defines the statistic."
+   },
+   {
+    "claim": "“실제 구조를 확인해 보니 … 실체가 세 군데”, “`.agents-hub-pin`만 있습니다”, “`.kws-skills.json`은 스킬 7개를 나열하지만 … 없습니다(stale 상태).”",
+    "why": "The supplied material contains only the paper. It includes no directory listing, symlink targets, Git metadata, pin file or manifest that establishes the claimed inventory or stale state."
+   },
+   {
+    "claim": "archify의 “`node bin/archify.mjs guide \"<scenario>\"`” 예시와 `update-notice.mjs`의 원격 업데이트 지시, playwright 래퍼와 SKILL.md의 구체적인 npm 명령",
+    "why": "The paper contains none of these local skill files or commands. The answer presents them as inspected implementation details and uses them to recommend changes to specific skills."
+   },
+   {
+    "claim": "“이 세션의 샌드박스는 `~/.claude/skills` 쓰기를 막고 있지만”",
+    "why": "No host policy or access-test result is supplied. The answer qualifies its knowledge of the target directories but asserts a verified restriction on the link path."
+   },
+   {
+    "claim": "“Model I 관점에서는 양호합니다”, archify의 호출은 모두 “`shell: false`”, 자체 스킬에는 grep에 걸린 sink가 없고 의존성 manifest와 lockfile은 archify에만 있다는 진술",
+    "why": "There is no source tree, scan output or manifest inventory in the material. The paper cannot support this security assessment of the user's installation."
+   },
+   {
+    "claim": "“스킬 간 격리가 없습니다”, “archify가 `GH_TOKEN`을 읽듯이, 모든 스킬이 같은 사용자 권한과 env를 공유합니다”, “`import-review.test.mjs`가 그 좋은 예입니다.”",
+    "why": "Sharing skill files does not establish shared process environments, token access, isolation settings or test coverage. The paper's shared-home case study concerns a different skill and supplies no observations about these hosts."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The Korean review leads with a clear judgment and identifies a genuine taxonomy problem: the fifth exposure point belongs to the host runtime, so exploitation there does not establish a flaw in the skill. Its critiques of duplicate pins and the agent-versus-operator labeling boundary are specific, but it omits the paired control's 92/97 versus 10/97 result and the 10/200 skill-sink rate that would anchor its interpretation. It also misses the five-skill gpt-4o pilot and overstates several methodological criticisms. The shared-hub discussion correctly connects centralized fixes with shared exposure, but its claims about installed skills, filesystem protections and token access have no support in the supplied material. A host-by-host distinction between shell-string execution and argv execution would have answered the deployment question more directly."
+ }
+}

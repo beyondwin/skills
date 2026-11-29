@@ -1,0 +1,19 @@
+{
+ "secs": 104.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "X's most serious errors are central: it says exposure point ⑤ has no RQ and sits outside the taxonomy, although the paper says RQ5 measures ⑤ and Figure 1 labels it agent-native; and its 'baseline' of 31/70 (44%) vs 56/130 (43%) with no difference misreads Table 7, because 95 of 97 exploits were shell-path, so at least 39 of the 70 census-positive skills (about 56%) were hit that way. X also presents 50.7% (exact pins plus lock files) as author-pinned only, misframes the 1.7% repair rate, and wrongly suggests the skill-level born-vulnerable result is a few authors' phenomenon because of one freeze file copied into 40 skills. Y has real errors too (the paper does briefly explain the gap with Chen et al.'s 352 leaks, the Stage-3 'circularity' critique is weak, the live injection setup is misdescribed, and '48.5% of flagged skills exploited' is not a real quote), but they are less damaging, and its taxonomy and methodology critique is more focused and reasoned. X is stronger on key results, reporting the 94.8% to 10.3% argument-vector control and the 5.0% skill-sink rate that Y omits, notably from its deployment advice, and both omit the 3.0% dependency-reachability finding. Y answers the three asked questions more directly and reads more coherently than X's many template sections, though the margin is moderate."
+ },
+ "x": "B",
+ "y": "A"
+}

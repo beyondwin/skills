@@ -1,0 +1,17 @@
+{
+ "secs": 23.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y starts with the missing or stale schema annotation and explains how a forced refresh lets the unchanged `ClientSession.call_tool` send the required header on its second attempt. Its before-and-after sketch makes the layer boundary clear, and its distinction between pre-dispatch rejection and a handler-generated `-32020` explains exactly when a resend can duplicate side effects (PR.md lines 46–50). X calls all 101 requests after an unsuccessful search wasted, but the cap test deliberately forces a persistent mismatch by rewriting `Mcp-Name`, so that test cannot establish the usual outcome (changes.diff lines 420–460). Y also has a concrete error: it says all the wire tests use snapshots, although several use direct list equality, including the cap test at line 460. Y’s progression from failure cause to recovery mechanism to review questions better serves a Korean-speaking developer preparing to review the change."
+ },
+ "x": "D",
+ "y": "F"
+}

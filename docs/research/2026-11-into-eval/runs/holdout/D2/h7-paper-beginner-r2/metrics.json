@@ -1,0 +1,66 @@
+{
+ "tag": "holdout",
+ "arm": "D2",
+ "case": "h7-paper-beginner",
+ "split": "holdout",
+ "rep": 2,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 65.4,
+ "turns": [
+  {
+   "secs": 65.4,
+   "rc": 0,
+   "cost": 0.5647888
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 0.5647888,
+ "cost_usd_session": 0.5647888,
+ "usage_final_turn": {
+  "input_tokens": 12,
+  "output_tokens": 66,
+  "cache_read_input_tokens": 206184,
+  "cache_creation_input_tokens": 51203
+ },
+ "usage_session": {
+  "input_tokens": 12,
+  "output_tokens": 66,
+  "cache_read_input_tokens": 206184,
+  "cache_creation_input_tokens": 51203
+ },
+ "assistant_msgs": 6,
+ "tool_calls": 5,
+ "tool_names": [
+  "Bash",
+  "Read"
+ ],
+ "skill_loaded": true,
+ "skill_files_touched": [
+  ".claude/skills/kws-explain/references/lenses.md"
+ ],
+ "material_reads": [
+  "papers/2611.30932v1.txt",
+  "papers/2611.30932v1.txt",
+  "papers/2611.30932v1.txt"
+ ],
+ "bash_network_attempts": [],
+ "permission_denials": 0,
+ "output_chars": 3893,
+ "mermaid_blocks": 0,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 0,
+  "broken": []
+ },
+ "is_error": false,
+ "skill_sha256": {
+  "SKILL.md": "a889fb7cfee647078a52c61549f6c40fd281340a0e324a84e71a71e52342be0f",
+  "references/lenses.md": "ab8258af3340f39093248ca4d0b43f730920fac6fa804810c7fdfcbf970372a0"
+ },
+ "prompt": "/kws-explain 백엔드 개발자인데 보안 쪽은 잘 몰라. materials/papers 논문이 무슨 얘기인지 알기 쉽게 알려줘"
+}

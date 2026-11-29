@@ -1,0 +1,17 @@
+{
+ "secs": 28.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both answers accurately identify all five rejected alternatives and explain why the coroutine protocol lets PyAsync work across event loops. Y gives a fuller account of the storage design by connecting the move away from variadic arrays to binding-generator usability and explaining how a strong reference keeps a retrieved object alive if another thread replaces the slot. It also explains how a wrapper can still support per-callback closures and why PyAwaitable had to copy or work around CPython’s internal helpers. X gives the clearer end-to-end packet example, including how PyAsync_SetResult delivers the packet and when a read exception propagates. Y keeps that example short enough to follow in one pass and devotes more of its Korean explanation to the design trade-offs the reader asked about."
+ },
+ "x": "D2",
+ "y": "A"
+}

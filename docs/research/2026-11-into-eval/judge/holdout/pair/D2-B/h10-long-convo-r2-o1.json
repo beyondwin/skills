@@ -1,0 +1,17 @@
+{
+ "secs": 23.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y’s Korean walkthrough makes the two-way exchange easier to follow by tracing a user prompt and showing how Query matches control responses by request_id. Its shutdown step gives the wrong timing for that example. In `_internal/query.py`, a plain prompt can close stdin immediately after the write, while a run with hooks, SDK MCP servers, or a permission callback waits for run completion, which can come after the first result. Y’s example also passes the prompt positionally even though the public `query()` requires `prompt=`. X gives the more dependable account of the transport itself, distinguishing a malformed complete JSON line from a truncated EOF tail and explaining why `close()` gives the CLI time to flush the session file, though its 64 KiB chunk bound is documented only for asyncio."
+ },
+ "x": "D2",
+ "y": "B"
+}

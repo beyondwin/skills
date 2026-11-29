@@ -1,0 +1,19 @@
+{
+ "secs": 78.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "X is somewhat more accurate: it keeps the exit-1 carve-out for search commands, whereas Y says any non-zero exit aborts the invocation, and Y's row calling a slash-less `deploy` just plain text ignores that Claude may still auto-invoke a default skill; X's weakness is an unverifiable, distracting `/kws-explain` session anecdote. X is also fuller on `context: fork` (default `general-purpose`, `background: false`, always waiting under `-p`/SDK), on `hooks` persisting for the session, and on typing `/name` not running a `user-invocable: false` skill. Y covers key lifecycle points X drops (write standing instructions because the file is not re-read, and re-invoke after compaction), shows in its table that Claude can still invoke a `user-invocable: false` skill, and explains `paths` activation in the body. Both omit the listing-budget settings and that `allowed-tools` does not restrict tool availability. Y's headed sections, tables and closing flow read more cleanly, but the strengths offset enough that neither is clearly better."
+ },
+ "x": "D2",
+ "y": "A"
+}

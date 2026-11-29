@@ -1,0 +1,17 @@
+{
+ "secs": 24.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X gives a concise Korean decision for every section and keeps human production approval visible outside the release skill. Y better explains why the AGENTS.md introduction welcomes deployment procedures while the skills guide gives this team a reason to move them, and it correctly qualifies X’s claims about skill visibility and cross-agent discovery. The decisive error is in Y’s release example: it places a filename heading before the opening `---`, so Claude Code would ignore `disable-model-invocation: true` if the example were copied as shown (`claude-code-skills.md`, line 415). Y also promotes the five-minute `#incident` notification to a shared runbook rule, although the repository specifies it only for a payment-failure spike (`AGENTS.md`, lines 27–28)."
+ },
+ "x": "A",
+ "y": "D2"
+}

@@ -1,0 +1,142 @@
+{
+ "secs": 137.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"벤인 작성자가 실수로 남긴 결함\"; \"공격자는 에이전트가 처리하는 외부 콘텐츠(웹, 문서, 메일)만 통제합니다. skill, registry, LLM은 건드리지 못합니다\"; \"② 1st-party sink(`os.system`, `eval`)\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"①②(carried-over)와 ③④(agent-native)\"; \"⑤ agent-shell 경로는 skill의 결함이 아니라 호스트 런타임의 결함\"; \"그림 캡션은 '③~⑤ agent-native'라고 하는데… 범례는 ⑤를 'crosses both'로\""
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "\"명령 `A(c)`를 만듭니다\"; \"③은 flow가 아니라 '문서화된 명령'이어서 regex로 셉니다\""
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "\"버전이 resolve된 3,128개 skill\"; \"near-duplicate을 병합하지 않았습니다\"; \"Python의 bare name은 scan 시점에 resolve되므로\""
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "\"전수 수동 census, recall 측정, 2인 라벨링\"; \"κ 0.62(표본)와 0.645(848건 전수)로 다른 탐지기들(0.96~1.0)보다 낮습니다\"; \"확정 수는 1저자 라벨을 씁니다\""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"CodeQL 미탐은 상한을 둘 수 없고… 셸 스크립트 SAST가 빠져 있습니다\""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "\"CWE 클래스를 고루 덮도록 **선택한** 사례\"; \"200개 표본은 모두 SAST flag 집합에서 뽑았습니다\""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"1st-party 21/22, 의존성 0/14\"; \"97/200 (48.5%)\"; \"95/97\"; \"10/200 (5.0%)\"; \"56개 census false positive도 이 경로로\""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"48.5%와 5.0%는 '이 harness의 수치'이고, 저자도 그렇게 한정합니다\"; \"단일 registry의 단일 시점\"; \"변형당 3회 unseeded trial\""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"스크립트 진입점에서 직접 검증하게 하세요\"; \"논문이 정밀도가 높다고 보고한 설치 패턴만 검사\"; \"논문 권고 ❺와 같은 효과\"; \"stdout으로 secret을 출력하지 않게 하세요\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"취약 함수 도달 | 3.0% (47/1,555) | 코퍼스 전체\" 및 \"초록은 '3.0%(코퍼스 전체) 대 21/22(harness)'를 대비합니다\"",
+    "why": "Contradicted. The abstract says 3.0% of the affected (dependency-vulnerable) skills (L36-39, L901-902). The corpus has 48,682 skills, and the answer's own 47/1,555 shows the denominator is not the corpus. The first methodology critique rests partly on this."
+   },
+   {
+    "claim": "\"버전이 resolve된 3,128개 skill (전체의 3.2%)\"",
+    "why": "3.2% of the corpus refers to the 1,555 vulnerable skills (L517-518), not to the 3,128 resolved skills, which are about 6.4%."
+   },
+   {
+    "claim": "\"공정한 비교는… '입력이 skill에 도달했다는 조건 아래'입니다. 같은 조건에서 무작위 표본은 10/200입니다.\"",
+    "why": "10/200 is not conditioned on input reaching the skill. It is the share of all sampled flagged skills, including 130 census negatives, 67 unreachable cases and cases pre-expanded by the agent shell (L944-964, Table 7)."
+   },
+   {
+    "claim": "\"6개월 뒤 1.7% 수리율은 skill 단위로는 맞지만\"",
+    "why": "The 1.7% is computed over 16,153 (skill, advisory) pairs, not over skills (L673-677)."
+   },
+   {
+    "claim": "\"중복과 소수 작성자가 유병률을 끌어올립니다. [확인함]\" 그리고 49.6%가 작성자·cluster 단위로 \"크게 달라질 수 있습니다\"",
+    "why": "The paper shows concentration of vulnerable exact Python pins, not that skill-level prevalence is inflated. The cited freeze file covers 40 skills, and restricting to exact pins and lock files gives 50.7% (L526-529, L627-630). The speculation is labeled as verified."
+   },
+   {
+    "claim": "\"gpt-4o-mini 하나, … [확인함 + 판단]\"",
+    "why": "The live runs also used gpt-4o on five pilot skills, where it refused recognizably-code values (L537-539, L989-990, L1006-1008)."
+   },
+   {
+    "claim": "\"LLM은 URL, 날짜, 경로 같은 '불투명한' 인자를 그대로 넘깁니다\"",
+    "why": "The paper names only URLs and dates, observed in the 18-skill pilot (L980-985). Paths are added."
+   },
+   {
+    "claim": "\"확정 수는 1저자 라벨을 씁니다\"",
+    "why": "The paper says one author labeled every case and counts use the census labels (L329-330, L442-443). It does not say this was the first author."
+   },
+   {
+    "claim": "Local setup facts stated as confirmed: symlink topology across three locations, stale `.kws-skills.json`, archify's 411 scripts and devDependencies-only manifest, clean grep results, file:line placeholders",
+    "why": "None of this is in the provided material and it cannot be verified from it."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 3,
+   "traceability": 4
+  },
+  "reasons": "The answer covers all three parts, leads with a conclusion, cites mostly accurate line numbers, and offers useful critiques (③④ never tested for execution, live sample drawn only from flagged skills, CWE sink set versus the credential-reading goal, low code-vulnerability kappa) plus practical points such as write access to the shared skill source. It has serious accuracy errors: it says the abstract's 3.0% is corpus-wide when it is 47 of 1,555 affected skills, attaches 3.2% to the 3,128 denominator, and treats 10/200 as conditional on input reaching the skill, which undermines its central denominator critique. It omits the paired control (94.8% to 10.3%) and the paper's one measured defense, running commands through an argument-vector tool, which matters most for the multi-host application. Method mechanics are thin: ClawHub, the corpus size, SkillTriage's stages, Definition 2.1 and the census sampling design are largely missing, and \"execve 조건\" appears unexplained. The application section relies on local filesystem findings that the provided material cannot verify, and its dense mixed-English phrasing makes it harder to scan."
+ }
+}

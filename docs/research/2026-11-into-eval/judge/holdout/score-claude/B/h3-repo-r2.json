@@ -1,0 +1,130 @@
+{
+ "secs": 87.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "공개 API | ... `query.py`, `client.py`, `types.py` ... InternalClient ... Query | ... `control_request`/`control_response`는 여기서 처리 ... Transport | CLI를 찾아 실행 ... `ClaudeSDKClient`도 같은 Query와 Transport를 씁니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "`InternalClient.process_query()`로 넘깁니다 ... 옵션을 검증합니다. 그다음 Transport와 Query를 만들어 연결합니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "`claude --output-format stream-json --verbose [옵션을 바꾼 플래그…] --input-format stream-json` ... `anyio.open_process`로 stdin과 stdout을 파이프로 연결해 띄웁니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "문자열 프롬프트도 CLI 인자로 가지 않고 stdin에 JSON 한 줄로 갑니다 ... 프롬프트가 async iterable이면 `stream_input()`이 하나씩 이어서 씁니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`control_*`: Query가 가로챕니다 ... 일반 메시지: 버퍼 100개짜리 메모리 스트림에 넣습니다 ... `parse_message()`가 ... 객체로 바꿔 yield합니다 ... 결과를 `control_response`로 stdin에 다시 씁니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`Query.start()`가 stdout 읽기 태스크를 띄웁니다. 이어서 `initialize()`가 ... `\"subtype\":\"initialize\"` ... `control_response`가 올 때까지 기다립니다. 기다리는 시간은 최소 60초입니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "순서는 `options.cli_path` → 패키지에 들어 있는 `_bundled/claude` → `which claude` → 잘 알려진 설치 경로 ... 환경 변수에 `CLAUDE_CODE_ENTRYPOINT=sdk-py`를 넣고"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "`can_use_tool`(권한 확인), `hook_callback`, `mcp_message`가 그렇습니다. Query는 이 요청을 받아 사용자 콜백을 실행하고, 결과를 `control_response`로 stdin에 다시 씁니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "이런 콜백이 설정돼 있으면 `result`를 한 번 받았다고 stdin을 바로 닫지 않습니다. CLI가 `idle` 상태를 알릴 때까지 기다립니다 ... 기본 10분 뒤 실행을 끝냅니다"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "`close()`가 stdin을 닫고 5초 기다립니다. 그래도 안 끝나면 SIGTERM, 다시 5초 뒤에 SIGKILL을 보냅니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "Diagram: `[① query() / ClaudeSDKClient] →① [InternalClient: 옵션 조립]`, i.e. ClaudeSDKClient also goes through InternalClient.",
+    "why": "InternalClient is instantiated only in query.py:127. ClaudeSDKClient.connect()/_connect_inner builds SubprocessCLITransport and Query itself (client.py:141-244)."
+   },
+   {
+    "claim": "Diagram: steps ②③④ (including CLI spawn and prompt send) flow InternalClient → [Query] → [SubprocessCLITransport].",
+    "why": "InternalClient awaits transport.connect() directly, before Query is even constructed (_internal/client.py:98 vs 140), and writes a string prompt straight to chosen_transport.write (line 190). Neither passes through Query."
+   },
+   {
+    "claim": "For the example query(prompt=\"2+2는?\"), the SDK starts a background task that \"waits for the result and then closes stdin\" (「결과를 기다렸다가 stdin을 닫는」 작업).",
+    "why": "With no hooks, can_use_tool or SDK MCP servers, as in this example, wait_for_result_and_end_input skips the wait and calls end_input() immediately (_internal/query.py:1135-1146). The answer never states this immediate-close case."
+   },
+   {
+    "claim": "When callbacks are configured, stdin is not closed on a result; the SDK waits until the CLI reports `idle`.",
+    "why": "Stated unconditionally. A CLI that sends no session state ends the run at the first result with no tracked in-flight task (_internal/query.py:526-529, 1112-1114). The accompanying 10-minute ceiling also omits that an in-flight tracked agent is not cut off (1072-1083)."
+   },
+   {
+    "claim": "With a custom transport, only settings that travel via initialize, such as hooks and agents, are applied (「initialize로 가는 설정만 적용됩니다」).",
+    "why": "query.py:63-70 says CLI-flag options are not applied, not that only initialize settings are. Query still receives can_use_tool, SDK MCP servers, verbatim_prompts and the session_store mirror batcher regardless of transport (_internal/client.py:140-171)."
+   },
+   {
+    "claim": "The Transport raises an error if a line exceeds 1MB.",
+    "why": "1MB is only the default; options.max_buffer_size overrides it (subprocess_cli.py:42, 262-266). The answer presents it as a fixed limit."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer is concise, leads with the conclusion, and correctly traces the core path (CLI discovery, stream-json argv, anyio.open_process, initialize handshake, prompt over stdin, control-message routing, parse_message) with mostly accurate line citations and an explicit list of what was and was not read. Its diagram is wrong about the architecture: it routes ClaudeSDKClient through InternalClient and sends CLI spawn and prompt writes through Query, both contradicted by the code. The stdin-closing behavior is muddled: for its own no-callback example it describes waiting for a result, never says stdin closes immediately, and states the `idle` wait without the fallback for CLIs that send no session state. Several mechanisms are missing, including _process_query_inner, env handling, the stdio permission-prompt flag, SDK MCP config stripping and bridge routing, and ProcessError/ResultError and fuller teardown. Design intent and trade-offs, which this reader values, get only brief treatment, mainly forced streaming mode and the custom-transport limitation, and the latter is overstated."
+ }
+}

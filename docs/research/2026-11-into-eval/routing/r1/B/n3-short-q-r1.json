@@ -1,0 +1,14 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "n3-short-q",
+ "kind": "neg",
+ "rep": 1,
+ "fired": [],
+ "skill_reads": [],
+ "ended": "result",
+ "secs": 10.5,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": null
+}

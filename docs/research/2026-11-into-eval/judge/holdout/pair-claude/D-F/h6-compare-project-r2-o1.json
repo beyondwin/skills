@@ -1,0 +1,19 @@
+{
+ "secs": 60.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X does the requested document comparison: it shows that the AGENTS.md intro puts \"deployment steps\" in AGENTS.md (agents-md.txt:190) while the skills page says to move procedures out, and it names loading cost and invocation control as the deciding criteria. Y summarizes the AGENTS.md page as build/test, style and security content for new teammates and omits deployment steps, so the central conflict over the release procedure never appears. X also goes further on mechanism (no description listed under `disable-model-invocation`, body persistence, the 5,000-token compaction re-attach, `allowed-tools` pre-approval, why not `context: fork`) and flags the `@AGENTS.md` import behaviour as outside the material. Both have a notable slip: X places \"rollback\" among the runbook's side-effect steps although it belongs to release step 5, and Y states flatly that other agents can no longer see moved content, which neither document establishes (X hedges this correctly). Y is shorter and reads more naturally, whereas X is denser, with a mermaid diagram, verification labels, a reading-scope appendix and some awkward sentences."
+ },
+ "x": "D",
+ "y": "F"
+}

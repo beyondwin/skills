@@ -1,0 +1,19 @@
+{
+ "secs": 83.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "X makes a clear factual error: it says the PR's fake-CLI `wake` scenario follows a task_started → task_notification → result sequence, but the FAKE_CLI in test_run_end_subprocess.py emits no task frames (that ordering is in the unit test test_task_settled_before_result_keeps_stdin_open_until_idle), even though X says it read the script. Y has a real hole on the central 'why': it never states that the CLI stays `running` while a background agent is live or its completion is unhandled and reports `idle` only when no turn is owed, and it calls those semantics unverifiable although PR.md and the query.py comments describe them; X explains this and the 'empty ledger is ambiguous' argument much more crisply. Y covers more of the rest: why stdin is needed, all the reopen triggers and the Event swap, the `_result_received` reset, excluded background shells and monitors, `options.env` precedence and `1e6` parsing, rejected alternatives, and the caveat that tracked agents can hold stdin open past the ceiling, whereas X's closing 'up to 10 minutes' omits that caveat there. Y's own slips are smaller (a muddled 'not requires_action, i.e. running' branch and an inferred rejection reason presented as a source claim). X reads more naturally, while Y is cluttered with provenance labels, a Mermaid block and an irrelevant note about agent-directed instructions."
+ },
+ "x": "B",
+ "y": "D"
+}

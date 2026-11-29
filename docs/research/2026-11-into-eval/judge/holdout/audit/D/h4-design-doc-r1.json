@@ -1,0 +1,66 @@
+{
+ "secs": 37.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:672-682 — 타임아웃 예제는 `PyAsync_SetResult(...) < 0`으로 실패를 확인하고 `0`, `-1`, `1`을 직접 반환한다. 이 예제에는 `== 0` 변환이 없다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:499-503, 551-559 — 원문은 Limited API와 Stable ABI 포함을 명시한다. 바인딩 생성기와 FFI 접근성은 콜백 사이의 값 저장 방식을 설명할 때 언급하므로, ABI 포함과의 연결에 ‘원문 주장’이라는 표지를 붙일 근거는 없다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:1080-1084 — 저작권 문구가 끝나는 1084행이 파일의 마지막 행이다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:502-503, 554-559 — 제안된 API 전부가 Python 3.16부터 Limited API와 Stable ABI에 포함된다는 부분은 명시돼 있다. 원문이 바인딩 생성기와 FFI를 근거로 든 설계 결정은 `PyObject *`와 `void *`를 하나씩 두는 것이다."
+   },
+   {
+    "n": 5,
+    "class": "supported",
+    "evidence": "materials/pep-0852.rst:269, 304-321 — `PyAsync_SetResult`의 성공값은 `0`이고 결과 콜백의 성공값은 `1`이므로 혼동할 수 있다는 추론은 타당하다. 성공값 `0`을 그대로 반환하면 예외 없이 실패를 보고해 `SystemError`가 난다. 원문이 보장하는 검출 범위는 콜백의 성공·실패 보고와 예외 상태가 어긋난 경우다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:223-226, 279-281 — 원문은 내부 연산이 중단되면 `PyAsync`도 중단되고, 완료되면 `StopIteration`에 결과를 담는다고 설명한다. 중단 시점에 내부 연산의 `yield` 값을 그대로 전달한다고 명시하지는 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“예제마다 `== 0` 변환이 붙습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "The Limited API and Stable ABI row labels the connection to binding-generator and FFI usability “원문 주장”."
+  },
+  {
+   "by": "score",
+   "claim": "“`materials/pep-0852.rst` 전체(1–1085행)”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Limited API와 Stable ABI에 전부 포함 | 원문 주장: binding generator와 FFI에서 쓸 수 있게 하는 방향과 같습니다. (`:499-503`, `:556-559`)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "C API 결과를 그대로 반환하는 실수는 쉽게 나올 수 있습니다. 다만 규칙 위반은 `SystemError`로 드러나서 조용히 틀리지는 않습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "(Mermaid) suspend 시 yield 값을 그대로 전달"
+  }
+ ]
+}

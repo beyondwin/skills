@@ -1,0 +1,19 @@
+{
+ "secs": 63.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both get the core behavior right (listing vs. body, start-of-message vs. mid-message `/name`, no re-read, 5,000/25,000-token compaction limits, per-turn `allowed-tools`), and each has comparable slips: X overstates that missing or cut descriptions stop auto-invocation and that auto mode does not abort injected commands (deny-rule matches, among other cases, still abort), while Y says any non-zero exit of `git diff HEAD` cancels the call, ignoring the exit-1 carve-out for search and comparison commands, and similarly overstates the effect of truncated descriptions. X covers more of the mechanism the request asks about: injected-command permission checks, the `ARGUMENTS:` fallback, the compaction remedies (re-invoke, front-load key instructions), the mid-message permission nuance for `disable-model-invocation`, silent frontmatter failure, `skillOverrides` states and supporting-file loading. Y is tighter and groups the invocation-control flags more clearly, whereas X scatters them across sections and clutters the text with line citations and a closing process note. Y also spends a paragraph on an `/into` skill from its own session, which the material cannot verify and which does not help the reader."
+ },
+ "x": "C",
+ "y": "B"
+}

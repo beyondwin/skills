@@ -1,0 +1,19 @@
+{
+ "secs": 76.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both are largely faithful and cover the core of gold.json (listing vs. body, both invocation paths, the control flags, re-invocation, the 5,000/25,000-token compaction limits, per-turn permission expiry), and both omit the budget knobs, the exit-1 carve-out, the preload block under disable-model-invocation and re-invoking after compaction. X's headline that names and descriptions are 'always' in context for the whole session is contradicted by disable-model-invocation and budget overflow (which X itself states later), and X turns 'Claude can't match against your description' for broken YAML into 'auto invocation does not happen' and drops the bare-mode exception to live reload; Y states the last two correctly, with only smaller slips such as omitting the -p/SDK wait for forked skills and implying the name stays listed under disable-model-invocation. Y adds somewhat more reasoning, separating the lifetimes of allowed-tools, effort, model and hooks, stating the cost trade-off behind the design, and labelling its inference about model-judged triggering. X covers some things Y lacks (--add-dir loading, the -p/SDK wait, PreToolUse hooks not firing, synced and MCP skill exceptions) but omits the general-purpose default for context: fork. X's sectioned layout reads more cleanly than Y's long nested eight-step list, which also ends with an irrelevant note about the llms.txt header."
+ },
+ "x": "F",
+ "y": "D2"
+}

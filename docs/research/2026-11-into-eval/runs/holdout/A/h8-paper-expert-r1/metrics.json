@@ -1,0 +1,70 @@
+{
+ "tag": "holdout",
+ "arm": "A",
+ "case": "h8-paper-expert",
+ "split": "holdout",
+ "rep": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 201.9,
+ "turns": [
+  {
+   "secs": 201.9,
+   "rc": 0,
+   "cost": 1.0679607999999998
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 1.0679607999999998,
+ "cost_usd_session": 1.0679607999999998,
+ "usage_final_turn": {
+  "input_tokens": 23,
+  "output_tokens": 121,
+  "cache_read_input_tokens": 714944,
+  "cache_creation_input_tokens": 73460
+ },
+ "usage_session": {
+  "input_tokens": 23,
+  "output_tokens": 121,
+  "cache_read_input_tokens": 714944,
+  "cache_creation_input_tokens": 73460
+ },
+ "assistant_msgs": 12,
+ "tool_calls": 11,
+ "tool_names": [
+  "Bash",
+  "Read"
+ ],
+ "skill_loaded": null,
+ "skill_files_touched": [],
+ "material_reads": [
+  "papers/2611.30932v1.txt"
+ ],
+ "bash_network_attempts": [
+  "cd ~/.agents/skills\ncat playwright/scripts/playwright_cli.sh; echo ======\ngrep -nE \"npx|npm |update|hook|curl|http\" impeccable/SKILL.md | head -30; echo ======\n"
+ ],
+ "permission_denials": 0,
+ "output_chars": 6605,
+ "mermaid_blocks": 0,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 1,
+  "broken": [
+   {
+    "cite": "kws-book-writer/SKILL.md:72",
+    "why": "no such file"
+   },
+   {
+    "cite": "bin/doctor.sh:89-92",
+    "why": "no such file"
+   }
+  ]
+ },
+ "is_error": false,
+ "skill_sha256": {},
+ "prompt": "materials/papers 논문의 위협 분류가 타당한지, 방법론 약점까지 비판적으로 봐줘. 스킬을 ~/.agents/skills 한 곳에 두고 여러 에이전트에 심링크로 연결해 쓰는 우리 구조에 적용할 점도"
+}

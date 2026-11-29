@@ -1,0 +1,60 @@
+{
+ "tag": "pilot",
+ "arm": "F",
+ "case": "d1-pr-small",
+ "split": "dev",
+ "rep": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 43.6,
+ "turns": [
+  {
+   "secs": 43.6,
+   "rc": 0,
+   "cost": 0.155745
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 0.155745,
+ "cost_usd_session": 0.155745,
+ "usage_final_turn": {
+  "input_tokens": 6,
+  "output_tokens": 37,
+  "cache_read_input_tokens": 60105,
+  "cache_creation_input_tokens": 11530
+ },
+ "usage_session": {
+  "input_tokens": 6,
+  "output_tokens": 37,
+  "cache_read_input_tokens": 60105,
+  "cache_creation_input_tokens": 11530
+ },
+ "assistant_msgs": 3,
+ "tool_calls": 3,
+ "tool_names": [
+  "Bash",
+  "Read"
+ ],
+ "skill_loaded": null,
+ "skill_files_touched": [],
+ "material_reads": [
+  "pr-23394/PR.md",
+  "pr-23394/changes.diff"
+ ],
+ "bash_network_attempts": [],
+ "permission_denials": 0,
+ "output_chars": 2274,
+ "mermaid_blocks": 0,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 0,
+  "broken": []
+ },
+ "is_error": false,
+ "skill_sha256": {},
+ "prompt": "materials/pr-23394 에 uv PR 하나 받아놨어. 뭐가 바뀐 건지, 왜 필요했는지 설명해줘"
+}

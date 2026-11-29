@@ -1,0 +1,120 @@
+{
+ "secs": 29.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "scripts/with_server.py:68-75 — `shell=True`로 서버 명령을 실행한다. 이 코드는 Claude Code가 Bash 실행 승인을 언제 요구하는지, 그 승인이 유일한 확인 절차인지 설명하지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "SKILL.md:14,85 — 현재 지침은 소스를 읽기 전에 `--help`를 실행하라고 한다. 업데이트 후에도 에이전트가 소스 검토를 생략한다고 단정할 근거는 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "SKILL.md:9,39-41 및 scripts/with_server.py:86-102 — 문서는 Playwright 스크립트 작성을 안내하고, 헬퍼는 지정된 `your_automation.py`를 실행한 뒤 서버를 종료한다. 호출마다 파일을 새로 쓰거나 실행 후 테스트 파일을 삭제한다는 규칙은 없다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "examples/console_logging.py:30-35 — 예제는 수집한 브라우저 콘솔 메시지를 `/mnt/user-data/outputs/console.log`에 쓴다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "examples/static_html_automation.py:16-17,28-29 — 예제는 해당 절대 경로를 스크린샷 저장 위치로 지정한다. 경로의 출처나 사용자의 Mac에 그 디렉터리가 있는지는 밝히지 않는다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "scripts/with_server.py:86-89 및 examples/element_discovery.py:36-38 — 헬퍼는 자동화 명령의 표준출력을 상속시키고 종료 코드를 전달한다. 스크린샷은 자동화 스크립트가 `/tmp/page_discovery.png`에 저장하며, 표준출력에는 저장 경로가 찍힌다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "SKILL.md:19 — `User task → Is it static HTML?`에 선 문자 및 이모지와 별개의 오른쪽 화살표 `→`(U+2192)가 있다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "SKILL.md:37-41 및 scripts/with_server.py:63-89 — 문서와 헬퍼의 실행 절차에는 사용자 확인 단계가 없다. Claude Code가 반드시 Bash 승인을 묻고 그것만 확인한다는 주장까지 뒷받침하지는 않는다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "examples/console_logging.py:30-32 — 예제가 `console.log`를 쓰기 모드로 열고 콘솔 메시지를 파일에 저장한다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "SKILL.md:14,85 — `--help`를 먼저 실행하라는 지침이며, 실행해 본 뒤 맞춤 처리가 꼭 필요하면 소스를 읽을 수 있다. 업데이트 뒤의 에이전트 행동까지 보장하는 지침은 없다."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "SKILL.md:19-22 — 트리의 분기선 외에도 보이는 문자 `→`(U+2192)가 반복된다. 제시한 유니코드 문자 목록에서 이 화살표가 빠졌다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "examples/console_logging.py:30-35 및 examples/static_html_automation.py:16-17 — 두 예제는 `/mnt/user-data/outputs/`를 출력 경로로 사용하지만, 이를 claude.ai 샌드박스 경로라고 명시하지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“Claude Code의 Bash 권한 확인이 전부입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“나중에 업데이트로 스크립트가 바뀌어도 에이전트는 열어 보지 않고 실행하게 됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“에이전트가 부를 때마다 일회용 스크립트를 새로 씁니다. 그래서 다시 돌릴 수 있는 테스트 묶음은 남지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“실행 기록이나 로그 파일은 남지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“claude.ai 샌드박스의 경로라 Mac에는 없는 폴더입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“에이전트 ◀──stdout·스크린샷·종료 코드── with_server.py”"
+  },
+  {
+   "by": "score",
+   "claim": "“나온 건 트리 그림의 선 문자(`SKILL.md:19-28`)와 ❌✅ 이모지(`:80-81`)뿐입니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"스킬 안에 사용자에게 확인받는 단계는 없습니다. Claude Code의 Bash 권한 확인이 전부입니다.\" (also point 1's reliance on a Bash permission prompt)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"실행 기록이나 로그 파일은 남지 않습니다.\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "The skill instructs \"소스를 읽지 말고 그냥 실행하라\", so after an update \"에이전트는 열어 보지 않고 실행하게 됩니다\"."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Hidden-Unicode check: only the tree's line-drawing characters (SKILL.md:19-28) and the ❌✅ emoji were found."
+  },
+  {
+   "by": "score-claude",
+   "claim": "`/mnt/user-data/outputs/` is a claude.ai sandbox path."
+  }
+ ]
+}

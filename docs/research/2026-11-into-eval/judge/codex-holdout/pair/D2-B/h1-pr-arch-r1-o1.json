@@ -1,0 +1,17 @@
+{
+ "secs": 22.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y’s Korean before-and-after example makes the architectural boundary concrete: `Client.call_tool()` handles recovery, `ClientSession.call_tool()` still sends once, and the refreshed schema supplies the missing `Mcp-Param-Region` header. Y also turns the 100-page cap into a reviewable cost of 102 requests for one round and distinguishes the SDK’s wire tests from the gap in conformance coverage. X goes deeper on the control flow by explaining how calling `send` directly limits the retry and by pointing out that the handler-generated `-32020` test covers only a legacy connection. Both answers describe per-round recovery more definitively than `changes.diff:129` warrants, since it shows the callback being passed to `_drive_input_required` but omits the driver body. Both miss the specification’s `SHOULD` rationale and the rebase risk with #3583 documented in `PR.md`."
+ },
+ "x": "D2",
+ "y": "B"
+}

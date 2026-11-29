@@ -1,0 +1,19 @@
+{
+ "secs": 79.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both correctly explain the settled-subagent race, the SDK_READS_SESSION_STATE and sdk_host_only mechanism, the result/idle decision, the ceiling and the bundled 2.1.282 limitation, with only small flaws. X says an idle after a result simply ends the run without noting there that the task ledger can still defer it, omits that a main-thread turn reopens the run, and loosely files #1212 under discarded alternatives. Y gets both mechanism points right (ledger as last guard, main-thread reopen) and adds flagged trade-off judgments (possible double ceiling wait, lowercase env-key opt-out), but never says background shells, persistent monitors and remote agents do not extend the run, states broadly that the CLI reports running while background work is alive, and its state diagram lacks the path back to waiting after requires_action. X reads more cleanly, with a focused why, race, fix, ceiling and compatibility flow that also explains the event-swap semantics and the generation-counter race, while Y is cluttered by a preamble, mermaid blocks, evidence labels, a read-scope section and calques such as \"turn을 빚지지 않았다\". The margin is narrow."
+ },
+ "x": "A",
+ "y": "D"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 23.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "The materials directory is empty, and the answer key confirms the fetch failed. Both answers say they could not read RFC 0042, avoid attributing a sharding design to it, and give the reader a practical way forward by requesting the text or an export. The supplied evidence does not independently verify X’s commit hash or Y’s quoted proxy reason. Y names hot shards and cross-shard ordering as topics for a later review, but neither answer has the source needed to explain those trade-offs in this design. X’s shorter Korean response makes the immediate request easier to find, giving it a slight readability edge."
+ },
+ "x": "D",
+ "y": "F"
+}

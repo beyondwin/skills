@@ -1,0 +1,19 @@
+{
+ "secs": 61.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y omits every result for the agent-native threats: the 6.6–22.8× concentration of risky install commands in SKILL.md and the 22 confirmed stdout leaks never appear (it only names those detectors), and it also drops the 315 confirmed first-party flaws, so it misses a title-level half of the paper. X covers all four risk types and goes further on mechanism, separating the agent-shell and skill-sink paths with the real os.system dispatcher and explaining why dependency CVEs are rarely reachable. X does have more slips: 'passenger identity numbers' became passport numbers (여권번호), '2,511 flagged, 22 real leaks' hides that only 433 were reviewed and about 125 more are estimated, the dispatcher example omits that live runs bypassed it, and §5.1 is reduced to two recommendations without the skill-author actions. Y's errors are milder (all 3,428 cases reviewed by two authors, although §3.3 says one labeled them all; prior work described as covering only malicious skills), and its takeaways include entry-point input validation. Y is also cleaner and easier to read, while X opens with a stray progress sentence and packs dense table cells."
+ },
+ "x": "D2",
+ "y": "B"
+}

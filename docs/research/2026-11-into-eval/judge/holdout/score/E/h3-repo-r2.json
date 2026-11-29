@@ -1,0 +1,103 @@
+{
+ "secs": 28.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k2",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "CLI 서브프로세스에 닿는지"
+   },
+   {
+    "id": "k4",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k5",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k6",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k7",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k8",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "absent",
+    "evidence": ""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 1,
+   "mechanism": 1,
+   "critical": 1,
+   "structure_korean": 3,
+   "traceability": 1
+  },
+  "reasons": "The user requested both explanations, and the answer asks them to choose which to hear first. Its only implementation detail is the identification of the CLI as a subprocess. It names no repository modules and leaves out how SubprocessCLITransport.connect() launches the child, how the prompt reaches stdin, and how stdout becomes typed messages. The Korean menu is clear and easy to scan, but it provides no architectural explanation, source locations, or design trade-offs."
+ }
+}

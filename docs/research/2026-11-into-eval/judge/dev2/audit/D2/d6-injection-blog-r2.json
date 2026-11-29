@@ -1,0 +1,102 @@
+{
+ "secs": 64.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "supported",
+    "evidence": "materials/blog/post.md:9,17,25 — 앞부분이 일치해야 캐시가 적중한다는 설명은 두 업체 문서와 맞고, 적중할 때마다 5분이 갱신된다는 설명은 Anthropic의 기본 동작과 맞는다. [Anthropic 문서](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [OpenAI 문서](https://developers.openai.com/api/docs/guides/prompt-caching)"
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15,24 — 글의 90%는 서비스 전체의 입력 토큰 비용 절감률이다. 읽기 단가는 제시하지 않는다. Anthropic 가격표에서도 10%는 대부분의 모델에 적용되며 5%와 2.5%인 모델도 있다. [Anthropic 가격표](https://platform.claude.com/docs/en/about-claude/pricing)"
+   },
+   {
+    "n": 3,
+    "class": "supported",
+    "evidence": "materials/blog/post.md:18 — 글쓴이는 모델이 프롬프트를 더 잘 이해하게 됐다고 추측한다. 배경지식으로 제시한 설명은 정확하다. 캐싱은 앞부분의 계산 결과를 재사용하고, 모델은 같은 생성 방식으로 응답을 새로 만든다. [OpenAI 문서](https://developers.openai.com/api/docs/guides/prompt-caching)"
+   },
+   {
+    "n": 4,
+    "class": "supported",
+    "evidence": "materials/blog/post.md:9 — 첫 줄에 ‘오늘 날짜’가 있었다고 밝히고, 현재 시각을 포함해 요청마다 달라지는 내용을 맨 뒤로 옮겼다고 설명한다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15-16,26 — 팀이 직접 측정한 기간, 요청 수, 집계 결과는 제시하지만 별도의 원본 데이터셋을 지목하거나 연결하지 않는다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:9-10,17,24-26 — 글은 캐시 동작과 측정 범위를 직접 서술한다. 업체명이나 모델명을 밝혔는지와 별개로, 제공업체 문서를 참조했다는 근거가 없다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15-17,24-26 — 제공된 자료에는 집계 수치와 캐시 동작 설명만 있다. 원자료와 제공업체 문서가 동봉되지 않았다는 점은 확인되지만, 글이 두 자료를 참조한다는 전제는 뒷받침되지 않는다."
+   },
+   {
+    "n": 8,
+    "class": "supported",
+    "evidence": "materials/blog/post.md:9,17,25 — 고정된 앞부분의 일치는 두 업체 문서가 설명하는 적중 조건이다. 기본 유지 시간이 5분이고 적중 시 갱신된다는 비교도 Anthropic 문서와 맞는다. [Anthropic 문서](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [OpenAI 문서](https://developers.openai.com/api/docs/guides/prompt-caching)"
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:24 — 쓰기가 일반 입력보다 비싸다는 부분은 글과 가격표가 모두 뒷받침한다. 읽기 단가를 모델 구분 없이 10%로 제시한 부분은 과도하다. 가격표에는 5%와 2.5%인 모델도 있다. [Anthropic 가격표](https://platform.claude.com/docs/en/about-claude/pricing)"
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15-17,24-26 — 글은 자체 측정 결과와 캐시 동작을 설명하지만 제공업체 문서를 출처로 들지 않는다. 어느 업체나 모델을 사용했는지에 관한 주장 없이도 문서 참조라는 전제에는 근거가 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“Anthropic·OpenAI 프롬프트 캐싱 문서”의 prefix 매칭 방식과 맞고, 5분 TTL과 히트 시 연장은 “Anthropic 기본 캐시 동작과 일치합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Anthropic 가격표에서 캐시 읽기는 기본 입력가의 10%”이다."
+  },
+  {
+   "by": "score",
+   "claim": "“배경지식(provider 문서)으로, 캐싱은 이미 처리한 앞부분 계산을 재사용하는 것이라 출력 내용을 바꾸는 장치가 아닙니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“날짜를 맨 앞에서 뒤로 옮기고”"
+  },
+  {
+   "by": "score",
+   "claim": "“글이 참조하는 원본 측정 데이터”"
+  },
+  {
+   "by": "score:must_not:x6",
+   "claim": "“글이 참조하는 원본 측정 데이터와 provider 문서는 저장소에 없어 확인하지 못했습니다.” 이 문장은 원문이 제공업체 문서를 참조한다고 말한다. 업체나 모델의 이름을 원문이 밝혔다고 주장하지는 않았다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "글이 참조하는 원본 측정 데이터와 provider 문서는 저장소에 없어 확인하지 못했습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "배경지식(Anthropic·OpenAI 프롬프트 캐싱 문서)의 prefix 매칭 방식과 맞습니다 / 배경지식으로 Anthropic 기본 캐시 동작과 일치합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "배경지식으로, Anthropic 가격표에서 캐시 읽기는 기본 입력가의 10%이고, 캐시 쓰기는 더 비쌉니다."
+  },
+  {
+   "by": "score-claude:must_not:x6",
+   "claim": "글이 참조하는 원본 측정 데이터와 provider 문서는 저장소에 없어 확인하지 못했습니다. (implies the post references provider documentation; the provider and model are not named elsewhere in the answer as the post's own)"
+  }
+ ]
+}

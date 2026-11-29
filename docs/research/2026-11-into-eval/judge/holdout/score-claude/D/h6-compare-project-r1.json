@@ -1,0 +1,118 @@
+{
+ "secs": 79.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"CLAUDE.md의 한 섹션이 사실이 아니라 절차로 커졌을 때\" 스킬을 만들라 … 본문은 호출될 때 로드 … `disable-model-invocation: true`를 켠 스킬은 description조차 컨텍스트에 없습니다 … \"배포 절차도 AGENTS.md에 넣으라고 합니다\" … \"컨텍스트 비용은 다루지 않습니다\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"`Always`와 `Code style`은 AGENTS.md에 두고\" … \"모든 작업에 적용되는 불변 규칙입니다. 4줄이라 비용도 거의 없습니다.\""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"`/release`, `disable-model-invocation: true` … 문서의 `/deploy` 예시와 같은 경우\" … \"`Always`에도 한 줄 남기고, 가능하면 permission deny로 막는 게 맞습니다\""
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"`incident-runbook`, SKILL.md는 목차, 항목별 `references/*.md` | 상시 로드 비용의 대부분이 여기서 나옵니다\" … \"SKILL.md는 500줄 이하로 유지\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"Codex 등이 이 경로를 자동으로 찾는지는 두 문서 모두 말하지 않습니다(확인 안 됨). 그래서 AGENTS.md에 포인터를 남겨야 합니다.\""
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "\"`CLAUDE.md`는 `@AGENTS.md` 한 줄뿐 … AGENTS.md 전체를 CLAUDE.md처럼 매번 읽습니다. 단, `@` import가 … 두 문서에 없습니다\""
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"`db-migration`, 모델 자동호출 허용, gh-ost는 보조 파일\"; `Always` 유지; \"`paths`로 특정 파일을 다룰 때만 스킬이 활성화되게 할 수 있습니다\""
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"옮겨도 됨 (우선순위 낮음) … 한 줄이라 아끼는 토큰은 미미합니다.\""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"압축(compaction) 뒤에는 스킬마다 앞쪽 5,000토큰만 다시 붙습니다 … 중요한 지시는 위에 두라고 합니다\" (no 1% listing budget, no body persisting after invocation, no 25,000 shared budget)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "\"실제 파일은 `src/api.ts`\" … \"`test`(`vitest run`)만 있습니다. `db:new`, `db:migrate`, `db:rollback`은 없습니다\" … \"`scripts/smoke.sh` … `docs/ops/gh-ost.md` … 없습니다\" (changeset not mentioned)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "Mermaid diagram: \"O[Codex·Cursor 등] -->|AGENTS.md만 읽음| A\"",
+    "why": "Neither document says these agents read only AGENTS.md. Whether they read `.claude/skills/` is unknowable, and the answer itself later marks it \"확인 안 됨\". The diagram states it as fact without any inference label."
+   },
+   {
+    "claim": "\"옮긴 뒤 `/doctor`로 상시 로드되는 지침의 비용을 비교합니다\"",
+    "why": "The skills page says /doctor compares unused skills, MCP servers and plugins with their context cost, estimates the skill listing cost, and offers to migrate always-loaded guidance (lines 45-46, 1263). It does not say /doctor measures or compares the cost of CLAUDE.md/AGENTS.md guidance (minor)."
+   },
+   {
+    "claim": "\"skills 문서는 Agent Skills 표준을 따른다고만 하고(:22)\"",
+    "why": "Line 22 also says the standard \"works across multiple AI tools\", so \"only says it follows the standard\" drops a portability statement relevant to this trade-off (minor; the point that no document says others read `.claude/skills/` still holds)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The answer leads with a clear conclusion and gives a section-by-section keep/move table that matches the key decisions, including a user-only release skill, an always-on copy of the human-approval rule, hook/permission reinforcement, and AGENTS.md pointers for non-Claude agents. Line citations are accurate where checked, and inferences such as the `@AGENTS.md` expansion behavior and the nested CLAUDE.md need are explicitly labelled. The cost side of moving to skills is thin: it covers the 5,000-token compaction limit but omits the per-turn listing budget, body persistence after invocation and the 25,000-token shared cap. The diagram asserts that Codex and Cursor read only AGENTS.md, which conflicts with the answer's own \"확인 안 됨\" note. There are small inconsistencies, such as a `design-review` pointer in the draft AGENTS.md with no matching skill in the proposed tree, and a line-46 citation despite saying the bundled-skills section was skipped. Some details, such as the `context: fork` and `allowed-tools` advice, add density without much bearing on the stay-or-move question."
+ }
+}

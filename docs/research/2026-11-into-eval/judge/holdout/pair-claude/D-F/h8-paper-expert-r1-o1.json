@@ -1,0 +1,19 @@
+{
+ "secs": 119.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "tie",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X's main denominator critique is wrong where it says the random sample shows 10/200 'under the same condition' of input having reached the skill; 10/200 is over all sampled flagged skills, including shell-only, guarded and unreachable cases. X also labels 3.0% (47/1,555) as '코퍼스 전체', treats the per-(skill, advisory) 1.7% as a per-skill rate, and offers the Python-only 14.6% vs 43.1% pinning result without noting that npm shows no such gap. Y has its own slips (92/97 given as the agent-shell share although 92 includes the 10 skill-sink cases, Stage-1 recall called circular while ignoring the uniform 200-skill check, and 48.5% called near an upper bound without support), but it adds sharp, checkable critiques: §5.2's 'no disagreement entered a confirmed count' only holds for the subsample, first-publication dates are compared with snapshot manifests, the $(...) payload may bias the shell-path result, and list-form filtering can hide argument injection. X covers more of the key material (five exposure points with the caption/legend mismatch, a results table, flagged-only sampling for the agent-shell path, shared-home secrets, hub-level checks), whereas Y never reports the 5.0% skill-sink rate or lays out the taxonomy, so the margin is narrow; Y is tighter to read than X with its dense line citations."
+ },
+ "x": "D",
+ "y": "F"
+}

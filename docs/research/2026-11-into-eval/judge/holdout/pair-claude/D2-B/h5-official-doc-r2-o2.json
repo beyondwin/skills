@@ -1,0 +1,19 @@
+{
+ "secs": 52.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both get the core model right (listing vs. body, persistence without re-reading, the 5,000/25,000-token compaction rule, the 1% budget and 1,536-character cap), with only small slips: X says any non-zero exit of the `git diff HEAD` injection aborts the invocation and drops the search/comparison exit-1 exception, while Y narrows that exception to search commands and states the argument-append and `model` rules a bit too simply. Y covers more of what was asked: it says `user-invocable: false` keeps the description in context (X omits this), that mid-sentence `/name` leaves Claude to judge intent, permission-check aborts on injected commands, discovery and live reload, hooks persisting while tool grants clear, fork defaults and `-p`/SDK waiting, and the front-loading advice after compaction. X is shorter and easier to follow, with a useful flow diagram, a worked `summarize-changes` example and a brief CLAUDE.md cost trade-off, but it is thinner on mechanism. Y's inline line numbers and dense numbered lists read more heavily, and both include a distracting self-referential aside about their own session (`/into` stated flatly in X, `/kws-explain` hedged in Y). Neither covers the listing-budget settings or re-invoking a skill to restore it after compaction."
+ },
+ "x": "B",
+ "y": "D2"
+}

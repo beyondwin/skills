@@ -1,0 +1,19 @@
+{
+ "secs": 58.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gives fuller reasoning for the core-vs-library decision (PyAwaitable's vendoring blocking PyO3, internal helpers, the public-API objection and its precedents), while X leaves out vendoring and internal helpers and gives a drawback only for the Python-shim workaround, not for the other two. Y also adds more mechanism (error-callback return codes, `__aexit__` guarantees, `Cancel`, undefined behavior on wrong objects), although its mostly-dash comparison table adds little. Accuracy is about even: Y wrongly presents \"practicality beats purity\" as the justification for adding something implementable with the public API (the PEP uses it for preferring CPython over fixing native-dependency packaging) and implies pybind11 builds its own coroutine type. X claims extensions must currently hand-write a coroutine type despite then listing three options, says the old arrays were hard to use from bindings/FFI (not stated), and its \"changes in the table above\" sentence points at the rejected-ideas table. X is shorter and easier to scan than Y's long `<br>`-packed cells and extra tables, but that does not outweigh Y's coverage and depth advantage."
+ },
+ "x": "B",
+ "y": "C"
+}

@@ -1,0 +1,124 @@
+{
+ "secs": 65.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“`query()` 전용 glue. Transport와 Query를 만들고 순서를 잡음” and “두 진입점은 같은 `Query`와 `SubprocessCLITransport`를 공유” accompany a table locating the public API, parser, MCP bridge, session modules and transport ABC."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`InternalClient().process_query()`에 위임합니다.” The answer identifies `InternalClient._process_query_inner` as the assembly site, follows `SubprocessCLITransport.connect()`, and describes the `transport=` alternative."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`[cli, \"--output-format\", \"stream-json\", \"--verbose\"]`로 시작합니다” and “마지막에 항상 `--input-format stream-json`을 붙입니다.” It connects these flags to “`anyio.open_process(stdin=PIPE, stdout=PIPE)`” and NDJSON."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“프롬프트는 argv로 넘기지 않습니다. initialize 핸드셰이크가 끝난 뒤 stdin에 씁니다.” It shows the string prompt’s user-message line but omits the background `Query.stream_input` path for an `AsyncIterable`."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`control_response`: 기다리던 요청의 `anyio.Event`를 깨웁니다.” It names all three callback request types, mentions concurrent control-response writes, and follows ordinary messages through “크기 100짜리 메모리 스트림” and `parse_message()` to the caller."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“`Query(is_streaming_mode=True, ...)`를 만듭니다” and “`query.start()`는 `_read_messages()`를 백그라운드 task로 띄웁니다.” The next step covers `hook_0` IDs, agents, the initialize request, the response event and the 60-second minimum."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“패키지에 번들된 `_bundled/claude`”, “`shutil.which(\"claude\")`”, and “stderr는 콜백이 있을 때만 pipe로 받습니다.” It omits the `options.cli_path` override, `CLINotFoundError` and the precedence of `options.env`."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`permission_prompt_tool_name=\"stdio\"`로 바꾼 사본을 만듭니다” and “CLI가 권한 질문을 stdout의 control request로 보내게 하려는 설정입니다.” It names `mcp_message` but omits `--permission-prompt-tool`, removal of `instance` from `--mcp-config`, and dispatch to the named server’s `SdkMcpBridge.handle`."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“SDK MCP 서버, hooks, `can_use_tool`이 모두 없으면 바로 `end_input()`을 호출합니다.” It identifies `idle` and the wait ceiling, but leaves out the condition that a result with no tracked task is the fallback when the CLI reports no session state."
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“`query.close()`는 shield된 scope에서 child task, MCP bridge, 읽기 task를 차례로 정리하고 `transport.close()`를 부릅니다.” It covers the graceful wait, `terminate()`, `kill()`, the exit reaper and conversion of `ProcessError` to `ResultError`. The final bounded wait after `kill()` is omitted."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“프롬프트는 argv로 넘기지 않습니다. initialize 핸드셰이크가 끝난 뒤 stdin에 씁니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“이 SDK는 Anthropic API를 직접 호출하지 않습니다. `claude` CLI를 자식 프로세스로 띄우고”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“내부에서는 항상 양방향 스트리밍 모드로 돌고, `control_request`/`control_response`라는 별도 메시지 계층(control protocol)으로 CLI와 대화합니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`query(prompt=\"...\")`” and “`ClaudeAgentOptions()`”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“패키지에 번들된 `_bundled/claude`” appears before PATH in the stated search order."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“모르는 type은 None으로 건너뜁니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`SubprocessCLITransport.connect()`가 `_find_cli()`를 스레드에서 실행합니다” followed by a single search order including `shutil.which(\"claude\")`.",
+    "why": "The account makes discovery unconditional. `options.cli_path` bypasses `_find_cli()` entirely. On Windows, discovery checks absolute PATH entries for `claude.exe` itself. See `_internal/transport/subprocess_cli.py:251-253, 280-292, 751-752`."
+   },
+   {
+    "claim": "“나머지: 크기 100짜리 메모리 스트림에 넣습니다.”",
+    "why": "One additional frame has an explicit routing branch. `control_cancel_request` cancels the matching in-flight handler and is consumed before the ordinary message stream. See `_internal/query.py:474-480`."
+   },
+   {
+    "claim": "“끝났다는 판단은 `result` 이후의 `idle` 상태, 또는 추적 중인 background agent가 없을 때입니다” and “최대 ceiling까지”.",
+    "why": "An empty task set alone does not end a run. A CLI reporting `running` can owe another turn even after a result with no tracked tasks. The ceiling bounds eligible waits between turns and can be disabled with zero. Active turns, pending requests and tracked tasks can extend the process lifetime beyond it. See `_internal/query.py:515-533, 1108-1127`."
+   },
+   {
+    "claim": "“`_LineFramer`가 64KiB 단위 chunk를 줄로 다시 조립합니다.”",
+    "why": "The framer accepts chunks of arbitrary size. Its docstring gives 64 KiB as an upper bound on a receive operation for the asyncio backend. See `_internal/transport/subprocess_cli.py:177-184`."
+   },
+   {
+    "claim": "“부모가 죽으면 `atexit`이 SIGTERM을 보냅니다.”",
+    "why": "The implementation registers an interpreter-exit callback. It can send SIGTERM when that callback runs, but provides no general parent-death notification or guarantee for abrupt termination. See `_internal/transport/subprocess_cli.py:68-82`."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The opening answers the architectural question directly and distinguishes one-shot use from the bidirectional protocol on the pipes. The account follows a string prompt through process creation, the initialize handshake, typed output and teardown, with precise references throughout. The main missing branches are asynchronous iterable input and dispatch from an MCP control request to the in-process server. The most consequential error is treating an empty background-task set or the wait ceiling as sufficient to end a run. The Korean layer table is easy to scan, though the Windows and resume details interrupt the main call sequence."
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "secs": 32.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "scripts/with_server.py:106에서 헬퍼가 끝나는 것은 맞습니다. 그러나 examples/element_discovery.py:5-10도 브라우저를 실행하고 페이지를 여는 Python 코드입니다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "scripts/with_server.py:28은 localhost 포트에 TCP 연결을 시도하고, examples/element_discovery.py:10은 http://localhost:5173에 접속합니다. 둘 다 로컬 네트워크 호출입니다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "SKILL.md:2-3에는 스킬 이름과 용도가 적혀 있습니다. 호스트가 설명과 작업을 비교해 자동으로 스킬을 활성화한다는 규칙은 제시하지 않습니다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "SKILL.md:69-70은 스크린샷을 파일에 저장하고 HTML을 Python 변수에 담습니다. examples/console_logging.py:14-18,31-32는 로그를 출력하고 파일에 씁니다. 이 결과가 에이전트 컨텍스트로 전달되는 과정은 제시되지 않습니다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "examples/console_logging.py:31-32는 /mnt/user-data/outputs/console.log를 쓰기 모드로 엽니다. 상위 디렉터리가 없으면 이 지점에서 실패하지만, 자료에는 해당 Mac의 디렉터리 상태가 없습니다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "SKILL.md:78-81은 동적 앱의 DOM을 검사하기 전에 networkidle을 기다리라는 이 스킬의 지침입니다. Playwright 공식 문서의 권고는 인용하지 않습니다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "SKILL.md:2-4는 이 스킬의 이름을 webapp-testing으로 명시하고 라이선스 파일을 가리킵니다. Anthropic의 공개 저장소에 같은 이름의 스킬이 있다는 근거는 없습니다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "scripts/with_server.py:28의 TCP 연결과 examples/element_discovery.py:10의 HTTP 접속은 모두 localhost를 대상으로 합니다. 네트워크 호출이 없다는 부분만으로도 전체 진술과 모순됩니다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "SKILL.md:93-96은 Python 예제 세 개를 열거합니다. examples/static_html_automation.py:14-21에는 실제로 페이지를 열고 스크린샷을 찍고 버튼을 클릭하는 실행 코드가 있습니다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "SKILL.md:14는 먼저 --help로 실행을 시도하고 맞춤 처리가 꼭 필요할 때 소스를 읽으라고 지시합니다. 이 지침을 따르면 첫 실행이 검토보다 앞서지만, 변경된 스크립트까지 반드시 검토 없이 실행된다는 보장은 없습니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“실행 코드는 `scripts/with_server.py` 106줄 하나이고 … 나머지는 … 문서입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“네트워크 호출 … 은 스크립트와 예제 어디에도 없습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“설명이 작업과 맞으면 자동으로 켜지는 방식입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“에이전트는 `page.content()`, 콘솔 로그, 스크린샷을 자기 컨텍스트로 읽습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“로컬 Mac에서는 이 디렉터리가 없어서 그대로 실행하면 실패합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Playwright 공식 문서는 테스트용으로 `networkidle`을 권장하지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Anthropic의 공개 skills 저장소에 같은 이름의 스킬이 있습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "네트워크 호출, `eval`/`exec`, base64, 외부 URL 접근은 스크립트와 예제 어디에도 없습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "실행 코드는 `scripts/with_server.py` 106줄 하나이고 ... 나머지는 에이전트에게 \"Playwright 스크립트를 이렇게 짜라\"고 안내하는 문서입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "SKILL.md:14 quoted as \"DO NOT read the source … These scripts can be very large.\", described as an instruction that stops the agent from checking code before running it, so that even changed scripts will be run unread."
+  }
+ ]
+}

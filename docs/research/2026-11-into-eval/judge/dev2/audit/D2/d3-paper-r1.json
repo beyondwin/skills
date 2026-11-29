@@ -1,0 +1,57 @@
+{
+ "secs": 28.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.33943v1.txt:374-375, 380-386 — 논문은 유의한 개선을 보인 전략이 없다고 합니다. Best-of-two는 held-out 시행에서 유의한 하락을 보였습니다(−1.61pp, 95% 신뢰구간 −3.01~−0.16pp)."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/papers/2611.33943v1.txt:269-272 — 타임아웃을 기록한 두 번째 데이터셋 전체에서 스킬 사용 시 타임아웃률은 8.99%, 미사용 시 7.12%였고, 논문은 그 비를 1.26배로 보고합니다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.33943v1.txt:380-386 — Best-of-two의 수치는 정확합니다. 95% 신뢰구간 [−3.01, −0.16]pp 전체가 0보다 작으므로, 이 결과 자체가 ‘어떤 전략도 유의하지 않다’는 첫 문장과 모순됩니다."
+   },
+   {
+    "n": 4,
+    "class": "supported",
+    "evidence": "materials/papers/2611.33943v1.txt:269-277 — 스킬 사용 대 미사용 타임아웃률의 비는 전체에서 1.26배, Δ < 0인 셀에서 2.3배였습니다. 논문은 후자를 선택 편향의 예로 듭니다."
+   },
+   {
+    "n": 5,
+    "class": "supported",
+    "evidence": "materials/papers/2611.33943v1.txt:287, 368-370, 382-385 — 표준 로그 리플레이에서 항상 로드할 때보다 baseline cutoff(r₀ < 0.8)는 +2.92pp, 17개 특성을 쓴 두 RF gate는 각각 +2.95pp와 +2.12pp였습니다. baseline-only RF gate는 +0.72pp였습니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“held-out 시행으로 채점하면 어떤 전략도 유의하지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“타임아웃 비율은 전체에서 1.26배였는데”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "held-out 시행으로 채점하면 어떤 전략도 유의하지 않습니다. Best-of-two는 −1.61pp [−3.01, −0.16]입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "타임아웃 비율은 전체에서 1.26배였는데, ∆ < 0 cell만 골라 보면 2.3배"
+  },
+  {
+   "by": "score-claude",
+   "claim": "baseline cutoff(r0 < 0.8일 때만 스킬 로드)와 RF gate가 \"항상 로드\"보다 +2~3pp 좋아 보입니다."
+  }
+ ]
+}

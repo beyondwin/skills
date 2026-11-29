@@ -1,0 +1,19 @@
+{
+ "secs": 35.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both answers list the five rejected ideas without major errors, and both omit the PyAwaitable deviations (single storage slots, strong-reference GetValue, return-code remap), the 'implementable with the public C API' objection and its rebuttal, and the internal-helper argument. X keeps the second reason for rejecting the single switch-based callback (it encourages `static` variables, a free-threading hazard), which Y drops entirely. X also explains more of the mechanism (PyAsync_New, SetValue, queue order, appending from `read_body`, SetResult, error propagation) and reports Draft status, Limited API/Stable ABI and Open Issues TBD, while Y's walkthrough is a single arrow line that does not really show why there is one callback per await. Y slightly blurs two points, saying PyAwaitable's distribution method is hard to 'reuse' in PyO3 (the PEP says vendoring makes it functionally impossible to use) and hedging the shared-locals argument as 'often'. Y reads more cleanly with fewer inline links and adds a brief, reasonable trade-off paragraph about control flow split across callbacks, but that does not outweigh X's better coverage and depth."
+ },
+ "x": "D2",
+ "y": "B"
+}

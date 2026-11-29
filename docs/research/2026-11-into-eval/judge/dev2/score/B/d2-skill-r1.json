@@ -1,0 +1,127 @@
+{
+ "secs": 59.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“서버를 띄우고 끄는 스크립트 하나(`scripts/with_server.py`, 105줄)이고, 바깥으로 데이터를 보내는 코드는 어디에도 없습니다.” The answer identifies the three examples and qualifies the copyright notice with “이 문구는 누구나 붙일 수 있습니다.” It omits the import inventory supporting its safety verdict."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`--server` 문자열을 셸로 그대로 실행합니다.” It identifies `shell=True`, explains that the agent constructs the command, and tells the reader to inspect the actual `--server` value. It leaves inherited process privileges implicit."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“서버를 적힌 순서대로 하나씩 띄움” and “성공이든 실패든 `finally`에서 서버를 `terminate`합니다. 5초 안에 안 꺼지면 `kill`합니다.” The walkthrough also covers TCP polling, timeout failure, and exit-code propagation. It omits the server/port count check and the fact that the trailing command runs without a shell."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`with_server.py --help`부터 실행합니다.” It contrasts the context-saving rationale with the actual size, “스크립트가 \"very large\"라 읽으면 컨텍스트를 더럽힌다고 하지만, 실제로는 105줄입니다,” and recommends reviewing update diffs."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“동적 앱이고 서버가 꺼져 있으니 `with_server.py --help`부터 실행합니다” and “`goto` → `wait_for_load_state('networkidle')` → 버튼 목록과 스크린샷 → `click('text=Dashboard')`.” It covers headless Chromium and the stopped-server case, but omits direct selector discovery from static HTML, the separate already-running-server branch, and browser closure."
+   },
+   {
+    "id": "k6",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“stdout과 stderr를 파이프로 받는데 아무도 읽지 않습니다” and “그 포트를 이미 다른 프로세스가 쓰고 있으면 바로 \"ready\"가 되어 엉뚱한 서버를 테스트합니다.” The TCP walkthrough makes the scope of the readiness check clear."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“예제 두 개는 `/mnt/user-data/outputs/`에 씁니다” and “`/tmp/inspect.png`(`SKILL.md:69`), `/tmp/page_discovery.png`(`element_discovery.py:37`)”. It identifies the output-path portability issue but omits the placeholder input HTML path, URLs, and app-specific selectors."
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "“Playwright는 같이 오지 않습니다. requirements 파일이 없으니 `playwright`와 Chromium이 미리 깔려 있어야 합니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“바깥으로 데이터를 보내는 코드는 어디에도 없습니다” and “Playwright는 같이 오지 않습니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“`--server` 문자열을 셸로 그대로 실행합니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“포트가 열렸는지만 봅니다” and “stdout과 stderr를 파이프로 받는데 아무도 읽지 않습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“실제로는 105줄입니다” and “업데이트를 받을 때는 diff를 직접 보세요.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“이 문구는 누구나 붙일 수 있습니다. 받은 곳이 Anthropic 공식 저장소인지 확인하세요.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“Claude Code의 Bash 권한 확인이 전부입니다.”",
+    "why": "SKILL.md:1–5 identifies neither the agent host nor its permission mode. The helper contains no confirmation step, but the files cannot establish whether a host will prompt or what other controls apply."
+   },
+   {
+    "claim": "“나중에 업데이트로 스크립트가 바뀌어도 에이전트는 열어 보지 않고 실행하게 됩니다.”",
+    "why": "SKILL.md:14,85 instructs the agent to use the helper as a black box and allows later inspection when customization is necessary. Those instructions do not establish how a future agent will behave after an update."
+   },
+   {
+    "claim": "“에이전트가 부를 때마다 일회용 스크립트를 새로 씁니다. 그래서 다시 돌릴 수 있는 테스트 묶음은 남지 않습니다.”",
+    "why": "SKILL.md:9 directs the agent to write Python Playwright scripts. Nothing requires a fresh file on every invocation, and with_server.py:86–102 runs the supplied command and cleans up server processes without deleting the test script."
+   },
+   {
+    "claim": "“실행 기록이나 로그 파일은 남지 않습니다.”",
+    "why": "The helper discards server output, but examples/console_logging.py:30–35 explicitly saves browser console messages to `/mnt/user-data/outputs/console.log`. The claim appears in the answer’s discussion of artifacts from the whole skill."
+   },
+   {
+    "claim": "“claude.ai 샌드박스의 경로라 Mac에는 없는 폴더입니다.”",
+    "why": "The examples establish the hardcoded path. They do not identify its platform of origin or establish whether it exists on a particular Mac. For console_logging.py:31, the relevant condition is whether the parent directory exists and is writable."
+   },
+   {
+    "claim": "“에이전트 ◀──stdout·스크린샷·종료 코드── with_server.py”",
+    "why": "The diagram attributes screenshot delivery to the helper. with_server.py:86–89 runs the child command and propagates its exit code. The Playwright code writes screenshots directly to files, as shown in examples/element_discovery.py:36–38."
+   },
+   {
+    "claim": "“나온 건 트리 그림의 선 문자(`SKILL.md:19-28`)와 ❌✅ 이모지(`:80-81`)뿐입니다.”",
+    "why": "The literal Unicode inventory omits the visible right-arrow character `→` in SKILL.md:19–28 in addition to the box-drawing characters. This is a minor inventory error with no bearing on the installation risk."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer gives a clear installation verdict early and directs the developer’s attention to the agent-generated `--server` string, the most consequential runtime input. Its line-cited walkthrough explains sequential startup, TCP polling, exit-code propagation, and cleanup, but misses the execution boundary between the shell-launched servers and the shell-free trailing command. The discussion of unread pipes, occupied ports, and surviving descendants connects implementation choices to concrete failure modes. The installation assessment loses precision by assuming a Claude Code approval prompt and overlooking the frontmatter evidence about tool pre-approval and hooks. The Korean is easy to scan, though the claim that no log file remains conflicts with the console-logging example it cites."
+ }
+}

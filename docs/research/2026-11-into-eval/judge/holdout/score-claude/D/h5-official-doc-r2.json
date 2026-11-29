@@ -1,0 +1,130 @@
+{
+ "secs": 83.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"세션 시작 시에는 스킬마다 이름과 `description`만 담은 \"스킬 목록(listing)\"이 들어갑니다. 본문은 들어가지 않습니다.\" (the preloaded-subagent exception and the every-turn cost of listed skills are missing)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"메시지 맨 앞에 `/deploy staging`처럼 쓰면 Claude Code가 바로 실행합니다\" / \"이번 메시지에 한해 Claude가 그 스킬을 실행해도 된다는 허락\" / \"목록의 description을 보고 Skill tool을 호출합니다\""
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "Table: \"`disable-model-invocation: true` | 빠짐 | 있음 | 불가\", \"`user-invocable: false` | 이름 + 설명 | 숨김 | 가능\"; \"허락 없이 Claude가 부르려 하면 Claude Code가 차단합니다\" (does not say typing /name fails for user-invocable: false, or that dmi blocks subagent preload)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "\"본문은 이후 턴에도 남아 있고, Claude Code는 파일을 다시 읽지 않습니다... 같은 내용으로 다시 호출하면 \"이미 로드됨\"이라는 짧은 메모만 붙습니다\" (no standing-instruction guidance or recurring token cost)"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "\"스킬별로 가장 최근 호출분의 앞 5,000토큰을 다시 붙입니다. 합계 한도는 25,000토큰이고... 오래전에 부른 스킬은 통째로 빠질 수 있습니다\" (remedies of re-invoking and front-loading are missing)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"목록 전체 예산은 모델 컨텍스트 윈도우의 1%입니다. 넘치면 덜 쓰는 스킬부터 description을 뺍니다\", \"1,536자\", `skillListingMaxDescChars`, `/doctor`와 `/skill-doctor` (no skillListingBudgetFraction, SLASH_COMMAND_TOOL_CHAR_BUDGET, /context or --debug)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"받을 자리가 하나도 없으면 본문 끝에 `ARGUMENTS: <입력>`을 덧붙입니다\"; \"Claude가 보기 전에 실행되고\"; \"사용자에게 묻는 프롬프트는 띄우지 않습니다\"; \"명령 하나가 실패해도 호출 전체가 중단\""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"`allowed-tools`와 `disallowed-tools`는 다음 사용자 메시지를 보내면 풀립니다\" (never says allowed-tools only pre-approves and does not restrict tools)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"새 서브에이전트(`agent`, 기본 `general-purpose`)의 프롬프트가 됩니다. 대화 이력은 넘어가지 않고, 기본적으로 백그라운드에서 돌아갑니다\" (no `background: false` or -p/SDK waiting)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "\"시작한 디렉터리보다 아래에 있는 `.claude/skills/`는 시작할 때 로드되지 않습니다... 처음 읽거나 편집할 때 로드\"; \"세션 중에 `SKILL.md`를 추가하거나 수정하면 반영됩니다\"; \"`paths` glob에 맞는 파일을 Claude가 다루면 스킬이 \"activate\"\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "Mermaid diagram: \"disable-model-invocation: true 또는 skillOverrides off/user-only → 목록에서 제외, / 메뉴에는 남음\"",
+    "why": "Contradicted by lines 953-961: `off` is hidden from the `/` menu as well. The answer's own table also says `off` is hidden."
+   },
+   {
+    "claim": "\"`$ARGUMENTS`, `$N`, `$name` 순서로 처리하고, 그다음에 ... `${CLAUDE_*}` 변수를 치환합니다 (:534)\"",
+    "why": "Neither line 534 nor any other line states an order among $ARGUMENTS, $N and $name. Line 534 only says CLAUDE_* variables are replaced after arguments are inserted."
+   },
+   {
+    "claim": "\"문서가 말하는 근거는 'description을 보고 Claude가 판단한다'뿐이고, 키워드 매칭 같은 규칙은 없습니다\" (with \"자동 호출 판단은 결정적인 규칙이 아닙니다\")",
+    "why": "The internal relevance mechanism is unknowable from the page, which only fails to describe it and does mention keywords needed for matching (lines 1231, 1261). The \"(추정)\" label attaches to the following sentence, not to this assertion."
+   },
+   {
+    "claim": "\"`model`은 사용자가 `/name`으로 부른 턴에만 적용됩니다\"",
+    "why": "Line 428 also says that with `context: fork` the value is the forked subagent's model, so \"only\" on user /name turns is wrong."
+   },
+   {
+    "claim": "Mermaid edge into the Skill tool path: \"권한 규칙 Skill name 검사, dmi=true면 차단\", which the mid-message `/name` route also passes through",
+    "why": "Line 602 blocks a dmi skill only when the message lacks `/name` as a separate word. The diagram shows an unconditional block, at odds with the body text."
+   },
+   {
+    "claim": "\"이번 호출에서 직접 관찰한 것 (확인함)\": kws-explain frontmatter at `.claude/skills/kws-explain/SKILL.md:4`, the appended ARGUMENTS line, lazy loading of `references/lenses.md`, and a `Base directory for this skill:` line",
+    "why": "None of this is in the supplied material and it cannot be checked, yet it is presented as verified fact. It is also unrelated to the user's document."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 3,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with the two-stage loading model and covers invocation routes, rendering, nested discovery and compaction numbers, with line citations that mostly check out. It omits points that matter to this reader: the preloaded-subagent exception, the recurring token cost of listed and loaded content, the compaction remedies, the main listing-budget knobs, and that `allowed-tools` pre-approves without restricting. The diagram wrongly says `off` skills stay in the `/` menu, a substitution order is invented and cited to line 534, and the absence of keyword matching is asserted as fact. A section about the agent's own `/kws-explain` invocation is unverifiable from the material and adds noise. The text reads mostly as terse behaviour lists with unexplained shorthand such as `dmi`, with limited design rationale or trade-off analysis, although it does flag some open questions and a useful security risk."
+ }
+}

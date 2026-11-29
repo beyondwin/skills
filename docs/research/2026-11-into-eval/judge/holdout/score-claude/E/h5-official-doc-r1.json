@@ -1,0 +1,118 @@
+{
+ "secs": 94.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "기본 설정의 스킬은 이름과 설명만 매 턴 컨텍스트에 들어가 있어요. 본문은 … 호출할 때 한 번 렌더되어 / 스킬을 쓰지 않아도 이 비용은 매 턴 나가요 / 서브에이전트의 `skills` 필드로 시작 시 본문 전체를 미리 넣는 방식 (listed under uncovered topics)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`/name`을 메시지 맨 앞에 써야 바로 실행돼요 … 평문 뒤에 띄어 쓴 `/name`은 … 이번 메시지에 한해 Claude에게 허가를 주는 것 / Claude가 설명을 보고 Skill 도구를 불러요"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "목록에서 설명이 빠지고, 메시지에 `/name`이 없으면 Claude의 호출이 차단돼요. 서브에이전트 프리로드도 막혀요 / `/` 메뉴에서 숨겨지고 사용자가 실행할 수 없어요. Claude는 여전히 호출할 수 있어요 (never states that the description stays in context for user-invocable: false; only implied by the hop column)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "Claude Code는 다음 턴에 파일을 다시 읽지 않아요 / 같은 렌더 결과로 다시 호출하면 … \"이미 로드됨\" 메모만 붙어요 / 렌더 결과가 달라졌으니 이번에는 새 본문 전체가 붙어요 (standing-instruction guidance and per-line recurring token cost missing)"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "스킬당 앞 5,000토큰까지예요. 전체 합계는 25,000토큰이고 최근에 호출한 스킬부터 채워요 … 통째로 빠질 수 있어요 / 중요한 지시를 `SKILL.md` 위쪽에 두라고 (re-invoking after compaction as a remedy is missing)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "1,536자에서 잘려요. 목록 전체 예산은 모델 컨텍스트 창의 1%예요. 예산을 넘으면 덜 쓰는 스킬의 설명부터 빠지고, 이름은 항상 남아요 / `/context`의 Skills 행 / `skillOverrides: \"name-only\"` (budget-raising and cap settings, /doctor and --debug missing)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "`$ARGUMENTS`, `$0`, 이름 붙인 인자 … 치환 / 끝에 `ARGUMENTS: …`를 붙여요 / 출력이 그 자리를 대체해요. 실행 중에 권한 확인 창은 뜨지 않아요 / 명령이 하나라도 실패하면 호출 전체가 중단"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "`allowed-tools` 허가는 다음 메시지를 보내는 순간 사라져요. 지시는 남고 권한은 그 턴에만 유효해요 (no mention that it does not restrict tools, or of disallowed-tools)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "대화 기록을 보지 못하는 새 서브에이전트가 본문을 프롬프트로 받고, 결과만 돌려보내요(H5a). 기본은 백그라운드 실행이에요 (no agent default, background: false, or -p/SDK waiting)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "시작 디렉터리부터 저장소 루트까지 부모 디렉터리를 모두 보고 … 아래 있는 하위 디렉터리의 스킬은 … 파일을 처음 읽거나 편집할 때 로드 / `/reload-skills` / `paths` 패턴에 맞는 파일을 다룰 때만 활성"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "지금 이 답변을 만든 스킬 호출도 본문 끝에 그 줄이 붙어서 들어왔어요.",
+    "why": "A factual claim about the answering agent's own session. Nothing in the material contains or supports it, the reader cannot verify it, and it is irrelevant to the document being explained."
+   },
+   {
+    "claim": "권한 규칙과 대조해서 허용이 아니면 호출이 중단돼요. auto mode에서는 중단하지 않고 Claude가 그 명령을 먼저 실행하라는 지시와 함께 로드되지만, fork 같은 예외가 있어요.",
+    "why": "Auto mode avoids the abort only for commands that would otherwise need approval; a deny-rule match still aborts (lines 814, 822). The fork exception applies only to a forked skill that sets `agent`, not to forks in general."
+   },
+   {
+    "claim": "세션 중에 추가, 수정, 삭제한 내용은 파일 감시로 반영돼요 (stated in a bullet that also covers enterprise and plugin locations, with no exception).",
+    "why": "The material scopes live change detection to personal, project and --add-dir skill directories, excludes bare mode, and requires reload commands for some plugin changes (lines 338-344)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 3,
+   "traceability": 2
+  },
+  "reasons": "The answer covers the core question well: the listing-versus-body split, the start-of-message versus mid-message invocation rule, rendering, the single-message lifecycle, and the 5,000/25,000-token compaction limits are accurate, and no must-not claim is asserted. Several details are missing: the budget-raising and cap settings, that `allowed-tools` does not restrict tools, the re-invoke remedy after compaction, the recurring-token-cost and standing-instruction rationale, and fork defaults and `-p` behavior, so design intent and trade-offs are thin for this reader. The auto-mode permission sentence is over-broad about deny rules and forks, and the flowchart routes a `disable-model-invocation` skill through 'Claude가 설명을 보고' although its description is not in context. The H1–H6 'hop' labels, template wording such as '뼈대' and '다음 칸, 허점', and a self-referential remark about the answering session add friction and noise despite an early one-line conclusion. Traceability is weak: apart from a general pointer to the file and one '공식 문서도 권해요', claims point to the answer's own hop labels rather than source sections, and inferences are not marked."
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "secs": 105.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“공개 API | `query.py`, `client.py`(`ClaudeSDKClient`), `types.py`” and “`query()`와 `ClaudeSDKClient`는 아래 세 레이어(Query, Transport, parser)를 그대로 공유합니다.” The table also identifies `InternalClient`, the MCP bridge, and the session modules."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“`InternalClient().process_query()`가 yield하는 것을 그대로 다시 yield합니다.” The answer shows transport creation and `connect()` and discusses custom transports, but omits the delegation to `_process_query_inner`."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“항상 `claude --output-format stream-json --verbose ... --input-format stream-json` 형태입니다” and “`anyio.open_process`로 띄우며 stdin과 stdout은 PIPE입니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "After initialize, the answer places the string prompt in “`{\"type\":\"user\",\"session_id\":\"\",\"message\":{\"role\":\"user\",\"content\":prompt},\"parent_tool_use_id\":null}` 한 줄을 stdin에 씁니다.” It adds “AsyncIterable 프롬프트라면 `stream_input()`을 백그라운드로 띄웁니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`control_response`: 대기 중인 Event를 깨웁니다.” For CLI requests, “결과는 `control_response` 한 줄로 stdin에 씁니다.” Application messages enter the memory stream and “`parse_message()`가 타입 있는 Message로 바꿉니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“`Query(is_streaming_mode=True, ...)`를 만듭니다” and “이 태스크가 먼저 돌고 있어야 다음 단계의 initialize 응답을 받을 수 있습니다.” The answer gives the `hook_0` IDs, request/event matching, and “`max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT/1000, 60)`초”."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“번들 `_bundled/claude` → `shutil.which(\"claude\")` → `~/.npm-global/bin` 등 고정 경로입니다.” The environment merge and stderr callback are covered. The explicit `options.cli_path` override and terminal `CLINotFoundError` are missing."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`--permission-prompt-tool stdio` 플래그가 됩니다”, “Python 객체(`instance`)만 빼고 `--mcp-config` JSON으로 넘깁니다”, and “`mcp_message`(SdkMcpBridge로 전달)”."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“셋 다 없으면 프롬프트를 쓰자마자 곧바로 `end_input()`을 호출합니다.” It describes the idle path and mentions that with no state reports “앞 프롬프트의 result가 run을 끝내 버려” later turns can lose stdin, but omits the general no-state rule: the first result with no tracked task ends the run."
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“직전 `result`가 `is_error`였다면 이 `ProcessError`를 CLI가 보고한 내용을 담은 `ResultError`로 바꿉니다.” The answer also covers shielded `Query.close()`, task and bridge cleanup, the three five-second waits, and “`atexit`에서 SIGTERM을 보냅니다”."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“문자열 프롬프트라면 … 한 줄을 stdin에 씁니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“Claude Code CLI(`claude`)를 자식 프로세스로 띄우고, stdin/stdout으로 **한 줄에 JSON 하나(NDJSON)** 를 주고받는 얇은 래퍼입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“실제로는 CLI가 `control_request`를 보내고 SDK가 응답하는 양방향 통신입니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": true,
+    "evidence": "The sequence diagram depicts the user call as `U->>IC: query(prompt, options)`. That call form supplies positional arguments, although `query.py:11-16` makes both keyword-only. The package and options names in the prose are current."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“번들 `_bundled/claude` → `shutil.which(\"claude\")` → `~/.npm-global/bin` 등 고정 경로입니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“모르는 `type`은 `None`이 되어 조용히 건너뜁니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“실행(run)이 끝나면 stdin을 닫고” is presented as the ordinary sequence in the opening summary.",
+    "why": "For the default string query with no bidirectional callbacks, `_internal/query.py:1096-1146` skips the run-end wait and closes stdin as soon as the prompt has been written. Section ⑪ correctly describes this path, contradicting the opening sequence."
+   },
+   {
+    "claim": "“차이는 stdin을 언제 닫느냐뿐입니다.”",
+    "why": "`client.py` exposes a persistent connection with separate send and receive operations, follow-up messages, `interrupt()`, and `set_model()`. Those are material differences in what the caller can do. The answer itself also identifies a different default wire `session_id`."
+   },
+   {
+    "claim": "“프롬프트는 항상 Query 쪽에서 `write()`로 보냅니다.”",
+    "why": "For a string, `InternalClient._process_query_inner` calls `chosen_transport.write(...)` directly. Only the iterable path delegates prompt writing to `Query.stream_input`. See `_internal/client.py:180-201`."
+   },
+   {
+    "claim": "“결과 이후 새 턴 없이 ceiling … 이 지났을 때” is listed as a sufficient condition for closing stdin.",
+    "why": "`_end_run_at_ceiling` keeps the run open if a tracked background task is still active, and `requires_action` clears the timer. Elapsed time alone is insufficient. See `_internal/query.py:979-1094`."
+   },
+   {
+    "claim": "The CLI lookup sequence through `shutil.which(\"claude\")` and fixed npm locations is given without a platform qualification.",
+    "why": "On Windows, `_find_cli` searches absolute PATH entries for a native `claude.exe`, then checks `~/.local/bin/claude.exe`. It bypasses both `shutil.which(\"claude\")` and the Unix npm fallback list. See `_internal/transport/subprocess_cli.py:272-305`."
+   },
+   {
+    "claim": "“`CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 넣습니다.”",
+    "why": "The transport sets `1` only if the merged environment does not already contain that key, checked case-insensitively. An inherited or caller-supplied value survives. Likewise, the nearby claim about inserting the active span’s `TRACEPARENT` omits that an explicit `options.env` value wins. See `_internal/transport/subprocess_cli.py:781-815`."
+   },
+   {
+    "claim": "“stdout 한 줄의 상한은 1MB입니다.”",
+    "why": "The default threshold is 1,048,576, but the implementation checks `len(line)` and pending fragment lengths after `TextReceiveStream` has decoded bytes into Python strings. For non-ASCII output, including Korean, that is a character limit rather than a one-megabyte wire limit. See `_internal/transport/subprocess_cli.py:185-207,1056-1085`."
+   },
+   {
+    "claim": "“버전이 낮으면 경고만 하고 막지는 않습니다.”",
+    "why": "`_check_claude_version` does not generally compare a reported numeric version against `2.0.0`. Its general warning checks whether it could parse a version. A separate numeric threshold applies when `verbatim_prompts` is enabled. See `_internal/transport/subprocess_cli.py:1153-1188`."
+   },
+   {
+    "claim": "“읽기 루프의 `finally`는 `{\"type\":\"end\"}`를 보내 소비 측을 풀어 줍니다.”",
+    "why": "`_internal/query.py:619-629` attempts `send_nowait` and suppresses `WouldBlock`. With a full buffer, the consumer terminates when the closed stream drains, without receiving an end sentinel."
+   },
+   {
+    "claim": "“이 저장소에서는 비어 있습니다(확인함).”",
+    "why": "`src/claude_agent_sdk/_bundled/` contains `.gitignore`. The substantive observation that the checkout contains no bundled CLI executable is correct."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The layer table and call trace answer both parts, particularly why the stdout reader must start before initialize and how request IDs connect replies to waiting tasks. The most consequential error is the opening shutdown order: a default string query closes stdin before the result, while callback-enabled runs need the more conditional lifecycle described later. The answer also misses the explicit CLI-path override and the general no-state fallback, and it understates the interactive client’s public capabilities. The Korean is clear and the source locations are precise, though the repeated diagrams and edge cases make the default path harder to follow. The answer generally labels inference and distinguishes the SDK code from unavailable CLI internals."
+ }
+}

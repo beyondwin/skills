@@ -1,0 +1,48 @@
+{
+ "secs": 30.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:24 — 캐시 쓰기가 일반 입력보다 비싸다고만 한다. 읽기 0.1배와 쓰기 1.25배라는 수치나 이 요금이 흔하다는 근거는 없다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:11,15 — 규정 문서를 하루 한 번 갱신하도록 바꿨고 전체 입력 비용이 줄었다. 갱신 주기 변경이 비용 절감에 실제로 기여했는지는 따로 측정하지 않았다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:9-11,15 — 하루 한 번 갱신하는 조치는 같은 캐싱 도입 작업에 포함됐다. 여러 변경을 함께 측정한 결과만으로는 이 조치의 효과가 있었다고 단정할 수 없다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15 — 94%는 평일 낮, 61%는 새벽의 히트율이다. 글은 두 값이 전체 측정 기간의 최댓값과 최솟값이라고 밝히지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“흔한 요금(캐시 읽기는 기본가의 0.1배, 쓰기는 1.25배)”"
+  },
+  {
+   "by": "score",
+   "claim": "“규정 문서 하루 한 번 갱신(11줄)의 효과도 섞여 있습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "같은 때 바꾼 규정 문서 하루 한 번 갱신(11줄)의 효과도 섞여 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "히트율도 94%와 61% 사이입니다."
+  }
+ ]
+}

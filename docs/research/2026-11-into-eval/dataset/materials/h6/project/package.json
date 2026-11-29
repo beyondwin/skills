@@ -1,0 +1,1 @@
+{ "name": "acme-notes", "private": true, "scripts": { "test": "vitest run" } }

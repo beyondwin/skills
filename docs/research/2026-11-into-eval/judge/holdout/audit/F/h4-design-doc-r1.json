@@ -1,0 +1,111 @@
+{
+ "secs": 44.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:55-59, 87-91 — 원문은 코루틴 함수를 정의할 간단한 인터페이스가 없다고 한다. 코루틴 프로토콜과 상태 기계를 직접 구현하는 방법은 가능하다고 명시한다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:64-77, 92-98 — 자체 구현의 기능 누락은 PyO3 사례다. pybind11 사례에서 awaitable을 직접 작성한 사람은 기능 요청자다. 바인딩 생성기에 맡기는 방안에 대한 원문의 반론은 C API 자체를 누구나 쓰기 쉬워야 한다는 것이다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:64-77 — PyO3와 pybind11의 요청은 각각 2021년과 2020년부터 열려 있다. pydantic-core 사례는 Rust에서 Python 코루틴을 await하는 방법에 관한 질문이며, 개시 연도나 미해결 여부는 제시되지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:256-258, 391-395 — 경고는 await, 취소, close 중 어느 것도 하지 않고 소멸할 때 발생한다. 한 번도 await하지 않았더라도 PyAsync_Cancel을 호출하면 경고가 억제된다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:269-271, 315-321, 366 — SetResult와 AddAwait는 성공 시 0, 실패 시 -1을 반환한다. 결과 콜백은 성공 시 1을 반환한다. 원문은 개별 반환 규약을 명시할 뿐 C API 전반의 관례라고 일반화하지 않는다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:55-59, 87-91 — 간단한 인터페이스가 없다는 설명에 이어, 확장 모듈이 코루틴 프로토콜과 상태 기계를 직접 구현할 수 있다고 명시한다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:64-77, 92-98 — PyO3에는 자체 코루틴 타입과 기능 누락이 있다. pybind11에 대해 확인되는 것은 요청자가 C++ awaitable을 직접 작성했다는 사실뿐이다. 두 생성기 모두 자체 구현에 빈틈이 많다는 결론은 뒷받침되지 않는다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:64-77 — 수년째 열린 기능 요청으로 소개되는 프로젝트는 PyO3와 pybind11이다. pydantic-core에 대해서는 Rust에서 기존 코루틴을 await하는 방법을 물었다는 내용만 있다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:116-118, 165-171 — CPython에 넣어야 하는 이유를 묻는 문장은 PEP 저자의 질문이다. 2024년 Petr Viktorin의 실제 인용문은 CPython 자체에 이 기능이 필요하다고 생각하지 않는다는 평서문이다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:39-42, 347-352, 407-410 — 호출 시점의 TypeError, Cancel의 무실패 보장, 오류 처리 중 Cancel을 쓰는 예제는 확인된다. 오류 조기 발견과 오류 경로에서의 사용 편의가 각각의 설계 목적이었다는 설명은 없다."
+   },
+   {
+    "n": 11,
+    "class": "supported",
+    "evidence": "materials/pep-0852.rst:502-503, 554-559 — 제안된 API 전체가 Python 3.16부터 Limited API와 Stable ABI에 포함된다고 명시하며, 바인딩 생성기와 FFI에서의 접근성도 설계 목표로 밝힌다. 두 결정이 잘 맞는다는 평가는 타당한 추론이다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“현재 C API에는 코루틴 함수를 정의하는 방법이 없습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“바인딩 생성기(PyO3, pybind11 등)에 맡김 | 그쪽도 각자 구현했고 빈틈이 많음”"
+  },
+  {
+   "by": "score",
+   "claim": "“PyO3, pydantic-core, pybind11에도 같은 요청이 수년째 열려 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“한 번도 await되지 않고 소멸되면 `RuntimeWarning`을 냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“C API의 일반 관례(성공 `0`, 실패 `-1`)”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "현재 C API에는 코루틴 함수를 정의하는 방법이 없습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "바인딩 생성기(PyO3, pybind11 등)에 맡김 | 그쪽도 각자 구현했고 빈틈이 많음"
+  },
+  {
+   "by": "score-claude",
+   "claim": "PyO3, pydantic-core, pybind11에도 같은 요청이 수년째 열려 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "2024년 Petr Viktorin이 \"꼭 CPython에 있어야 하나?\"라고 물었습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "awaitable이 아닌 인자를 호출 시점에 거부하는 것은 오류를 일찍 드러내기 위해서이며, Cancel이 실패하지 않는 것은 에러 처리 경로에서 안심하고 호출할 수 있게 하려는 것입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "전부 Limited API / Stable ABI에 포함: 바인딩 생성기나 다른 언어에서도 쓸 수 있게 하는 것이 동기 중 하나이므로 자연스러운 선택"
+  }
+ ]
+}

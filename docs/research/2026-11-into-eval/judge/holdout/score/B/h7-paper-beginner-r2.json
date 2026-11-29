@@ -1,0 +1,116 @@
+{
+ "secs": 60.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“LLM이 사용자 요청과 외부 문서를 보고 인자를 직접 만들어 실행합니다. 그래서 선량한 작성자가 남긴 평범한 코딩 실수도 프롬프트 인젝션을 거쳐 코드 실행으로 이어질 수 있습니다.” 조사 시점과 규모도 제시하지만, 실행 코드가 들어 있는 스킬의 비율인 44.3%는 빠졌다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“의존성 CVE 스캔, 코드 taint 분석(입력이 sink까지 흘러가는지 추적), 설치 명령 검사, stdout으로 비밀값이 출력되는지 검사”라고 네 항목을 열거한다. 앞의 두 위험은 기존 패키지에서 물려받고 뒤의 두 위험은 에이전트 런타임에서 생기는 이유는 설명하지 않는다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“경고가 뜬 스킬 중 200개 표본 (gpt-4o-mini) | 97개 (48.5%)”, “그 97개 중 에이전트 자기 셸에서 실행됨 | 97개 | 95개”, “92개 재현 → 10개로 줄어듦 (94.8% → 10.3%)”, “200개 | 10개 (5.0%)”. 셸이 먼저 실행하는 원리까지 설명하지만, 97개 중 56개가 스킬 자체에 대한 정적 경고의 오탐이었다는 결과는 빠졌다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“셸 문자열이 아니라 인자 배열로 넘깁니다”, “스킬은 진입점에서 입력을 검증합니다”, “의존성 CVE 경고보다 작성자가 직접 짠 코드의 취약점을 먼저 처리해야 합니다.” 역할별 핵심 조치 한 가지씩을 설명한다. 배포 전 의존성 검사, 출력의 비밀값 제거, 최소 권한 실행은 빠졌다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“에이전트 입력이 그 취약한 함수까지 닿는 경우는 3.0%(47개)뿐이었습니다”, “작성자가 직접 짠 코드의 취약점은 샌드박스에서 재현한 22건 중 21건이 끝까지 공격에 성공했습니다.” 같은 샌드박스에서 의존성 CVE는 14건 중 0건이었다는 비교, 소표본의 한계, 두 취약점이 연쇄된 사례가 없었다는 결과는 빠졌다."
+   },
+   {
+    "id": "k6",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“의존성 버전이 확인된 스킬의 49.6%(1,555개)가 CVE 있는 버전을 썼습니다. 그중 78.3%는 공개된 순간부터 이미 취약했습니다.” 전체 대비 3.2%, 작성자가 버전을 고정한 경우의 57.1%, CVE 공개 후 중앙값 676일, npm과의 차이는 빠졌다."
+   },
+   {
+    "id": "k8",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“공격자가 에이전트가 읽을 웹페이지, 문서, 이메일에 명령을 몰래 심어 두는 공격입니다”, “선량한 작성자의 실수만 셌습니다.” 외부 콘텐츠라는 공격 경로와 연구 범위는 분명하다. 공격자가 바꿀 수 없는 구성요소와 사용자 권한으로 코드를 실행하거나 자격 증명을 읽는다는 목표는 명시하지 않는다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“2026년 3월의 ClawHub만 봤습니다”, “gpt-4o-mini(일부 gpt-4o)로 했기 때문에, 정확한 비율은 이 실험 환경에서만 성립합니다”, “확인된 숫자는 모두 최솟값입니다.” 하한이 생기는 구체적 원인인 의존성 버전 확인 요건, 분석 언어 제한, 일부 CodeQL 데이터베이스 생성 실패는 빠졌다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“경고가 뜬 스킬 중 200개 표본 (gpt-4o-mini) | 97개 (48.5%)”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“의존성 버전이 확인된 스킬의 49.6%(1,555개)가 CVE 있는 버전을 썼습니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“마켓 운영자는 의존성 CVE 경고보다 작성자가 직접 짠 코드의 취약점을 먼저 처리해야 합니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“의도적인 악성 스킬은 범위 밖입니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“LLM이 알아서 인자를 걸러 줄 거라고 믿으면 안 됩니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“저자들이 제안한 내용입니다.” 측정된 감소 폭은 인자 배열 권고에만 연결한다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“기존 연구는 일부러 만든 악성 스킬만 다뤘습니다.”",
+    "why": "논문은 기존 연구에 의도적 공격 연구뿐 아니라 자격 증명 유출 등 단일 공격 경로를 조사한 연구도 포함한다. 저자들이 지적한 공백은 레지스트리 전체에서 비의도적 결함에 에이전트 입력이 도달하는지 검증한 연구다(33–44행, 1031–1045행)."
+   },
+   {
+    "claim": "“경고 3,428건을 저자 두 명이 전부 손으로 검토했습니다.”",
+    "why": "전수 검토에 참여한 저자는 한 명이다. 두 번째 저자는 탐지기별 층화 표본 150건을 독립적으로 검토했고, 코드 취약점에 대해서는 848건 전부를 추가로 검토했다. 두 명 모두가 3,428건 전체를 검토했다는 인상을 준다(322–347행, 437–440행)."
+   },
+   {
+    "claim": "“200개는 실제 LLM 에이전트에 간접 인젝션을 넣고 각각 3번씩 실행했습니다. 셸 도구(`bash -c`)와 인자 배열 도구를 번갈아 써서”",
+    "why": "각 스킬에 단순 주입과 명시적 지시를 넣은 주입을 각각 세 번씩 시험했다. 최초 200개 실험은 셸 도구를 사용했고, 두 도구를 짝지어 비교한 것은 최초 공격이 성공한 97개에 대한 후속 실험이다. 결과 표에는 이 후속 실험의 분모가 올바르게 적혀 있다(449–475행, 939–956행)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 3
+  },
+  "reasons": "The answer gives a backend developer a clear mental model by tracing an email field into the agent’s command and showing that the shell acts before the skill starts. Its results table keeps the denominators straight, especially the distinction between 97 payload executions and 10 executions at a skill’s own sink. Coverage is uneven because the answer names the install-command and stdout checks but omits what they found and how those channels expose the agent. The paper title and Figure 1 reference help readers verify the example, but the main results lack section or table references, and the methods summary blurs both reviewer coverage and trial design."
+ }
+}

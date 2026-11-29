@@ -1,0 +1,17 @@
+{
+ "secs": 26.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives the clearer Korean walkthrough by tracing initialization, a user message, and a CLI-initiated callback over the same pipes. Its explanation of how Query matches replies by `request_id` shows why closing stdin can break a permission callback. Y guesses that Query builds the string prompt’s user frame, but `_internal/client.py:180–198` shows that `InternalClient` builds and writes it. X also makes a timing error: stdin closes immediately after input when bidirectional callbacks are unnecessary, and otherwise waits for the run to end, which can be later than the first result (`_internal/query.py:1096–1146`). Y is more precise about read failures, distinguishing a skipped debug line from a complete JSON-looking line that fails to parse."
+ },
+ "x": "B",
+ "y": "C"
+}

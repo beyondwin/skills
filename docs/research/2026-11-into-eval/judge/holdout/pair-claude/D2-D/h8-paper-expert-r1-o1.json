@@ -1,0 +1,19 @@
+{
+ "secs": 133.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "Y has more clear errors against the paper: it puts '3.2% of corpus' on the 3,128 resolved skills (3.2% is the 1,555 vulnerable ones), labels the 3.0% (47/1,555) denominator as the whole corpus in both its table and its first weakness (the abstract says 'of the affected skills'), calls 10/200 the random-sample rate under Finding 7's 'once input reaches the skill' condition although 10/200 is not conditioned on that, and treats the 1.7% repair figure as per-skill when it is per (skill, advisory) pair. X also overreaches: it asserts the headline figures are inflated by duplicates and scan-time resolution while omitting the paper's 50.7% exact-pin/lockfile check, uses a 40-skill freeze file to argue the skill-level 78.3% is inflated, and wrongly calls the zero execve-only successes structurally inevitable although 5 re-runs failed under both conditions. Y is richer on what the request asks, noting the Figure 1 caption/legend conflict, the CWE-078/094 sink set missing credential-reading goals, κ 0.62 versus 0.96-1.0, per-host permission and sandbox differences, and the writable shared-repo risk outside the paper's attacker model. X is tighter and has good points of its own (the abstract's 'sampled' versus purposive harness cases, conditioning in the McNemar test, lockfile-only npm bias, unpinned playwright install), so the overall edge rests narrowly on accuracy."
+ },
+ "x": "D2",
+ "y": "D"
+}

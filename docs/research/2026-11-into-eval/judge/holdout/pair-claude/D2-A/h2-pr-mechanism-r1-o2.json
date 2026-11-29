@@ -1,0 +1,19 @@
+{
+ "secs": 79.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both get the core mechanism right against the diff (old ledger race, SDK_READS_SESSION_STATE and sdk_host_only filtering, result/idle branching, ceiling rules, generation counter, older-CLI fallback). Y has more notable slips: it opens by saying it read all the test portions, then ends by admitting it did not read the ceiling, subprocess or e2e test bodies; it says an idle arriving before a result is ignored, although that state is stored and makes the following result end the run; and it cites PR.md lines 95-96 for the skipped sdk variant, which is on line 94. X also has smaller flaws (it files the related PR #1212 under discarded alternatives, states an unlabeled rationale for dropping the EMIT approach, and omits the ledger check on the idle path), while Y usefully notes that the diff removes no EMIT_SESSION_STATE_EVENTS setting relative to main. X covers more of what the key asks, including the two replaced designs and which background work does or does not extend the run, and explains the Event-swap semantics for already-woken versus later waiters. Its race timeline, branch table and causal ordering also read more easily than Y's nested, citation-heavy steps with awkward phrasing such as '더 줄 turn이 없음'."
+ },
+ "x": "A",
+ "y": "D2"
+}

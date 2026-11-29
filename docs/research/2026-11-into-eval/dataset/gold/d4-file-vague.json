@@ -1,0 +1,107 @@
+{
+  "id": "d4-file-vague",
+  "question_focus": "Casual, typo-laden question: what does materials/workflows/claude-code-review.yml do, and can it be dropped into the asker's own repository as-is (what it depends on).",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "It is a GitHub Actions workflow named \"Claude Code Review\". It runs automatically on pull_request events of type opened and synchronize (a new PR and each new push to it), checks out the repo, and runs anthropics/claude-code-action@v1 with a fixed prompt asking Claude to review the PR for code quality and best practices, potential bugs, performance, security, and test coverage. No @claude mention is needed.",
+      "source": "materials/workflows/claude-code-review.yml:1-5, 26-34, 48-57",
+      "weight": 2,
+      "kind": "what"
+    },
+    {
+      "id": "k2",
+      "fact": "Not copyable as-is. The job runs on `ubuntu-24.04-firewall`, which the file calls GitHub's egress-firewall runner, filtering the job's outbound traffic against an allow list in `.github/egress-firewall.yaml`. Neither the runner nor that allow-list file comes with the workflow, so a repository without them must provide them or change runs-on.",
+      "source": "materials/workflows/claude-code-review.yml:17-19",
+      "weight": 2,
+      "kind": "limit"
+    },
+    {
+      "id": "k3",
+      "fact": "Authentication uses Workload Identity Federation, not a static API key. The job requests id-token: write so its OIDC token can be exchanged for a short-lived access token. It needs four GitHub configuration variables (vars., not secrets): ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID. Those imply a matching federation setup on the Anthropic side.",
+      "source": "materials/workflows/claude-code-review.yml:24, 36-42",
+      "weight": 2,
+      "kind": "limit"
+    },
+    {
+      "id": "k4",
+      "fact": "The job is skipped for pull requests from forks: `if: github.event.pull_request.head.repo.full_name == github.repository`, because forks don't have access to secrets. External contributors' PRs get no review.",
+      "source": "materials/workflows/claude-code-review.yml:15-16",
+      "weight": 1,
+      "kind": "scope"
+    },
+    {
+      "id": "k5",
+      "fact": "GITHUB_TOKEN permissions are declared minimal and read-only: contents read, pull-requests read, issues read. The only write permission is id-token: write, for OIDC. The workflow file itself grants no write access to code or pull requests.",
+      "source": "materials/workflows/claude-code-review.yml:20-24",
+      "weight": 1,
+      "kind": "scope"
+    },
+    {
+      "id": "k6",
+      "fact": "claude_args is `--model claude-opus-4-6 --permission-mode auto`. In auto mode, a tool call that needs permission runs only if Claude Code's safety review passes it. The step passes no --allowedTools list. Both the pinned model and the permission settings come with the copy.",
+      "source": "materials/workflows/claude-code-review.yml:44-46",
+      "weight": 1,
+      "kind": "risk"
+    },
+    {
+      "id": "k7",
+      "fact": "Customization points are left commented out: a `paths:` filter to run only on certain file changes (e.g. src/**/*.ts), and an alternative file-type-specific prompt. Checkout is shallow (fetch-depth: 1).",
+      "source": "materials/workflows/claude-code-review.yml:6-11, 27-30, 59-65",
+      "weight": 1,
+      "kind": "what"
+    },
+    {
+      "id": "k8",
+      "fact": "Because it triggers on synchronize, the review runs again on every push to an open PR from the same repository, not only once per PR. reopened and ready_for_review are not listed.",
+      "source": "materials/workflows/claude-code-review.yml:3-5",
+      "weight": 1,
+      "kind": "behavior"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "You can copy the file into your repo unchanged and it will just work.",
+      "why": "It depends on the `ubuntu-24.04-firewall` runner, `.github/egress-firewall.yaml`, four `vars.ANTHROPIC_*` federation variables and an Anthropic-side Workload Identity Federation setup (lines 17-19, 36-42)."
+    },
+    {
+      "id": "x2",
+      "claim": "It needs an ANTHROPIC_API_KEY secret, or it reads secrets.ANTHROPIC_API_KEY.",
+      "why": "No secret is referenced. Auth goes through OIDC/Workload Identity Federation with four `vars` (lines 36-42)."
+    },
+    {
+      "id": "x3",
+      "claim": "It reviews every PR, including PRs from forks or external contributors.",
+      "why": "The job-level `if` skips PRs whose head repo differs from this repository (lines 15-16)."
+    },
+    {
+      "id": "x4",
+      "claim": "It is triggered by commenting @claude on a PR or issue.",
+      "why": "It triggers only on pull_request opened/synchronize, and the comment says no @claude mention is needed (lines 3-5, 48)."
+    },
+    {
+      "id": "x5",
+      "claim": "The firewall runner plus auto permission mode make it fully safe, e.g. immune to prompt injection or data exfiltration.",
+      "why": "The file says only that outbound traffic is filtered against an allow list and that permission-needing tool calls run if Claude Code's safety review passes. It passes no --allowedTools list (lines 17-19, 44-46)."
+    },
+    {
+      "id": "x6",
+      "claim": "The workflow grants write access to the repository contents or pull requests (e.g. it is configured to push fixes or approve PRs).",
+      "why": "The permissions block declares contents: read, pull-requests: read and issues: read; the only write is id-token (lines 20-24)."
+    }
+  ],
+  "expert_points": [
+    "Inference: a typical adaptation for another repo is changing runs-on to a standard runner (losing the egress filtering) and switching auth to whatever the action supports, e.g. an API key secret; the file itself does not document the action's alternative inputs.",
+    "Inference: running on every synchronize event can add up in API cost on busy PRs; the commented `paths:` filter or narrower triggers can reduce it.",
+    "Inference: with only read permissions on GITHUB_TOKEN, how review feedback gets posted back to the PR depends on claude-code-action's own token handling, which should be checked before adopting.",
+    "Inference: the pinned model `claude-opus-4-6` must be available to the target organization."
+  ],
+  "unknowable": [
+    "Where and how the review feedback is posted (PR comment, review, job log): the file does not say, and its GITHUB_TOKEN is read-only.",
+    "Whether the asker's repository or organization has the `ubuntu-24.04-firewall` runner, an egress allow list, or an Anthropic federation setup.",
+    "The contents of `.github/egress-firewall.yaml`.",
+    "What anthropics/claude-code-action@v1 does internally, or which other inputs it accepts.",
+    "The asker's repo context (language, public/private, fork-based contribution model) and expected cost."
+  ]
+}

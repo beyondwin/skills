@@ -1,0 +1,75 @@
+{
+ "secs": 24.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/PR.md:13, materials/pr-23392/changes.diff:102 — PR은 두 ZIP 헤더의 압축 방식이 일치하는지 검사한다고 설명한다. 테스트 주석은 판독기마다 다른 바이트를 추출할 수 있다고 설명하지만, 특정 공격을 막는 것이 목적이라고 명시하지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:61-65,77-81 — 인용된 숫자는 diff의 줄 번호다. 예를 들어 diff 65행의 압축 방식 조회는 변경 후 stream.rs의 219행이고, diff 81행의 비교는 543행이다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:73-76,81-93 — 새 비교 직후 기존 CRC32 검사가 보인다. 압축·비압축 크기를 저장하는 코드도 보이지만, 이후 크기를 검사하는 코드는 이 발췌에 없다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/PR.md:22-24, materials/pr-23392/changes.diff:102-152 — 자료는 이번에 추가한 테스트와 기존 테스트의 시작 부분만 보여준다. 이를 근거로 특정 경우의 테스트가 전체 저장소에 없다고 단정할 수 없다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:5-13,21-26,34-44,98-104 — 나열한 위치는 diff 기준이다. 예를 들어 diff 26행의 새 의존성 버전은 Cargo.toml의 135행이고, diff 104행의 테스트 함수 선언은 streaming_zip.rs의 6행이다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/PR.md:13, materials/pr-23392/changes.diff:102 — 자료는 압축 방식 불일치로 두 판독기의 추출 결과가 달라질 수 있다는 점을 뒷받침한다. 이를 ‘parser differential 공격’ 방지라는 목적으로 단정할 근거는 없다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:81-94 — 압축 방식이 일치하면 CRC32 비교로 진행한다. CRC32 오류 처리 도중 다음 파일의 diff가 시작되므로, 도식에 표시한 후속 크기 검사의 위치는 확인할 수 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“막으려는 것은 parser differential 공격입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`stream.rs:65`”, “`stream.rs:81-90`”, “`streaming_zip.rs:104-148`”, “`Cargo.toml:25-26`” and similar source-file references."
+  },
+  {
+   "by": "score",
+   "claim": "“기존 CRC32 / size 검사 계속”"
+  },
+  {
+   "by": "score",
+   "claim": "“다음 경우는 테스트가 없습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Source locations such as `stream.rs:65`, `stream.rs:56-57`, `:73`, `stream.rs:81-90`, `stream.rs:91-93`, `error.rs:38-44`, `streaming_zip.rs:104-148`, `:116`, `Cargo.toml:25-26`, `Cargo.lock:9-13`"
+  },
+  {
+   "by": "score-claude",
+   "claim": "막으려는 것은 parser differential 공격입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Diagram: after the method comparison matches, \"기존 CRC32 / size 검사 계속\" (size checks follow the new check)."
+  }
+ ]
+}

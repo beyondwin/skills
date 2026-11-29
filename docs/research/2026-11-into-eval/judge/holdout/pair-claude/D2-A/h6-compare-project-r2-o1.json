@@ -1,0 +1,19 @@
+{
+ "secs": 44.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X states the real tension between the sources (agents-md.txt:189-190 puts deployment steps in AGENTS.md, while skills.md:11 moves procedures to skills). Y instead presents AGENTS.md as the place for context that always applies to every task, omits that tension, wrongly says skills are invisible until invoked (descriptions are listed by default), and asserts that moved content disappears from other tools, which neither document says. X also goes deeper on mechanism (description removal under disable-model-invocation, no re-reading, the 5,000-token compaction limit, a caveat that `paths` may activate late for new migration files) and marks its inferences. X has its own flaws: it calls the payment-only '5분 내 #incident 공유' step a common runbook rule, overstates that all agents read AGENTS.md, and its SKILL.md sample puts a path comment above `---`, which if copied literally would disable the frontmatter, including the manual-only guard. Y is shorter and easier to scan, with a clean decision table, but it skips skill lifecycle and compaction costs that this reader would care about."
+ },
+ "x": "D2",
+ "y": "A"
+}

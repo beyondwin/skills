@@ -1,0 +1,19 @@
+{
+ "secs": 78.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y explains the root cause (an unlisted tool goes out without Mcp-Param-* headers, with a missing or stale cached schema noted in its diagram), reports the spec SHOULD and TypeScript claims as the author's, notes the PR is already merged, and gives the legacy-exclusion rationale; X never explains why -32020 happened in the first place, a major gap for a pre-review structural walkthrough, and both omit that ClientSession.call_tool still sends only once. Y also traces each step to diff lines and tests and adds checks X lacks (no second call after recovery is tested, timeout tests run only on trio). X is somewhat safer on facts, since Y says the PR title mentions Streamable HTTP (it does not), generalizes the 100-page case to 'resend then raise', marks as confirmed that transport disconnects escape unwrapped although the diff cannot show that, and writes '등록하지 않은 tool' where it means unlisted. X has its own slips: it cites diff line numbers as `_requirements.py:190/200` and treats the tests passing as established fact. X is tighter and cleaner to read, while Y carries a stray Chinese character in its diagram, an irrelevant note about AI-directed instructions, and some redundancy."
+ },
+ "x": "D2",
+ "y": "D"
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 67.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X states the control-protocol direction correctly (requests arrive on the CLI's stdout, replies go to stdin), whereas Y says the CLI asks the SDK and gets answers through stdin; Y also says an idle before a result is 'ignored', although it is stored in _session_state and makes the next result end the run. X goes deeper on the mechanism: the requires_action branch at result time, ceiling arm, restart and clear conditions with env precedence and fallback, and the per-prompt _result_received reset. X also covers the caller's CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS opt-in, the rejected alternatives and tradeoffs such as the silent lowercase-key opt-out, most of which Y omits. Y is better on excluded background work (shells, persistent monitors, remote agents), which X leaves out, and is noticeably easier to read with its before/after timeline and table. X is burdened by a process preamble, a read-scope footer, Mermaid diagrams (the state diagram is slightly simplified) and awkward phrasing, but its accuracy and depth advantages matter more for this reader."
+ },
+ "x": "D",
+ "y": "B"
+}

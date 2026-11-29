@@ -1,0 +1,116 @@
+{
+ "secs": 70.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "PR이 열리거나 새 커밋이 push될 때마다 GitHub Actions에서 Claude Code를 돌려 PR을 자동 리뷰하는 워크플로입니다 … 코드 품질·버그·성능·보안·테스트 커버리지를 리뷰하라는 고정 프롬프트를 넘깁니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "org에 `ubuntu-24.04-firewall`이 있으면 `.github/egress-firewall.yaml`도 함께 만들고, 없으면 `ubuntu-latest`로 바꿉니다. 바꾸면 egress 필터링은 없어집니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "API 키 대신 Workload Identity Federation을 씁니다. 워크플로가 받은 OIDC 토큰을 Anthropic 쪽의 단기 토큰으로 바꾸는 방식이고, 필요한 값 4개는 `vars.ANTHROPIC_*` … Anthropic 쪽에 federation rule과 service account를 만들 수 있다면"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`head.repo.full_name == github.repository`일 때만 실행합니다 (`:16`). fork PR에는 secret이 전달되지 않기 때문입니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`contents`, `pull-requests`, `issues`는 모두 `read`이고, `id-token`만 `write`입니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "`claude_args`에 `--allowedTools`가 없습니다 (`:45-46`). 어떤 도구를 쓸지는 auto 모드 판단에 전부 맡깁니다. (권한이 필요한 도구 호출은 safety review를 통과해야 실행된다는 설명은 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "`paths:` 필터(`:7-11`의 주석)를 켜서 비용을 줄입니다 … `fetch-depth: 1`이라 로컬에서 base와 `git diff`는 안 됩니다. (주석 처리된 파일 유형별 대체 프롬프트는 언급 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "짧은 간격으로 여러 번 push하면 Opus 리뷰가 push 횟수만큼 따로 돕니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`concurrency: { group: claude-review-${{ github.event.pull_request.number }}, cancel-in-progress: true }` 를 켜서 비용을 줄입니다",
+    "why": "The material has no such setting, and the snippet offered as ready to apply is invalid YAML: an unquoted `${{ ... }}` inside a flow mapping contains flow indicators ({ }), so the workflow file would fail to parse. It needs quoting or block style."
+   },
+   {
+    "claim": "여러분 org에 이 라벨의 러너가 없으면 job은 실패하지 않고 러너를 기다리며 queued 상태로 멈춥니다.",
+    "why": "Not in the material and stated flatly. An unmatched job queues at first, but GitHub does not leave it queued indefinitely; it eventually fails or is cancelled after a queue time limit, so '실패하지 않고' is overstated."
+   },
+   {
+    "claim": "(확인함: 파일에서 직접 본 것) 이 레포에는 `.github/` 디렉터리 자체가 없습니다 / 레포에는 이 파일 하나뿐",
+    "why": "The file does not establish this. The answer treats the working directory holding the material as the repository and files the observation under 'seen directly in the file', while whether the asker's repository has an egress allow list is unknowable. Only a closing conditional allows that '우리 레포' may be a different repo."
+   },
+   {
+    "claim": "어떤 도구를 쓸지는 auto 모드 판단에 전부 맡깁니다.",
+    "why": "The file says only that a tool call needing permission runs if Claude Code's safety review passes it, and that this step passes no --allowedTools list. It does not establish that all tool selection is left to auto mode, since the action's own defaults are unknown."
+   },
+   {
+    "claim": "다이어그램: claude-code-action → Claude Code 에 `prompt + PR 컨텍스트` 전달",
+    "why": "The file passes only a fixed prompt. What the action injects internally is not in the material (listed as unknowable), yet the diagram shows it as fact."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with a clear verdict (usable, but not as a straight copy) and correctly covers trigger, fork skip, read-only permissions, WIF with the four vars, the firewall runner dependency and per-push reruns, with accurate line references. It usefully separates observed facts, unverified source claims and judgment, and raises comment posting, missing concurrency, cost and prompt injection. It never explains the file's own description of auto mode (permission-needing calls run only if Claude Code's safety review passes) and omits the commented-out alternative prompt, a real gap for a reader who wants mechanisms. The suggested concurrency one-liner is invalid YAML, the 'queued rather than failing' claim is overstated, and a working-directory observation is filed as seen in the file. The security judgment that damage is limited because token permissions are mostly read ignores id-token: write and sits uneasily with its own advice to install the Claude GitHub App and post comments through that token."
+ }
+}

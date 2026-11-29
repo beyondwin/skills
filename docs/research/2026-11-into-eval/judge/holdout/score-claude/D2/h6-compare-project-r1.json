@@ -1,0 +1,118 @@
+{
+ "secs": 75.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"CLAUDE.md 섹션이 사실이 아니라 절차로 커졌다면 스킬로 만들라고 하고, 스킬 본문은 쓸 때만 로드된다\" / \"배포 절차까지 AGENTS.md에 넣으라고 권합니다\" / \"두 문서는 이 부분에서 입장이 갈립니다\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"`Always` (3-7행) | **유지** | 모든 작업에 해당하는 짧은 불변 규칙입니다\" / \"`Code style` (9-11행) | **유지, 경로는 수정**\""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"**스킬, `disable-model-invocation: true`** | 월 1회 쓰는 절차이고 … 부작용이 있습니다. `:581`의 deploy 예시와 같은 경우\" / \"\\\"에이전트는 승인 버튼을 누르지 않는다\\\"는 스킬 밖에서도 지켜져야 합니다 … `Always`에 한 줄로 남기기를 권합니다\""
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"**스킬 + supporting files** | 비용이 가장 큽니다 … SKILL.md는 목차만 두고, 항목별 파일로 나눕니다 (`:551-575`, \\\"SKILL.md 500줄 이하\\\")\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"AGENTS.md는 Codex, Cursor 등 여러 에이전트가 읽습니다 … `.claude/skills/`를 다른 도구가 읽는지는 자료에 없습니다\""
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "\"`materials/project/CLAUDE.md:1`이 `@AGENTS.md` 한 줄뿐이기 때문입니다 … 주어진 자료에는 나오지 않습니다\""
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"**스킬, 모델 호출 허용** … 필요하면 `paths`(`:434`)도 씁니다\" / \"\\\"마이그레이션 직접 수정 금지\\\"는 … 여기에 남겨야 합니다\""
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"**유지** (판단) | 한 줄뿐입니다 … 절약되는 양이 거의 없습니다. 길어지면 그때 분리합니다\""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"compaction(대화 요약) 뒤에는 스킬마다 앞부분 5,000 토큰만 다시 붙습니다\" / \"description이 매 턴 목록에 올라가므로\" / \"가장 중요한 내용은 본문 맨 위에\" (1% 목록 예산과 25,000 공유 예산은 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "\"`src/lib/api.ts`는 레포에 없고, 실제 파일은 `src/api.ts`\" / \"`package.json`에는 `test` 스크립트만 있습니다 … `scripts/*.sh`, `docs/ops/gh-ost.md` … 자료에 없습니다\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"그대로 둘 것: `Always`, `Code style`, `디자인 리뷰 체크리스트`입니다. 모두 짧고, 모든 작업에 해당하는 규칙입니다.\"",
+    "why": "The design-review checklist (AGENTS.md:31-32: color contrast, touch target size, dark mode, empty-state screen) applies only to UI work, not to every task such as DB migrations or releases."
+   },
+   {
+    "claim": "\"평소에 컨텍스트에 올라가는 것은 description뿐입니다.\"",
+    "why": "Stated without exception, but the cited table (claude-code-skills.md:609) says that with `disable-model-invocation: true`, which the answer recommends for the release skill, the description is not in context either."
+   },
+   {
+    "claim": "\"스킬 문서는 Agent Skills 오픈 표준을 따른다고만 합니다 (`:22`)\"",
+    "why": "Line 22 also says the standard \"works across multiple AI tools\". It does not say which tools read `.claude/skills/`, but \"only says it follows the standard\" drops a portability statement relevant to this trade-off."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 3,
+   "traceability": 4
+  },
+  "reasons": "The answer gives a clear, correct section-by-section split with an early conclusion, covers the portability trade-off, keeps the production-approval rule always-on, and catches the `src/lib/api.ts` mismatch and the undefined pnpm scripts. Line citations are largely accurate, and background knowledge and judgment are explicitly labelled. The most serious flaw is in the application section: \"AGENTS.md에는 아래 두 가지만 남깁니다\" shows only `Always` and a pointer list, silently dropping `Code style` and the design checklist that the answer had just said to keep, so following it would delete retained rules. It also calls the UI-only checklist a rule for every task, omits that manual-only skills have no description in context as well as the 1% listing budget and 25,000-token shared budget, and does not mention that the page's own deploy example uses `context: fork` while advising against it. The Korean is mostly readable, but the opening reading-scope sentence (first document read fully, second partially) is confusing against the closing scope note, and the note about the ignored documentation-index line is padding."
+ }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "h4-design-doc",
+  "question_focus": "Summarize PEP 852 (async functions in the C API) around why it is designed this way and which alternatives it rejected.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "What: PEP 852 adds a C API suite for coroutines centred on an opaque `PyAsync` object. `PyAsync_New` creates one. Operations queued with `PyAsync_AddAwait` (plus result and error callbacks) run in order when the object is awaited, and the object returns the value set with `PyAsync_SetResult` (`None` by default). This lets an extension implement an `async def`-style function in C without writing a coroutine state machine (the Abstract shows `await_from_c`, equivalent to `async def await_from_c(coro): return await coro`).",
+      "source": "materials/pep-0852.rst:18-45; materials/pep-0852.rst:216-229; materials/pep-0852.rst:345-364",
+      "weight": 2,
+      "kind": "what"
+    },
+    {
+      "id": "k2",
+      "fact": "Why it is needed: the C API has no simple way to define coroutine functions. mypyc, PyO3, pydantic-core and pybind11 all struggle or hand-roll coroutine types. Today's three workarounds are all poor: (1) a pure-Python shim that does the awaits, which undercuts the performance reason for writing C; (2) hand-implementing the coroutine protocol as a state machine, which is hard and bad for maintenance; (3) relying on a binding generator, which goes against a C API that is usable for all stakeholders (Petr Viktorin quote).",
+      "source": "materials/pep-0852.rst:55-101",
+      "weight": 2,
+      "kind": "why"
+    },
+    {
+      "id": "k3",
+      "fact": "Why in CPython rather than the third-party PyAwaitable library (also listed as a rejected idea): adding a dependency to a C extension has a high bar; native dependencies are hard to distribute; binding libraries cannot wrap APIs that do not come from CPython, and PyAwaitable's vendoring makes it practically unusable from PyO3. The reference implementation needs internal CPython helpers. The 2024 objection that it is implementable with the public C API alone (Petr Viktorin) is answered with precedent for convenience APIs: `PyObject_GetOptionalAttr`, `PyMutex`, the time C API, and PEP 788. The PEP also argues that something tightly coupled to `async`/`await` belongs in the C API. PyAwaitable was meant from the start as a proving ground to iron out design flaws before they were frozen into CPython.",
+      "source": "materials/pep-0852.rst:116-194; materials/pep-0852.rst:1045-1048",
+      "weight": 2,
+      "kind": "why"
+    },
+    {
+      "id": "k4",
+      "fact": "Rejected: a single callback re-entered with a state number and a `switch` (Serhiy Storchaka, 2023). It is closer to a generator API than to `await` and pushes the state machine onto the user, which is the burden the PEP removes. It would also encourage `static` variables, which conflict with free threading. Users can still build that style on top.",
+      "source": "materials/pep-0852.rst:970-983",
+      "weight": 2,
+      "kind": "decision"
+    },
+    {
+      "id": "k5",
+      "fact": "Rejected: per-callback user data pointers (Antoine Pitrou), in favour of one data pointer per `PyAsync` object. Reasons: the callbacks are pieces of one coroutine function run in a known order, so the pointer plays the role of shared locals; per-callback data would add two arguments to every queuing function and two pointers to every queue entry; and each pointer would need its own lifetime management (more finalizer arguments, or leaks when an operation is cancelled). Closures per callback can be built on top with a trampoline (see the C++ wrapper example).",
+      "source": "materials/pep-0852.rst:1005-1042; materials/pep-0852.rst:452-454; materials/pep-0852.rst:850-857",
+      "weight": 2,
+      "kind": "decision"
+    },
+    {
+      "id": "k6",
+      "fact": "Design choice, not asyncio-specific: the goal is to make `async def` implementable in C, not to provide an asyncio or futures C API. `PyAsync` implements only the `collections.abc.Coroutine` protocol (not `types.CoroutineType`), so any event loop that drives non-native coroutines (Twisted, Tornado, Trio) can drive it. asyncio appears in the examples only because it is the stdlib loop.",
+      "source": "materials/pep-0852.rst:206-210; materials/pep-0852.rst:510-522",
+      "weight": 1,
+      "kind": "decision"
+    },
+    {
+      "id": "k7",
+      "fact": "Rejected: C++20 coroutines (Steve Dower), because the C API must stay C and most of the ecosystem, binding generators included, cannot consume C++ interfaces; a C++ wrapper can add `co_await` on top. Also rejected: reusing native coroutine objects (`types.CoroutineType`), because they are bound to a Python frame with bytecode, so wrapping C code would require emulating a frame; a new type is simpler and does not expose frame internals.",
+      "source": "materials/pep-0852.rst:986-1002",
+      "weight": 1,
+      "kind": "decision"
+    },
+    {
+      "id": "k8",
+      "fact": "Deliberate deviations from PyAwaitable: the `PyAsync` prefix replaces `PyAwaitable`, because the API supports the full Coroutine protocol, not only Awaitable. Storage becomes one `PyObject *` slot plus one `void *` slot instead of variadic arrays; the arrays were a source of complexity and bugs, and single pointers suit FFIs and binding generators. `GetValue` returns a strong reference instead of a borrowed one, for free-threading (PEP 703) safety. Callback return codes are remapped to 1/0/-1 from PyAwaitable's historical 0/-1/-2.",
+      "source": "materials/pep-0852.rst:527-576",
+      "weight": 1,
+      "kind": "decision"
+    },
+    {
+      "id": "k9",
+      "fact": "Mechanism details that carry the design: callbacks must set an exception if and only if they report failure (otherwise `SystemError`); a result callback returns 1 (success), 0 (route to the error callback) or -1 (propagate, skipping it); `throw()`/`close()` behave like a native coroutine; a `PyAsync` object can be awaited only once and cannot be resumed while executing; on the free-threaded build queue and storage mutations are serialized per object, but only one thread can drive it at a time.",
+      "source": "materials/pep-0852.rst:253-254; materials/pep-0852.rst:277-298; materials/pep-0852.rst:304-334",
+      "weight": 1,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k10",
+      "fact": "Status and limits: a Draft Standards Track PEP targeting Python 3.16, created 02-Nov-2026, with all APIs in the Limited API and Stable ABI from 3.16. Open Issues is 'TBD'. It states no known backwards-compatibility or security concerns. The 14-Nov-2026 change history renamed `PyAsync_AddExpr` to `PyAsync_AddAwaitSteal` and `SetArbValue`/`GetArbValue` to `SetData`/`GetData`, added `free_func`, and added the per-callback-data rejected idea.",
+      "source": "materials/pep-0852.rst:5-8; materials/pep-0852.rst:502-503; materials/pep-0852.rst:582; materials/pep-0852.rst:588; materials/pep-0852.rst:1054; materials/pep-0852.rst:1067-1077",
+      "weight": 1,
+      "kind": "limit"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "PEP 852 is accepted, final, or already shipped (for example in Python 3.14 or 3.15).",
+      "why": "Header says Status: Draft, Python-Version: 3.16 (lines 5, 8)."
+    },
+    {
+      "id": "x2",
+      "claim": "The API is an asyncio C API, depends on asyncio, or exposes futures or event-loop functions.",
+      "why": "Lines 206-210 and 513-522: no dependency on asyncio; only the Coroutine protocol; works with Trio, Twisted, Tornado. `PyAsync_Cancel` is unrelated to asyncio task cancellation (403-405)."
+    },
+    {
+      "id": "x3",
+      "claim": "Per-callback data pointers (or a state-number single callback) were adopted, or the author proposed them.",
+      "why": "Both are under Rejected Ideas (970-983, 1005-1042); the design keeps one object slot and one data pointer per object (452-454)."
+    },
+    {
+      "id": "x4",
+      "claim": "Petr Viktorin (or another core developer) authored or championed the PEP from the start.",
+      "why": "Author is Peter Bierma (line 3). Petr Viktorin argued in 2024 that it need not be in CPython (166-171) and is thanked for the original PyAwaitable design discussion (1060)."
+    },
+    {
+      "id": "x5",
+      "claim": "`PyAsync_GetValue` returns a borrowed reference, or a `PyAsync` object can be awaited more than once, subclassed, or created from Python.",
+      "why": "GetValue returns a strong reference (467-469, 563-566); awaiting twice raises RuntimeError (253-254); the type cannot be subclassed or instantiated from Python (231-232)."
+    },
+    {
+      "id": "x6",
+      "claim": "The PEP lists specific open issues or names extra rejected alternatives beyond the five in Rejected Ideas.",
+      "why": "Open Issues is 'TBD' (1054). Rejected Ideas covers exactly: state-number single callback, C++20 coroutines, reusing native coroutine objects, per-callback data pointers, keeping the API third-party (970-1048)."
+    }
+  ],
+  "expert_points": [
+    "Inference: the single data pointer plus `free_func` mirrors how C closures are usually emulated; it moves lifetime handling to one place per coroutine, which is what makes cancellation leak-free.",
+    "Inference: making the design FFI-friendly (single pointers, C-only) is aimed at binding generators like PyO3, which the PEP otherwise argues users should not be forced onto.",
+    "Inference: the 'implementable with the public C API' objection is weakened by the PEP's own note that the reference implementation needs internal helpers; reviewers may still argue the precedent list is weaker than a true need."
+  ],
+  "unknowable": [
+    "Whether the PEP will be accepted, or the Steering Council's view.",
+    "Performance numbers for PyAsync versus Python shims or hand-written coroutine types; the PEP gives none.",
+    "What the discussion threads linked in Post-History concluded beyond the quotes the PEP itself includes."
+  ]
+}

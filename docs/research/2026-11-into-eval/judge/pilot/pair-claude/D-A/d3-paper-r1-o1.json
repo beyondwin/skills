@@ -1,0 +1,19 @@
+{
+ "secs": 79.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y says the loss-detection AUC falls to 0.52 just by grouping folds by task, but that figure applies only within the r0 > 0 subset (Table VI gives 0.837 on all cells with task folds). Y also files the placeholder skill directories under contamination of the no-skill condition, omits that no harm from them was found, and extends 'same skill files' from mars-clouds to the 8-of-13 sign flips. X has real errors too: it attaches the paper's three-component decomposition of snapshot lift to the original 16.6 pp figure, says all held-out results are non-significant although Best-of-two's -1.61 pp is significant, and drops flood-risk and the controlled-run versus code-review distinction. X is nonetheless stronger on mechanism and critical judgment, with a complete no-effect 0.7 gating example, confidence intervals, and explicit limits (non-significance is not harmlessness, no patched-prompt reruns, independent-probe gates not ruled out, snapshot differences) that Y covers only partly. Y is clearly easier to read, while X carries an evidence-label table, a Mermaid block, an unexplained kws-explain example and a reading-scope footer."
+ },
+ "x": "D",
+ "y": "A"
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 36.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "X makes a serious false statement on provenance, which is central to deciding whether to install: it says LICENSE.txt names no author and guesses an Anthropic origin from the path shape, but LICENSE.txt:190 reads 'Copyright 2026 Anthropic, PBC.' (X admits reading only the license header); Y cites that line correctly and notes the copy cannot be verified against an official release. Y has smaller errors: it says the frontmatter holds only name and description (it also has license) and loosely calls allowed-tools a restriction. Y also goes further on mechanism and judgment: the wait loop never checks process.poll(), so a server that dies at once still costs the full timeout; page content can carry prompt injection into agent context; and it proposes concrete fixes for the unread PIPE and the example paths. Both cover shell=True, the black-box instruction, the unread pipes, orphaned child processes and false 'ready' on an occupied port, while X's closing sandbox.allowLocalBinding note is off-material and confusing. Readability is comparable: X's step-by-step trace and diagram help, and Y's linear structure is cleaner."
+ },
+ "x": "B",
+ "y": "D2"
+}

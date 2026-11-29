@@ -1,0 +1,17 @@
+{
+ "secs": 21.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y reports a specification conflict, but the PEP qualifies its undefined-behavior rule with “Unless otherwise specified,” which allows the three setters to specify `TypeError` (lines 200–204). X also correctly distinguishes the two meanings of a callback returning `0`: a result callback routes the exception to its error handler, while an error callback restores and propagates the original exception. Both cover all five rejected alternatives, and Y gives a clearer account of PyAwaitable’s role as a trial before the API was fixed in CPython. X better serves the reader’s design focus by showing how `read_size()` determines the next queued await and explaining the concrete cost of shared storage for wrappers that need a separate closure per callback. Y’s shorter Korean sections are easier to scan, especially where X compresses the case for core inclusion into one long table cell."
+ },
+ "x": "D2",
+ "y": "F"
+}

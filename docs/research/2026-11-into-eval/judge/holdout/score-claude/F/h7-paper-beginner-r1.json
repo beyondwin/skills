@@ -1,0 +1,126 @@
+{
+ "secs": 101.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "공격자가 에이전트가 읽을 이메일이나 웹페이지에 악성 문자열을 심어두면, LLM이 그 값을 스킬 인자로 그대로 넘깁니다. … ClawHub의 스킬 48,682개 전부"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "기존 패키지 생태계에서 넘어온 위험 (carried-over) … 에이전트라서 새로 생긴 위험 (agent-native)"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "스킬 200개 중 48.5%(97개) … 97개 중 95개는 … 에이전트 자신의 셸이 먼저 … 97개 → 10개 … 5.0%"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "직접 쓰는 의존성만 선언하고, 배포 전에 CVE 스캔 … 입력 검증은 진입점에서 … 비밀값은 stdout/로그에 출력하지 말 것 … 최소 권한"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "자체 코드 취약점 22건 중 21건 / 의존성 CVE 14건 중 0건 … 1,555개 중 3.0%(47개)만 실제 도달 가능"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "848개가 탐지됐고, 수동 검토로 315개가 실제 공격 가능으로 확정됐습니다(37.1%). 대부분 command injection"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "78.3%는 \"태어날 때부터 취약\" … 중앙값 676일 … npm은 반대입니다"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "`install.sh`보다 SKILL.md에 6.6~22.8배 더 많습니다 … 실제 비밀값 유출은 22건뿐"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "악의 없는 정상 작성자가 실수로 만든 취약점만 다룹니다. 악성코드 스킬은 범위 밖입니다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "레지스트리 하나(ClawHub)를 한 시점에만 … gpt-4o-mini(일부는 gpt-4o) … 정적 분석은 Python/JS만 … 모든 수치는 최소치(lower bound)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`subprocess.run([prog, arg1, arg2])`처럼 리스트 형태로 실행하세요. 논문에서 가장 효과가 컸던 방어책입니다.",
+    "why": "The only measured change swapped the agent runtime's tool (bash -c to run_program) \"without changing any skill\". List-form calls in skill code were never evaluated as a defense, no defenses were compared, and they cannot stop the agent's own shell from expanding $(...) before the skill runs (lines 466-474, 944-957, 1028-1032)."
+   },
+   {
+    "claim": "탐지된 2,511건 중 실제 비밀값 유출은 22건뿐이었습니다.",
+    "why": "Only the 433 skills with credential evidence were censused (22 confirmed). The 2,075 UNCLASSIFIED ones were not all reviewed, and sampling suggests about 125 more leaks (lines 831-848, 808-813)."
+   },
+   {
+    "claim": "원인은 대부분 `pip freeze` 통째로 커밋입니다.",
+    "why": "The 85.8% figure covers only vulnerable exact Python pins (1,158 of 1,350), mostly from one replicated freeze file. Only 22.8% of flagged versions are author-pinned, and npm exposure has other causes, so it is not the main cause of dependency vulnerability overall (lines 520-525, 626-667)."
+   },
+   {
+    "claim": "정적 분석은 Python/JS만 다뤘습니다. 그래서 모든 수치는 최소치(lower bound)입니다.",
+    "why": "The paper says only the confirmed counts are lower bounds. Exploitation rates are specific to the test harness, and other percentages are not stated as lower bounds (lines 998-1009)."
+   },
+   {
+    "claim": "성공 건수가 97개 → 10개로 줄었습니다.",
+    "why": "In the paired control the shell condition reproduced 92 of the 97 exploits (94.8%), so the paired comparison is 92 vs 10, not 97 vs 10 (lines 951-957)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer is accessible and well organized, covering the threat model, the five exposure points, the method, per-RQ results, developer lessons and limitations, with most headline numbers correct. Its most consequential error is telling developers that list-form subprocess calls in their own code were the paper's most effective defense, although the measured fix was the agent runtime's argument-vector tool with no skill changes; this also clashes with its own statement that safely written skills are still exploitable, and the lessons never recommend the runtime change. It also misreports the stdout result as 22 of 2,511 (only 433 were reviewed, with about 125 more leaks estimated), generalizes the Python-pin pip freeze figure into the main cause, and calls every number a lower bound. The 48.5% result never says the 200 skills were sampled from statically flagged ones, and the 56 census false positives and the n=14 caveat are missing, while the relationship between 95/97 in the agent shell and 10 at the skill sink is left unexplained. Traceability is limited to RQ labels, with no section, table or finding references and the writer's own advice mixed with the authors' recommendations."
+ }
+}

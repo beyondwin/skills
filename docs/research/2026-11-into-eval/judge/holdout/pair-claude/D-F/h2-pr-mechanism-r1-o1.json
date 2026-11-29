@@ -1,0 +1,19 @@
+{
+ "secs": 79.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "The deciding difference is that Y says per-prompt reopening means an earlier prompt's run end can no longer release the last prompt's wait, and presents the old docstring's \"Known limitation\" as the problem this solves. The new docstring (changes.diff:605-609) keeps that limitation for CLIs that report no session state, which includes the bundled 2.1.282; X states this correctly, while Y also overstates old-CLI behaviour as \"completely the same\" and its fixed-scenario trace (\"result(2) → state=idle\") blurs the usual result-then-idle order. X's core mechanism (result branch, idle handling, ledger guard, ceiling arm/clear/restart, reopen) matches the diff with only minor omissions, and it adds trade-offs useful to this reader, such as a possible extra wait after the SDK ceiling (marked as inference) and the silent lowercase-key opt-out. Y is clearly easier to read, with natural Korean, a clean state-field table and a replay of the fixed scenario, whereas X carries a process preamble, a \"read scope\" section, awkward phrasing such as \"follow-up turn을 빚지지 않았다\", and an incomplete state diagram. Both cover the gold key facts to a similar degree and both omit that background shells and persistent monitors do not extend the run."
+ },
+ "x": "D",
+ "y": "F"
+}

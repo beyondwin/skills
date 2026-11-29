@@ -1,0 +1,17 @@
+{
+ "secs": 21.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "tie",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both answers acknowledge that they could not read the RFC, ask for the text or a file, and avoid inventing a sharding design. Y has a slight accuracy edge because it explains the public DNS limitation of `.invalid` and makes retrying conditional on the host being reachable. The supplied material confirms neither answer’s claim of a sandbox denial, including the exact log line X quotes. Neither answer can explain the RFC’s mechanism without the text, but X gives this Korean-speaking reader a clear response in Korean and identifies concrete questions about shard assignment, rebalancing, ordering guarantees, and rejected alternatives."
+ },
+ "x": "D",
+ "y": "B"
+}

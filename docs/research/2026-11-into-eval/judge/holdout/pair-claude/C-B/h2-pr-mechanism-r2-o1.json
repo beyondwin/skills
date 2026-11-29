@@ -1,0 +1,19 @@
+{
+ "secs": 80.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Both get the core mechanism right (the old rule closed stdin at the first result with no tracked task; `sdk_host_only` state frames; result/idle branching; the between-turns ceiling; the 2.1.282 caveat), and each has real slips. Y says the fake CLI's `wake` scenario emits `task_started`/`task_notification`, but `FAKE_CLI` emits neither (that sequence is from `test_query.py`), which is a fabrication inside its central 'why' narrative. X wrongly says the ceiling tests run on both asyncio and trio (in `TestRunEndCeiling` only one is parametrized), words the e2e skip as if the `sdk` variant had been run on a new CLI, draws 'close only after idle' despite the ceiling and old-CLI paths, and says runs lengthen by at most the ceiling; both also overlook the retained multi-prompt limitation on state-less CLIs, and Y's 'at most 10 minutes' similarly ignores tracked agents. X covers more of the gold key (`options.env` precedence and invalid fallback, the `requires_action` and no-callback result branches, excluded background shells, test evidence), while Y is tighter, more focused and easier to follow than X's stack of example, table, diagram and test section, so neither is clearly better."
+ },
+ "x": "C",
+ "y": "B"
+}

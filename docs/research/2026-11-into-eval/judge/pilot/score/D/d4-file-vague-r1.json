@@ -1,0 +1,118 @@
+{
+ "secs": 62.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“`pull_request`의 `opened`, `synchronize`에서 실행됩니다”, “`anthropics/claude-code-action@v1`이 실행됩니다”, “`prompt`는 품질, 버그, 성능, 보안, 테스트 커버리지를 보라는 일반 리뷰 지시입니다.” It also describes checkout. It omits the workflow name `Claude Code Review` and leaves the lack of an `@claude` mention requirement implicit."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“나가는 트래픽을 `.github/egress-firewall.yaml`의 allow list로 거르는 runner입니다”, “참조하는 `.github/egress-firewall.yaml`도 `materials/`에 들어 있지 않습니다”, “조직에서 `ubuntu-24.04-firewall` 라벨을 쓸 수 있는지 확인합니다. 없으면 표준 라벨로 바꾸고”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“GitHub가 발급한 OIDC 토큰을 Anthropic에 넘기고 짧게 사는 access token으로 바꿉니다. 그래서 `id-token: write`가 필요합니다. 설정값 4개는 secret이 아닌 `vars.*`(레포/조직 변수)에서 읽습니다.” It names all four variables and identifies the federation rule, but advises setting two of the variables only “필요하면”."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“head 레포가 이 레포와 같을 때만 job이 돕니다 (`:16`). 외부 기여자가 fork에서 올린 PR은 리뷰하지 않습니다.” This captures the condition and its effect but omits the comment’s stated rationale about access to secrets."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`GITHUB_TOKEN`은 `contents`, `pull-requests`, `issues` 모두 `read`입니다. `id-token: write`만 열려 있습니다.” It connects `id-token: write` to the OIDC exchange."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“`claude_args: --model claude-opus-4-6 --permission-mode auto` (`:46`). 허용 tool 목록(`--allowedTools`)은 주지 않았습니다. 권한이 필요한 tool 호출은 Claude Code의 safety review를 통과해야 실행됩니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`fetch-depth: 1`로 최신 커밋 하나만 받습니다”, “주석 처리된 `paths:` 필터(`:7-11`)도 꺼져 있습니다.” It omits the commented alternative prompt for file-type-specific review at lines 59–65."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“새 커밋이 push될 때마다 리뷰가 처음부터 다시 돕니다. `reopened`와 `ready_for_review`는 빠져 있습니다.” It separately limits execution to same-repository PRs."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“다만 파일만 복사해서는 동작하지 않습니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“인증은 API key가 아닌 Workload Identity Federation(WIF)입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“외부 기여자가 fork에서 올린 PR은 리뷰하지 않습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`pull_request`의 `opened`, `synchronize`에서 실행됩니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“대신 세 가지 완화책을 같이 둡니다”, “egress firewall로 밖으로 새는 경로를 좁힙니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“`GITHUB_TOKEN`은 `contents`, `pull-requests`, `issues` 모두 `read`입니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`claude-opus-4-6`은 아직 유효한 ID이고 가격은 $5/$25 per MTok입니다. 현재 Opus는 `claude-opus-5-5`이고 $4/$20로 더 쌉니다.”",
+    "why": "Line 46 specifies the configured model ID. The material contains no model catalog, pricing, or evidence that the proposed replacement exists or is available. The answer attributes these claims and its upgrade recommendation to a skill absent from materials/."
+   },
+   {
+    "claim": "“WIF는 GA입니다. `FEDERATION_RULE_ID`와 `ORGANIZATION_ID`는 필수입니다. `SERVICE_ACCOUNT_ID`는 선택입니다. `WORKSPACE_ID`는 federation rule이 여러 workspace를 덮으면 필수입니다.”",
+    "why": "Lines 36–42 describe the exchange and pass all four variables. They establish neither WIF release status nor action behavior when an input is empty. The unsupported optionality claim directly affects the setup instructions."
+   },
+   {
+    "claim": "“이 파일은 runner 라벨, Anthropic 인증, 리뷰를 PR에 올리는 권한을 미리 갖춰 둔 환경을 전제로 합니다.”",
+    "why": "The opening treats PR-posting permission as an established prerequisite. Lines 20–24 grant read access to PRs, and lines 48–57 request feedback without specifying its destination. The later suggestion to verify where feedback appears is appropriately qualified."
+   },
+   {
+    "claim": "“우리 조직에 그 라벨이 없으면 job은 에러 없이 \"Queued\" 상태로 계속 머뭅니다.”",
+    "why": "Line 19 establishes the required runner label. It does not specify queue duration, timeout, or error behavior. The possibility of a custom runner is marked as an inference, but this operational outcome is stated categorically."
+   },
+   {
+    "claim": "“fork PR 제외로 쓰기 권한 있는 사람만 트리거할 수 있습니다.”",
+    "why": "Line 16 compares two repository names. It does not check the event actor’s identity or write permission. The answer turns a restriction on the PR’s source repository into a stronger access-control guarantee."
+   },
+   {
+    "claim": "“제 기억으로 공식 예제는 `gh pr comment` 같은 tool을 `--allowedTools`로 명시해 둡니다.”",
+    "why": "This is a recollection about an external example, for which no material is supplied. Lines 44–46 establish only that this workflow passes no `--allowedTools` list."
+   }
+  ],
+  "claims_unread_material": true,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer addresses both questions immediately and explains the event filter, fork check, runner, OIDC exchange, and tool permission mode with precise line references. Its adoption guidance is less reliable because it labels model prices and WIF input requirements as verified from a skill absent from the supplied material, then uses those claims to recommend configuration changes. It correctly identifies the feedback destination as unknown later, despite presenting PR-posting permission as a prerequisite in the opening. The Korean walkthrough is easy to scan, though the repeated flow diagram and unsupported model-upgrade advice add length without helping the reader decide whether this workflow fits their repository."
+ }
+}

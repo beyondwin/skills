@@ -1,0 +1,17 @@
+{
+ "secs": 21.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both answers trace `tries + 1 < 3` correctly through three failed attempts, and Y explicitly explains that the code and docstring disagree while the intended count remains unknown. Y locates refill inside `allow()` and ties the initial burst of ten to a full bucket, whereas X’s table promises acceptance for any burst of ten or fewer, even though earlier requests may have spent the tokens. Y also identifies the gap between checking `pending` and calling `popleft()`, and correctly makes the race conditional on multiple workers. Its Korean walkthrough follows one request from admission through failure, with less repetition than X’s example and tables. Both omit the spec’s requirement to leave jobs queued until due without blocking, its constructor compatibility requirement, and the fact that `run_once()` returns `True` even when the handler raises."
+ },
+ "x": "B",
+ "y": "D2"
+}

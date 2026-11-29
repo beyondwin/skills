@@ -1,0 +1,134 @@
+{
+ "secs": 82.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "`PyAsync`라는 코루틴 객체를 추가합니다… \"await할 대상 + 끝나면 부를 콜백\"을 큐에 차례로 넣기만 하면 됩니다 / `PyAsync_AddAwait(obj, awaitable, result_cb, error_cb)`로 await할 대상을 순서대로 등록 (PyAsync_New, PyAsync_SetResult, 기본 반환값 None은 없음)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "현재 C 확장 개발자가 쓸 수 있는 방법은 세 가지이고, 모두 문제가 있습니다… PyO3, pydantic-core, pybind11 모두 같은 문제로 오래된 이슈를 안고 있다 (표에 mypyc 포함)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "배포 문제… PyAwaitable은 벤더링 방식이라 PyO3에서는 사실상 쓸 수 없습니다 / 편의 API의 선례: `PyObject_GetOptionalAttr`, `PyMutex`, PEP 788 / 레퍼런스 구현은 CPython 내부 헬퍼를 쓰고 / 서드파티 단계는 계획된 것"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "제너레이터 API에 가깝고 상태 기계 부담을 다시 사용자에게 떠넘김. `static` 변수 사용을 부추겨 free threading과 충돌함. 원하면 이 API 위에 직접 구현할 수 있음"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "① 콜백들은 한 함수의 조각이라 공유 지역변수가 자연스러움 ② 등록 함수 인자가 2개 늘고 큐 항목도 커지는데… ③ 포인터마다 수명 관리가 필요… 클로저 큐를 넣고 트램펄린 콜백"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`collections.abc.Coroutine` 프로토콜만 구현합니다… asyncio에 묶이지 않고 Trio, Twisted, Tornado 등… 어디서든 동작합니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "C API는 C API여야 함. 생태계 대부분(바인딩 생성기 포함)이 C++ 인터페이스를 쓸 수 없음… / `types.CoroutineType`은 바이트코드 프레임에 묶여 있어 C 코드를 감싸려면 프레임을 흉내 내야 함"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "이름 `PyAwaitable` → `PyAsync`… 가변 인자 배열 저장소 → 슬롯 하나씩… `GetValue`가 borrowed 참조 → strong 참조… 반환값 `0/-1/-2` → `1/0/-1`"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "규칙을 어기면 `SystemError`… result 콜백: `1` 성공 / `0`… / `-1`… / 한 번만 await할 수 있고… 실행 중인 객체를 다시 재개하면 `ValueError`… 객체 단위로 직렬화됩니다 (한 번에 한 스레드만 구동 가능하다는 점은 빠짐)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "상태: Draft · Python 3.16 대상 / 처음부터 Limited API / Stable ABI에 포함 / Open Issues가 \"TBD\" / 이번 개정(2026-11-14)… `AddExpr` → `AddAwaitSteal`… `free_func`가 추가 (하위호환·보안 우려 없음 진술과 생성일은 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`AsyncWith`는 `__aexit__`가 반드시 호출되도록 보장하며, 취소나 close 상황도 포함합니다.",
+    "why": "The guarantee is conditional: __aexit__ is always awaited only once __aenter__ has completed, and an exception from __aenter__ propagates without invoking __aexit__ (lines 429-435). The answer drops this precondition."
+   },
+   {
+    "claim": "`SystemError` 규칙은 \"잘못된 상태가 조용히 넘어가지 않게 하려는 것\"입니다.",
+    "why": "Lines 304-307 state the rule and its consequence but give no rationale. The answer presents an invented design intent as fact, under the design-decisions-and-reasons section."
+   },
+   {
+    "claim": "`Cancel`이 실패하지 않고 unraisable로 보고하는 것은 \"에러 처리 경로에서 안심하고 부를 수 있게 하려는 것\"입니다.",
+    "why": "Lines 407-410 only say it cannot fail and, like a deallocator, only releases references. The stated purpose is not in the PEP and is not marked as inference."
+   },
+   {
+    "claim": "처음부터 Limited API / Stable ABI에 포함하는 것은 다른 언어의 바인딩이나 FFI에서도 쓸 수 있게 하려는 의도와 맞물려 있습니다.",
+    "why": "Lines 499-503 give no rationale for Limited API inclusion. The FFI and binding-generator remark (lines 556-559) concerns the single-pointer storage design."
+   },
+   {
+    "claim": "바인딩 생성기 사용의 문제: \"몇몇 지정된 사용자만 쓸 수 있는 C API\"가 되어 버림 (Petr Viktorin)",
+    "why": "The quoted Korean phrase is not what was said. The quote is that CPython should have a usable, stable C API for all stakeholders and that a list of a few blessed users goes against that goal, and it was made on a separate proposal (lines 92-96), which the answer omits."
+   },
+   {
+    "claim": "이제는 내부 API가 필요… \"공개 API만으로 충분하다\"는 전제가 더는 맞지 않습니다.",
+    "why": "Lines 155-159 say the reference implementation uses internal helpers that PyAwaitable had to copy and work around, offered as 'more evidence' of fit. The PEP does not say this became newly necessary, and it still argues that public-API implementability alone is not decisive (lines 188-190)."
+   },
+   {
+    "claim": "PyO3, pydantic-core, pybind11 모두 같은 문제로 오래된 이슈를 안고 있다",
+    "why": "Age is given only for PyO3 (2021) and pybind11 (2020). For pydantic-core the PEP only reports that a contributor asked a question, with no date or long-standing status (lines 70-73)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer addresses the question directly: it covers motivation, all five rejected ideas with accurate reasons, the four PyAwaitable deviations, and the case for putting the API in CPython, in a scannable Korean structure with terms preserved. Mechanism is thinner than this reader would want: PyAsync_New, PyAsync_SetResult and the default None result never appear, the reference-stealing behavior of AddAwaitSteal is not explained, and the __aexit__ guarantee omits the successful-__aenter__ precondition. Several design intents (for the SystemError rule, the non-failing Cancel, and Limited API inclusion) are stated as fact although the PEP gives no such rationale. Section 5 usefully separates the writer's own observations, such as Cancel not closing the current await and the unexamined Stable ABI risk, but the unmarked inferences in section 2 weaken that separation. Traceability relies on names and a few section references, with almost no locations for key claims.\n"
+ }
+}

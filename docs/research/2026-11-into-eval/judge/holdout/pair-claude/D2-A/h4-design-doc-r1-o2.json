@@ -1,0 +1,19 @@
+{
+ "secs": 50.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "X reports a contradiction that does not exist: it says the spec calls a non-PyAsync argument undefined behavior while SetResult, SetValue and SetData raise TypeError, but drops the qualifier \"Unless otherwise specified\" in that very sentence of the Specification. X also states rationales the PEP never gives as if they were the author's (Limited API/Stable ABI \"for binding generators and abi3 wheels\", minimizing public surface, why Cancel keeps a pending __aexit__) and wrongly says pydantic-core, like PyO3 and pybind11, has had issues open for years; Y marks its Limited API rationale as a guess and has only smaller flaws, such as putting a paraphrase of Petr Viktorin's objection in quotation marks. Y's main weakness is a serious omission: it largely skips the Motivation (the three poor workarounds and the mypyc/PyO3/pybind11 evidence), which X covers, and it also leaves out PyAsync_Cancel and PyAsync_DeferAwait. Depth is about even, since X has more API semantics (Cancel, AsyncWith queue versus shared storage) while Y gives a clearer execution walkthrough, fuller prose on each rejected alternative and sounder critical notes (no overhead figures, unnamed internal helpers). Because errors and invented content outweigh omissions for this accuracy-minded reader, Y serves better overall, though not by a wide margin."
+ },
+ "x": "A",
+ "y": "D2"
+}

@@ -1,0 +1,120 @@
+{
+ "secs": 65.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“매 작업에 적용되는 사실이나 금지 규칙이면 남기고, 특정 작업 때만 필요한 절차면 뺍니다.” The answer contrasts the AGENTS.md introduction’s “deployment steps” guidance with the skills page’s loading model, including “`disable-model-invocation: true`를 켠 스킬은 description조차 컨텍스트에 없습니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“`Always`와 `Code style`은 AGENTS.md에 두고” and “모든 작업에 적용되는 불변 규칙입니다. 4줄이라 비용도 거의 없습니다.” The decision covers both sections, but “기존 4줄 유지” leaves the Korean-language, identifier, and `pnpm test` rules implicit. The answer also omits the strict TypeScript and justified-`any` requirements."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`/release`, `disable-model-invocation: true`” because “월 1회 쓰고 배포·롤백이라는 사이드 이펙트가 있습니다.” For production approval, it adds “`Always`에도 한 줄 남기고, 가능하면 permission deny로 막는 게 맞습니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“`incident-runbook`, SKILL.md는 목차, 항목별 `references/*.md`” and “큰 참고 자료는 보조 파일로 나누고 SKILL.md는 500줄 이하로 유지하라고 합니다.” It identifies the twelve omitted entries and on-demand reference loading, but omits the distinction that a helper script is executed rather than loaded as reference text."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“skills 문서는 Agent Skills 표준을 따른다고만 하고(`:22`), Codex 등이 이 경로를 자동으로 찾는지는 두 문서 모두 말하지 않습니다.” It recommends keeping pointers in the cross-agent AGENTS.md. The diagram conflicts with this qualification."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“팀 레포의 `CLAUDE.md`는 `@AGENTS.md` 한 줄뿐입니다” and “`@` import가 시작 시 내용을 펼쳐 넣는다는 동작은 이번에 읽은 두 문서에 없습니다.” It identifies the import and its evidentiary limit, but does not explicitly report that the existing `.claude/` directory is empty."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`db-migration`, 모델 자동호출 허용, gh-ost는 보조 파일” and “`migrations/` 직접 수정 금지.” It identifies the 10-million-row threshold and names the DB commands, but omits the up/down requirement and the ordered migrate → rollback → migrate check."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“옮겨도 됨 (우선순위 낮음)” and “`/design-review` 또는 UI 파일 `paths` … 다만 한 줄이라 아끼는 토큰은 미미합니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“압축(compaction) 뒤에는 스킬마다 앞쪽 5,000토큰만 다시 붙습니다 … 그래서 중요한 지시는 위에 두라고 합니다.” It omits the per-turn listing’s 1% budget, the body’s persistence across turns, and the shared 25,000-token compaction budget."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“실제 파일은 `src/api.ts`입니다” and “`package.json`의 scripts에는 `test`(`vitest run`)만 있습니다.” It explicitly identifies the three missing DB scripts, the shell scripts, and `docs/ops/gh-ost.md`, but does not connect the same manifest finding to `pnpm changeset version` in the release procedure."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“에이전트는 승인 버튼을 누르지 않는다 … 는 스킬 안에만 두지 마세요.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“팀 레포의 `CLAUDE.md`는 `@AGENTS.md` 한 줄뿐입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“본문은 호출될 때 로드됩니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“롤백은 매번 승인 프롬프트를 거치는 편이 낫습니다.” The discussion concerns pre-approval."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“AGENTS.md에서 생략된 런북 12개 항목은 파일에 없어서 보지 못했습니다.” The gh-ost threshold comes from AGENTS.md itself."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“AGENTS.md 소개는 … 배포 절차도 AGENTS.md에 넣으라고 합니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“O[Codex·Cursor 등] -->|AGENTS.md만 읽음| A”",
+    "why": "The diagram asserts exclusive loading. `agents-md.txt:33-34` establishes AGENTS.md compatibility, and `claude-code-skills.md:164` identifies Claude Code’s project skill path. Neither establishes whether Codex or Cursor also discovers that path."
+   },
+   {
+    "claim": "“이 분량을 결제 장애와 무관한 작업에서도 매번 냅니다.”",
+    "why": "`project/AGENTS.md:26-29` contains two runbook entries and an omission notice reporting about 400 lines in total. Importing the supplied file loads the notice, so the answer cannot count the omitted lines as an observed context cost."
+   },
+   {
+    "claim": "“사이드 이펙트는 로컬 명령뿐이라 Claude가 알아서 불러와도 됩니다.”",
+    "why": "`project/AGENTS.md:24` qualifies the validation cycle as local. It does not establish the effects of every migration step. The command implementations and the referenced gh-ost procedure are absent."
+   },
+   {
+    "claim": "“`/doctor`로 상시 로드되는 지침의 비용을 비교합니다.”",
+    "why": "`claude-code-skills.md:46` says `/doctor` identifies always-loaded guidance and offers to migrate it. The cost estimate documented at line 1263 is for the skill listing. The source does not establish a before-and-after cost comparison for the imported AGENTS.md."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The opening recommendation and section table resolve all six placement decisions, including the distinction between invoking a release and approving production. The loading explanation covers descriptions, invocation, supporting files, and per-skill compaction, but leaves out body persistence and the shared budgets. The portability warning and file citations make most decisions easy to audit, though the diagram overstates what other agents read and the runbook estimate overstates the supplied file’s actual cost. The Korean prose is easy to scan, but the implementation draft introduces a design-review pointer without a corresponding skill in its proposed directory tree."
+ }
+}

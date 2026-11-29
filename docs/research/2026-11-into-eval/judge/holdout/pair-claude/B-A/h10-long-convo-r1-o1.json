@@ -1,0 +1,19 @@
+{
+ "secs": 58.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Both match the source on the core mechanics (NDJSON over stdin/stdout, _LineFramer, write lock, stderr piped only with a callback, EOF then SIGTERM then SIGKILL), with no serious fabrication; the slips are minor overstatements, such as Y implying the atexit routine will handle unreaped children (it only sends SIGTERM) and X suggesting a dropped truncated tail may look normal, although a non-zero exit would still raise ProcessError. Y states that a complete JSON-looking line that fails to parse raises SDKJSONDecodeError, which X omits, and gives more shutdown and spawn detail (shielded cancel scope, _ACTIVE_CHILDREN, CLAUDECODE removal, stderr callback exception isolation). X is better on the write side and ordering (initialize control_request before the user message, CLIConnectionError, the 1 MB default, silent drop of a truncated tail), but neither explains the bidirectional control_request/control_response exchange or when Query delays end_input. Y's staged layout reads more cleanly, while X ends with a paragraph listing which line ranges were and were not read, which adds noise for this reader."
+ },
+ "x": "B",
+ "y": "A"
+}

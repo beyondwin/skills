@@ -1,0 +1,19 @@
+{
+ "secs": 91.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "Y is fuller: it covers pass-through of unmarked frames under CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS, the per-prompt _result_received reset so the last AsyncIterable prompt waits for its own run, and the rejected alternatives, while X omits the first and third and only partly covers the second. Y has more unsupported or wrong statements: a callback query() can stay open \"최대 10분까지 더\" (the ceiling restarts between turns, spares tracked agents, is configurable and 0 removes it), the sdk e2e was skipped because no such CLI has been released (PR.md only says 2.1.282 predates the variable), the Write-hook scene is \"그대로\" in a unit test that has no hook request, ceiling tests broadly run on asyncio and trio (only one test in test_query.py is parametrized that way), and stdin holding dates from #1088 (the diff comment indicates a first-result hold came earlier). X has its own slips, mainly wording that the CLI asks its questions through stdin (requests actually arrive from the CLI and only replies go to stdin) and calling a pre-result idle \"무시\", which Y's table also does. Because accuracy outweighs omissions here, X edges ahead, though Y's better coverage of design intent and mechanism makes the margin narrow."
+ },
+ "x": "B",
+ "y": "C"
+}

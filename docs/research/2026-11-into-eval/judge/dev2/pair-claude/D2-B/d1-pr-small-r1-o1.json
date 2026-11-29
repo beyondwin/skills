@@ -1,0 +1,19 @@
+{
+ "secs": 42.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both get the core right (the `marker.is_false()` early return returning `Ok(None)`, the yanked-pin motivation, `a==0.1.0` as the tested result) and both flag the pre-fix behavior as inference. Y is slightly safer on accuracy: X says the test passing proves the `is_false()` behavior although the material has no test output, loosely describes the linux-and-win32 contradiction as `A and not-A`, and asserts without support that a `win32` pin stays a preference when a project targets only Linux; Y has only a minor slip, stating the old yanked selection as fact before hedging it later. X goes further for this reader by explaining yanked releases, markers and universal resolution, offering a hedged account of why even universal mode needed the check, showing the code, naming the packse scenario and adding a limitation judgment, whereas Y never really explains what universal resolution is or why it matters. Y is cleaner to read and states more explicitly that the normal yanked-pin allowance is unchanged, while X carries a needless question-restatement preface and dense line citations, so X's edge is modest."
+ },
+ "x": "D2",
+ "y": "B"
+}

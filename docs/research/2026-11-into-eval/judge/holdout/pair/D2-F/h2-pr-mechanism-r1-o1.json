@@ -1,0 +1,17 @@
+{
+ "secs": 35.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y’s five-step trace makes the race easy to follow in Korean: the subagent has left `_inflight_tasks` when the first result arrives, yet its completion still wakes a parent turn whose hook needs a reply on stdin. Both answers accurately explain why the SDK needs its own between-turn timeout, and X gives the more precise account of how a tracked task can still block closure at `idle`. Y better answers the design question by explaining why waiting for one extra result can hang a foreground run and why hiding every state frame would break caller opt-in (`PR.md`, Description and Related). Both overstate two edge cases: an early `idle` is recorded for the next result, and on a CLI that sends no state, an earlier prompt’s result can still close stdin while a later prompt is queued (`changes.diff:444-450, 605-609`)."
+ },
+ "x": "D2",
+ "y": "F"
+}

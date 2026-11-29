@@ -1,0 +1,130 @@
+{
+ "secs": 73.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"transport는 \"줄 단위 JSON을 쓰고 읽는 파이프\"까지만 맡습니다\" / \"`Transport` ABC... `connect / write / read_messages / end_input / close / is_ready` 여섯 개\" / \"`transport/__init__.py`와 `subprocess_cli.py`는 전부 읽었습니다\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"`connect()`가 `anyio.open_process(..., stdin=PIPE, stdout=PIPE)`로 띄웁니다\" / \"끝에 항상 `--input-format stream-json`을 붙입니다. 그래서 입출력이 모두 스트리밍 JSON\""
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "\"`write(data)`는 받은 문자열을 `_write_lock` 안에서 `TextSendStream`으로 stdin에 보냅니다. 줄바꿈과 JSON 직렬화는 호출하는 쪽(`Query`)이...\" (CLIConnectionError 조건과 InternalClient 호출자는 없음)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"stdout 청크를 `_LineFramer`로 줄 단위로 다시 맞춥니다\" / \"`{`로 시작하지 않는 줄... 건너뜁니다... 파싱이 안 되면 `CLIJSONDecodeError`\" / \"크기 상한은 기본 1MB\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"`control_response`: `request_id`로 대기 중인 Event를 깨웁니다. `control_request`: CLI가 SDK에 묻는 요청... `control_cancel_request`: 진행 중인 처리를 취소\" / 다이어그램의 `write(control_response + \"\\n\")`"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"`end_input()`은 stdin만 닫아 CLI에 EOF를 보냅니다\" / \"세션 상태 `idle`(또는 result)을 본 뒤에 `end_input()`을 부르는 이유\" (hook 등이 없으면 즉시 닫는다는 분기는 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"shield된 cancel scope 안에서 정리... stdin 닫기, 그다음 `wait()` 5초 → `terminate()` → 5초 → `kill()`\" / \"(#625...)\" / \"`atexit`에서 `_ACTIVE_CHILDREN`에 SIGTERM\""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"프로세스 종료 코드가 0이 아니면 `ProcessError`가 납니다\" (ResultError 변환, 대기 중 control request 즉시 실패, 스트림 error 항목은 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"stderr는 `options.stderr` 콜백이 있을 때만 파이프합니다\" / \"stderr 태스크 취소\" (줄 프레이밍, 콜백 예외 격리는 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"번들된 `_bundled/claude`를 먼저 찾고... Windows에서는 `.bat/.cmd`를 거부\" / \"부모의 `CLAUDECODE`는 지우고, `CLAUDE_CODE_ENTRYPOINT=sdk-py`...\" / \"첫 `system/init` 메시지의 CLI 버전을 확인\" (options.cli_path, options.env 덮어쓰기, '호출자가 설정하지 않은 경우' 조건은 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "사용자 프롬프트는 `stream_input`이 한 줄씩 `transport.write(json.dumps(...) + \"\\n\")`로 보냅니다 (query.py:1167-1168)",
+    "why": "Only AsyncIterable prompts go through stream_input. String prompts are written directly with transport.write by InternalClient (_internal/client.py:181-198) and by ClaudeSDKClient (client.py:254), followed in InternalClient by wait_for_result_and_end_input."
+   },
+   {
+    "claim": "Mermaid diagram: `Q->>T: connect()` (Query calls transport.connect)",
+    "why": "connect() is called by InternalClient (_internal/client.py:98) and ClaudeSDKClient (client.py:167) before Query is built or started. query.py never calls transport.connect()."
+   },
+   {
+    "claim": "_read_messages routes control_response / control_request / control_cancel_request, and \"나머지: 사용자에게 가는 일반 메시지입니다\"",
+    "why": "query.py:482-506 also removes transcript_mirror frames (sent to the batcher, not yielded) and sdk_host_only session_state_changed frames (filtered from the caller's stream)."
+   },
+   {
+    "claim": "anyio의 `TextReceiveStream`은 줄이 아니라 최대 64KiB 단위 청크를 주기 때문",
+    "why": "The source comment limits the 64KiB figure to the asyncio backend (subprocess_cli.py:180-181). The answer states it unconditionally, and trio chunk sizes are not established."
+   },
+   {
+    "claim": "`ClaudeAgentOptions`의 각 필드는 CLI 플래그로 바뀝니다",
+    "why": "Many fields are not CLI flags: agents go through the initialize request (subprocess_cli.py:675-676), and env, stderr, hooks, can_use_tool and max_buffer_size are handled in other ways."
+   },
+   {
+    "claim": "CLI lookup: bundled binary, otherwise `shutil.which(\"claude\")`, then known install paths (stated as the general order)",
+    "why": "On Windows _find_cli deliberately does not use shutil.which; it scans only absolute PATH entries for claude.exe (subprocess_cli.py:280-292)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with the correct core model (child process, stdin/stdout NDJSON, Query layering the control protocol on a raw transport) and explains line framing, control-request routing and the close() escalation with mostly accurate line citations. It is thin on failure paths: write()'s CLIConnectionError conditions, the ProcessError-to-ResultError conversion and fast-failing of pending requests are missing, as is the immediate end_input() branch when no bidirectional features are configured. There are real accuracy slips: string prompts are attributed to stream_input although the client writes them directly, the diagram has Query calling connect(), and \"everything else\" is said to reach the user although transcript_mirror and host-only state frames are filtered out. It usefully marks comment-sourced claims, its own judgement and the unread scope, though the command-injection paragraph is tangential to the communication question. The Korean is clear and well structured with technical terms preserved, but some sections are dense with identifiers and only briefly explained."
+ }
+}

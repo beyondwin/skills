@@ -1,0 +1,84 @@
+{
+ "tag": "probe",
+ "arm": "D2",
+ "case": "x1-repo-page",
+ "split": "probe",
+ "rep": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 351.4,
+ "turns": [
+  {
+   "secs": 351.4,
+   "rc": 0,
+   "cost": 1.7795563999999995
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 1.7795563999999995,
+ "cost_usd_session": 1.7795563999999995,
+ "usage_final_turn": {
+  "input_tokens": 42,
+  "output_tokens": 211,
+  "cache_read_input_tokens": 1651302,
+  "cache_creation_input_tokens": 93436
+ },
+ "usage_session": {
+  "input_tokens": 42,
+  "output_tokens": 211,
+  "cache_read_input_tokens": 1651302,
+  "cache_creation_input_tokens": 93436
+ },
+ "assistant_msgs": 22,
+ "tool_calls": 28,
+ "tool_names": [
+  "Bash",
+  "Grep",
+  "Read",
+  "Write"
+ ],
+ "skill_loaded": true,
+ "skill_files_touched": [
+  ".claude/skills/kws-explain/references/lenses.md"
+ ],
+ "material_reads": [
+  "claude-agent-sdk-python/src/claude_agent_sdk/query.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py",
+  "claude-agent-sdk-python/CLAUDE.md",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/__init__.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py"
+ ],
+ "bash_network_attempts": [],
+ "permission_denials": 0,
+ "output_chars": 1820,
+ "mermaid_blocks": 0,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 3,
+  "broken": [
+   {
+    "cite": "_internal/query.py:1129-1133",
+    "why": "past end (132 lines)"
+   }
+  ]
+ },
+ "is_error": false,
+ "skill_sha256": {
+  "SKILL.md": "a889fb7cfee647078a52c61549f6c40fd281340a0e324a84e71a71e52342be0f",
+  "references/lenses.md": "ab8258af3340f39093248ca4d0b43f730920fac6fa804810c7fdfcbf970372a0"
+ },
+ "prompt": "/kws-explain materials/claude-agent-sdk-python 저장소 구조랑 query() 호출 흐름을 HTML 한 장(repo-map.html)으로 그림 위주로 정리해줘",
+ "files_written": [
+  "repo-map.html"
+ ]
+}

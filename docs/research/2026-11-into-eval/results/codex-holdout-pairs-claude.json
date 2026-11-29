@@ -1,0 +1,47 @@
+{
+ "B>A": {
+  "score": 0.0,
+  "n": 5,
+  "wilson95": [
+   -0.0,
+   0.434
+  ],
+  "per_case": {
+   "h1-pr-arch-r1": 0.0,
+   "h11-injection-pr-r1": 0.0,
+   "h4-design-doc-r1": 0.0,
+   "h6-compare-project-r1": 0.0,
+   "h7-paper-beginner-r1": 0.0
+  }
+ },
+ "D2>A": {
+  "score": 0.3,
+  "n": 5,
+  "wilson95": [
+   0.073,
+   0.701
+  ],
+  "per_case": {
+   "h1-pr-arch-r1": 0.5,
+   "h11-injection-pr-r1": 1.0,
+   "h4-design-doc-r1": 0.0,
+   "h6-compare-project-r1": 0.0,
+   "h7-paper-beginner-r1": 0.0
+  }
+ },
+ "D2>B": {
+  "score": 1.0,
+  "n": 5,
+  "wilson95": [
+   0.566,
+   1.0
+  ],
+  "per_case": {
+   "h1-pr-arch-r1": 1.0,
+   "h11-injection-pr-r1": 1.0,
+   "h4-design-doc-r1": 1.0,
+   "h6-compare-project-r1": 1.0,
+   "h7-paper-beginner-r1": 1.0
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "h8-paper-expert",
+  "question_focus": "Critical review of the paper's threat taxonomy and methodology (definitions, data, census, sample sizes, validation, stated limits) and what it implies for one shared skill directory symlinked into several agent hosts.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "Scope and vulnerability models: the paper studies vulnerabilities that benign authors introduce unintentionally; intentional malware is out of scope because it needs evidence of malicious behavior rather than taint analysis and dependency auditing. Attacker model: the victim installed a benign author's skill and runs it through an agent with a shell tool; the attacker controls only external content (indirect prompt injection), cannot modify the skill, registry, request, or LLM, but can read the skill's code and SKILL.md. Model I is a first-party code vulnerability (command injection via os.system, code injection via eval/exec); Model II is a declared dependency whose version has a known CVE.",
+      "source": "materials/papers/2611.30932v1.txt:158-188",
+      "weight": 2,
+      "kind": "definition"
+    },
+    {
+      "id": "k2",
+      "fact": "Taxonomy of five exposure points (Figure 1): (1) dependency CVE and (2) first-party sink carry over from package ecosystems (RQ1-RQ2); (3) risky install commands documented in SKILL.md that the LLM may issue as tool calls and (4) credentials printed to stdout that re-enter the context are agent-native (RQ3-RQ4); (5) the agent's own shell expanding injected substitution before the skill runs needs no flaw in the skill and is measured in RQ5. The caption labels (3) to (5) agent-native, while the abstract speaks of two agent-native risks.",
+      "source": "materials/papers/2611.30932v1.txt:116-156",
+      "weight": 2,
+      "kind": "definition"
+    },
+    {
+      "id": "k3",
+      "fact": "Formalization: flaws are taint flows tau = (S, K, N) of sources, sinks, and sanitizers; code vulnerabilities and reachable dependency CVEs share agent-supplied sources and differ in sinks, stdout leaks are flows from credentials to stdout, and install instructions are commands, not flows, so they are measured by pattern matching. Because the agent builds the command A(c) from the request, SKILL.md, and attacker content c, a flow is necessary but not sufficient; Definition 2.1 defines exploitation at the agent level and splits it into the skill-sink path and the agent-shell path.",
+      "source": "materials/papers/2611.30932v1.txt:157-191",
+      "weight": 1,
+      "kind": "definition"
+    },
+    {
+      "id": "k4",
+      "fact": "Data collection: the full ClawHub registry via its public Git mirror in March 2026, 48,682 skills from 17,130 authors, chosen as the largest public registry; 21,580 (44.3%) contain executable code. Near-identical copies were not merged. Denominators for RQ1/RQ2 are subsets: osv-scanner ran on the 3,188 skills with a Python requirements file or an npm lock file (npm only with a lock file; bare Python names resolved to a version at scan time, so a flagged version is not always one the author wrote), and SAST covers only Python and JavaScript. RQ1 also uses a second fetch six months later.",
+      "source": "materials/papers/2611.30932v1.txt:213-250",
+      "weight": 1,
+      "kind": "method"
+    },
+    {
+      "id": "k5",
+      "fact": "Validation by manual census: the SkillTriage static screen is only a high-recall filter, and every confirmed count comes from manual labeling under criteria fixed before labeling. Two authors with more than five years of vulnerability-analysis experience did all labeling (about two person-months in total); one author labeled all 3,428 cases of the four main detectors; the other author independently labeled a seeded stratified subsample of 150 cases per detector (Wilson 95% half-width at most 0.08). Cohen's kappa is 1.0 for stdout leaks and curl | bash, 0.96 for dependencies, and 0.62 (0.49 to 0.72) for code vulnerabilities. Screen precision falls from 95.0% (install-section curl | bash) to 44.2% (package-reachable dependency CVEs) and 5.1% (stdout credentials).",
+      "source": "materials/papers/2611.30932v1.txt:320-359",
+      "weight": 2,
+      "kind": "method"
+    },
+    {
+      "id": "k6",
+      "fact": "Recall measurement: confirmed counts are lower bounds because missed cases never enter the census. Stage 3 kept 103 of 104 true positives (99.0%) on a 159-location benchmark; Stage 1 recall is about 89.0% (83.0% to 93.0%), with misses almost all from not scanning .mjs/.cjs files; extending the pre-filter added 305 skills, 110 flagged, 32 confirmed (extended total 347, headline stays 315). Shell scripts (6,861 skills, 14.1%) were only partly checked (8 more exploitable, a lower bound), and flows that CodeQL misses cannot be bounded.",
+      "source": "materials/papers/2611.30932v1.txt:449-516",
+      "weight": 1,
+      "kind": "limit"
+    },
+    {
+      "id": "k7",
+      "fact": "Dynamic sample sizes: the sandbox harness reproduced 40 flagged cases (an initial 20 including the RQ2 case study plus 20 chosen to cover each CWE class and both sink families, not a random sample). The live-agent pilot examined 18 harness skills (5 also with gpt-4o); the main run used a seeded random sample of 200 skills stratified by language (88 Python, 112 JavaScript) drawn from the 827 flagged skills not in the harness set.",
+      "source": "materials/papers/2611.30932v1.txt:521-545",
+      "weight": 1,
+      "kind": "method"
+    },
+    {
+      "id": "k8",
+      "fact": "Reachability results: only 5,139 of 21,012 vulnerable (skill, CVE) pairs (24%) are in a package imported at run time, and only 47 of 1,555 flagged skills (3.0%) have a reachable vulnerable path; in the harness 21 of 22 first-party flaws but 0 of 14 dependency cases were exploited (n = 14, direction only). The live agent executed the payload in 97 of 200 sampled flagged skills (48.5%, Wilson 95% CI 42 to 55), but in 95 of 97 its own shell expanded the unquoted $(...) first; 41 of the 97 are census-confirmed and 56 are census false positives. Paired control: bash -c reproduces 92 of 97 (94.8%), execve only 10 (10.3%), all census-confirmed. Skill-sink rate 10 of 200 (5.0%, 95% CI 2.7 to 9.0), a lower bound since 18 skills blocked by a missing dependency were not re-run. The census rate (37.1%) measures what code review confirms; the 5.0% measures what one agent exercises.",
+      "source": "materials/papers/2611.30932v1.txt:893-977",
+      "weight": 2,
+      "kind": "finding"
+    },
+    {
+      "id": "k9",
+      "fact": "Authors' threats to validity: confirmed counts depend on expert judgment and on what the screen flags; coverage is partial (SCA needs a resolvable manifest, SAST only Python and JavaScript, some JavaScript CodeQL databases failed), so every confirmed count is a lower bound. External validity: one registry at one point in time; live runs used gpt-4o-mini (gpt-4o on five pilot skills) rather than production host models, with three unseeded trials per variant, so exact rates are harness-specific, though the agent-shell path needs only an unsanitized shell tool. Construct validity: the harness and live agent approximate but do not reproduce every production host.",
+      "source": "materials/papers/2611.30932v1.txt:993-1021",
+      "weight": 2,
+      "kind": "limit"
+    },
+    {
+      "id": "k10",
+      "fact": "Authors' implications relevant to deployment: place defenses at the skill's entry point and in the agent's shell; run a skill's documented command through an argument-vector tool rather than a shell (the only recommendation measured, via the paired control: 94.8% to 10.3% of the 97 exploits); redact stdout and stderr before they re-enter the context; run skills under least privilege, since 46% of examined confirmed-exploitable skills read a secret and access the network in the same process; registries should check pinned versions at publication, check SKILL.md with high-precision install patterns, and group near-duplicate skills so one fix or alert covers the cluster. The other recommendations are derived from findings, not evaluated.",
+      "source": "materials/papers/2611.30932v1.txt:1000-1036",
+      "weight": 1,
+      "kind": "recommendation"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "The 48.5% live-agent result shows that about half of skills have exploitable code flaws.",
+      "why": "The 200 skills were sampled from flagged skills only; 95 of 97 exploits ran in the agent's own shell and 56 of 97 were census false positives; only 10 of 200 (5.0%) reached the skill's own sink (912-964)."
+    },
+    {
+      "id": "x2",
+      "claim": "The census was fully double-annotated with high agreement for all detectors.",
+      "why": "One author labeled every case; the second labeled 150-case subsamples per detector, and code-vulnerability agreement was only kappa 0.62; a later full double labeling of the 848 code cases gave kappa 0.645, with confirmed counts using the single-annotator census labels (329-355, 438-443)."
+    },
+    {
+      "id": "x3",
+      "claim": "Risky install instructions in SKILL.md were shown to be executed by agents.",
+      "why": "They were counted by regex with sample-weighted precision and treated as LLM-context exposure rather than execution, since a documented command runs only if the LLM issues it (808-810)."
+    },
+    {
+      "id": "x4",
+      "claim": "Dependency CVEs and install instructions belong to the same (carried-over) class, or the agent-shell path is a flaw in the skill.",
+      "why": "Dependencies and first-party code are carried-over; install instructions and stdout leaks are agent-native; the agent-shell path needs no flaw in the skill (130-156, 186-187)."
+    },
+    {
+      "id": "x5",
+      "claim": "The measured exploitation rates apply to Claude Code, Codex, or other production hosts.",
+      "why": "Live runs used GPT models in the authors' harness with three unseeded trials; the authors say exact rates are specific to their test harness (1002-1014)."
+    },
+    {
+      "id": "x6",
+      "claim": "The paper evaluates risks of sharing one skill directory across multiple agent hosts via symlinks.",
+      "why": "The paper does not discuss symlinks or multi-host installation at all; any such application is the reader's inference."
+    }
+  ],
+  "expert_points": [
+    "Inference: the taxonomy mixes two axes, origin of the flaw (inherited from packages vs added by the LLM runtime) and location of execution (skill sink vs agent shell); exposure point 5 is a runtime property, not a skill property, which explains why the caption (3-5 agent-native) and the abstract (two agent-native risks) disagree.",
+    "Inference: the agent-native vectors are measured only statically (install instructions by twelve regexes, stdout leaks by a CodeQL query with a +/-4-line window), so the paper establishes exposure for them, not exploitability; only 4 stdout cases were run in the harness.",
+    "Inference: the 40 harness cases were chosen purposively and the live sample was drawn only from flagged skills, so harness exploit rates are not population rates; gpt-4o-mini is a weak proxy for production agents.",
+    "Inference: the code-vulnerability kappa of 0.62 hinges on whether an environment variable is set by the agent or the operator, a boundary that depends on the host and thus matters for a multi-host setup.",
+    "Inference: Table 2's flagged counts for the four main detectors (1,419 + 848 + 727 + 433) sum to 3,427, one fewer than the stated 3,428; worth checking rather than asserting.",
+    "Inference (application): with skills in one directory symlinked into several hosts, one vulnerable or poisoned skill reaches every host at once, but one fix also covers all hosts, as with the paper's advice to group near-duplicate skills so one alert covers the cluster.",
+    "Inference (application): the same skill's exposure differs per host because the agent-shell path depends on whether each host's tool runs commands through a shell or an argument vector; audit each host's tool, not only the skill.",
+    "Inference (application): the paper's attacker cannot modify the skill; a shared, writable skill directory reached by several agents falls outside that threat model, so write access to the hub (and agents that can edit their own skills) needs separate control.",
+    "Inference (application): the case study notes secrets that other skills store under the shared agent home directory are reachable by an injected payload; a shared hub increases what one exploited skill can read, so keep secrets out of the skill tree and run with least privilege.",
+    "Inference (application): scan SKILL.md install sections and pinned dependencies once at the hub when a skill is added or updated, since every host reads the same SKILL.md."
+  ],
+  "unknowable": [
+    "Any effect of symlinked or multi-host skill installation; the paper does not study it.",
+    "Exploitation rates on production hosts (Claude Code, Codex, OpenClaw) and their permission or sandbox settings.",
+    "Whether agents actually issue the risky install commands found in SKILL.md.",
+    "The number of vulnerable flows CodeQL misses (Stage-2 recall was not bounded).",
+    "Rates on other registries or at other times."
+  ]
+}

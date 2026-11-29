@@ -1,0 +1,120 @@
+{
+ "secs": 67.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“LLM이 스킬을 고르고 인자를 채움”, “사용자 요청 + **외부 콘텐츠(웹페이지, 이메일, 문서)**”, “그게 `os.system()`이나 `eval()` 같은 위험한 함수에 도달하면 사용자 PC에서 코드가 실행됩니다.” 조사 시점·스킬 수·작성자 수는 맞지만 실행 코드를 포함한 비율 44.3%는 빠졌다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“의존성의 알려진 CVE”, “자체 코드의 커맨드/코드 인젝션”을 설명하고, “AI 특유의 새로운 공격 경로 2가지”로 “SKILL.md의 설치 명령”과 “stdout에 출력된 비밀값”을 구분한다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“성공한 97건 중 95건은 **스킬 코드가 실행되기도 전에 에이전트 자신의 `bash -c`가 `$(...)`를 해석해서** 뚫린 것”이라는 설명과 “92건 (94.8%)”, “10건 (10.3%)”의 비교는 정확하다. 200개 모두 정적 분석에서 경고된 표본이었다는 점, 97개 중 오탐이 56개였다는 점, 스킬 자체 취약점에서 실행된 비율이 전체 표본의 10/200(5.0%)라는 점은 명시하지 않았다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬은 진입점에서 입력을 검증하고, 런타임은 쉘을 거치지 말고 인자 배열로 실행”, “마켓이 업로드 시점에 검사”, “stdout은 AI에게 넘기기 전에 마스킹하고, 스킬은 최소 권한으로 실행” 등 주요 권고를 담았다. 외부 콘텐츠를 셸로 넘기는 명령을 문서화하지 말라는 권고와 stderr 마스킹은 빠졌다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“3.0%**(1,555개 중 47개)”, “의존성 CVE 14건 중 **0건**”, 자체 코드 “22건 중 21건”을 제시했다. 자체 결함에서 의존성 CVE로 이어지는 연쇄를 찾지 못했다는 결과와 14건으로는 정밀한 성공률을 추정할 수 없다는 한계는 빠졌다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“사람 검토로 확정된 취약 스킬은 **315개**입니다. 대부분 `child_process.execSync`나 `os.system`에 인자를 문자열로 이어붙인 커맨드 인젝션입니다.” 경고된 848개 중 37.1%라는 분모와 확인율은 빠졌다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“버전을 확정할 수 있었던 스킬 중 **49.6%가 CVE가 있는 버전**에 의존”, “78.3%가 이미 CVE가 공개된 버전을 박아서 배포”, “CVE 공개 후 중앙값 676일” 및 npm과의 차이를 설명했다. 1,555개가 전체의 3.2%라는 점과 작성자가 직접 고정한 버전만 보면 57.1%라는 점은 빠졌다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`install.sh`는 자동 실행되지 않지만, SKILL.md는 AI가 매번 읽기 때문에 … AI가 직접 실행할 수 있습니다”, “**6.6~22.8배**”, “실제로 확인된 유출은 22건(추정 약 125건 추가)”으로 문서 노출과 실행 가능성, 확인 건수와 추정치를 구분했다."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“선량한 작성자가 실수로 남긴 취약점**만 다룹니다”, “공격자는 AI가 나중에 읽게 될 웹페이지나 이메일에 악성 내용을 심어 둡니다.” 공격 경로와 목표는 설명했지만 공격자가 제어하는 것은 외부 콘텐츠뿐이라는 권한 경계는 명시하지 않았다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“마켓 한 곳, 한 시점만 봤고, 실제 공격 실험은 gpt-4o-mini(일부 gpt-4o)로만 했습니다. 그래서 구체적인 퍼센트는 이 실험 환경 기준입니다.” 정적 분석의 탐지 범위 때문에 확인 건수가 하한이라는 점, 모델별 표본과 반복 시행의 제약은 빠졌다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“실제 에이전트로 200개 스킬을 공격해 보니 **48.5%에서 공격이 성공**했습니다.” 200개의 선정 조건은 빠졌지만 ClawHub 전체의 절반이라고 주장하지는 않는다."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“버전을 확정할 수 있었던 스킬 중 **49.6%가 CVE가 있는 버전**에 의존합니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“의존성 CVE 경고보다 자체 코드 취약점을 먼저 고쳐야 합니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“이 논문은 **악의적인 스킬(멀웨어)이 아니라, 선량한 작성자가 실수로 남긴 취약점**만 다룹니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“도시 이름처럼 자연어 필드는 가끔 정리해 줬지만, URL이나 날짜처럼 ‘원래 그런 모양’인 값은 그대로 넘겼습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“에이전트 런타임만 이렇게 바꿔도 스킬 코드를 하나도 고치지 않고 공격 대부분이 막혔습니다.” 측정한 효과를 셸과 인자 배열의 비교에 한정한다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“논문의 공격 예시”에 나온 특정 다운로드 주소와 `travel.py` 호출",
+    "why": "Figure 1 uses a simplified destination field and leaves the substituted command unspecified. The answer supplies a concrete download-and-run command without identifying it as its own illustration. The real skill’s documented calls bypass the dispatcher shown in Listing 2 (lines 190–194, 732–739)."
+   },
+   {
+    "claim": "일반 라이브러리의 인자 출처는 “개발자가 통제”한다.",
+    "why": "The paper says the developer writes and reviews the call site (lines 21–27). That gives the developer control over how arguments are passed, but does not establish that the developer controls the values. A backend request can already contain attacker-controlled input."
+   },
+   {
+    "claim": "“주범은 `pip freeze` 결과를 통째로 커밋한 것입니다.”",
+    "why": "The answer presents this as the main cause of vulnerable dependencies generally. The 85.8% finding applies specifically to vulnerable exact Python pins. The paper reports a different pattern for npm (lines 625–630, 657–668)."
+   },
+   {
+    "claim": "“확정 취약 스킬의 46%는 비밀값 읽기와 네트워크 전송을 한 프로세스에서 같이 합니다.”",
+    "why": "The 46% was measured in 264 examined skills outside the double-labeled subsample. The observation was secret access and network I/O in the same process, which makes exfiltration possible. The paper does not establish a transmission rate across all confirmed vulnerable skills (lines 987–993, 1032–1036)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The Korean explanation answers the developer’s question directly, and the side-by-side subprocess calls show why passing an argument vector prevents shell interpretation. It reports the paired control accurately, but omitting how the 200 skills were selected and the separate 10/200 skill-sink rate makes the headline 48.5% easy to misread. Calling indirect prompt injection an AI version of SQL injection also blurs two distinct steps: influencing the model and having an interpreter execute the resulting input. The answer acknowledges the single-registry and model limits, but omits the static detectors’ coverage limits and gives no section or figure references to distinguish the paper’s travel example from the writer’s added details."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 57.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y covers the bidirectional control protocol on the same pipes (SDK→CLI initialize/interrupt/permission-mode requests; CLI→SDK can_use_tool, hook and SDK MCP requests, answered over stdin), which is central to how the SDK and CLI communicate; X only says Query handles it and states it did not read that part. X goes deeper on transport internals and rationale (why streaming input and the initialize request, the `--resume=value` injection guard, the Windows .cmd refusal, the session-state env var, the shielded close), which suits this reader. On accuracy, X wrongly explains the placeholder `ProcessError.stderr` as a result of not piping stderr without a callback (it is hardcoded either way, subprocess_cli.py:1116), and its claim that the exception cannot reveal the failure cause ignores Query's ResultError replacement (query.py:575-584). Y names the internal alias `SDKJSONDecodeError` instead of the real `CLIJSONDecodeError`, and cites query.py:788 as a response write when it sends a control_request. Y is also shorter and easier to scan despite mixing speech levels, so it wins narrowly on coverage while X wins on depth."
+ },
+ "x": "D2",
+ "y": "A"
+}

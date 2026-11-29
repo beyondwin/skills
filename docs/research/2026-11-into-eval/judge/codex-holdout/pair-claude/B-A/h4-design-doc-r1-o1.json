@@ -1,0 +1,19 @@
+{
+ "secs": 36.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "Neither answer has a serious fabrication and both list all five rejected ideas; the slips are minor, such as X framing the per-callback-data argument around \"두 콜백\" when the PEP means all callbacks of one PyAsync object, and Y slightly sharpening the PEP's binding-generator/FFI rationale into the variadic arrays being \"hard to handle\". Y covers more of the design rationale: it explains the one-object-slot plus one-C-pointer storage against PyAwaitable's variadic arrays and their bugs, and why GetValue returns a strong reference, while X omits the PyAwaitable deviations entirely. Y also keeps the static-variable/thread-safety reason and the build-it-on-top note for the state-number callback, the closure-queue workaround for per-callback data, the CPython internal-helper argument against staying third-party, and all three current workarounds, all of which X drops. X's explicit trade-off paragraph and packet-read flow are useful and easy to follow, but they do not make up for these gaps, and both answers miss the \"implementable with the public C API\" objection and its rebuttal."
+ },
+ "x": "B",
+ "y": "A"
+}

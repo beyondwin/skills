@@ -1,0 +1,102 @@
+{
+ "secs": 51.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:114-129 — 최초 호출에 `retry`를 쓰고 같은 함수를 `_drive_input_required`에 넘긴다. 드라이버가 매 라운드에 그 함수를 호출하는지는 이 diff에 나오지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:121-127,136-143 및 materials/pr-3627/PR.md:38-39 — 각 복구 호출은 직접 re-list를 시작한다. PR이 제시한 비용은 복구 한 건당 페이지별 요청 한 번과 재전송 한 번이며, 동시 호출 시 전체 부하가 N배라는 근거는 없다."
+   },
+   {
+    "n": 3,
+    "class": "supported",
+    "evidence": "materials/pr-3627/changes.diff:658-668 — ‘그 연결’이 가리키는 범위는 여기서 설명한 pre-2026 레거시 연결이다. 테스트 설명은 이 연결에서 헤더 검증을 하지 않아 해당 코드가 도구 핸들러에서만 올 수 있다고 명시하고, 핸들러가 직접 예외를 던진다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:117-119 및 materials/pr-3627/PR.md:59-62 — 구현은 오류 코드와 프로토콜 버전을 검사한다. 작성자가 transport 조건도 검토했는지에 관한 기록은 없다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:139-141,413-415 — `cache_mode=\"refresh\"`는 클라이언트의 `self.list_tools` 호출 인자다. 실제 요청 본문을 읽는 테스트는 메서드와 `cursor`만 확인하므로 `cache_mode`까지 서버에 보냈다는 표기는 근거가 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/PR.md:55-57,83 — 번역본을 재생성하지 않아 예전 링크가 남는다고 명시한다. 링크 대상이 실제로 깨졌는지는 확인하지 않았고, 빌드 검증은 영문 문서에 한정됐다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:114-129 — `retry`가 호출되면 최신 프로토콜의 `HEADER_MISMATCH`에 한해 한 번 재전송한다. 콜백을 전달하는 코드만으로 드라이버의 모든 라운드에 적용된다고 단정할 수 없다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:123-124,132-143 — 새 `_relist_tool`에는 동시 호출을 합치는 코드가 보이지 않는다. 이 함수가 호출하는 `list_tools`와 하위 캐시의 전체 구현은 제시되지 않아, 겹친 요청이 어느 계층에서도 합쳐지지 않는다고 단정할 수 없다."
+   },
+   {
+    "n": 9,
+    "class": "supported",
+    "evidence": "materials/pr-3627/PR.md:19-31,59-62 — PR 본문은 오류 코드와 버전에 따른 복구 동작을 설명하고, 범위에서 제외한 항목으로 헤더 맵 사전 로드와 경고를 든다. 본문에 transport 조건을 추가하는 대안에 대한 논의는 없다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:139-141,413-415 — 서버로 향하는 `tools/list` 화살표에서 확인되는 페이지 인자는 `cursor`다. `cache_mode=\"refresh\"`는 Python 호출에서만 확인되며, 테스트는 해당 필드의 전송 여부를 검사하지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“재시도가 `_drive_input_required`의 라운드마다 걸립니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“한 번만 실행하게 묶는 장치(single-flight)가 없습니다. … 부하가 N배로 늘어납니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“그 연결의 `-32020`은 도구 핸들러가 직접 던진 것일 수밖에 없습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“transport 조건을 넣는 대안은 검토하지 않았습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“C->>Srv: tools/list(cursor, cache_mode=\"refresh\")”"
+  },
+  {
+   "by": "score",
+   "claim": "“번역 페이지의 깨진 링크는 PR이 직접 남겨 둔 문제입니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "재시도가 `_drive_input_required`의 라운드마다 걸립니다. (결론부, 단정형)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "동시 호출이 겹쳐도 re-list를 하나로 합치는 장치가 없습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "PR 본문은 … transport 조건을 넣는 대안은 검토하지 않았습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Sequence diagram: `C->>Srv: tools/list(cursor, cache_mode=\"refresh\")`"
+  }
+ ]
+}

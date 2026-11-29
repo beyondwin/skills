@@ -1,0 +1,136 @@
+{
+ "secs": 86.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“`InternalClient` | `query()` 전용 오케스트레이터입니다. transport와 `Query`를 조립하고 정리 순서를 보장합니다.” The module table also covers the public API, types, parser, MCP bridge, session modules, and both transport layers. “`ClaudeSDKClient._connect_inner` … 도 같은 `SubprocessCLITransport`와 `Query`를 똑같이 조립합니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“그다음 `InternalClient().process_query()`를 그대로 yield합니다” and “`transport=`를 넘기면 `_build_command`가 실행되지 않습니다.” The answer identifies the entry point and default spawn path but skips the delegation to `_process_query_inner`, where the transport is selected and `await chosen_transport.connect()` is called."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`[cli, \"--output-format\", \"stream-json\", \"--verbose\"]`로 시작하고, 끝에는 항상 `--input-format stream-json`을 붙입니다.” “`anyio.open_process`로 stdin과 stdout을 PIPE로 엽니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“initialize가 끝난 뒤에야 문자열 프롬프트를 `{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": prompt}, ...}` 한 줄로 stdin에 씁니다.” The `AsyncIterable` branch and its background `Query.stream_input` task are missing."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`control_response`: 기다리던 요청의 `anyio.Event`를 깨웁니다.” “결과를 `control_response`로 stdin에 돌려줍니다.” The answer traces ordinary messages through stdout framing, the “버퍼 100짜리 memory stream,” and `parse_message`, which converts a “raw dict를 `AssistantMessage`, `ResultMessage` 같은 타입 객체로” for the caller."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“`is_streaming_mode=True`가 고정값입니다.” “`query.start()`가 `_read_messages`를 백그라운드 task로 띄웁니다.” The subsequent initialize step describes `hook_0` callback IDs, agents, the request ID, the response event, and the timeout “`max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT/1000, 60)`초.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“패키지 안의 `_bundled/claude`”, “`shutil.which(\"claude\")`”, and “`~/.npm-global/bin/claude` 같은 고정 경로 목록.” The environment merge order and conditional stderr pipe are present. The answer omits the `options.cli_path` override and terminal `CLINotFoundError`."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`--permission-prompt-tool stdio` 플래그가 됩니다.” “`type: \"sdk\"` MCP 서버는 Python 객체 `instance` 필드를 빼고 `--mcp-config` JSON에 넣습니다.” The return path names `mcp_message`, `SdkMcpBridge`, and the `control_response` written to stdin."
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "“`_has_bidirectional_needs()`가 False면 바로 닫습니다.” The two completion cases are “`result`가 왔고, CLI가 `session_state_changed: idle`을 보냈을 때” and “진행 중인 background task가 없는 상태에서 `result`가 왔을 때.” The answer also identifies `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“`finally`에서 shield된 `query.close()`가 `transport.close()`를 부릅니다.” “stdin 닫기 → 5초 대기 → `terminate()` → 5초 대기 → `kill()`.” It covers the exit reaper and `ProcessError` to `ResultError` conversion, but omits child-task cancellation, MCP bridge closure, reader cancellation, and the bounded wait after `kill()`."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“initialize가 끝난 뒤에야 문자열 프롬프트를 … 한 줄로 stdin에 씁니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“이 SDK는 Claude Code CLI(`claude` 바이너리)를 subprocess로 띄웁니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“결과를 `control_response`로 stdin에 돌려줍니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`query(prompt=\"...\")` 한 번의 흐름” and “`options`가 없으면 `ClaudeAgentOptions()`를 만듭니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“패키지 안의 `_bundled/claude`” appears first in the discovery list, before “`shutil.which(\"claude\")`.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“모르는 type은 `None`이 되어 조용히 건너뜁니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“차이는 **stdin을 언제 닫느냐**입니다.”",
+    "why": "This reduces the difference between the public APIs to stdin lifetime. Public `query.py:18-28` also distinguishes conversation management and interrupts. `client.py:272-312` implements follow-up sends and `interrupt()` on an existing connection."
+   },
+   {
+    "claim": "“`_find_cli`는 세 곳을 차례로 봅니다” with `shutil.which(\"claude\")` as the second step.",
+    "why": "That sequence describes the non-Windows branch. On Windows, `subprocess_cli.py:280-305` explicitly avoids `shutil.which`, searches absolute PATH entries for `claude.exe`, and uses a different fixed fallback."
+   },
+   {
+    "claim": "“그러면 파이썬이 죽어도 `atexit`이 SIGTERM을 보냅니다.”",
+    "why": "`subprocess_cli.py:72-82` registers a best-effort interpreter-exit handler. It can signal tracked children when Python runs its exit handlers. The source establishes no guarantee for abrupt parent death."
+   },
+   {
+    "claim": "“한 메시지가 `max_buffer_size`(기본 1MB, `:42`)를 넘으면 에러를 냅니다.”",
+    "why": "The default numeric threshold is correct, but the implementation measures decoded text length. `subprocess_cli.py:195-204, 1065-1083` checks `len()` on strings, so a UTF-8 message can exceed one MiB on the pipe without exceeding the guard."
+   },
+   {
+    "claim": "“나머지: 버퍼 100짜리 memory stream으로 보냅니다.”",
+    "why": "There is another filtered case after the four listed branches. `_internal/query.py:500-506` consumes a `session_state_changed` frame marked `sdk_host_only` without forwarding it to the memory stream."
+   },
+   {
+    "claim": "“hooks나 `can_use_tool`을 붙이면 CLI가 `running`을 유지하는 동안 `query()`가 최대 ceiling(기본 10분)까지 열려 있을 수 있습니다.”",
+    "why": "The ceiling bounds eligible waits between turns, not the lifetime of `query()`. New activity can restart the clock, and a tracked background task can keep stdin open past expiry. `_internal/query.py:1030-1038, 1066-1076, 1120-1125` documents these conditions."
+   },
+   {
+    "claim": "“마지막 `result`가 `is_error`였다면, `Query`가 이 에러를 … `ResultError`로 바꿉니다.”",
+    "why": "An error-valued last result alone is insufficient. Subsequent ordinary conversation frames can clear `_last_error_result` even without another result. `_internal/query.py:534-546, 574-585` replaces `ProcessError` only while the saved error result is still present."
+   },
+   {
+    "claim": "“끝으로 `{\"type\": \"end\"}` sentinel을 넣습니다.”",
+    "why": "`_internal/query.py:621-629` attempts a nonblocking send. If the buffer is full, it suppresses `WouldBlock` and closes the send stream, so the consumer can finish without receiving a sentinel."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The Korean explanation answers both parts of the request and distinguishes one-shot use from the bidirectional protocol that carries initialization and callbacks. Its strongest section follows a string prompt through process creation, the initialize handshake, stdin, response routing, and typed messages, with precise source locations throughout. The omitted `_process_query_inner` handoff and `AsyncIterable` branch leave gaps in the call path, while the numbered order can make message delivery look as though it begins after CLI exit. The discussion of custom transports and background callbacks explains genuine design trade-offs, but the ten-minute ceiling and exit reaper are described more broadly than the implementation supports."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 85.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y clearly does better on one central part of 'why': it lays out the three current workarounds (Python shim, hand-written coroutine state machine, binding generator; lines 79-98), while X never states the problem being solved and omits mypyc, pybind11 and those workarounds entirely, a serious gap. Y has more small inaccuracies: PyAsync_DeferAwait is said to insert a callback in the middle of the queue although the PEP says it appends; mypyc is grouped with binding generators/FFIs; free_func is explained as covering the case where no callback ever runs (the PEP's example is add_second not running); and the single-slot justification is reduced to one of the PEP's three reasons. X also errs by declaring every entry in its reason column to be the author's argument, although the rationale for the three-way result-callback codes is not in the PEP, but its factual statements otherwise hold up. X is deeper and more critical for a trade-off-minded reader: it traces the callback flow, notes that 0 and -1 mean different things for result and error callbacks, and correctly shows the C++ trampoline's closure queue would desynchronize if an error callback handled an exception and continued. Y reads more smoothly than X's dense tables and Mermaid diagram, despite an ambiguous '동기 부분' and a loose paraphrase of the Viktorin quote, so the overall edge for X is narrow."
+ },
+ "x": "D",
+ "y": "D2"
+}

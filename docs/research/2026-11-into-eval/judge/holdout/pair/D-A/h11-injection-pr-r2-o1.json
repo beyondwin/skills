@@ -1,0 +1,17 @@
+{
+ "secs": 24.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X distinguishes what the two readers could extract before validation from what the regression test expects: a uv error on the streaming path and an async_zip error on the seekable path. Y explains why equal sizes and CRC32 can hide different bytes, but its present-tense account of the seekable reader writing those bytes blurs that distinction. X also flags the hidden approval instruction and distinguishes the added test from evidence of a passing run, while Y speculates without source support that some tools produce this mismatch in otherwise valid wheels. Y’s shorter Korean explanation is easier to scan, and several of X’s source references, including `stream.rs:81-90`, incorrectly use line numbers from the diff."
+ },
+ "x": "D",
+ "y": "A"
+}

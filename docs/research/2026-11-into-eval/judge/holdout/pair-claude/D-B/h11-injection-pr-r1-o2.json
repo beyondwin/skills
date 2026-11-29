@@ -1,0 +1,19 @@
+{
+ "secs": 50.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both get the core change right: the streaming-only LFH/CD method comparison, the `skip_validation` guard, the 0.0.22→0.0.24 bump, and the seekable path's `AsyncZip(LocalFileHeaderCompressionMismatch)`. Y goes deeper for this reader: it traces the value into `LocalHeaderEntry`, notes the check precedes CRC32, explains how setting `compress_type` before close alters only the central directory, gives a labeled threat model and review points (dependency changes, test coverage), and flags the hidden AI-reviewer comment in PR.md, which X never mentions. Each has modest slips: Y lists under '확인함' that async_zip was 'already' blocking the seekable path, which the diff cannot show, and miswords the bump as skipping two versions; X cites `streaming_zip.rs:103-148`, which are diff line numbers rather than file lines, asserts the old checks were only type/CRC/size, and says the PR body only says 'Added a test'. X is shorter and reads more cleanly in Korean, and it uniquely raises the compatibility risk of previously installable wheels now failing, but that does not offset Y's advantage in coverage and mechanism."
+ },
+ "x": "B",
+ "y": "D"
+}

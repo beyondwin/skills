@@ -1,0 +1,17 @@
+{
+ "secs": 26.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y gives a clear decision for every section and preserves the human-only production approval rule. Two errors in X tip the overall judgment toward Y: it turns the payment incident’s five-minute reporting deadline into a common runbook rule, and its release example places a Markdown heading before the YAML frontmatter, so copying it as shown would undermine the intended manual-invocation safeguard. X better addresses the request to compare the documents by explaining why the AGENTS.md guide welcomes deployment steps while the skills guide gives a reason to move them. X also correctly distinguishes the shared Agent Skills format from tool-specific discovery, while Y states too confidently that other agents would lose access. Y’s Korean decision table is easier to scan, especially where it separates the release procedure from the approval rule that stays in AGENTS.md."
+ },
+ "x": "D2",
+ "y": "F"
+}

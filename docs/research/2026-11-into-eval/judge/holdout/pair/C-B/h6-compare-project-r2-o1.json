@@ -1,0 +1,17 @@
+{
+ "secs": 26.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Y’s claim that only Claude Code reads `.claude/skills/` overstates the evidence. The skills guide identifies Claude Code’s project directory and the Agent Skills open standard, while X correctly leaves discovery by other tools unresolved and recommends keeping file pointers in AGENTS.md. Both answers cover all six sections and preserve the human-only production approval rule, but X goes deeper by connecting the 5,000-token compaction limit to a concrete decision to put the release stop and rollback conditions first. Y gives the sharper comparison of the documents’ design goals by noting that the AGENTS.md introduction explicitly welcomes deployment steps, and it identifies a hook as a way to enforce the approval boundary. Y’s release-day walkthrough is easier to follow than X’s repeated decision summaries."
+ },
+ "x": "C",
+ "y": "B"
+}

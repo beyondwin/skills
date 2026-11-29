@@ -1,0 +1,17 @@
+{
+ "secs": 24.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X’s Korean timeline makes the race clear: at the first result, the task ledger is empty both when the run is finished and when a completed subagent still owes the parent a follow-up turn. X explains why the CLI can distinguish those cases, how `_run_ended_event` releases the stdin waiter, and why the SDK needs its own between-turn ceiling when the CLI’s timer starts only after stdin closes. X also gives the more accurate account of CLI 2.1.282: the default SDK path falls back to the ledger, but the caller-opted-in e2e test passed with idle-based closure. Y does identify one limitation X glosses over: without state frames, an earlier result can still close stdin while a later `AsyncIterable` prompt is queued. X’s control-flow diagram and timeline make the mechanism easier to follow than Y’s frequent line references and reading-status commentary."
+ },
+ "x": "A",
+ "y": "D2"
+}

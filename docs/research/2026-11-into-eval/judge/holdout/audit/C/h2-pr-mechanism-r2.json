@@ -1,0 +1,111 @@
+{
+ "secs": 59.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:87-95 — `sdk`가 skip된 CLI는 변수를 지원하기 전 버전인 2.1.282였다. 같은 버전에 shim을 붙여 새 CLI의 동작을 모사했을 때는 `sdk`도 통과했다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:564-571,611-624 — 훅과 `can_use_tool` 콜백이 모두 없어도 SDK MCP 서버가 있으면 양방향 통신이 필요하므로 run 종료까지 stdin을 열어 둔다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:37-41,49-51 — 상한은 턴 사이의 한 번의 대기에 적용된다. 새 결과가 오면 타이머가 다시 시작되고 메인 턴이나 SDK 요청 처리 중에는 멈추므로 one-shot 전체의 추가 시간은 상한을 넘을 수 있다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:605-609 — 상태 이벤트가 없는 CLI에서는 마지막 프롬프트가 이미 대기열에 있어도 앞선 프롬프트의 `result`가 run을 끝낼 수 있다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:791,1093-1108,1112-1129 — `idle` 없이 상한이 만료되는 테스트는 asyncio와 trio 모두에서 돈다. 메인 턴이 타이머를 멈추는 테스트는 기본값인 asyncio로만 돈다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:88-95 — 실제 새 CLI의 실행 결과는 보고되지 않았다. 기록된 skip은 변수를 모르는 CLI 2.1.282에서 발생했다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:791,1093-1108,1136-1146 — 두 백엔드를 지정한 단위 테스트는 `idle` 없는 만료 사례다. 서브에이전트 메시지가 타이머를 멈추지 않는 사례는 기본 asyncio로 실행한다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:833-839,1303-1308,1330-1362 — 종료 동작을 검증하는 두 클래스는 훅을 설정하고, `TestRunEndCeilingFromEnv`는 환경 변수 파싱을 검증한다. 표의 훅·콜백 없는 즉시 종료 사례까지 이 세 클래스가 각각 시험한다는 설명과 어긋난다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:1112-1133 — 테스트에서 후속 메인 턴은 설정된 상한을 넘겨 실행되고, 그 턴의 `result`에서 대기가 다시 시작된다. 따라서 전체 실행이 늘어나는 시간에는 그 상한이 적용되지 않는다."
+   },
+   {
+    "n": 10,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:642-646,605-609 — 프롬프트를 쓸 때마다 run을 다시 여는 처리는 있다. 다만 상태 이벤트가 없으면 앞선 결과가 뒤에 대기 중인 프롬프트의 run까지 끝내는 한계가 남는다."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:447-449,471-477,965-983 — `result` 뒤에 `idle`이 와도 추적 중인 작업이 있으면 `_maybe_end_run()`은 종료를 보류한다. 단위 테스트도 이 순서에서 stdin이 열린 상태임을 확인한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“변수를 실제로 아는 새 CLI로 돌린 `sdk` 변형은 skip됐습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“hooks·callback 없음 | 바로 닫힘 | 같음”"
+  },
+  {
+   "by": "score",
+   "claim": "“one-shot 실행이 최대 상한 시간만큼 길어질 수 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "The `AsyncIterable` comparison gives “마지막 프롬프트의 run을 기다림” as the unqualified post-PR outcome."
+  },
+  {
+   "by": "score",
+   "claim": "“상한 타이머 테스트는 asyncio와 trio 양쪽에서 돌립니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "확인하지 못한 것: 변수를 실제로 아는 새 CLI로 돌린 `sdk` 변형은 skip됐습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "상한 타이머 테스트는 asyncio와 trio 양쪽에서 돌립니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "단위 테스트 `TestStdinStaysOpenUntilIdle`, `TestRunEndCeiling`, `TestRunEndCeilingFromEnv`가 위 표의 경우를 각각 다룹니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "one-shot 실행이 최대 상한 시간만큼 길어질 수 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "상황별 표: `AsyncIterable`로 여러 프롬프트를 보낼 때 이전의 알려진 한계와 달리, 후에는 '프롬프트마다 run을 다시 열고, 마지막 프롬프트의 run을 기다림' (조건 없이 서술)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`idle`을 받으면 끝냅니다. 단, `result`를 이미 하나라도 받은 뒤여야 합니다. (장부의 용도는 구버전 CLI 대비책과 상한 타이머 보호로 설명)"
+  }
+ ]
+}

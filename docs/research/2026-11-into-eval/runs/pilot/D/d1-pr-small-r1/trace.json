@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd materials/pr-23394 && ls -la && cat ../../.claude/skills/kws-explain/references/lenses.md 2>/dev/null | head -200",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cat -n PR.md; echo ----; cat -n changes.diff",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "curl -sSfL https://raw.githubusercontent.com/astral-sh/uv/a46b3db9c9a9c87081793a22a399a2f2ae76d3ce/crates/uv-resolver/src/preferences.rs -o \"$TMPDIR/preferences.rs\" && sed -n 1,140p \"$TMPDIR/preferences.rs\" | cat -n",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

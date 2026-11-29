@@ -1,0 +1,71 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd materials/claude-agent-sdk-python && git log --oneline -1 2>/dev/null; ls; find src -name '*.py' | xargs wc -l | sort -n | tail -30",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/query.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/CLAUDE.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/__init__.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Grep",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h3-repo-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd src/claude_agent_sdk && sed -n 160,176p _internal/query.py; grep -n \"def _configure_can_use_tool\" -A30 types.py | head -40; grep -n \"^def parse_message\\|case \\\"\\|msg_type ==\\|if message_type\" _internal/message_parser.py | head -30; grep -n \"async def connect\" -A5 client.py | head; grep -n \"class ",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "head -40 _internal/sessions.py | grep -v '^$'; head -20 _internal/session_mutations.py; head -15 _internal/session_resume.py; grep -n \"def list_sessions\\|def get_session_messages\\|def tool\\b\\|def create_sdk_mcp_server\" *.py _internal/*.py | head",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

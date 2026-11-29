@@ -1,0 +1,17 @@
+{
+ "secs": 18.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both answers acknowledge the failed fetch, avoid inventing a sharding scheme or trade-offs, and ask for the RFC text or a copy. X gives a sound reason why granting access alone may be insufficient: the reserved `.invalid` domain does not resolve on public DNS. The material confirms neither X’s quoted “user denied” message nor Y’s more specific claim that a sandbox proxy returned HTTP 403 because the host was absent from an allowlist. Y serves the Korean-speaking reader better in language and makes pasting the text the clearest next step, but X’s more accurate diagnosis carries greater weight."
+ },
+ "x": "B",
+ "y": "D2"
+}

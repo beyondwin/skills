@@ -1,0 +1,152 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 94018f057b7..953675979ac 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -355,9 +355,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "astral_async_zip"
+-version = "0.0.22"
++version = "0.0.24"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0f8508d09c6bc6abd42767d1d43c7702891691484875ce94f7997da1301d95e9"
++checksum = "adefb98234d90e98944c7b952ad0882ccd9009f9a8fe65d086f199fc49a3f19f"
+ dependencies = [
+  "async-compression",
+  "crc32fast",
+diff --git a/Cargo.toml b/Cargo.toml
+index 6082af50961..3eba11c5eb6 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -132,7 +132,7 @@ async-compression = { version = "0.4.12", default-features = false, features = [
+ ] }
+ async-trait = { version = "0.1.82", default-features = false }
+ async_http_range_reader = { version = "0.12.0", package = "astral_async_http_range_reader", default-features = false }
+-async_zip = { version = "0.0.22", package = "astral_async_zip", default-features = false, features = [
++async_zip = { version = "0.0.24", package = "astral_async_zip", default-features = false, features = [
+   "deflate",
+ ] }
+ axoupdater = { version = "0.10.0", default-features = false }
+diff --git a/crates/uv-extract/src/error.rs b/crates/uv-extract/src/error.rs
+index 1cc843cd73d..02879728051 100644
+--- a/crates/uv-extract/src/error.rs
++++ b/crates/uv-extract/src/error.rs
+@@ -68,6 +68,13 @@ pub enum Error {
+     },
+     #[error("ZIP file uses conflicting entry types for the local file header and central-directory record for: {} ({offset})", path.display())]
+     ConflictingEntryTypes { path: PathBuf, offset: u64 },
++    #[error("ZIP file uses conflicting compression methods for {} at offset {offset} ({local_method} in the local file header, {central_directory_method} in the central directory)", path.display())]
++    ConflictingCompressionMethods {
++        path: PathBuf,
++        offset: u64,
++        local_method: u16,
++        central_directory_method: u16,
++    },
+     #[error("ZIP file uses conflicting checksums for the local file header and central-directory record (got {local_crc32}, expected {central_directory_crc32}) for: {} ({offset})", path.display())]
+     ConflictingChecksums {
+         path: PathBuf,
+diff --git a/crates/uv-extract/src/stream.rs b/crates/uv-extract/src/stream.rs
+index 335644ce9f8..646f144000c 100644
+--- a/crates/uv-extract/src/stream.rs
++++ b/crates/uv-extract/src/stream.rs
+@@ -39,6 +39,8 @@ struct LocalHeaderEntry {
+     relpath: SanitizedArchivePath,
+     /// Whether the local file header identifies the entry as a directory.
+     is_dir: bool,
++    /// The compression method from the local file header.
++    compression_method: u16,
+     /// The computed CRC32 checksum of the entry.
+     crc32: u32,
+     /// The compressed size from the data descriptor or local file header.
+@@ -214,6 +216,7 @@ async fn unzip_inner<R: tokio::io::AsyncRead + Unpin>(
+         }
+ 
+         let file_offset = zip_entry.file_offset();
++        let compression_method = u16::from(zip_entry.compression());
+         let expected_compressed_size = zip_entry.compressed_size();
+         let expected_uncompressed_size = zip_entry.uncompressed_size();
+         let expected_data_descriptor = zip_entry.data_descriptor();
+@@ -449,6 +452,7 @@ async fn unzip_inner<R: tokio::io::AsyncRead + Unpin>(
+                 entry.insert(LocalHeaderEntry {
+                     relpath,
+                     is_dir,
++                    compression_method,
+                     crc32: computed.crc32,
+                     uncompressed_size: computed.uncompressed_size,
+                     compressed_size,
+@@ -536,6 +540,16 @@ async fn unzip_inner<R: tokio::io::AsyncRead + Unpin>(
+                                 });
+                             }
+                         }
++                        if local_header.compression_method != entry.compression_method()
++                            && !skip_validation
++                        {
++                            return Err(Error::ConflictingCompressionMethods {
++                                path: relpath.to_path_buf(),
++                                offset: entry.file_offset(),
++                                local_method: local_header.compression_method,
++                                central_directory_method: entry.compression_method(),
++                            });
++                        }
+                         if local_header.crc32 != entry.crc32() {
+                             if !skip_validation {
+                                 return Err(Error::ConflictingChecksums {
+diff --git a/crates/uv/tests/build/streaming_zip.rs b/crates/uv/tests/build/streaming_zip.rs
+index bcf9bf23f7a..079658d4b59 100644
+--- a/crates/uv/tests/build/streaming_zip.rs
++++ b/crates/uv/tests/build/streaming_zip.rs
+@@ -1,6 +1,54 @@
+ use assert_cmd::prelude::*;
+ use indoc::indoc;
+ 
++/// Streaming and seekable readers can extract different bytes even when the sizes and CRC32 agree.
++#[tokio::test]
++async fn reject_conflicting_compression_methods() -> anyhow::Result<()> {
++    let context = uv_test::test_context!("3.12");
++    let archive = context
++        .python_command()
++        .arg("-c")
++        .arg(indoc! {r#"
++            import io
++            import sys
++            import zipfile
++
++            buffer = io.BytesIO()
++            with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
++                # This text and its raw DEFLATE encoding have the same length and CRC32.
++                archive.writestr("file.txt", b"aaaaaGFENFEGG")
++                # Only the central directory, written on close, will say the entry is stored.
++                archive.getinfo("file.txt").compress_type = zipfile.ZIP_STORED
++            sys.stdout.buffer.write(buffer.getvalue())
++        "#})
++        .assert()
++        .success();
++
++    let bytes = archive.get_output().stdout.as_slice();
++    let error = uv_extract::stream::unzip(bytes, tempfile::tempdir()?)
++        .await
++        .unwrap_err();
++    insta::assert_debug_snapshot!(error, @r#"
++    ConflictingCompressionMethods {
++        path: "file.txt",
++        offset: 0,
++        local_method: 8,
++        central_directory_method: 0,
++    }
++    "#);
++
++    let path = context.temp_dir.path().join("archive.zip");
++    fs_err::write(&path, bytes)?;
++    let error =
++        uv_extract::unzip(fs_err::File::open(path)?, tempfile::tempdir()?.path()).unwrap_err();
++    insta::assert_debug_snapshot!(error, @r#"
++    AsyncZip(
++        LocalFileHeaderCompressionMismatch,
++    )
++    "#);
++    Ok(())
++}
++
+ /// A shorter compressed size in the central directory makes seekable readers truncate the entry.
+ #[tokio::test]
+ async fn reject_data_descriptor_conflicting_compressed_size() -> anyhow::Result<()> {

@@ -1,0 +1,19 @@
+{
+ "secs": 65.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "X's diagram says skills set to skillOverrides \"off\" stay in the / menu, which contradicts line 957 and X's own table. X also states a $ARGUMENTS→$N→$name substitution order that line 534 does not give, and illogically credits direct /kws-explain execution to disable-model-invocation. Y has its own real error: it defines injected-command failure as any non-zero exit, missing the exit-1 carve-out for search and comparison commands (line 799), and it asserts without explicit support that name-only skills remain Claude-invocable. On coverage, Y includes the preloaded-subagent exception, the every-turn listing cost and that user-invocable:false blocks user invocation, all of which X omits, while X is clearly deeper (supporting files, hooks and model lifetimes, budget trade-off, security caveats, gaps in the doc). Y is also much easier to follow, since X adds a dense diagram and off-topic observations about its own kws-explain run that this reader did not ask for."
+ },
+ "x": "D",
+ "y": "F"
+}

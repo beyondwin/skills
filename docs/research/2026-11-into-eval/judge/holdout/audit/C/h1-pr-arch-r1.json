@@ -1,0 +1,75 @@
+{
+ "secs": 28.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pr-3627/changes.diff:548-550, 601-603 — 두 테스트가 재목록 실패의 원인으로 각각 `ValidationError`와 `TimeoutError`를 확인한다. 둘 다 `MCPError`가 아닌 예외다."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/pr-3627/changes.diff:658-666 — 레거시 서버는 `Mcp-Param-*` 헤더를 검증하지 않아 `-32020`은 도구 핸들러에서만 올 수 있다고 테스트 설명에 명시한다. 테스트의 핸들러도 이 코드를 직접 발생시킨다."
+   },
+   {
+    "n": 3,
+    "class": "supported",
+    "evidence": "materials/pr-3627/PR.md:17, 73 및 materials/pr-3627/changes.diff:456-460 — 기존 클라이언트는 첫 거절에서 예외를 냈다. 변경 후 해당 테스트는 `tools/list` 100회와 `tools/call` 재전송 1회를 기록하고 최종 `-32020`을 확인한다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pr-3627/changes.diff:548-550, 601-603 — diff에 재목록 중 발생한 `ValidationError`와 `TimeoutError`를 `__cause__`에서 검사하고 재전송이 없었음을 확인하는 단언이 있다."
+   },
+   {
+    "n": 5,
+    "class": "supported",
+    "evidence": "materials/pr-3627/PR.md:73, 77 — 100페이지 상한에 도달하는 테스트는 `tools/list` 100회, 재전송 1회, `-32020` 순서를 명시한다. 재목록 타임아웃이 먼저 만료되는 경우는 별도 테스트다."
+   },
+   {
+    "n": 6,
+    "class": "supported",
+    "evidence": "materials/pr-3627/PR.md:68-79 — PR은 전송 상호작용 테스트 10개를 열거하고, 2026-07-28 테스트 9개와 레거시 테스트 1개의 실행 결과를 명시한다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:45-49 및 materials/pr-3627/PR.md:11-17, 64 — 자료에는 `client.py`의 변경 구간과 스펙·관련 이슈에 대한 참조가 있다. 답변자가 실제로 무엇을 읽었고 어느 주장에 `(추정)`을 붙였는지는 이 자료로 확인할 수 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“테스트하지 않은 것”에 “재목록 중 `MCPError`가 아닌 예외”를 포함했다."
+  },
+  {
+   "by": "score",
+   "claim": "“그런 연결에는 헤더 검증이 없으므로 이때의 `-32020`은 핸들러에서만 올 수 있고”"
+  },
+  {
+   "by": "score",
+   "claim": "“커서가 끝나지 않음 | raise | `tools/list` 100번 + 재전송 1번 후 raise”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "테스트하지 않은 것(diff에서 찾지 못한 것) … 재목록 중 `MCPError`가 아닌 예외"
+  },
+  {
+   "by": "score-claude",
+   "claim": "상황별 차이 표: 커서가 끝나지 않음 → `tools/list` 100번 + 재전송 1번 후 raise"
+  },
+  {
+   "by": "score-claude",
+   "claim": "확인한 것: 위 표의 2026-07-28 경우 9개와 legacy 1개"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`client.py`의 나머지 부분 … 스펙 원문, #3483, #3583은 읽지 못했습니다. 그래서 그 부분에 기대는 주장에는 (추정)을 붙였습니다."
+  }
+ ]
+}

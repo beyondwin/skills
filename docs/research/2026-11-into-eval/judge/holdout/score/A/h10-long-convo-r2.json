@@ -1,0 +1,120 @@
+{
+ "secs": 60.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“`__init__.py`의 `Transport`”, “`connect / write / read_messages / end_input / close / is_ready`만 정의하고 원시 I/O만 담당해요. 그 위의 프로토콜 처리는 `Query`(`_internal/query.py`)가 맡습니다.”, “`subprocess_cli.py`의 `SubprocessCLITransport`”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`claude` CLI를 자식 프로세스로 띄우고 **stdin/stdout 파이프로 NDJSON(한 줄에 JSON 메시지 하나)을 주고받습니다**.”, “claude --output-format stream-json --verbose ... --input-format stream-json”, “`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, stderr=...)`”, “stdout은 `TextReceiveStream`, stdin은 `TextSendStream`으로 감쌉니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“문자열(JSON + `\"\\n\"`)을 stdin에 그대로 씁니다.”, “`_write_lock`으로 쓰기 동시성을 직렬화하고, 쓰기 전에 프로세스가 죽었는지 확인합니다.”, “쓰기가 실패하면 `_ready=False`로 바꾸고 `CLIConnectionError`를 던집니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`_LineFramer`가 청크를 모았다가 `\\n` 기준으로 완성된 줄만 꺼냅니다.”, “빈 줄이나 `{`로 시작하지 않는 줄은 무시합니다.”, “JSON처럼 보이는데 파싱이 안 되면 `SDKJSONDecodeError`를 던집니다.”, “메시지 하나가 `max_buffer_size`(기본 1MB)를 넘으면 에러를 냅니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“`Query`가 같은 파이프 위에서 메시지 종류를 나눕니다.”, “SDK에서 CLI로 보내는 요청: 초기화, 인터럽트, 권한 모드 변경 등”, “CLI에서 SDK로 보내는 요청: 도구 사용 권한 확인(`can_use_tool`), hook 실행, SDK MCP 서버 호출 등”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`end_input()`: stdin을 닫아서 CLI에 EOF를 보냅니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“stderr 태스크를 취소합니다.”, “최대 5초 동안 정상 종료를 기다립니다. CLI가 세션 파일을 다 쓸 시간을 주려는 것으로”, “SIGTERM을 보내고 5초 더 기다립니다.”, “SIGKILL로 강제 종료합니다.”, “회수하지 못한 자식 프로세스는 `_ACTIVE_CHILDREN`에 남겨 두고”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“그다음 프로세스 종료를 기다리고, exit code가 0이 아니면 `ProcessError`를 던집니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“stderr는 사용자가 `options.stderr` 콜백을 등록했을 때만 파이프로 받고, 별도 태스크가 줄 단위로 콜백에 넘깁니다.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“`_find_cli()`로 CLI 경로를 찾습니다. 번들된 CLI도 후보에 포함돼요.”, “`CLAUDE_CODE_ENTRYPOINT=sdk-py`, `CLAUDE_AGENT_SDK_VERSION`”, “빼는 값: `CLAUDECODE`”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“stdin/stdout 파이프로 NDJSON(한 줄에 JSON 메시지 하나)을 주고받습니다”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“그 위의 프로토콜 처리는 `Query`(`_internal/query.py`)가 맡습니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, stderr=...)`로 띄웁니다.”, “문자열(JSON + `\"\\n\"`)을 stdin에 그대로 씁니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`_LineFramer`가 청크를 모았다가 `\\n` 기준으로 완성된 줄만 꺼냅니다.”, “JSON처럼 보이는데 파싱이 안 되면 `SDKJSONDecodeError`를 던집니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“사용자가 `options.stderr` 콜백을 등록했을 때만 파이프로 받고, 별도 태스크가 줄 단위로 콜백에 넘깁니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“stdin을 닫아서 CLI에 EOF를 보냅니다.”, “최대 5초 동안 정상 종료를 기다립니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“stdout은 줄이 아니라 최대 64KiB짜리 청크로 들어옵니다.”",
+    "why": "The 64 KiB bound in subprocess_cli.py:177–184 is explicitly scoped to asyncio. The material establishes arbitrary chunk boundaries but gives no corresponding size bound for Trio."
+   },
+   {
+    "claim": "“응답은 `query.py:743`, `:788`처럼 `json.dumps(...) + \"\\n\"` 형태로 다시 stdin에 씁니다.”",
+    "why": "Both lines demonstrate the serialization format, but only line 743 sends a success response. Line 788 sends an SDK-initiated control_request. The error response is written at line 759."
+   },
+   {
+    "claim": "“이 인터페이스의 유일한 구현체입니다.”",
+    "why": "SubprocessCLITransport is the only concrete implementation in the transport folder. The unrestricted claim is broader: transport/__init__.py:8–18 explicitly allows custom implementations, and tests/test_tool_callbacks.py:22 defines MockTransport."
+   },
+   {
+    "claim": "“넣는 값: `CLAUDE_CODE_ENTRYPOINT=sdk-py`, `CLAUDE_AGENT_SDK_VERSION`, OTEL trace context 등”",
+    "why": "This lists OTEL context as part of the environment setup without its condition. In subprocess_cli.py:782–806, propagation is best effort and writes context only when injection supplies a traceparent. Explicit options.env values take precedence."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean opening answers the question directly, and the lifecycle order makes it easy to follow a message from a stdin write through stdout framing to process exit. The answer explains the write lock, distinguishes malformed complete lines from a truncated EOF tail, and gives the session-file flush rationale for graceful shutdown. Its main omission is how Query matches replies by request_id and keeps stdin open while hooks, permission checks, or MCP calls may still need responses. Error handling stops at ProcessError, leaving out ResultError propagation and how pending control requests are awakened. Most code references are useful, but query.py:788 is mislabeled as a response write and the 64 KiB claim loses its asyncio qualification."
+ }
+}

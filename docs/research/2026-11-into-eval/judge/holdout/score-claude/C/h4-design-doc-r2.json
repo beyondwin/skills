@@ -1,0 +1,114 @@
+{
+ "secs": 72.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "CPython C API에 `PyAsync` 객체를 새로 넣자는 제안입니다. 이 객체는 \"await할 작업 + 끝나면 부를 C 콜백\"을 큐에 쌓아 두었다가, await되면 순서대로 실행합니다… 큐가 비면 StopIteration(result)"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "지금은 방법이 세 가지뿐입니다… 확장을 쓰는 이유가 대개 성능이라서 오히려 뒷걸음질… 3. 위 둘 중 하나를 이미 해 둔 바인딩 생성기를 쓴다. (the drawback of option 3 and the Viktorin 'usable C API for all stakeholders' argument are missing)"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "네이티브 의존성은 배포하기 어렵고, 바인딩 라이브러리(PyO3 등)는 CPython 바깥 API를 감쌀 수 없습니다… 구현할 때 CPython 내부 헬퍼도 필요합니다… `PyObject_GetOptionalAttr`, `PyMutex`, PEP 788 같은 편의 API 선례로 답합니다 (the tight coupling to async/await argument and PyAwaitable's proving-ground purpose are missing)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "await보다 제너레이터 API에 가깝고 상태 기계를 다시 사용자에게 넘깁니다. `static` 변수를 쓰게 만들기 쉬워서 free-threading에 해롭습니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "콜백은 한 함수의 조각이고 data는 그 함수의 지역 변수… 큐에 넣는 함수마다 인자 2개 추가… 포인터 2개만큼 커짐… 포인터마다 finalizer가 필요함… trampoline 래퍼가 필요함"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "코루틴 프로토콜만 구현한다. asyncio에 묶이지 않으니 Trio, Twisted, Tornado에서도 돌아갑니다… 비목표: asyncio의 기능 전체(future 등)를 C API로 드러내는 것"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "C API는 C API입니다. 바인딩 생성기를 포함한 생태계 대부분이 C++ 인터페이스를 쓰지 못합니다… 바이트코드 프레임에 묶여 있어서 프레임을 흉내 내지 않고는 만들 수 없습니다. 새 타입이 더 단순하고 프레임 내부도 드러내지 않습니다"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "Coroutine 프로토콜 전체를 구현하므로… `PyObject *` 하나 + `void *` 하나… 배열 방식은 복잡하고 버그의 원인… strong 참조 반환 | PEP 703… `0 / -1 / -2` → `1 / 0 / -1`"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "콜백이 성공을 반환했는데 예외가 설정돼 있음 (또는 그 반대) | `SystemError`… 완료된 객체를 다시 await | `RuntimeError`… 객체를 구동하는 스레드는 한 번에 하나만 (throw()/close() semantics are not explained)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "지금은 Draft 상태이고 Python 3.16이 목표입니다… Limited API와 Stable ABI에 포함됩니다… Open Issues 칸이 \"TBD\" (no mention of the 'no known compatibility/security concerns' statements or the change history)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "원칙은 한 문장입니다. \"C 사용자가 코루틴 상태 기계를 직접 짜지 않게 한다.\" 아래 다섯 가지 결정이 모두 여기서 나옵니다.",
+    "why": "The PEP states no such single governing principle (the sentence is put in quotation marks but is not in the source), and it justifies several of the five decisions on other grounds: CPython inclusion by dependency, distribution and binding-library problems (lines 120-139), protocol-only design by scope and event-loop independence (lines 513-522), and the new type by frame binding (lines 999-1002). This is not marked as the writer's inference."
+   },
+   {
+    "claim": "상태 저장 칸은 객체당 하나 … / 저장 칸이 하나뿐입니다.",
+    "why": "The spec says each PyAsync object has two slots, one object slot and one data pointer slot (lines 452-453). The single-pointer comparison in Rejected Ideas concerns only the data pointer. The answer's own deviation table (`PyObject *` 하나 + `void *` 하나) conflicts with this wording."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 4,
+   "structure_korean": 3,
+   "traceability": 4
+  },
+  "reasons": "The answer directly addresses design rationale and rejected alternatives, covering all five Rejected Ideas and the four PyAwaitable deviations accurately, with a particularly complete comparison for per-callback data pointers. It omits some rationale (why relying on binding generators is bad, the tight-coupling argument for CPython inclusion, PyAwaitable's proving-ground role), and mechanism coverage is thin on throw()/close() and the async-with block model. It overstates a one-sentence principle from which all five decisions supposedly follow, and twice loosely says there is only one storage slot although the spec defines two. Line citations are dense and mostly accurate, one inference is explicitly labelled, and unread external links are disclosed. The structure leads with a summary but repeats the same alternatives across a list and several tables, compresses reasoning into table cells, and includes a behaviour table that is only loosely tied to the 'why' question."
+ }
+}

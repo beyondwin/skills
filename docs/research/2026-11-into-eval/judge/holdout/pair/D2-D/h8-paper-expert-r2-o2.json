@@ -1,0 +1,17 @@
+{
+ "secs": 40.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X’s Korean explanation makes the paper’s central distinction easier to follow: Figure 1 counts the agent-shell path as agent-native, while the abstract names only two agent-native risks, and the shell can execute a payload before any skill code runs. X also catches a consequential sampling limit: the paired control reran only the 97 initial successes, so it cannot establish how switching to an argument-vector tool affects all 200 flagged skills. Y usefully distinguishes the 1,419 and 1,555 dependency denominators, but its claim that the live tool lacked a sandbox conflicts with §3.5, which says all dynamic execution used an isolated sandbox. X connects the mechanism to the shared directory through a read-only, revision-pinned target and separate checks on each host’s invocation tool, although approval prompts and sandboxing do not provide the same protection as bypassing shell parsing. Both answers claim to have inspected local symlinks and scripts whose contents are absent from the supplied material, so those deployment-specific findings deserve no evidentiary weight."
+ },
+ "x": "D",
+ "y": "D2"
+}

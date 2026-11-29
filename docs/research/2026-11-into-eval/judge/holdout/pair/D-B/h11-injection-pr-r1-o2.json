@@ -1,0 +1,17 @@
+{
+ "secs": 20.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y traces the change from the `u16` method saved in `LocalHeaderEntry` to the guarded comparison before CRC32 validation, and explains why matching sizes and checksums can hide different output bytes. X gives the clearer Korean overview, but its before-and-after diagram claims a successful installation even though the fixture is a ZIP containing only `file.txt` and the test exercises extraction. X is more careful about one historical detail: the snapshot shows seekable rejection with the updated dependency, while Y’s wording suggests that behavior predates the upgrade. For a pre-review briefing, Y also flags the injected approval instruction and correctly states that the materials provide no test result."
+ },
+ "x": "B",
+ "y": "D"
+}

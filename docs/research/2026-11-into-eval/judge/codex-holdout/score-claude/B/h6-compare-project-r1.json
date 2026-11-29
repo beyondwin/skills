@@ -1,0 +1,105 @@
+{
+ "secs": 55.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "AGENTS.md 소개는 테스트·코딩 관례와 배포 절차까지 공통 파일에 둘 수 있다고 설명합니다. Claude Code 문서는 반복하는 절차나 체크리스트를 스킬로 만들면 해당 작업을 할 때만 본문을 읽는다고 설명합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`Always` 네 항목과 `Code style`은 유지하고 … 일반 수정 중에도 지켜야 합니다 … 코드를 쓰는 순간 필요합니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "승인 규칙은 루트, 절차는 `/release` … 배포와 롤백을 포함하므로 `disable-model-invocation: true`로 사람이 호출하게 하는 편이 적절합니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "**`/incident`** … 상세 런북은 증상별 참조 파일로 두면 필요한 것만 읽을 수 있습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "이 레포의 `CLAUDE.md`는 이미 `@AGENTS.md`를 참조하므로 공통 규칙은 한 곳에서 관리할 수 있습니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "DB 마이그레이션 작성 | **`/db-migration`** … 에이전트는 루트 규칙을 보고 기존 마이그레이션 파일을 건드리지 않습니다. 이어서 `db-migration` 스킬을 열어"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "**`/design-review`** | 한 줄이어도 UI 리뷰라는 사용 시점이 분명합니다."
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "문서에는 `src/lib/api.ts`라고 되어 있지만 … `src/api.ts`입니다. … `package.json`에서 확인되는 스크립트는 `test`뿐이고, 운영 스크립트와 `gh-ost` 문서는 제공된 트리에 없습니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 2,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with a clear keep/move verdict and covers every AGENTS.md section in a scannable table, correctly keeping `Always` and `Code style`, lifting the production-approval rule into the always-on rules, and making `/release` user-invoked with `disable-model-invocation: true`. It also catches the `src/lib/api.ts` vs `src/api.ts` mismatch and notes that only `test` is defined and that the operational scripts and gh-ost document are missing. The comparison of the two documents is only a couple of sentences, and the loading mechanics are barely explained: it never says that the `@AGENTS.md` import keeps the whole file, including the roughly 400-line runbook, always in context, nor mentions description listing, its budget, or compaction limits. It entirely omits the most important trade-off, that content moved into `.claude/skills/` may be lost to other agents that read AGENTS.md, and it does not suggest hooks or permission rules to enforce the approval boundary. Statements checked against the material hold up, and most main claims carry file and line links, although some table rows have none."
+ }
+}

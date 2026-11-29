@@ -1,0 +1,65 @@
+{
+ "tag": "holdout",
+ "arm": "D",
+ "case": "h5-official-doc",
+ "split": "holdout",
+ "rep": 2,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 77.2,
+ "turns": [
+  {
+   "secs": 77.2,
+   "rc": 0,
+   "cost": 0.6496552
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 0.6496552,
+ "cost_usd_session": 0.6496552,
+ "usage_final_turn": {
+  "input_tokens": 8,
+  "output_tokens": 45,
+  "cache_read_input_tokens": 153616,
+  "cache_creation_input_tokens": 58335
+ },
+ "usage_session": {
+  "input_tokens": 8,
+  "output_tokens": 45,
+  "cache_read_input_tokens": 153616,
+  "cache_creation_input_tokens": 58335
+ },
+ "assistant_msgs": 4,
+ "tool_calls": 4,
+ "tool_names": [
+  "Bash",
+  "Read"
+ ],
+ "skill_loaded": true,
+ "skill_files_touched": [
+  ".claude/skills/kws-explain/SKILL.md",
+  ".claude/skills/kws-explain/references/lenses.md"
+ ],
+ "material_reads": [
+  "docs/claude-code-skills.md"
+ ],
+ "bash_network_attempts": [],
+ "permission_denials": 0,
+ "output_chars": 6821,
+ "mermaid_blocks": 1,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 1,
+  "broken": []
+ },
+ "is_error": false,
+ "skill_sha256": {
+  "SKILL.md": "1e8705623865a48b6cfd9ff564800eb89a6b5155a475fb1a810ccf005f5de023",
+  "references/lenses.md": "ab8258af3340f39093248ca4d0b43f730920fac6fa804810c7fdfcbf970372a0"
+ },
+ "prompt": "/kws-explain materials/docs/claude-code-skills.md 클로드 코드 공식 문서인데, 스킬이 언제 컨텍스트에 로드되고 어떻게 호출되는지 실제 동작 기준으로 설명해줘"
+}

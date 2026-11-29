@@ -1,0 +1,19 @@
+{
+ "secs": 57.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both are accurate on the core behavior (modern-only -32020 recovery, one resend, original error chained on re-list failure, ~3x timeout, handler-raised duplicate execution, per-round recovery inferred via _drive_input_required), and both omit the spec SHOULD / #3483 rationale, the #3583 rebase risk and the docs changes. Y reasons slightly deeper: it notes that send(r, s) reuses the same request state without repeating, that the only added test with a handler raising -32020 is the legacy one, and that listing first avoids the recovery cost only while the schema stays current. X explains the send/retry split, the core structural change, whereas Y draws the flow without retry and later refers to it without introducing it, although Y does name _relist_tool, which X does not. X's request table, 102-request bound and test summary are easy to follow, but its no-timeout sentence is muddled and it asks reviewers to check input-state preservation that the diff's send(r, s) already shows at this layer. These strengths and gaps roughly offset, so neither is clearly better."
+ },
+ "x": "A",
+ "y": "D2"
+}

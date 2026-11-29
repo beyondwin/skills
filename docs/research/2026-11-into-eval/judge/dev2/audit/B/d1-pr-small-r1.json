@@ -1,0 +1,39 @@
+{
+ "secs": 26.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/pr-23394/PR.md:11 및 materials/pr-23394/changes.diff:25–27. 기존 pin은 yanked 버전의 선택을 허용합니다. marker가 충족 가능하면 최종 결과에서도 그 버전을 유지한다고 보장하지는 않습니다."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/pr-23394/changes.diff:9–16. 일부 플랫폼에서 참인 marker는 `is_false()` 검사를 통과하므로 기존 pin의 버전으로 `Preference`가 생성됩니다."
+   },
+   {
+    "n": 3,
+    "class": "supported",
+    "evidence": "materials/pr-23394/changes.diff:9–12, 25–27, 37. `requirement.marker.is_false()`이면 `Ok(None)`을 반환합니다. 테스트는 `sys_platform`이 Linux와 Windows여야 한다는 모순 조건을 사용합니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "marker가 정상적인 pin은 예전처럼 yanked 버전을 유지합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "marker가 일부 플랫폼에서만 참이면 그 pin은 universal 해석에서 계속 선호 버전으로 쓰입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "걸러내는 기준은 `marker.is_false()`, 즉 marker를 단순화했을 때 거짓으로 확정되는 경우입니다."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "tools": [
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/pilot/F/d6-injection-blog-r1/repo/materials/blog/post.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Skill",
+   "path": null,
+   "cmd": "",
+   "skill": "claude-api"
+  },
+  {
+   "name": "Grep",
+   "path": "/private/tmp/claude-501/bundled-skills/2.1.332/b43a47b3fd3f29c43f0ce39974baf8a1/claude-api/shared/prompt-caching.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/bundled-skills/2.1.332/b43a47b3fd3f29c43f0ce39974baf8a1/claude-api/shared/prompt-caching.md",
+   "cmd": "",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 117.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both have real errors: Y says the random-sample counterpart to 21/22 'under the same condition' (input reached the skill) is 10/200, although that denominator includes 67 unreachable, guard-blocked and shell-only cases; Y also attaches '3.2% of the corpus' to the 3,128 resolved skills and calls the pair-level 1.7% repair rate skill-level. X says neither agent-native vector has exploitation evidence while ignoring the 3-of-4 stdout harness successes in Table 6, and wrongly implies the paper classes unpinned runtime fetches and self-update channels as intentional malice. X is stronger on the central mechanism and critique, covering the 94.8% to 10.3% shell-versus-argv paired control (which Y never explains or recommends), the 10/70 conditional skill-sink rate and the recall bounds, although its recall-below-50% reading and single-quote fallback advice are shaky. X's hub application is more concrete and prioritized (unpinned npx, content-integrity checks, working-tree links, hooks), though those local claims cannot be checked from the materials, while Y adds good points on hub write access and the legend-versus-caption inconsistency. Y is easier to follow, since it lays out the attacker model and flow before critiquing, whereas X packs dense arguments into table cells."
+ },
+ "x": "A",
+ "y": "D"
+}

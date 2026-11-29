@@ -1,0 +1,19 @@
+{
+ "secs": 57.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "X's headline says per-task 'skill hurt' results are explained by noise from at most three trials, which overclaims: apparent-loss cells still average -9.9 pp on held-out trials (CI [-16.8, -2.7]), and X's own limitations section partly contradicts the headline, which also omits the grading-gap finding. X also wrongly implies all four placeholder tasks contained 'TODO' files (the paper says nine files in two of the directories) and describes the 1,421 cells as '28 configurations × 83 tasks', which does not multiply out. Y is largely faithful, its main slip being 'no strategy is significant' on held-out trials right before quoting Best-of-two's significant -1.61 pp loss (the paper says no significant improvement). Y also covers more of the answer key and mechanism (26 significant gains and minimum p=0.15, held-out CIs, Best-of-two, AUC collapsing to 0.52 under task-grouped folds, the non-causal caveat, power-estimate assumptions) and marks which advice is its own judgment. X puts the cautions up front and glosses terms such as permutation test and regression to the mean more helpfully, but its dense table and disjointed later sections offset that advantage."
+ },
+ "x": "B",
+ "y": "D2"
+}

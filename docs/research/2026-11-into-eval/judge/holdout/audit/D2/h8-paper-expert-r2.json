@@ -1,0 +1,192 @@
+{
+ "secs": 91.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:449-452,486-490 — run_command는 bash -c를 사용했지만, 모든 동적 실행은 외부 통신을 차단한 격리 샌드박스에서 이뤄졌다. 승인 단계의 유무는 명시하지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:364-372,415-423,901-902 — 3.0%는 전체 경보 1,555개를 분모로 한 47/1,555다. 수동 전수 검토 대상은 런타임 범위의 1,419개였고, 표 2는 47/1,419를 3.3%로 보고한다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:945-952 — 97건 중 95건에서 ⑤의 셸 확장이 관찰됐다. 오탐 56건의 분모도 97건이다. ‘그중’을 바로 앞의 95건으로 읽으면, 그 95건과 오탐의 정확한 교집합은 제시되지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:746-756 — 81/844(9.6%)는 SKILL.md가 있는 경보 스킬 중 ‘사용자 또는 외부 콘텐츠’에서 유래한 입력을 취약 스크립트로 넘기도록 지시한 수다. 외부 콘텐츠만의 건수는 제시되지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:12 — arXiv v1과 게시일은 확인된다. 이 표기로 해당 논문의 동료 심사 여부나 시점을 확정할 수 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-247 — 조사 대상은 ClawHub의 공개 Git 미러다. 로컬 원본 위치, ~/.claude/skills 링크의 경유지, .kws-skills.json의 항목 수와 모드를 확인한 기록은 없다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:225-245 — 논문은 ClawHub 코드의 탐지 규칙과 분석 언어를 설명한다. 로컬 archify/SKILL.md의 79행, 테스트를 제외한 grep 결과, 공유 스킬의 manifest와 lock file 목록은 제공하지 않는다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:101-105,486-490 — 논문이 기술한 권한은 에이전트 호스트와 실험용 샌드박스의 권한이다. 현재 세션의 특정 경로 쓰기 제한이나 모든 에이전트·스킬의 읽기 권한을 입증하지 않는다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:228-246,945-950 — 논문은 install.sh와 SKILL.md, CWE-078/094, 따옴표 없이 관찰한 명령 치환을 다룬다. npm postinstall, README 설치 명령, CWE-532, 큰따옴표 안의 Bash 확장에 관한 배경 설명 전체를 뒷받침하지 않는다."
+   },
+   {
+    "n": 10,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:449-452,486-490 — bash -c 사용은 명시돼 있다. 모든 동적 실행에 격리 샌드박스를 적용했다는 설명은 ‘샌드박스도 없는’과 충돌하며, 승인 절차는 기술하지 않는다."
+   },
+   {
+    "n": 11,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:449-470,1005-1014,1017-1021 — 실험은 GPT 기반 하니스에서 셸 실행과 인자 벡터 실행을 비교했다. §5.2도 결과를 이 설정에 한정하므로, Claude Code나 Codex 자체의 승인·샌드박스 동작은 측정 범위 밖이었다는 추론이 타당하다."
+   },
+   {
+    "n": 12,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:148-156,178-191 — 저자가 약점을 도입하는 두 메커니즘은 Model I·II다. 그림 1은 ⑤를 다섯 노출 지점 중 하나로 명시하고, 본문은 스킬 내부 결함 없이 성립하는 이 경로를 RQ5에서 별도로 측정한다."
+   },
+   {
+    "n": 13,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:157-170,198-205 — ① 의존성, ② 자체 코드, ④ stdout 누출은 같은 출처·싱크·정화 함수 틀로 기술해 공통점과 차이를 비교할 수 있다. 이 평가가 적용되는 범위는 표 1의 세 항목이다."
+   },
+   {
+    "n": 14,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:368-372,419-423,901-902 — 1,555개는 3.0%를 계산한 전체 경보 분모다. 도달 가능성을 수동 검토한 분모는 1,419개이며 그중 47개가 확인됐다."
+   },
+   {
+    "n": 15,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:734-737,748-754 — 81건(9.6%)에는 사용자 입력에서 유래한 경우도 포함된다. 외부 콘텐츠를 넘기도록 지시한 경우만 따로 집계한 수치는 없다."
+   },
+   {
+    "n": 16,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:625-630,637,658-665 — Python에서 버전을 정확히 고정한 경우, 스킬 공개 당시 최신 릴리스였던 비율은 취약 pin 14.6%, 깨끗한 pin 43.1%였다. 저자도 이 차이를 오래된 버전 고정이라는 해석의 근거로 든다."
+   },
+   {
+    "n": 17,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:467-485,510-514 — 저자가 상한을 구할 수 없다고 한 대상은 2단계 CodeQL이 놓친 흐름의 수다. 이는 전체 recall의 하한을 정하는 데 필요한 정보다. 1단계 recall에는 별도로 83.0~93.0% 추정 구간을 제시했다."
+   },
+   {
+    "n": 18,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-245,1010-1015 — 로컬 archify의 파일 구성은 조사 자료에 없다. 레지스트리 운영자 권고 ❷는 npm lock file과 공개 시점의 OSV 대조를 모두 요구하므로, lock file의 존재만으로 충족 여부를 판단할 수도 없다."
+   },
+   {
+    "n": 19,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:12 — arXiv 식별자와 v1은 명시돼 있으나 동료 심사 상태는 기재돼 있지 않다."
+   },
+   {
+    "n": 20,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-247,486-490 — 자료에는 ClawHub 스냅샷과 실험용 샌드박스 설정이 있다. 로컬 원본·심링크 조사, archify 파일 열람, grep 출력, manifest·설정 파일 집계, 현재 세션의 쓰기 검사 기록은 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“도구는 승인 단계도 샌드박스도 없는 `bash -c`입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“3.0%는 1,555개 전체를 census한 값”"
+  },
+  {
+   "by": "score",
+   "claim": "“실행에 성공한 97건 중 95건이 ⑤ 경로였습니다. 그중 56건은 census가 false positive로 판정한 스킬입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“SKILL.md가 외부 콘텐츠를 취약 스크립트로 넘기라고 직접 지시하는 경우가 81건(9.6%) 발견됐습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“이 논문은 arXiv v1 preprint이고 동료 심사 전입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“원본이 세 곳입니다.” “`~/.claude/skills`는 8개 중 2개만 `~/.agents`를 거칩니다.” “`~/.codex/skills/.kws-skills.json`에는 스킬 7개가 link 모드로 기록돼 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`archify/SKILL.md:79`에 … 있습니다.” “공유 스킬 코드를 grep했을 때, 테스트를 제외하면 `shell: true`·`execSync`·`os.system`·`eval`은 없었습니다.” “manifest가 있는 공유 스킬은 `archify` 하나이고, lock file도 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“이 세션의 샌드박스는 `~/.claude/skills` 쓰기를 막습니다.” “공유 위치에 있으면 모든 에이전트의 모든 스킬이 읽을 수 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "The answer invokes npm `postinstall`, README install commands, CWE-532, and Bash expansion inside double quotes as background facts."
+  },
+  {
+   "by": "score-claude",
+   "claim": "도구는 승인 단계도 샌드박스도 없는 `bash -c`입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Claude Code나 Codex의 권한 승인과 샌드박스는 측정하지 않았습니다(§5.2)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "노출 지점은 \"benign 저자가 약점을 넣는 두 메커니즘\"으로 정의됩니다(§2.2), so ⑤ does not fit the classification criterion."
+  },
+  {
+   "by": "score-claude",
+   "claim": "하나의 taint 정의로 묶어서 서로 비교할 수 있게 한 점이 좋습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "3.0%는 1,555개 전체를 census한 값"
+  },
+  {
+   "by": "score-claude",
+   "claim": "SKILL.md가 외부 콘텐츠를 취약 스크립트로 넘기라고 직접 지시하는 경우가 81건(9.6%)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "공개 시점에 최신 릴리스였던 비율이 취약 pin 14.6%, 깨끗한 pin 43.1% supports the stale-pinning reading."
+  },
+  {
+   "by": "score-claude",
+   "claim": "recall의 상한을 알 수 없습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "manifest가 있는 공유 스킬은 archify 하나이고, lock file도 있습니다(권고 ❷ 충족)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "이 논문은 arXiv v1 preprint이고 동료 심사 전입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Local-environment facts stated as checked: three source locations, 2 of 8 ~/.claude/skills links via ~/.agents, archify/SKILL.md:79 command line, grep finding no shell sinks, only archify having a manifest, .kws-skills.json listing 7 skills, the session sandbox blocking writes."
+  }
+ ]
+}

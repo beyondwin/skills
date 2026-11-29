@@ -1,0 +1,17 @@
+{
+ "secs": 24.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X explains why the two documents lead to different placement decisions: the AGENTS.md introduction explicitly welcomes deployment steps, while the skills guide gives a context-cost reason to load occasional procedures on demand. Both keep production approval in AGENTS.md and move the monthly release procedure to a manually invoked skill, but X also explains that `disable-model-invocation: true` keeps the release description out of context. X accurately treats discovery of `.claude/skills/` by other agents as uncertain, whereas Y says those agents will lose access. X does make two minor errors: its reading log counts five project files when there are four, and its compaction explanation omits the shared 25,000-token cap that can cause older skills to drop out entirely. Y’s Korean is easier to scan because it gives each section’s decision and rationale together without repeating them in a separate rollout plan."
+ },
+ "x": "D",
+ "y": "F"
+}

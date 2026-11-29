@@ -1,0 +1,21 @@
+{
+ "secs": 14.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pr-23394/changes.diff:5-13 — preferences.rs의 62~65행에는 주석과 if 블록이 총 4줄 추가됐다. 다섯 번째 줄은 66행의 빈 줄이다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score-claude",
+   "claim": "`crates/uv-resolver/src/preferences.rs:62-65`에 들어간 5줄"
+  }
+ ]
+}

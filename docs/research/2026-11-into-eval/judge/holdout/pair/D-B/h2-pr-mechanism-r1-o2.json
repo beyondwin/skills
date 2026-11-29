@@ -1,0 +1,17 @@
+{
+ "secs": 27.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both answers explain the race: a subagent can leave the task ledger before the first result even though its completion still wakes the parent for a follow-up turn. Y gets the crucial pipe direction right: the CLI sends its control request on stdout, and closing stdin prevents the SDK from writing its reply. X says the CLI asks its question through stdin. Y also explains why an early `idle` is retained for the next result, how a fresh `running` frame restarts the between-turn timer, and why `requires_action` stops it. X’s compact before-and-after timeline is easier to follow, and it identifies which background work extends the run. Y’s suggestion of a roughly double-ceiling worst case is speculative because the PR establishes no overall shutdown bound."
+ },
+ "x": "B",
+ "y": "D"
+}

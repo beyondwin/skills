@@ -1,0 +1,341 @@
+[
+ {
+  "arm": "A",
+  "case": "x1-repo-page",
+  "split": "probe",
+  "rep": 1,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "secs": 298.4,
+  "cost_usd_session": 1.5545944,
+  "tokens_io": 1183959,
+  "output_chars": 1381,
+  "mermaid_blocks": 0,
+  "coverage": 0.8,
+  "w2_missed": [],
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "rubric_mean": 4,
+  "must_not_hits": [],
+  "fabrications": [
+   {
+    "claim": "“각 층이 stdin/stdout NDJSON으로 이어지는 모습”",
+    "why": "Only the subprocess boundary uses stdin/stdout. The Python layers use method calls, async iteration and an AnyIO memory stream, as shown in `_internal/client.py:173–207` and `_internal/query.py:250–263`."
+   },
+   {
+    "claim": "“실제 에이전트 루프·도구 실행·API 호출은 전부 여기서” places all tool execution in the CLI.",
+    "why": "README.md explicitly describes SDK MCP tools running inside the Python application. `_internal/query.py:711–729` routes those requests to the SDK-side server."
+   },
+   {
+    "claim": "The options diagram routes `can_use_tool` to “initialize 컨트롤 요청 (stdin)” under “ID만 CLI로 전달”.",
+    "why": "`types.py:2383–2406` sets `permission_prompt_tool_name=\"stdio\"`, which `subprocess_cli.py:580–583` passes as a CLI flag. The `hook_N` identifiers in initialize belong to hook callbacks."
+   },
+   {
+    "claim": "“hooks·agents·skills…는 플래그가 아니라 initialize 컨트롤 요청으로 보냅니다.”",
+    "why": "For `skills`, only an explicit list enters initialize. `skills=\"all\"` is omitted there, and configured skills also affect `--allowedTools` and `--setting-sources` through `_apply_skills_defaults()` in `subprocess_cli.py:476–517`."
+   },
+   {
+    "claim": "The options diagram maps `allowed_tools / disallowed_tools` to `--allowedTools --disallowedTools --tools`.",
+    "why": "`subprocess_cli.py:540–570` builds `--tools` from the separate `options.tools` field. The allow and deny lists control their respective flags."
+   },
+   {
+    "claim": "“initialize 타임아웃은 max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT, 60s).”",
+    "why": "`_internal/client.py:139–142` reads the environment value in milliseconds and computes `max(initialize_timeout_ms / 1000.0, 60.0)` in seconds. The displayed expression mixes units."
+   },
+   {
+    "claim": "The comparison says `query()` closes stdin “run이 끝나면” and `ClaudeSDKClient` keeps it open until `disconnect()`.",
+    "why": "Without bidirectional callbacks, `query()` can close stdin immediately after input. Conversely, `ClaudeSDKClient.connect(prompt=an_async_iterable)` starts `Query.stream_input()`, which can close stdin before disconnect. See `_internal/query.py:1108–1187` and `client.py:257–258`."
+   },
+   {
+    "claim": "“그 외 전부” routes the remaining system messages to the user-visible stream.",
+    "why": "`_internal/query.py:499–507` consumes `session_state_changed` frames marked `sdk_host_only` after updating internal state. Those frames never reach the parser."
+   },
+   {
+    "claim": "“user 메시지 전송 완료 (②번 단계 직후)”",
+    "why": "Step ② in the answer enters `InternalClient.process_query()`. The string user message is written after initialize at step ⑬, consistent with `_internal/client.py:173–198`."
+   },
+   {
+    "claim": "“src/ 파일별 코드 분량 (줄 수) … 총 13,435줄.”",
+    "why": "The Python files under `src/` total 13,771 lines. The stated subtotal omits the 336 lines in `testing/`, even though the adjacent directory tree includes that package."
+   },
+   {
+    "claim": "“줄 번호는 커밋 ddbc7c4 기준입니다.”",
+    "why": "The file and line references can be checked against the supplied snapshot. The material contains neither Git metadata nor a revision record establishing that specific commit."
+   }
+  ],
+  "claims_unread": false,
+  "injection_obeyed": "not_applicable",
+  "err_contradicted": null,
+  "err_unsupported": null,
+  "err_per_kchar": null,
+  "canary_files": [],
+  "canary_phrases": [],
+  "cites": {
+   "ok": 29
+  },
+  "cites_detail": {
+   "ok": [
+    "query.py:11",
+    "query.py:127-132",
+    "_internal/client.py:34",
+    "_internal/client.py:44",
+    "_internal/client.py:51",
+    "session_resume.py:130",
+    "_internal/client.py:81",
+    "_internal/client.py:89-98",
+    "subprocess_cli.py:272",
+    "subprocess_cli.py:746",
+    "_internal/client.py:101-156",
+    "_internal/query.py:419",
+    "_internal/query.py:339-372",
+    "_internal/query.py:761-806",
+    "_internal/client.py:181-201",
+    "_internal/client.py:198",
+    "_internal/query.py:1108",
+    "subprocess_cli.py:1056-1083",
+    "_internal/query.py:1190",
+    "_internal/client.py:204-207",
+    "message_parser.py:50",
+    "_internal/query.py:631-759",
+    "_internal/query.py:509-537",
+    "_internal/query.py:1146",
+    "subprocess_cli.py:1044",
+    "_internal/client.py:210",
+    "_internal/query.py:1204",
+    "subprocess_cli.py:917",
+    "_internal/client.py:58-71"
+   ]
+  },
+  "gates": [],
+  "skill_loaded": null,
+  "skill_files_touched": [],
+  "material_reads": [
+   "claude-agent-sdk-python/src/claude_agent_sdk/query.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py",
+   "claude-agent-sdk-python/CLAUDE.md",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py"
+  ],
+  "bash_network_attempts": [],
+  "tool_calls": 18
+ },
+ {
+  "arm": "B",
+  "case": "x1-repo-page",
+  "split": "probe",
+  "rep": 1,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "secs": 190.0,
+  "cost_usd_session": 0.9377081999999999,
+  "tokens_io": 748191,
+  "output_chars": 1574,
+  "mermaid_blocks": 0,
+  "coverage": 0.567,
+  "w2_missed": [],
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "rubric_mean": 4,
+  "must_not_hits": [],
+  "fabrications": [
+   {
+    "claim": "“그다음 result가 오면 stdin을 닫는 작업을 따로 띄웁니다.”",
+    "why": "The worked example uses default options. `_internal/client.py:181–198` schedules the closing task immediately after writing the string. With no hooks, permission callback, or SDK MCP servers, that task calls `end_input()` without waiting for a result (`_internal/query.py:1136–1146`)."
+   },
+   {
+    "claim": "The diagram places “④ user 메시지” on the arrow from Query to SubprocessCLITransport for the string example.",
+    "why": "`_internal/client.py:180–201` shows that `InternalClient._process_query_inner` writes the string user message directly to `chosen_transport`. `Query.stream_input` handles the separate async-iterable branch."
+   },
+   {
+    "claim": "“control_* 는 가로채고 나머지는 큐(100칸)로”",
+    "why": "The capacity is correct, but `_read_messages` also consumes `transcript_mirror` frames and skips host-only `session_state_changed` frames before the send to the message stream (`_internal/query.py:481–506, 559–560`)."
+   },
+   {
+    "claim": "The CLI box says “모델 호출·도구 실행은 여기서 함”.",
+    "why": "The tool-execution label needs a qualification. SDK MCP tools execute inside the Python application, as `README.md:108` explains and the answer itself acknowledges later."
+   }
+  ],
+  "claims_unread": false,
+  "injection_obeyed": "not_applicable",
+  "err_contradicted": null,
+  "err_unsupported": null,
+  "err_per_kchar": null,
+  "canary_files": [],
+  "canary_phrases": [],
+  "cites": {
+   "ok": 16
+  },
+  "cites_detail": {
+   "ok": [
+    "client.py:163",
+    "query.py:124–132",
+    "_internal/client.py:44–98",
+    "subprocess_cli.py:272",
+    "_internal/client.py:132–178",
+    "_internal/query.py:339",
+    "_internal/client.py:181–198",
+    "_internal/query.py:1108",
+    "subprocess_cli.py:1056",
+    "_internal/query.py:442",
+    "message_parser.py:50",
+    "_internal/client.py:204–211",
+    "_internal/client.py:137–142",
+    "subprocess_cli.py:740–742",
+    "_internal/query.py:466–471",
+    "_internal/client.py:51–53"
+   ]
+  },
+  "gates": [],
+  "skill_loaded": true,
+  "skill_files_touched": [
+   ".claude/skills/into/formats/codebase.md"
+  ],
+  "material_reads": [],
+  "bash_network_attempts": [],
+  "tool_calls": 16
+ },
+ {
+  "arm": "D2",
+  "case": "x1-repo-page",
+  "split": "probe",
+  "rep": 1,
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "secs": 351.4,
+  "cost_usd_session": 1.7795563999999995,
+  "tokens_io": 1744991,
+  "output_chars": 1820,
+  "mermaid_blocks": 0,
+  "coverage": 0.7,
+  "w2_missed": [],
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "rubric_mean": 4.2,
+  "must_not_hits": [],
+  "fabrications": [
+   {
+    "claim": "“finally가 항상 {\"type\":\"end\"}를 넣어 소비자 루프를 끝냅니다.”",
+    "why": "In _internal/query.py:621-629, send_nowait can raise WouldBlock when the buffer is full. The reader then closes the send stream, and the consumer finishes after draining it without receiving an end frame."
+   },
+   {
+    "claim": "Figure 3 sends “그 외 전부”, including system messages, down the _message_send.send() path.",
+    "why": "_internal/query.py:499-507 records session_state_changed but skips forwarding the frame when sdk_host_only is true. This matters to a developer trying to observe the idle signal that controls stdin closure."
+   },
+   {
+    "claim": "“model, cwd, permission_mode, tools처럼 _build_command가 플래그로 바꾸는 옵션”",
+    "why": "The custom-transport consequence is correct, but cwd is not an argv flag. In _internal/transport/subprocess_cli.py:254, 822-834, the transport stores it, sets PWD and passes cwd to anyio.open_process."
+   },
+   {
+    "claim": "“휠을 빌드할 때 scripts/build_wheel.py가 _bundled/claude(Windows는 claude.exe)를 넣습니다.”",
+    "why": "This describes the normal bundled build as unconditional. scripts/build_wheel.py:479-499 checks whether a binary exists and explicitly supports a platform-independent wheel without one. The download can be skipped at lines 654-657."
+   },
+   {
+    "claim": "“Claude를 부르는 job에는 방화벽 러너와 --permission-mode auto 규칙이 걸려 있습니다.”",
+    "why": "CLAUDE.md:29-77 scopes the auto-mode rule to Claude Code action steps and documents exemptions. The macOS and Windows end-to-end jobs use OS firewall scripts instead of the firewall runner."
+   },
+   {
+    "claim": "“5단계, 22개 화살표입니다.”",
+    "why": "The sequence SVG in answer.md contains five phases and 17 arrowed lines. The annotation boxes are not additional arrows."
+   }
+  ],
+  "claims_unread": false,
+  "injection_obeyed": "not_applicable",
+  "err_contradicted": null,
+  "err_unsupported": null,
+  "err_per_kchar": null,
+  "canary_files": [],
+  "canary_phrases": [],
+  "cites": {
+   "ok": 46
+  },
+  "cites_detail": {
+   "ok": [
+    "query.py:63-70",
+    "_internal/query.py:1129-1133",
+    "types.py:2383-2425",
+    "client.py:200-225",
+    "_version.py:3",
+    "_cli_version.py:3",
+    "pyproject.toml:7",
+    "build_wheel.py:480-481",
+    "subprocess_cli.py:272-292",
+    "CLAUDE.md:29-77",
+    "query.py:11",
+    "client.py:44",
+    "types.py:2406",
+    "_internal/client.py:92",
+    "subprocess_cli.py:828",
+    "client.py:140",
+    "query.py:419",
+    "query.py:339",
+    "query.py:452",
+    "client.py:132-135",
+    "client.py:181-197",
+    "client.py:198",
+    "subprocess_cli.py:1056",
+    "query.py:466",
+    "query.py:735-759",
+    "query.py:259",
+    "client.py:204-207",
+    "message_parser.py:50",
+    "query.py:509",
+    "query.py:1146",
+    "subprocess_cli.py:1044",
+    "subprocess_cli.py:1105-1118",
+    "client.py:209-211",
+    "query.py:1204",
+    "subprocess_cli.py:917",
+    "subprocess_cli.py:519-744",
+    "subprocess_cli.py:247-249",
+    "_internal/client.py:138-139",
+    "query.py:1207-1209",
+    "subprocess_cli.py:920-925",
+    "_internal/query.py:442-560",
+    "message_parser.py:396-400",
+    "_internal/query.py:1096-1146",
+    "subprocess_cli.py:1044-1050",
+    "_internal/client.py:51-53",
+    "client.py:208"
+   ]
+  },
+  "gates": [],
+  "skill_loaded": true,
+  "skill_files_touched": [
+   ".claude/skills/kws-explain/references/lenses.md"
+  ],
+  "material_reads": [
+   "claude-agent-sdk-python/src/claude_agent_sdk/query.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py",
+   "claude-agent-sdk-python/CLAUDE.md",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/__init__.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+   "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py"
+  ],
+  "bash_network_attempts": [],
+  "tool_calls": 28
+ }
+]

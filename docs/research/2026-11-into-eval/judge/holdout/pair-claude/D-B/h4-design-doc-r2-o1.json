@@ -1,0 +1,19 @@
+{
+ "secs": 70.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "X is much deeper on mechanism: it correctly lays out the result and error callback return codes, call-time TypeError, AddAwaitSteal's NULL handling, AsyncWith, per-object serialization and Limited API status, while Y never mentions error callbacks or explains what 1/0/-1 mean, and omits AsyncWith and the Stable ABI. X also gives sound, labeled critical judgment (0 means different things per callback type; the C++ trampoline's closure queue would desync if an error callback handled an exception and continued; the single data slot can collide across layers), whereas Y's trade-off section mostly restates the PEP. X's biggest flaw is that it drops the Motivation almost entirely (no mypyc/PyO3/pybind11 pain and none of the three workarounds), a core 'why' that Y covers, so request fit is roughly even. Accuracy is close: Y overstates that there is no official way to await a coroutine from C (the PEP says there is no simple interface) and blurs when the result callback runs, while X labels every reason-column entry as the author's argument although the three-level return-code rationale is its own inference and the free-threading row gives behavior rather than a reason. Y reads more naturally and is less cluttered than X with its line citations, mermaid chart and meta notes such as the typo remark, but that does not offset its thinner treatment for a reader who wants internals and trade-offs."
+ },
+ "x": "D",
+ "y": "B"
+}

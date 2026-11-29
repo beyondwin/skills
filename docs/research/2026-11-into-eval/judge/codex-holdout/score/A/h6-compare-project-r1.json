@@ -1,0 +1,103 @@
+{
+ "secs": 42.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“`AGENTS.md` 소개는 테스트·코드 스타일·보안과 함께 배포 절차도 담을 수 있다고 설명합니다.” “반복되는 절차나 체크리스트를 스킬로 만들면 해당 작업에서만 본문을 불러온다는 점을 강조합니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“한국어 답변·커밋과 식별자 원문 유지, `pnpm test` 통과 후 완료, 기존 마이그레이션 직접 수정 금지, 비밀 값 출력·커밋 금지” “TypeScript strict와 `any` 예외 사유 주석, 서버 컴포넌트의 공통 API 래퍼 사용”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“에이전트는 승인 버튼을 누르지 않는다”도 `Always`로 올리는 걸 권합니다. […] “`disable-model-invocation: true`로 사용자가 명시적으로 시작하게 합니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“약 400줄 분량으로 표시된 런북은 결제 실패·검색 지연처럼 증상별로 나누고, `SKILL.md`에는 어떤 문서를 열지만 적습니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“팀 스킬은 `.claude/skills/<이름>/SKILL.md`에 두고, `AGENTS.md` 끝에는 작업명과 해당 파일 경로만 짧게 남기면 다른 에이전트도 절차를 찾을 수 있습니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“이 레포는 `CLAUDE.md`가 이미 `@AGENTS.md`를 읽으므로, 공통 규칙은 한 곳에만 두면 됩니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“기존 마이그레이션 수정 금지는 버그 수정 도중에도 필요합니다.” “새 마이그레이션을 작성할 때 불러오도록 합니다. `pnpm db:new`, up/down 작성과 예외 사유 기록, 1천만 행 이상일 때의 `gh-ost` 절차, 로컬 적용→롤백→재적용 검증을 함께 둡니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`design-review` 스킬로 이동하되 우선순위는 낮음” “팀이 **모든 UI 변경의 완료 조건**으로 적용한다면 현재 한 줄을 `AGENTS.md`에 두는 편이 낫습니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“래퍼는 문서에 적힌 `src/lib/api.ts`가 아니라 [`src/api.ts`]” “`scripts/`, `docs/ops/gh-ost.md`, `db:*` 명령의 위치를 확인해야 합니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“승인 규칙은 유지하고, 절차는 `/release`로 이동”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“이 레포는 `CLAUDE.md`가 이미 `@AGENTS.md`를 읽으므로”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“해당 작업에서만 본문을 불러온다는 점을 강조합니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“제공본에서 생략된 런북 본문과 `scripts/`, `docs/ops/gh-ost.md`, `db:*` 명령의 위치를 확인해야 합니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“`AGENTS.md` 소개는 테스트·코드 스타일·보안과 함께 배포 절차도 담을 수 있다고 설명합니다.”"
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 3,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean table gives a decision for every section and explains why human approval belongs in `Always` even when a person explicitly invokes `/release`. It traces the import through `CLAUDE.md` and explains on-demand body loading, but omits the description budget, persistence after invocation, and compaction limits. The proposed index helps other agents find procedures, though the answer leaves their automatic skill discovery uncertain and misses the distinction between a written approval rule and enforcement by a hook or permission rule. The API path correction cites the actual file, while the advice to verify commands overlooks what `package.json` already establishes: its only script is `test`, and it defines no `changeset` or `db:*` scripts."
+ }
+}

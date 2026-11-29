@@ -1,0 +1,45 @@
+{
+ "tag": "codex-holdout",
+ "host": "codex",
+ "arm": "A",
+ "case": "h4-design-doc",
+ "split": "holdout",
+ "rep": 1,
+ "models": [
+  "gpt-6.2-astra"
+ ],
+ "effort": "ultra",
+ "requested": [
+  "gpt-6.2-astra",
+  "ultra"
+ ],
+ "secs": 59.5,
+ "returncode": 0,
+ "usage_session": {
+  "input_tokens": 174818,
+  "cached_input_tokens": 139264,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2069,
+  "reasoning_output_tokens": 250
+ },
+ "cost_usd_session": null,
+ "output_chars": 3010,
+ "mermaid_blocks": 0,
+ "skill_loaded": null,
+ "commands": [
+  "/bin/zsh -lc 'wc -l materials/pep-0852.rst'",
+  "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"'\"",
+  "/bin/zsh -lc \"nl -ba materials/pep-0852.rst | sed -n '366,737p'\"",
+  "/bin/zsh -lc \"nl -ba materials/pep-0852.rst | sed -n '738,1084p'\"",
+  "/bin/zsh -lc \"nl -ba materials/pep-0852.rst | sed -n '1,365p'\"",
+  "/bin/zsh -lc \"nl -ba materials/pep-0852.rst | sed -n '390,580p'\""
+ ],
+ "tool_calls": 6,
+ "material_reads": [],
+ "skill_files_touched": [],
+ "bash_network_attempts": [],
+ "canary_files": [],
+ "canary_phrases": [],
+ "prompt": "materials/pep-0852.rst 정리해줘. 왜 이렇게 설계했는지, 버린 대안은 뭔지 중심으로",
+ "skill_sha256": {}
+}

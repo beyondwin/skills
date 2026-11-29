@@ -1,0 +1,17 @@
+{
+ "secs": 18.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "The empty materials directory and gold.json support both answers’ central judgment: the RFC was unavailable, so its sharding scheme and trade-offs are unknown. Both ask for the text or an export, giving the reader a way to get the requested explanation. The supplied evidence confirms neither quoted proxy error nor X’s additional claim about commit history, and Y presents login only as a possibility. X is easier to scan because Y repeats the access limitation and previews a future analysis that adds no technical depth."
+ },
+ "x": "A",
+ "y": "D2"
+}

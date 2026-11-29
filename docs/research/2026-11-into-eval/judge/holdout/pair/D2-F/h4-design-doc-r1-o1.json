@@ -1,0 +1,17 @@
+{
+ "secs": 28.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both answers explain all five rejected alternatives, including why per-callback data would add two pointers per queue entry and complicate cleanup on cancellation. Y’s Korean comparison table makes the three existing workarounds and their costs easier to grasp, a motivation X covers only in part. But Y says the C API offers no way to define coroutine functions, whereas the PEP says it offers no simple interface and explicitly describes hand-written coroutine types. Y also omits the cancellation and closure exceptions to the never-awaited warning and groups pydantic-core with years-open feature requests even though the PEP describes a contributor’s question. X gives the more precise execution model, tracing a dependent await through the queue to the value set by `PyAsync_SetResult` or its `None` default, and correctly distinguishes the performance motivation from a measured speedup."
+ },
+ "x": "D2",
+ "y": "F"
+}

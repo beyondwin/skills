@@ -1,0 +1,105 @@
+{
+ "secs": 52.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "C 확장이 각 `await` 뒤에 할 일을 콜백으로 등록하고, 중단한 작업을 어디서 재개할지는 `PyAsync`가 관리하게 하자는 제안 … `PyAsync`가 큐 순서대로 작업을 구동 … `PyAsync_SetResult()`로 패킷을 최종 결과로 지정"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "지금은 확장마다 코루틴 상태 머신을 직접 구현하거나 `await` 처리를 Python 보조 함수에 맡겨야 합니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "외부 구현은 API를 고정하기 전에 설계를 시험하는 데 유용했습니다. 그러나 네이티브 의존성은 배포가 어렵고, PyAwaitable을 확장에 포함하는 방식은 PyO3 같은 바인딩에서 쓰기 어렵습니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "없애려던 상태 머신 구현 부담이 그대로 돌아옵니다. 저자는 상태 보관에 `static` 변수를 쓰도록 유도할 가능성과 그에 따른 스레드 안전성 문제도 지적합니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "결과·오류 콜백은 한 코루틴 함수의 지역 상태를 공유합니다. … 등록 인자와 큐 항목의 포인터가 각각 두 개씩 늘어납니다. 콜백 실행 전에 취소되면 각 포인터의 해제도 책임져야 합니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`asyncio`의 `Future`나 스케줄러까지 C API에 포함하지 않습니다. `PyAsync`는 표준 코루틴 프로토콜을 구현하므로 비네이티브 코루틴을 구동할 수 있는 이벤트 루프에서 쓸 수 있습니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "C++ 사용자는 그 위에 `co_await` 래퍼를 얹을 수 있습니다 / 네이티브 코루틴은 Python 바이트코드가 있는 실행 프레임에 묶여 있습니다. C 코드로 같은 객체를 만들려면 프레임까지 흉내 내야 합니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "2026년 11월 2일 작성된 Draft … Python 3.16의 Limited API와 Stable ABI에 포함 … 알려진 하위 호환성 문제가 없다고 적고 있으며, `Open Issues`는 `TBD`"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer is accurate, and its table covers all five Rejected Ideas with their main reasons; I found no contradicted or invented claims. It omits the whole 'Deviations from PyAwaitable' section (prefix rename, single-slot storage replacing variadic arrays, strong reference from GetValue, new return codes), which is central to both the design-rationale and discarded-alternative parts of the question. The motivation is thin: no ecosystem examples, only two of the three workarounds with little on why they are poor, and no mention of the 2024 'implementable with the public C API' objection, the convenience-API precedents, or the internal helpers needed by the reference implementation. The packet-read walkthrough explains queue ordering and callback chaining well, but callback return codes, the exception contract, throw/close, async with, single-await and free-threading constraints are missing for a reader who wants internals. The Korean is clear, leads with the conclusion and links claims to line locations while attributing judgments to the author, though table cells are dense and the long absolute-path links clutter the source text."
+ }
+}

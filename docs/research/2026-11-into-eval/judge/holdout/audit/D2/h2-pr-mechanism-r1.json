@@ -1,0 +1,84 @@
+{
+ "secs": 47.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "changes.diff:444-458 — `running`과 `idle` 외에 `requires_action`도 처리한다. 이 상태에서는 SDK가 요청에 답하는 동안 대기 타이머를 해제한다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "changes.diff:444-450, 927-941 — 첫 result 전에 온 `idle`도 `_session_state`에 저장한다. 테스트에서는 그 시점에 stdin이 열려 있다가 바로 다음 result에서 닫힌다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "changes.diff:492-493, 620-624 — `_run_final`이 run 재개를 막는 것은 맞지만, 실행 순서는 `_run_final = True` 설정, 타이머 해제, `await self.transport.end_input()` 순이다."
+   },
+   {
+    "n": 4,
+    "class": "supported",
+    "evidence": "PR.md:42, changes.diff:632-647 — 앞선 run이 끝난 뒤 다음 프롬프트를 쓰면 run을 다시 열고 result 수신 표시를 초기화해 마지막 프롬프트의 종료를 기다린다. changes.diff:605-609에는 상태를 보내지 않는 CLI에 다음 프롬프트가 이미 대기 중이면 앞선 result가 run을 끝낼 수 있다는 예외가 있다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "changes.diff:308-313, PR.md:87-94 — 상태 메시지가 없으면 `_session_state`는 `None`으로 남는다. 그러나 2.1.282에서도 호출자가 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS=1`을 설정한 `caller` 변형은 `idle` 기반 종료에 성공했다."
+   },
+   {
+    "n": 6,
+    "class": "supported",
+    "evidence": "changes.diff:423-425, 433-436 — task가 result 전에 끝나면 추적 집합은 비어 있어도 그 완료가 후속 턴을 깨울 수 있다. docstring은 이 경우를 장부만으로 구별할 수 없어 CLI의 세션 상태를 사용한다고 설명한다."
+   },
+   {
+    "n": 7,
+    "class": "supported",
+    "evidence": "PR.md:94, 97 — CLI 2.1.282의 `sdk` 변형은 실제로 skip됐다. 해당 표의 정확한 행은 94행이며, 95행은 shim을 사용해 두 변형 모두 통과한 별도 결과다."
+   },
+   {
+    "n": 8,
+    "class": "supported",
+    "evidence": "PR.md:27-30, 55-57 — 본문은 SDK가 해당 변수를 더 이상 설정하지 않고 호출자가 직접 선택하도록 한다고 설명한다. 57행은 SDK가 그 변수를 켜고 모든 상태 메시지를 숨기던 방식을 이 PR에서 대체한 이전 시도로 명시한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "상태 의미는 두 가지입니다."
+  },
+  {
+   "by": "score",
+   "claim": "result 전에 온 `idle`은 무시합니다"
+  },
+  {
+   "by": "score",
+   "claim": "stdin을 닫은 뒤에는 `_run_final = True`로 바꿔서 run이 다시 열리지 않게 합니다"
+  },
+  {
+   "by": "score",
+   "claim": "그래서 마지막 프롬프트는 앞선 프롬프트의 run이 아니라 자기 run이 끝나길 기다립니다."
+  },
+  {
+   "by": "score",
+   "claim": "그 CLI에서는 상태 메시지가 오지 않아 `_session_state`가 `None`으로 남습니다. … 즉 이 수정은 새 CLI에서만 효과가 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "같은 PR의 docstring도 이렇게 인정합니다(`changes.diff:433-436`): 장부만으로는 \"완료됐지만 continuation이 남은 task\"와 \"할 일이 없음\"을 구분할 수 없다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "e2e의 `sdk` 변형도 2.1.282에서는 skip됐습니다(95-96행 표)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "본문의 \"SDK가 더 이상 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`를 설정하지 않는다\"는 이 PR 안의 이전 시도(57행)와 비교한 말입니다."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 25.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives the clearer Korean account of the transport contract, following a message from a locked stdin write through stdout framing and distinguishing input EOF from process shutdown. Y adds valuable detail about caller-side serialization and correctly distinguishes a malformed complete line from a truncated final fragment. Its startup account is less reliable: an explicit `cli_path` bypasses `_find_cli()`, Windows searches absolute PATH entries for `claude.exe`, and an existing session-state environment setting is preserved (`subprocess_cli.py:251–253, 280–294, 748–752, 808–816`). Both answers miss the most consequential protocol detail: `Query` matches control responses by `request_id` and keeps stdin open when a hook or permission request may still need a reply (`query.py:442–480, 1096–1146`). Both also present the 64 KiB chunk bound as general, although `_LineFramer` documents it specifically for asyncio."
+ },
+ "x": "F",
+ "y": "D2"
+}

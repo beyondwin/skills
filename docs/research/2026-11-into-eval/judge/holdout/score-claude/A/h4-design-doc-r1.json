@@ -1,0 +1,130 @@
+{
+ "secs": 65.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"await할 대상과 콜백의 큐\"를 담는 새 코루틴 객체 `PyAsync`… / `PyAsync` 객체를 await하면 큐에 쌓인 작업을 순서대로 실행합니다 … 큐가 비면 완료됩니다. (await 결과가 `PyAsync_SetResult` 값이며 기본값이 `None`이라는 설명은 없음)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "await 부분만 Python으로 작성하고 C에서 호출하기 … 코루틴 프로토콜을 직접 구현하기 … 바인딩 생성기에 맡기기 … mypyc가 막혀 있는 원인이 이것입니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "C 확장에 의존성을 추가하는 것은 문턱이 높습니다 … PyAwaitable은 벤더링 방식이라 PyO3 같은 곳에서는 사실상 쓸 수 없습니다 … 선례가 이미 많습니다 … 참조 구현은 CPython 내부 헬퍼를 사용합니다 … 처음부터 설계 검증용이었고"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "결국 상태 머신을 사용자에게 떠넘기는 것이고, await보다 제너레이터 API에 가깝습니다. `static` 변수 사용을 부추겨 free-threading과도 충돌합니다. 원하면 이 API 위에 직접 구현할 수 있습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "콜백들은 … 한 함수의 조각이므로 지역 변수처럼 공유 … 큐 엔트리도 포인터 두 개만큼 커집니다 … 포인터마다 수명 관리가 필요해서 … trampoline과 클로저 큐로 해결할 수 있으며"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "목표는 asyncio C API가 아니라 `async def`를 C로 만드는 것 … `collections.abc.Coroutine`만 구현합니다. 따라서 Trio, Twisted, Tornado처럼 … 어디서든 동작"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "C API는 C여야 합니다. 바인딩 생성기 대부분은 C++ 인터페이스를 소비할 수 없습니다 … 바이트코드 프레임에 묶여 있어서 C 코드로 쓰려면 프레임을 흉내 내야 합니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "이름 `PyAwaitable` → `PyAsync` … 가변 인자 배열 저장소 → 단일 객체 슬롯과 단일 `void*` 슬롯 … borrowed reference → strong reference … 반환 코드 `0/-1/-2` → `1/0/-1`"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "결과 콜백의 반환값: `1`은 성공, `0`은 에러 콜백으로 넘김, `-1`은 … 바로 전파 … 불변식을 어기면 `SystemError` … 객체를 구동하는 스레드는 한 번에 하나뿐 (1회만 await 가능, 실행 중 재개 불가, `throw()`/`close()` 동작은 설명 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "대상은 Python 3.16이고 현재 상태는 Draft … Limited API와 Stable ABI 포함 … Open Issues가 \"TBD\" … 최근 변경 (14-Nov-2026) (하위 호환·보안 우려 없음, 생성일은 누락)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`PyAsync`가 아닌 객체를 넘겼을 때 동작이 서로 다르게 적혀 있습니다 … 어느 쪽인지 정리가 필요합니다.",
+    "why": "There is no contradiction. Lines 200-203 say \"Unless otherwise specified, an asyncobj argument must be a PyAsync object; passing any other object is undefined behavior\", and SetResult, SetValue and SetData are exactly the cases that specify TypeError. The answer dropped the qualifier and reported a defect that does not exist."
+   },
+   {
+    "claim": "PyO3, pybind11, pydantic-core 모두 관련 이슈가 몇 년째 열려 있습니다 (listed under the binding-generator workaround).",
+    "why": "Only PyO3 (since 2021) and pybind11 (since 2020) are described as long-open (lines 64-77). For pydantic-core the PEP only says a contributor asked how to await a coroutine from Rust. pydantic-core is also not a binding generator."
+   },
+   {
+    "claim": "처음부터 Limited API / Stable ABI: 바인딩 생성기와 abi3 휠에서 바로 쓸 수 있게 하기 위해서입니다.",
+    "why": "Lines 499-503 only state that the APIs are in the Limited API and Stable ABI. No reason is given and abi3 wheels are never mentioned, yet this is presented as the design intent."
+   },
+   {
+    "claim": "타입은 불투명하고, 서브클래스할 수 없으며, Python 쪽에 노출되지 않습니다. 공개 표면을 최소한으로 두려는 것입니다.",
+    "why": "Lines 231-232 state the restriction without any rationale; the intent is invented and stated as fact."
+   },
+   {
+    "claim": "예외 불변식은 C API에서 흔한 \"예외 상태 불일치\" 버그를 조기에 드러내려는 장치이며, 추가 시점의 `TypeError` 거부는 오류가 발생 지점 가까이에서 드러나게 하려는 것입니다.",
+    "why": "Lines 304-307 and 349-352 specify the behaviour only; the PEP gives neither motive, and the answer does not mark them as inference."
+   },
+   {
+    "claim": "`Cancel`의 예외를 unraisablehook으로 보내는 것은 에러 경로에서 쓰는 함수가 또 실패하면 안 되기 때문이고, `__aexit__`를 지우지 않는 것은 리소스 해제 보장을 깨지 않기 위해서입니다.",
+    "why": "Lines 397-410 give only \"Like a deallocator, it only releases references\" and state that a pending exit still runs. Neither stated reason is in the material, and neither is flagged as the writer's inference."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer addresses both halves of the question well: all five rejected ideas, the PyAwaitable deviations and the main arguments for putting the API in CPython are covered accurately in a scannable Korean structure with an upfront summary. However, it repeatedly attaches its own rationales to specification statements (Limited API/abi3, minimal public surface, early error surfacing, the Cancel and __aexit__ reasons) in the same declarative voice as the PEP's real arguments, so the reader cannot tell which design intent is sourced. Its headline critique that the PEP contradicts itself on non-PyAsync arguments is wrong, because it ignores the \"Unless otherwise specified\" qualifier, and it also overstates the pydantic-core evidence. Mechanism coverage omits the return value and its None default, single-await reuse errors, send/throw/close behaviour, reentrancy, and that Cancel drops the current awaitable without closing it. Traceability is weak, with line references only in the closing nitpick section and the unrequested asyncio row mixed into the rejected-alternatives table, although it is labeled implicit."
+ }
+}

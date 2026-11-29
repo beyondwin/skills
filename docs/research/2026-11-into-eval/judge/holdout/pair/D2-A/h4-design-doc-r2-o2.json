@@ -1,0 +1,17 @@
+{
+ "secs": 42.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both answers explain all five rejected alternatives, including why a state-number callback puts the state machine back in extension code and why per-callback pointers complicate cleanup. X better answers why the API belongs in CPython: it connects PyAwaitable’s planned role as a testing ground with the design changes learned from use and the API’s close relationship to `async`/`await` (lines 144–159 and 189–194). Its separate discussion of that decision is easier to follow than Y’s dense table entry, and it explains that `PyAsync_Cancel` drops the current operation without closing it. Y is more precise about `AsyncWith`: the `__aexit__` guarantee starts only after `__aenter__` succeeds, a condition X omits (lines 432–442). Y’s `read_size()` example also makes dynamic queueing concrete, though both answers omit how `PyAsync_SetResult` determines the final value, which defaults to `None`."
+ },
+ "x": "A",
+ "y": "D2"
+}

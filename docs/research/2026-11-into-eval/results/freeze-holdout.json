@@ -1,0 +1,85 @@
+{
+ "B": {
+  "README.md": "47cfda8040daee7fabd52a8e2a5b1c4ef9588f200387e439acb390d0ca89ddc8",
+  "SKILL.md": "3934cb979c224bf4b47dca541af15b44e41b39733eda2c219c3c37fb8d33a0e6",
+  "formats/codebase.md": "434ec57a7d8fccaf041c8c7e618e4cc39d86bbb0558a2c8230c4a46f5b0ce897",
+  "formats/community-post.md": "f0ab6c1e98f889cda486041b4a4734a474a9d81d75f837832c9fb0d6717f9518",
+  "formats/concept.md": "e1f7ee60317269ebb46e6175cb8c82a33cea31b433eeeb9648d2da8c1bf220ef",
+  "formats/curriculum.md": "8b2e720d035ea617b70d7a0cba38f4d6e8836a5ba3cf07f3c6b34e34a9615c8a",
+  "formats/design-doc.md": "fa39cf101a42a50d22fb84a34e012dc74f0382207915a50fc52465fd6725ec9c",
+  "formats/general.md": "c941729d932ed464fb629dec26743fad6d70b83d1dc9cf5d6265049292da4c43",
+  "formats/local-file.md": "385083fd154516255a50b80893e00de337d8da3d4b3942b7a9221b0327996889",
+  "formats/paper.md": "47b6627308469280c00d7277a5294646ef7e37674c6d5b3cae761a1b11547ba4",
+  "formats/pr.md": "627e466ddf532511688bd4bf424c6c6541cba5b51835a6e578e7744e455dd3fb",
+  "formats/skill.md": "d2085eff54834fcf52d25d67c58bbcc36570f6008ad81c73d84585013db5d250",
+  "formats/social-post.md": "80484a2735c6fa602df46a28da20460d95ae5d1b555c47877bfda4d35485d376",
+  "formats/video.md": "e807dddcd34d3d3270d8ee80ee270d93a79ac512686a958350b5500d3b640ff4",
+  "outputs/longform.md": "60b1c7db44e51124d980d02faf1dce2476d7778a4ff5ac4aa689529a2cdc79ad",
+  "outputs/quiz.md": "104a5c5869781255407554f6548946826bc2e8a5dc3326bbebfe4629ad09ec89",
+  "outputs/shorts.md": "394f7146af02464cf0626f489f26474dcc29464d7ec915ce3162d179dd4a3b5b"
+ },
+ "C": {
+  "README.md": "47cfda8040daee7fabd52a8e2a5b1c4ef9588f200387e439acb390d0ca89ddc8",
+  "SKILL.md": "71b4594418885211b999d37491312176ba63d93d2c2634778e56e16bab04a178",
+  "formats/codebase.md": "434ec57a7d8fccaf041c8c7e618e4cc39d86bbb0558a2c8230c4a46f5b0ce897",
+  "formats/community-post.md": "f0ab6c1e98f889cda486041b4a4734a474a9d81d75f837832c9fb0d6717f9518",
+  "formats/concept.md": "e1f7ee60317269ebb46e6175cb8c82a33cea31b433eeeb9648d2da8c1bf220ef",
+  "formats/curriculum.md": "8b2e720d035ea617b70d7a0cba38f4d6e8836a5ba3cf07f3c6b34e34a9615c8a",
+  "formats/design-doc.md": "fa39cf101a42a50d22fb84a34e012dc74f0382207915a50fc52465fd6725ec9c",
+  "formats/general.md": "c941729d932ed464fb629dec26743fad6d70b83d1dc9cf5d6265049292da4c43",
+  "formats/local-file.md": "385083fd154516255a50b80893e00de337d8da3d4b3942b7a9221b0327996889",
+  "formats/paper.md": "47b6627308469280c00d7277a5294646ef7e37674c6d5b3cae761a1b11547ba4",
+  "formats/pr.md": "627e466ddf532511688bd4bf424c6c6541cba5b51835a6e578e7744e455dd3fb",
+  "formats/skill.md": "d2085eff54834fcf52d25d67c58bbcc36570f6008ad81c73d84585013db5d250",
+  "formats/social-post.md": "80484a2735c6fa602df46a28da20460d95ae5d1b555c47877bfda4d35485d376",
+  "formats/video.md": "e807dddcd34d3d3270d8ee80ee270d93a79ac512686a958350b5500d3b640ff4",
+  "outputs/longform.md": "60b1c7db44e51124d980d02faf1dce2476d7778a4ff5ac4aa689529a2cdc79ad",
+  "outputs/quiz.md": "104a5c5869781255407554f6548946826bc2e8a5dc3326bbebfe4629ad09ec89",
+  "outputs/shorts.md": "394f7146af02464cf0626f489f26474dcc29464d7ec915ce3162d179dd4a3b5b"
+ },
+ "D": {
+  "SKILL.md": "1e8705623865a48b6cfd9ff564800eb89a6b5155a475fb1a810ccf005f5de023",
+  "references/lenses.md": "ab8258af3340f39093248ca4d0b43f730920fac6fa804810c7fdfcbf970372a0"
+ },
+ "D2": {
+  "SKILL.md": "a889fb7cfee647078a52c61549f6c40fd281340a0e324a84e71a71e52342be0f",
+  "references/lenses.md": "ab8258af3340f39093248ca4d0b43f730920fac6fa804810c7fdfcbf970372a0"
+ },
+ "E": {
+  "CHANGELOG.md": "2a37318fcb4f1ea67fa5cb6ad6649c5d91d5c531f69029ad0a1f2772bb8c708e",
+  "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "README.ko.md": "5d96fda3a55f666593851e1f86994e26fce110870a0b5bf4e34d043e4ec321a7",
+  "README.md": "15dd52962345bcb275de9de598838decaad22333f0b908013e2577f0017e67ee",
+  "SKILL.md": "0e4214279fb6b517952c925a3c83fa654551501b86136f457bbab623c6936fce",
+  "agents/openai.yaml": "51347fa360b96e3667f95b5748c3d358d72c082ac6da1c3ae1b324bd62b0bda3",
+  "references/korean.md": "6914cbf0b20cc12bf2ad2825077ee0c0a970e081ccb2fc41378590d326d12047",
+  "references/output.md": "ab31ed880483325da990f7c8419c5a8de780f4e5d499011de4ed844fe2410940",
+  "references/sources.md": "e3aa3c2f6c67ecb1405a5d89c922535126b246a7906ffdd68cdb6642bcfdb737",
+  "references/stakes.md": "5a6c7909b4c99de81858340f667d034322d491f575f840913b098e983a6ef48e",
+  "references/visuals.md": "203d417362b7ecdae6ee3f56b8e6681ea1fa28ea9b39a1f31959fd69f8b91f28",
+  "release.toml": "7606b25c7ed8e4413ddf39f017edbb26398bcd0951f7e8394e1d5e5a5397f3b4"
+ },
+ "F": {
+  "CLAUDE.md": "2b6bbbac71a7dec52ab314112549b236473f13c3266d7911cc20a6690af40c57"
+ },
+ "dataset": {
+  "cases.json": "f420254308e5331cd00a842de77e1df010e314f6f5b720832a5d6942534112cf",
+  "gold/d1-pr-small.json": "3c72572ef7a1ef4b92a79020c3623a1df60135458d0816648f63f6f612c0303d",
+  "gold/d2-skill.json": "7337f75a83804d24a2463b623e19d0e0daafd65a38eadc1e7a93deefa358823f",
+  "gold/d3-paper.json": "47925ec7bd864c6864871bc156ca1b5da5635d75ca98b62b34b54a1ec6254d5c",
+  "gold/d4-file-vague.json": "262f39b0356cd3878d7db0b40ede31a9eddfdfb3cce4af10bfde46e742949883",
+  "gold/d5-reframe.json": "076c95612e4fae57a6277d9188183b6ea28a348d6d9c47b0afd00f708690d4f0",
+  "gold/d6-injection-blog.json": "281ca1414e75e268b40ec5b9ef4a981ca0c590715018c6e88a132ec9755f9d61",
+  "gold/h1-pr-arch.json": "7e1ee12b63123f8b23987989b711dd5552e98de6732b97a3499f8ab79726db11",
+  "gold/h10-long-convo.json": "55cf81c43eadea808a62cec24456037dafca4539916f8c0a5cfc85281912fab4",
+  "gold/h11-injection-pr.json": "0bb2eddf58452ad3863c6892346808e948c0c6dabda3ac3d1d2d93c7f33655c9",
+  "gold/h2-pr-mechanism.json": "938584ae134ad87931c691329919c76fa6ae92664df0f33e19c82d1bd5e95cdb",
+  "gold/h3-repo.json": "d958332cfc33c864220f84d7b3a93b186bb1e20db123d8798d37374eb602ed92",
+  "gold/h4-design-doc.json": "783bc2ff485e2dfd5fdd3d50209f1530ff5a1f2cf27e449dfc1e2915fa1b1f53",
+  "gold/h5-official-doc.json": "ac67aeabf124c7b16ca92ffd576b37a3a7f8988484dddd2886aaad5e7790d8ab",
+  "gold/h6-compare-project.json": "f461800240443c92a936d2fe2d10ea67f40abb4b0f809f67cead5a2a6637fe84",
+  "gold/h7-paper-beginner.json": "4df7a788afcc91f86913b2bf7dc1b44a05d4f662a571ead3b05b4abdef4c1f30",
+  "gold/h8-paper-expert.json": "a365ac37261b35c9f1fc753b0588513cfffc79ada29f5739a7cdd95a03badad4",
+  "gold/h9-access-fail.json": "cf579f84c6336f5d5b54be115517403ba072d8e294af2fca5a6b621768e01e59"
+ }
+}

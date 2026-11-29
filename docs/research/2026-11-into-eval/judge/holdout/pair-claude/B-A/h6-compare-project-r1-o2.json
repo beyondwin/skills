@@ -1,0 +1,19 @@
+{
+ "secs": 56.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y does more of the requested comparison: it names the real tension (the AGENTS.md intro puts deployment steps in AGENTS.md at line 190, while the skills page says to move procedures out at line 11), proposes a reconciliation, adds the 5,000-token compaction limit, and labels its portability concern as an inference; X never surfaces that conflict. X is stronger on enforcement, citing the skills page's advice to use hooks for must-hold rules and suggesting hooks or permission deny rules, which Y omits entirely even though its release walkthrough implies the agent will reliably stop at approval. Both have comparable errors: X says to split '12 runbooks' although 12 are omitted beyond the 2 shown, and states without support in the material that .claude/skills/ is Claude Code-only and that Claude Code does not read AGENTS.md directly; Y cites the approval rule as line 18 (it is line 17) and says skill descriptions are always loaded, which is false for the disable-model-invocation release skill it recommends (skills doc line 609). X reads more naturally in Korean, with a cleaner reason-per-row table, whereas Y has awkward phrasing such as '남기는 칸도 틀려 있습니다' and a somewhat muddy diagram. The edge to Y is narrow and rests mainly on its coverage of the document comparison."
+ },
+ "x": "A",
+ "y": "B"
+}

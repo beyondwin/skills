@@ -1,0 +1,59 @@
+{
+ "tag": "pilot",
+ "arm": "A",
+ "case": "d5-reframe",
+ "split": "dev",
+ "rep": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 39.7,
+ "turns": [
+  {
+   "secs": 39.7,
+   "rc": 0,
+   "cost": 0.1745872
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 0.1745872,
+ "cost_usd_session": 0.1745872,
+ "usage_final_turn": {
+  "input_tokens": 8,
+  "output_tokens": 35,
+  "cache_read_input_tokens": 86356,
+  "cache_creation_input_tokens": 13068
+ },
+ "usage_session": {
+  "input_tokens": 8,
+  "output_tokens": 35,
+  "cache_read_input_tokens": 86356,
+  "cache_creation_input_tokens": 13068
+ },
+ "assistant_msgs": 4,
+ "tool_calls": 4,
+ "tool_names": [
+  "Bash",
+  "Read"
+ ],
+ "skill_loaded": null,
+ "skill_files_touched": [],
+ "material_reads": [
+  "notes/prev-answer.md"
+ ],
+ "bash_network_attempts": [],
+ "permission_denials": 0,
+ "output_chars": 2041,
+ "mermaid_blocks": 0,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 1,
+  "broken": []
+ },
+ "is_error": false,
+ "skill_sha256": {},
+ "prompt": "materials/notes/prev-answer.md 는 아까 다른 에이전트가 materials/relay 코드 보고 준 답인데 하나도 안 읽힘. 다시 정리해줘"
+}

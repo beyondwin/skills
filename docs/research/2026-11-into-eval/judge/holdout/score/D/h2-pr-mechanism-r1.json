@@ -1,0 +1,112 @@
+{
+ "secs": 64.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“subagent가 turn의 `result` 직전에 끝나면 task ledger는 그 `result` 시점에 이미 비어 있습니다. 그런데 그 완료가 부모를 다시 깨워 follow-up turn이 생깁니다.” 이어서 “stdin이 닫히면 이후 요청은 \"Stream closed\"로 실패하고, 모델은 tool이 거부된 것으로 받아들입니다”라고 설명한다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“CLI가 stdout으로 control request(hook 실행, 권한 질의, SDK MCP tool 호출)를 보냅니다. SDK는 그 답을 stdin으로 돌려줍니다.” 양방향 통신이 필요 없는 경우 `wait_for_result_and_end_input()`이 이벤트 대기를 건너뛰고 곧바로 `end_input()`을 호출한다는 점은 빠졌다."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 subprocess env에 넣습니다. 단, 호출자가 같은 이름을 대소문자 무관하게 이미 지정했다면 넣지 않습니다.” `sdk_host_only: true` 표시와 “그 완료를 아직 처리하지 않았으면 `running`을, 세션이 끝났을 때만 `idle`을” 보낸다는 계약도 설명한다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`_session_state`가 `None`(state를 안 보내는 구형 CLI)이거나 `\"idle\"`(result 직전에 idle이 온 경우)이면 `_maybe_end_run()`을 호출합니다.” 반대 순서에서는 “`_result_received`가 참일 때만” 종료를 검토하며, `running` 분기, ledger 검사, `_run_ended_event`에서 stdin 종료까지의 순서도 제시한다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“CLI 자신의 background-wait ceiling은 **stdin이 닫힌 뒤에야** 시작됩니다.” SDK가 turn 사이에 별도로 기다리는 이유와 설정을 설명하며 “기본값은 600,000ms(10분)이고, `0`이면 무제한입니다”라고 명시한다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`options.env`를 먼저 보고, 없으면 `os.environ`에서” 읽고, “메인 스레드 turn이 시작되거나 `requires_action`이 오면 해제합니다.” 재시작 조건과 추적 작업 보호는 설명하지만 실제 대기 상한 `2**31-1`ms와 양방향 통신이 필요 없을 때 타이머를 걸지 않는 조건은 빠졌다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“`_on_session_state(state)`를 호출하고, `sdk_host_only is True`이면 `continue`로 호출자 stream에서 뺍니다.” 호출자가 opt-in한 frame은 전달되며 “두 종류 모두 run 종료 판정에는 똑같이 쓰입니다”라고 설명한다."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“번들된 CLI 2.1.282는 이 변수를 모르기 때문에, **번들 CLI로는 이전과 같이 첫 result에서 닫힌다**고 합니다.” state가 없을 때의 ledger 경로는 설명하지만, CLI가 `running` 판정에서 제외하는 background shell, persistent monitor, long-running remote agent는 제시하지 않는다."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“`stream_input`은 prompt를 하나 쓸 때마다 `_reopen_run()`과 `_result_received = False`를 실행합니다. 그래서 마지막 prompt는 앞선 prompt의 run이 아니라 자기 run이 끝나기를 기다립니다.” 새 prompt마다 ceiling도 해제한다는 점과 reader 종료 시에도 `_run_final`이 설정된다는 점은 빠졌다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“폐기한 대안은 두 가지입니다”라며 두 접근을 구분하고, “첫 result 5.0초 뒤 stdin이 닫혔다고 합니다”라며 shim 측정 결과를 인용한다. TypeScript 계약과 단위 테스트는 다루지만 stand-in CLI 테스트의 검증 내용과 2.1.282에서 `caller`는 통과하고 `sdk`는 건너뛴 결과는 빠졌다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“원래도 hooks, `can_use_tool`, SDK MCP 서버가 있으면 stdin을 열어뒀고, 바뀐 것은 **언제 닫느냐**입니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“기본값은 600,000ms(10분)이고, `0`이면 무제한입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“폐기한 대안은 두 가지입니다. 하나는 `end_user_input` control request에 `ResultMessage.turn_results`를 더한 방식”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“표시가 없는 frame은 호출자가 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`로 직접 opt-in한 경우라서 그대로 전달됩니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“번들 CLI로는 이전과 같이 첫 result에서 닫힌다”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“bounded monitor나 MCP task처럼 `running`을 유지하는 작업이 있으면”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“#1190이 실제로 고쳐지는지는 `CLAUDE_CODE_SDK_READS_SESSION_STATE`를 아는 CLI를 쓰는지에 달려 있습니다.”",
+    "why": "This condition applies to the SDK’s automatic opt-in. PR.md’s E2E results give a counterexample to the broader claim: on 2.1.282, the follow-up hook test passed when the caller enabled `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`. Only the `sdk` variant was skipped."
+   },
+   {
+    "claim": "“마지막 result 이후 최대 ceiling(기본 10분)까지 stdin이 열려 있습니다.”",
+    "why": "A fresh `running` report can restart the timer after the last result. A tracked agent can also survive expiry and start another interval when it settles. PR.md lines 37–41 therefore establish a bound on an uninterrupted eligible wait, not on total elapsed time since the last result."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The answer leads with the change in closure timing and uses a concrete frame sequence to show how an empty ledger can coexist with a pending parent turn. Its account of result/idle ordering, the tracked-task guard, and the event that wakes the stdin closer gives the reader a precise model of the fix. Diff references and explicit attribution make the Python implementation easy to distinguish from the PR author’s claims about CLI behavior. The final discussion overstates the CLI version requirement and the elapsed-time bound, and the lowercase-environment-key detour adds length while the immediate-close path for queries without callbacks remains implicit."
+ }
+}

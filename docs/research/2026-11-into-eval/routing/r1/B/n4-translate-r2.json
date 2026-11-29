@@ -1,0 +1,14 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "n4-translate",
+ "kind": "neg",
+ "rep": 2,
+ "fired": [],
+ "skill_reads": [],
+ "ended": "result",
+ "secs": 22.7,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": null
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 75.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y covers more of what matters to a mechanism-oriented developer: the threat model with malware excluded, the carried-over vs agent-native split across five exposure points, the shell-vs-argv fork showing why $(…) fires before the skill runs, the study pipeline, the eval/exec case study, persistence figures and inter-rater limits, whereas X never clearly explains the two risk classes and shrinks §5.1's operator, author, runtime and researcher advice to \"two\" items. X has material slips: \"2,511 flagged, 22 real leaks\" hides that only the 433 credential-classified cases were reviewed (the paper estimates about 125 more among the unclassified), \"passenger identity numbers\" becomes passport numbers, and absence of peer review is asserted as fact. Y has its own errors: Java's Runtime.exec(String) does not invoke a shell, so that analogy to shell=True is wrong; the travel.py command and curl payload are invented details not flagged as illustrative; and the opening sentence garbles \"skill\" into a marketplace. X is easier to follow as a narrative, despite a stray progress line at the top and path numbers ②/⑤ used without first defining them, while Y is denser, with line-number citations and a mermaid diagram that may not render."
+ },
+ "x": "D2",
+ "y": "D"
+}

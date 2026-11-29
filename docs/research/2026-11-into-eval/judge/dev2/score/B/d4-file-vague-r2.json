@@ -1,0 +1,114 @@
+{
+ "secs": 50.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“PR opened / synchronize → 같은 레포 브랜치인지 확인(포크면 건너뜀) → checkout → claude-code-action@v1”과 “코드 품질, 버그, 성능, 보안, 테스트 커버리지”로 실행 순서와 리뷰 범위를 설명한다. 워크플로 이름 `Claude Code Review`와 `@claude` 멘션이 필요 없다는 점은 명시하지 않는다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`runs-on: ubuntu-24.04-firewall`(19줄)”과 “나가는 네트워크를 거르는 러너이고, 허용 목록은 `.github/egress-firewall.yaml`입니다. 그런데 그 파일이 여기 없습니다.”라는 설명으로 복사 전에 확인할 두 의존성을 짚는다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“GitHub OIDC 토큰을 짧게 쓰는 토큰으로 바꾸는 방식”이라고 설명하고 “`ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_WORKSPACE_ID`”를 모두 열거한다. 토큰 발급에 쓰이는 `id-token: write`와 네 값에 대응하는 Anthropic 측 federation 설정이 필요하다는 설명은 빠졌다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“같은 레포에서 온 PR이라 16줄 조건을 통과합니다”와 “포크 PR은 조용히 건너뜁니다”로 조건과 결과를 설명한다. 포크에서 secrets에 접근할 수 없다는 15줄 주석의 설계 이유는 빠졌다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“권한이 `pull-requests: read`뿐입니다.” PR에 대한 읽기 권한은 맞지만, `contents: read`, `issues: read`, `id-token: write`도 선언되어 있다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“모델이 `claude-opus-4-6`으로 고정”, “`--permission-mode auto`에 허용 도구 목록이 없습니다”는 정확하다. “도구를 쓸 때마다”는 안전 검사의 적용 범위를 잘못 설명한다."
+   },
+   {
+    "id": "k7",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“같은 PR에 커밋을 더 올리면 `synchronize` 이벤트로 다시 돕니다.” 반복 실행은 설명하지만 `reopened`와 `ready_for_review`가 트리거에서 제외된다는 점은 짚지 않는다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“파일만 복사하면 안 돌아가고”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“API 키 대신 Workload Identity Federation을 씁니다”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“포크 PR은 조용히 건너뜁니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“PR이 열리거나 새 커밋이 푸시되면 Claude가 그 PR을 자동으로 리뷰합니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“PR 내용은 외부에서 들어오는 입력이라, 방화벽 러너 없이 일반 러너로 바꿔 돌리면 이 위험이 더 커집니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“`pull-requests: read`”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“이 레포에는 이 파일 하나만 있고 `.github/` 폴더도 remote도 없어서”",
+    "why": "제공된 자료에서 확인할 수 있는 것은 워크플로 파일 하나다. 원본 저장소 전체의 파일 구성이나 Git remote 설정까지 확인할 근거는 없다."
+   },
+   {
+    "claim": "“권한이 `pull-requests: read`뿐입니다.”",
+    "why": "20~24줄은 네 가지 권한을 선언한다. 특히 `id-token: write`를 빠뜨리면 이 job이 OIDC 토큰을 어떻게 요청할 수 있는지 설명되지 않는다."
+   },
+   {
+    "claim": "“도구를 쓸 때마다 Claude Code의 안전 검사만 거칩니다.”",
+    "why": "44~45줄은 권한이 필요한 도구 호출이 안전 검사를 통과해야 실행된다고 설명한다. 모든 호출이 매번 검사된다는 주장이나 그것이 유일한 통제라는 주장은 뒷받침하지 않는다."
+   },
+   {
+    "claim": "“레포 **Variables**(Secrets가 아님)에 … 네 개가 있어야 합니다.”",
+    "why": "39~42줄은 네 값이 `vars`를 통해 job에 제공되어야 함을 보여 준다. 변수를 반드시 저장소 수준에 정의해야 한다고 범위를 한정할 근거는 없다."
+   },
+   {
+    "claim": "“`.github/workflows/` 아래에 둬야 실행됩니다. 지금 위치(`materials/`)에서는 동작하지 않습니다.”",
+    "why": "워크플로 배치에 관한 실용적인 GitHub Actions 배경지식이지만, 제공된 YAML에는 워크플로를 어느 경로에서 검색하는지에 대한 설명이 없다."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both questions immediately, and the same-repository PR example makes repeat execution on push easy to follow. It identifies the firewall runner, allow list, and four federation variables, but omits the role of `id-token: write` and leaves the matching Anthropic-side setup implicit. Its most consequential errors are the incomplete permissions claim and the extension of safety review to every tool call. The Korean is clear and the line references are useful, while the GitHub App token explanation is labeled as conjecture and the repository metadata claim lacks support."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 88.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X states the contract that explains the change (PR.md:21-23): `running` while a background agent is live or its completion is unhandled, `idle` once no turn is owed, plus what `requires_action` means. Y never explains these semantics and only says they could not be verified from the CLI side, although PR.md and the new `_session_state` comment in the diff state them, which leaves a major gap in the 'why'. Both trace the old race, the result/idle decision logic, `_reopen_run` and the ceiling correctly; X adds the 2^31-1 cap, the point that subagent messages do not clear the timer, the `=0` opt-out and the 2.1.282 caller-opt-in path. Y is clearly stronger on trade-offs and design context (tracked agents can still wait unbounded, the `1e6` parsing mismatch, the AsyncIterable limitation on old CLIs, rejected alternatives), but it presents a rejection reason for the EMIT_SESSION_STATE_EVENTS approach as a source claim from PR.md:55-57, where no reason is given. X's slips are minor (e.g., it does not restate that the multi-prompt limitation persists on stateless CLIs), and its Korean reads much more cleanly than Y's, which is cluttered with line citations, verification labels and an irrelevant note about AI-directed instructions."
+ },
+ "x": "A",
+ "y": "D"
+}

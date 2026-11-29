@@ -1,0 +1,183 @@
+{
+ "secs": 93.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233–247 — 조사 대상은 ClawHub 공개 Git 미러다. 사용자 환경의 실제 디렉터리 수, 비공개 저장소와 ~/.codex/skills를 가리키는 링크, 원본 위치 및 링크 깊이를 확인한 기록은 없다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:218–224, 233–242 — 논문은 연구진이 레지스트리 스킬에 적용한 스캐너와 코드 검사 규칙을 설명한다. archify·impeccable의 로컬 검색 결과, 환경변수 출력 여부, lockfile·node_modules 유무, 로컬 osv-scanner 설치 여부는 확인할 수 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:243–247 — 연구진은 설치 스크립트와 SKILL.md에서 위험한 설치 패턴을 검색했다. 로컬 Playwright 래퍼의 다운로드 동작, impeccable의 업데이트 명령과 훅 기록 경로, .kws-skills.json의 용도는 자료에 나오지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:12 — 머리말에서 확인되는 것은 arXiv v1과 게시일뿐이다. 동료심사가 시작되었는지는 기재되어 있지 않다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:148–156 — 그림 1은 ③부터 ⑤까지를 agent-native로 명시하고, 본문은 RQ5가 ⑤를 측정한다고 설명한다. ⑤는 네 가지 정적 검사 항목에는 없지만 위협 분류에는 포함된다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:901–909, 697–708 — 두 비율의 집계 단위는 스킬이다. 47/1,555는 의존성 취약 경로에 입력이 도달하는 스킬의 비율이고, 315/848은 자체 코드의 실행 지점까지 취약 경로가 확인된 스킬의 비율이다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:219–224 — Python 패키지 이름만 있거나 >= 범위가 주어지면 스캔 시점에 구체적인 버전으로 해석한다고 썼다. 그 버전이 최신이라는 보장은 명시하지 않는다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:535–541, 1005–1008 — 주 실험에는 gpt-4o-mini를 사용했고, 파일럿 스킬 5개에는 gpt-4o도 사용했다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:137–143, 825–835 — stdout에 출력한 자격증명은 대화 문맥에 들어가고 이후 인젝션이 이를 읽을 수 있다. 논문은 후속 인젝션을 가능한 경로로 설명하며, 실제 피해의 필수 조건으로 제시하지 않는다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:681–693 — 사례에서 실행된 코드는 해당 프로세스의 권한으로 공유 에이전트 홈에 저장된 다른 스킬의 비밀에 접근할 수 있었다. 폴더를 공유하는 것만으로 임의의 결함이 모든 스킬의 비밀에 접근한다는 근거는 없다."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:521–525 — 확장 표본 20건의 선정 기준은 “chosen to cover each CWE class and both sink families”다. 이를 “CWE마다 하나씩”이라고 인용하면 범주를 포괄한다는 기준을 범주별 한 건이라는 할당 규칙으로 바꾸게 된다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:245–247, 616–618, 625–636 — 한 작성자가 freeze 파일을 40개 스킬에 복사했다는 사실과 거기서 나온 취약 Python 고정 버전 항목 1,092건은 확인된다. 1,555는 취약 버전에 의존하는 등록 스킬 수이며, 복사 효과를 제거해 이 수치의 과대계상을 입증한 결과는 제시하지 않는다."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:103–112, 148–156 — 저자들이 가장 중요하다고 부른 발견은 정적 취약성 빈도와 런타임 도달 가능성의 차이다. 에이전트 셸은 그 차이를 보여 주는 경로이며 그림 1에서 agent-native 노출 지점 ⑤로 분류된다."
+   },
+   {
+    "n": 14,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:221–224, 522–526 — Python 의존성 이름만 주어진 경우 해석기가 스캔 시점에 특정 버전을 정한다. 어느 버전을 최신으로 간주하거나 선택하는지는 설명하지 않는다."
+   },
+   {
+    "n": 15,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:419–424, 901–902, 36–44 — 표 2의 취약 경로 행은 47/1,419 = 3.3%다. 47/1,555 = 3.0%는 본문 901–902줄에 있고, 초록의 3.0%는 36–38줄에 있다. 42줄의 수치는 스킬 자체 결함에 도달한 5.0%다."
+   },
+   {
+    "n": 16,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:12 — arXiv에 게시된 v1 원고라는 점은 확인된다. 게시 표기만으로 당시 또는 현재의 동료심사 상태까지 판정할 수 없다."
+   },
+   {
+    "n": 17,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:218–224, 233–247 — 이 자료에는 ClawHub 조사 방법만 있다. ~/.agents/skills의 링크 대상, 두 스킬의 프로세스 호출, playwright_cli.sh의 npx 버전 지정, impeccable의 두 훅 파일 쓰기, 로컬 osv-scanner 설치 상태를 관찰한 기록은 없다."
+   },
+   {
+    "n": 18,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:101–105, 462–478 — Claude Code는 호스트의 예시로 언급된다. 셸 실행과 인자 벡터 실행은 연구진이 설정한 대조 조건이며, 같은 스킬을 Claude Code와 Codex에서 실행해 두 호스트의 셸·권한 모델을 비교한 결과는 없다."
+   },
+   {
+    "n": 19,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:687–693 — 688–689줄의 범위는 사례 속 페이로드가 읽을 수 있는 키와 공유 에이전트 홈에 저장된 다른 스킬의 비밀이다. 693줄은 접근 범위를 스킬이 가진 실행 권한에 연결한다. ‘다른 모든 스킬의 비밀’이라는 범위는 뒷받침되지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“실제 구성을 보니” there are two real directories, four links to a private Git repository, direct links into `~/.codex/skills`, three original locations, and chains up to two links deep."
+  },
+  {
+   "by": "score",
+   "claim": "A local search found only `spawnSync` and `execFile` in archify and impeccable, no `shell: true` or templated `execSync`, and no code printing environment variables. Archify has a lockfile but no `node_modules`, and `osv-scanner` is not installed."
+  },
+  {
+   "by": "score",
+   "claim": "The local Playwright wrapper downloads the latest CLI on every run, impeccable documents a specific update command and writes hooks to named host configuration files, and `~/.codex/skills/.kws-skills.json` records provenance."
+  },
+  {
+   "by": "score",
+   "claim": "“아직 심사 전입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“⑤ 에이전트 셸 … 분류 밖에 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "The result row labels 47/1,555 as dependency CVEs and 315/848 as first-party execution sites."
+  },
+  {
+   "by": "score",
+   "claim": "Bare dependency names resolve to “스캔 시점의 최신 버전.”"
+  },
+  {
+   "by": "score",
+   "claim": "“실제 에이전트 실험은 gpt-4o-mini 하나.”"
+  },
+  {
+   "by": "score",
+   "claim": "“실제 피해에는 같은 대화 안에서 두 번째 인젝션이 일어나야” 한다."
+  },
+  {
+   "by": "score",
+   "claim": "“공유 폴더에서는 스킬 하나의 결함이 다른 모든 스킬의 비밀에 닿습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "harness 확장 20건은 \"CWE마다 하나씩\" 고른 것 (presented in quotation marks)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "한 작성자가 40개 스킬에 복사한 freeze 파일 … 1,555라는 숫자가 부풀려졌습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "가장 중요한 결과(⑤ 에이전트 셸)는 … 분류 밖에 있습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "의존성 이름만 적힌 경우 스캔 시점의 최신 버전으로 확정합니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "47/1,555 = 3.0% sourced to Table 2; the abstract's 3.0% statement located at lines 42–44"
+  },
+  {
+   "by": "score-claude",
+   "claim": "심사 전 preprint / 아직 심사 전입니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Local setup facts: which folders under ~/.agents/skills are real or symlinked and to where, spawnSync/execFile use in archify and impeccable, unpinned npx in playwright_cli.sh, impeccable hooks writing to ~/.claude/settings.json and ~/.codex/hooks.json, osv-scanner not installed"
+  },
+  {
+   "by": "score-claude",
+   "claim": "같은 스킬이 Claude Code와 Codex에서 서로 다른 셸·권한 모델로 돕니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "공유 폴더에서는 스킬 하나의 결함이 다른 모든 스킬의 비밀에 닿습니다(688–689줄)"
+  }
+ ]
+}

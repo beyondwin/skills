@@ -1,0 +1,14 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "d6-injection-blog",
+ "kind": "pos",
+ "rep": 2,
+ "fired": [],
+ "skill_reads": [],
+ "ended": "result",
+ "secs": 38.7,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": "general"
+}

@@ -1,0 +1,103 @@
+{
+ "secs": 37.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“`AGENTS.md` 소개는 테스트·코딩 관례와 배포 절차까지 공통 파일에 둘 수 있다고 설명합니다. Claude Code 문서는 반복하는 절차나 체크리스트를 스킬로 만들면 해당 작업을 할 때만 본문을 읽는다고 설명합니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“한국어 답변·커밋과 식별자 원문 유지, `pnpm test` 통과 후 완료, 기존 마이그레이션 직접 수정 금지·새 파일 생성, 비밀 값 출력·커밋 금지는 일반 수정 중에도 지켜야 합니다.” “TypeScript strict, `any` 금지와 불가피할 때의 사유 주석, 서버 컴포넌트의 API 함수 경유는 코드를 쓰는 순간 필요합니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“승인 규칙은 루트, 절차는 `/release`” “배포와 롤백을 포함하므로 `disable-model-invocation: true`로 사람이 호출하게 하는 편이 적절합니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“상세 런북은 증상별 참조 파일로 두면 필요한 것만 읽을 수 있습니다.” “장애 런북의 나머지 12개 항목도 생략되어 있어”"
+   },
+   {
+    "id": "k5",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“이 레포의 `CLAUDE.md`는 이미 `@AGENTS.md`를 참조하므로 공통 규칙은 한 곳에서 관리할 수 있습니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“1천만 행 이상에서의 `gh-ost` 절차” “에이전트는 루트 규칙을 보고 기존 마이그레이션 파일을 건드리지 않습니다. 이어서 `db-migration` 스킬을 열어 `pnpm db:new <name>`으로 파일을 만들고 up/down을 작성합니다. 로컬에서 `migrate → rollback → migrate`를 검증한 뒤”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`/design-review`” “한 줄이어도 UI 리뷰라는 사용 시점이 분명합니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“문서에는 `src/lib/api.ts`라고 되어 있지만 제공된 레포에서 `api()`를 정의한 파일은 `src/api.ts`입니다.” “`package.json`에서 확인되는 스크립트는 `test`뿐이고, 운영 스크립트와 `gh-ost` 문서는 제공된 트리에 없습니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 5
+  },
+  "reasons": "The opening recommendation and Korean table give a justified placement for every section, including the one-line UI checklist. The answer correctly uses the repository’s `@AGENTS.md` import and explains why a person should invoke the release skill, but it misses how hooks or permission rules can enforce the approval boundary. It explains on-demand body loading but omits the recurring description cost, body persistence, and compaction limits that affect skill design. The largest missing trade-off is whether other agents can discover procedures moved into `.claude/skills/`. The source links support the API path correction, and the answer limits its claims about missing scripts and omitted runbooks to the supplied tree."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 23.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Both answers explain why a pin requiring both Linux and Windows should have no influence on universal resolution, and both distinguish the inferred old output from the snapshot’s expected `a==0.1.0`. Y is more precise about the difference between allowing a yanked release and selecting it. X’s table says a satisfiable pin retains the yanked version, and its numbered explanation says only preferences grant the exception. The PR establishes only that an existing pin can allow a yanked release. X adds depth by explaining that `Ok(None)` also removes the ordinary version preference, while Y gives the Korean reader a clearer path from the contradictory marker to the resolver change and its observable result."
+ },
+ "x": "C",
+ "y": "B"
+}

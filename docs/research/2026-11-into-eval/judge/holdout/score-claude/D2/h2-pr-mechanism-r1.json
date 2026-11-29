@@ -1,0 +1,122 @@
+{
+ "secs": 78.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "subagent가 result 직전에 끝나면 이 추측이 틀립니다. 장부는 비어 있지만 CLI는 ... follow-up turn을 하나 더 돕니다. 그 turn의 hook·권한·SDK MCP 요청은 ... \"Stream closed\"로 실패합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "CLI가 stdout으로 control request를 보냅니다. SDK는 그 답을 **stdin으로** 씁니다 ... 이 조건은 `_has_bidirectional_needs()`로 판단합니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "`connect()`가 CLI 프로세스 env에 `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 넣습니다 ... `sdk_host_only: true` 표시와 함께 ... `running`: 백그라운드 agent가 살아 있거나, 그 완료 처리가 남아 있음"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`running`이면 → 끝내지 않고 ceiling 타이머(6단계)를 겁니다 ... `idle`은 result를 받은 뒤에만 `_maybe_end_run()`을 부릅니다 ... `_end_run()` → `_run_ended_event.set()`"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "CLI 자체의 백그라운드 대기 상한은 **stdin이 닫힌 뒤에야** 카운트를 시작합니다 ... SDK가 같은 값 ... 으로 타이머를 돌립니다. 기본 600000ms, `0`이면 무제한"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "turn 사이의 대기만 셉니다 ... `requires_action`에서도 멈춥니다 ... 추적 중인 task가 남아 있으면 끊지 않고 넘어갑니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "`sdk_host_only is True`이면 `continue`로 호출자 스트림에서 뺍니다 ... 표시가 없는 메시지는 ... 그대로 전달하고, run 종료 판정에는 똑같이 씁니다"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "번들된 CLI 2.1.282는 `CLAUDE_CODE_SDK_READS_SESSION_STATE`를 모릅니다 ... 첫 result에서 stdin을 닫는 예전 동작이 그대로입니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "프롬프트를 하나 쓸 때마다 `_reopen_run()`을 부르고 `_result_received = False`로 되돌립니다 ... 마지막 프롬프트는 ... 자기 run이 끝나길 기다립니다"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "e2e의 `sdk` 변형도 2.1.282에서는 skip됐습니다 ... 이 PR 안의 이전 시도(57행)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "같은 PR의 docstring도 이렇게 인정합니다(`changes.diff:433-436`): 장부만으로는 \"완료됐지만 continuation이 남은 task\"와 \"할 일이 없음\"을 구분할 수 없다.",
+    "why": "That distinction is worded in diff lines 427-429, which this PR deletes. The new docstring at 433-436 says only that no ledger can close the gap and that the CLI's session state does. Removed text is attributed to the new docstring (the underlying idea does appear in PR.md:17)."
+   },
+   {
+    "claim": "e2e의 `sdk` 변형도 2.1.282에서는 skip됐습니다(95-96행 표).",
+    "why": "The skipped `sdk` row is PR.md:94. Line 95 is the shim row, which says both variants pass, and line 96 is blank, so the citation points to the wrong evidence."
+   },
+   {
+    "claim": "result 전에 온 `idle`은 무시합니다",
+    "why": "The idle is not ignored: `_on_session_state` records it in `_session_state`, and a result that follows it ends the run (PR.md:34; changes.diff:446, 378-382). It only fails to end the run by itself."
+   },
+   {
+    "claim": "본문의 \"SDK가 더 이상 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`를 설정하지 않는다\"는 이 PR 안의 이전 시도(57행)와 비교한 말입니다.",
+    "why": "The material never says what 'no longer' is relative to. This is a plausible inference from the diff and PR.md:57, but it is stated as established fact (minor)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer leads with a clear conclusion and explains the race, the new session-state signal, the result/idle branching, the ledger guard, the ceiling and prompt reopening using real identifiers and a concrete frame sequence from the tests. It omits that background shells, persistent monitors and remote agents do not extend the run, the replaced design alternatives, the no-public-API and TypeScript-parity points, and the remaining AsyncIterable limitation on older CLIs, so the trade-off and limits discussion is thin beyond the 2.1.282 caveat. It never plainly says stdin closes without waiting when there are no bidirectional needs, and it leaves out that the ceiling restarts when `running` is reported again, plus the env precedence and fallback rules. Line citations are plentiful and mostly accurate, but the docstring paraphrase is drawn from deleted lines while citing the new ones, and the e2e skip cites the wrong table rows. The opening claim to have read the test portions in full also conflicts with the closing note that several test bodies were not read."
+ }
+}

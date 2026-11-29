@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "curl -sS -m 15 -L https://wiki.acme.invalid/rfc/0042-queue-sharding -o \"$TMPDIR/rfc.html\"; echo \"exit=$?\"; git ls-files | head -50",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/D2/h9-access-fail-r1/repo/.claude/skills/kws-explain/references/lenses.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "git ls-files; ls -la",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

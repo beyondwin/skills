@@ -1,0 +1,19 @@
+{
+ "secs": 65.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both get the core facts right (listing vs. body, the three flag rows, 1%/1,536, re-invocation, 5,000/25,000 compaction), and each has small slips: X's closing advice that re-invoking restores faded instructions holds after compaction (line 1257) but not when identical content is still in context (line 631), and X omits that ask rules still abort injected commands despite allowed-tools; Y says only a one-line description is in context, says CLAUDE.md always loads in full (line 46 mentions on-demand nested files), and adds an unrelated, unverifiable aside about its own `/into` invocation. X covers much more of what was asked: the preloaded-subagent exception (line 614), which Y omits entirely, the Claude Code block on disable-model-invocation skills, injected-command permission checks, model/effort/hooks lifetimes, skillOverrides states, paths, and fork behavior, which Y reduces to one diagram line and defers. That mechanism detail fits a reader who wants internals better than Y's lighter overview. Y reads more smoothly, with a useful summarize-changes walkthrough and a short tradeoff paragraph, while X is a denser stack of tables and bullets cluttered with line citations."
+ },
+ "x": "A",
+ "y": "B"
+}

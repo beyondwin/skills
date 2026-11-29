@@ -1,0 +1,120 @@
+{
+ "secs": 52.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“`Transport` (`__init__.py`): 추상 인터페이스입니다. `connect`, `write`, `read_messages`, `end_input`, `close`, `is_ready`를 정의합니다.” The answer identifies `SubprocessCLITransport` in `subprocess_cli.py` and states “제어 프로토콜과 메시지 라우팅은 그 위의 `Query` 클래스가 맡습니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“`anyio.open_process`로 stdin과 stdout을 파이프로 연결합니다.” It gives both `stream-json` flags. It omits the text stream wrappers and does not explicitly explain that subsequent writes reuse the same child."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“`_write_lock`으로 동시 쓰기를 막고, 쓰기 전에 프로세스가 이미 종료됐는지 확인합니다.” The diagram shows `write(JSON+\\n)`, but the prose blurs who adds the newline and omits `CLIConnectionError`, `InternalClient`, and the frame types."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“`_LineFramer`(`:177`)가 청크를 이어 붙여 완성된 줄을 만듭니다.” It distinguishes skipped lines from corrupt JSON, shows dictionaries being yielded, and explains the per-message cap. It omits the 1 MiB default and gives the 64 KiB chunk bound without its backend qualification."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“제어 프로토콜과 메시지 라우팅은 그 위의 `Query` 클래스가 맡습니다.” It identifies the owner but does not describe `request_id` matching, CLI-initiated requests, replies on stdin, or cancellation."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`end_input()`은 stdin을 닫아 CLI에 EOF를 보냅니다.” It omits the write lock, continued stdout consumption, and how hooks, permissions, or SDK MCP servers affect when `Query` can close stdin."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“stdin을 닫고 최대 5초 기다립니다. CLI가 세션 파일을 다 쓸 시간을 주려는 것입니다.” It also covers shielding, escalation, and `_ACTIVE_CHILDREN`, but omits stderr reader cancellation, the bounded lock acquisition, and the overall cleanup bound."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“stdout이 끝나면 종료 코드를 확인하고, 0이 아니면 `ProcessError`를 던집니다.” It stops before `Query` conditionally converts this to `ResultError`, wakes pending control requests, and forwards the error through the message stream."
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "“stderr는 사용자가 `options.stderr` 콜백을 등록했을 때만 파이프로 받습니다.” The answer describes background line framing and says “콜백에서 예외가 나도 읽기 루프는 계속 돕니다.” Its diagram routes messages through stdout and stderr to the callback."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“CLI 위치를 찾고 명령을 조립합니다.” “`CLAUDE_CODE_ENTRYPOINT=sdk-py`와 SDK 버전, OTEL trace context 등이 들어가고, `CLAUDECODE`는 제거합니다.” It omits path precedence, the Windows shim restriction, environment overrides, the session-state flag, and the version check on `system/init`."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“`anyio.open_process`로 stdin과 stdout을 파이프로 연결합니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“제어 프로토콜과 메시지 라우팅은 그 위의 `Query` 클래스가 맡습니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“프로세스 실행” is described under `connect`, followed by “JSON 문자열에 개행을 붙여 stdin에 씁니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“stdout은 줄 단위가 아니라 임의 크기의 청크” and “JSON처럼 보이는데 파싱에 실패하면 `SDKJSONDecodeError`를 던집니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“stderr는 사용자가 `options.stderr` 콜백을 등록했을 때만 파이프로 받습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“`end_input()`은 stdin을 닫아 CLI에 EOF를 보냅니다.” For `close()`, it says “stdin을 닫고 최대 5초 기다립니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "Under `write()`, “JSON 문자열에 개행을 붙여 stdin에 씁니다.”",
+    "why": "`subprocess_cli.py:1018–1042` sends `data` unchanged. The diagram shows the correct call shape, but the prose attributes delimiter insertion to the write method. Its callers append the newline in `_internal/client.py:190–197` and `_internal/query.py:743,788`."
+   },
+   {
+    "claim": "“임의 크기의 청크(최대 64KiB)”",
+    "why": "The `_LineFramer` docstring at `subprocess_cli.py:177–185` qualifies 64 KiB as the asyncio backend maximum. The material establishes no corresponding Trio bound."
+   },
+   {
+    "claim": "“정리 작업 전체가 취소에 막히지 않는 scope(shielded cancel scope) 안에서 실행됩니다.”",
+    "why": "The shield exists, but the categorical description of its protection is too broad. The `close()` docstring at `subprocess_cli.py:917–944` explicitly says raw asyncio cancellation can interrupt an await and skip termination escalation."
+   },
+   {
+    "claim": "“`CLAUDE_CODE_ENTRYPOINT=sdk-py`와 SDK 버전, OTEL trace context 등이 들어가고, `CLAUDECODE`는 제거합니다.”",
+    "why": "`subprocess_cli.py:759–808` establishes conditional behavior. `sdk-py` is a default, `options.env` is merged after filtering inherited `CLAUDECODE`, and fresh trace context is injected only when propagation supplies `traceparent`."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The opening answers the question directly in natural Korean, and the numbered flow and diagram make stdin, stdout, and stderr easy to distinguish. The explanations of line framing, corrupt JSON, and the grace period for flushing session data give concrete reasons for the implementation choices. The largest gap is the missing control round trip: tracing one CLI permission request through `Query` and back to stdin would also explain why EOF sometimes has to wait. The file and line references make most transport claims easy to verify, but the write delimiter, chunk bound, and cancellation guarantee need tighter attribution or qualification."
+ }
+}

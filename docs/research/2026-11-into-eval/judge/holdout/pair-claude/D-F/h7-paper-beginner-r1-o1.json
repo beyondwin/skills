@@ -1,0 +1,19 @@
+{
+ "secs": 86.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y has more consequential errors: it calls list-form subprocess in skill code the paper's most effective defense, although the measured drop came from changing the agent runtime's execution tool with no skill changed (and skill-side argv does not stop the agent-shell path); it also generalizes the 85.8% pip-freeze figure (vulnerable exact Python pins from five authors) into the main cause overall, says actual stdout leaks were only 22 of 2,511 (only 433 were reviewed and about 125 more are estimated), and calls all figures lower bounds. X is not clean: its Listing 2 walkthrough borrows Figure 1's `--to <city>` and says the payload fires at that skill's os.system under argv execution, omitting the paper's note that the documented commands bypass this dispatcher, and its RQ4 row also drops the 433-case review scope. X goes further on mechanism and judgment (separating the shell and skill-sink paths, the 24% runtime-import breakdown, kappa, the n=14 caveat, threat-model conditions). Y better answers a backend newcomer with a concrete list of developer actions that X largely lacks, and it reads more cleanly without X's line citations, fragile Mermaid diagram and irrelevant closing notes. Neither says clearly that the 200 live-agent skills were sampled from statically flagged ones."
+ },
+ "x": "D",
+ "y": "F"
+}

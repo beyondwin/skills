@@ -1,0 +1,108 @@
+{
+ "secs": 57.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“기존 `retry(r, s)`는 `self.session.call_tool(...)`을 한 번 호출하는 함수였습니다. 이 함수의 이름이 `send`로 바뀌었습니다.” “`mismatch.code != HEADER_MISMATCH`이거나 `self.protocol_version not in MODERN_PROTOCOL_VERSIONS`이면 예외를 그대로 다시 던집니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“재전송에 `Mcp-Param-*` 헤더가 붙는 이유는 세션이 갱신된 캐시 스키마에서 헤더를 만들기 때문입니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`list_tools(cursor=..., cache_mode=\"refresh\")`로 페이지를 하나씩 받습니다. 다음 cursor가 없거나 해당 페이지에 `name`이 있으면 멈춥니다.” “100페이지를 다 돌면 예외 없이 그냥 반환합니다. 그 뒤 재전송은 그대로 진행됩니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“호출자는 원래의 `-32020`을 받고, 실제 원인은 `__cause__`에 들어 있습니다. 이 경우 재전송은 없습니다.” “이번에 실패하면 감싸지 않고 그대로 올라갑니다. 즉 재시도는 1회뿐입니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“공개 API와 `ClientSession`은 바뀌지 않습니다.” “`mismatch.code != HEADER_MISMATCH`이거나 `self.protocol_version not in MODERN_PROTOCOL_VERSIONS`이면 예외를 그대로 다시 던집니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“A tool handler that raises `-32020` itself is run twice on a 2026-07-28 connection”"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“페이지를 하나씩 받습니다. 다음 cursor가 없거나 해당 페이지에 `name`이 있으면 멈춥니다.” “거절된 호출, re-list, 재전송에 타임아웃이 따로 적용됩니다. 그래서 최악의 경우 설정값의 3배가 걸립니다(PR 본문). 타임아웃이 아예 없으면 re-list에는 시간 제한이 없고, 100페이지 상한만 남습니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`tools/list`를 다시 받아 캐시를 갱신하고, 같은 호출을 한 번 더 보냅니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "“기존의 \"한 번 보내고 raise\" 테스트를 지우고 테스트 10개로 바꿨습니다.” “wire 테스트(`changes.diff:286`)가 이 동작을 보여줍니다.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“migration 가이드의 SEP-2243 섹션이 삭제됐습니다(`changes.diff:21-27`). header-parameters 페이지에는 한 줄이 추가됐습니다(`changes.diff:9`).” “#3583이 같은 `client.py` 코드를 옮기므로, 나중에 들어가는 쪽이 rebase해야 합니다(PR 본문).”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“공개 API와 `ClientSession`은 바뀌지 않습니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“조건은 **에러 코드와 프로토콜 버전 두 가지뿐**” “즉 재시도는 1회뿐입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“이 값 하나를 `anyio.fail_after`로 re-list 전체에 겁니다. 페이지별 제한이 아닙니다.” “거절된 호출, re-list, 재전송에 타임아웃이 따로 적용됩니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“도구를 찾지 못한 채 상한에 도달해도 재전송합니다”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“이 설명은 열거된 세 가지 유형에만 맞습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“번역 페이지의 깨진 링크는 PR 본문도 인정합니다.”",
+    "why": "PR.md:55–57 says the translated What's new pages retain the old link until regeneration. The materials do not show whether its target still exists in the translated migration guides or whether the link fails."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean answer leads with the architectural change and traces the version gate, cursor walk, exception chaining, and single resend to specific diff lines. It explains how refreshing the schema repairs the outgoing headers, but leaves out two reasons for the design: a previously listed tool can gain an annotation, and the protocol specifies re-listing and retrying as a SHOULD. It identifies duplicate handler execution but omits the distinction that makes an ordinary resend safe: a conforming server rejects the first request before dispatch. The timeout analysis and qualified input-required discussion give reviewers concrete checks, while the claim about broken translation links goes beyond what the PR establishes."
+ }
+}

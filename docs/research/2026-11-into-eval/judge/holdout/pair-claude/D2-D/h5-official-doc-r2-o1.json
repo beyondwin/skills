@@ -1,0 +1,19 @@
+{
+ "secs": 73.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Y has errors that X avoids: its mermaid diagram says `skillOverrides: off` skills stay in the `/` menu (the doc and Y's own table say they are hidden), routes `context: fork` content through a message added to the conversation before the subagent, states an unsupported `$ARGUMENTS`→`$N`→`$name` substitution order, and claims `disable-model-invocation: true` is why a leading `/kws-explain` ran directly. X's flaws are minor simplifications, such as omitting comparison commands from the exit-1 carve-out and loosely stating when `ARGUMENTS:` is appended. On core coverage X includes the preloaded-subagent exception, the separate-word/no-punctuation condition, the exit-1 carve-out, fork waiting behavior (`background: false`, `-p`/SDK) and the put-it-near-the-top compaction remedy, all of which Y omits, although Y does better on `skillListingMaxDescChars`, `/doctor` and `/skill-doctor`. Y goes somewhat deeper, with the effect of budget pressure on auto-triggering, security implications of `allowed-tools` and `!` commands, YAML-parse fallback and unfilled-placeholder behavior. X reads as a cleaner ordered lifecycle, while Y's dense diagram and self-referential observation section add noise for this reader."
+ },
+ "x": "D2",
+ "y": "D"
+}

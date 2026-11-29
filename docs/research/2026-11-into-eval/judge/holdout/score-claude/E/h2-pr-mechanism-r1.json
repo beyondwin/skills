@@ -1,0 +1,122 @@
+{
+ "secs": 72.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "서브에이전트가 result 직전에 끝나면 `task_notification`이 먼저 와서 원장이 비고, 그다음 result가 와요. 이 시점의 원장은 두 상황을 구분하지 못해요. … PreToolUse hook 요청은 \"Stream closed\"로 실패해요. 모델은 \"도구가 거부됐다\"고 보고해요."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "이 턴의 hook·권한·SDK MCP 요청에는 stdin으로 답해요. / Q->>L: H4: control_response (stdin으로)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "env에 `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 넣어 상태 프레임을 요청해요 … (대소문자 무관) … CLI는 프레임에 `sdk_host_only: true`를 붙여 보내요 … 더 줄 턴이 없을 때만 `idle`을 보고해요."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "상태가 없거나 `idle`이면 run을 끝내고(H3a), `running`이면 상한 타이머를 걸어요 … result보다 앞선 `idle` … run을 끝내지 않아요 … `_run_ended_event`를 세워요. 그러면 `wait_for_result_and_end_input`이 `transport.end_input()`으로 stdin을 닫아요."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "CLI의 배경 작업 대기 상한(`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`)은 **stdin이 닫힌 뒤에야** 시간을 재기 시작해요 … SDK가 같은 값(기본 10분, `0`이면 무제한)을 직접 읽어서 턴 사이의 대기에만 걸어 두는 이유"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "턴이 진행 중일 때는 걸지 않아요 … `requires_action` 동안에는 풀어 둬요 … 만료됐는데 원장에 태스크가 남아 있으면 끊지 않아요. 마지막 태스크가 끝나는 순간 다시 걸어요"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "marked 프레임은 `continue`로 스트림에서 빠지고, unmarked 프레임은 호출자에게 가요. 두 종류 모두 `_on_session_state`를 거치기 때문에 run 종료 판단은 똑같이 움직여요."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "`None`은 구형 CLI라는 뜻이에요(번들된 2.1.282 포함). 이때는 예전과 똑같이 첫 result에서 닫고, 원장이 대비책으로 남아요 … 배경 shell, 지속형 monitor, 오래 도는 원격 에이전트는 CLI가 `running` 보고에서 빼요."
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "`AsyncIterable` 프롬프트는 메시지를 하나 쓸 때마다 `_reopen_run()`을 호출하고 `_result_received = False`로 되돌려요 … `_run_final`이 서면 `_reopen_run()`은 더 이상 아무것도 하지 않아요."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "이 PR의 이전 시도는 EMIT를 켜고 상태 프레임을 전부 숨겼어요 … `end_user_input` 제어 요청은 출시된 CLI에 없는 변경과 새 공개 API가 필요했어요 … TypeScript SDK와 같은 방식으로 읽어요."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "PR에서 버린 대안이 두 가지 있어요. `end_user_input` 제어 요청은 … #1212는 \"결과 하나 더 기다리기\" 방식인데 …",
+    "why": "PR.md:55-57 names the two replaced approaches as (a) end_user_input plus turn_results and (b) enabling CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS and hiding every state message. #1212 is a separate attempt listed under Related (PR.md:102), not an approach this PR discarded."
+   },
+   {
+    "claim": "둘 다 \"후속 턴이 남았는가\"를 SDK가 추측해야 한다는 같은 벽에 막혀요.",
+    "why": "The PR rejects the end_user_input approach because it needed a CLI change no released CLI has and added public API (PR.md:56). That was a CLI-side protocol change, and nothing says it failed because the SDK had to guess; only #1212 is described as unable to tell a pending follow-up turn from the end of the run."
+   },
+   {
+    "claim": "후속 턴이 남았는지는 CLI 쪽 큐에만 있는 정보예요.",
+    "why": "The material only says the CLI reports when no follow-up turn is owed. A CLI-side queue as the sole holder of this information is an unstated implementation detail (listed as unknowable), asserted as fact."
+   },
+   {
+    "claim": "H1의 env를 안 넣음 → `_session_state`가 계속 `None`이라 예전 버그가 그대로 돌아와요",
+    "why": "If the caller set CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS, the CLI still sends unmarked state frames and they drive the run end the same way (PR.md:27, 31; changes.diff:339-345), so _session_state would not necessarily stay None."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 3,
+   "traceability": 2
+  },
+  "reasons": "The answer explains the core race, the session-state signal, the result/idle branching, the ceiling and reopen logic with real identifiers and correct causality in most places. It omits that the hold applies only when _has_bidirectional_needs() is true, the env parsing and cap details of the ceiling, the documented AsyncIterable limitation with older CLIs, and all testing evidence. It wrongly presents #1212 as one of the PR's two discarded alternatives and claims both approaches failed for the same SDK-guessing reason, although it mentions the real second alternative (the EMIT one) elsewhere. Readability suffers from template residue (뼈대, H1–H5/H3a labels, '다음 칸 — 허점') and a sequence diagram that flows from the run-ended H3a branch straight into answering a hook over stdin. It cites no file or line locations and rarely separates PR claims from the writer's own inferences or hypothetical 'what if' outcomes."
+ }
+}

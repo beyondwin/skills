@@ -1,0 +1,19 @@
+{
+ "secs": 52.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both get the core model right (listing then rendered body, no re-read, 5,000/25,000-token compaction carry-over, permissions clearing on the next message), and both add an unverifiable aside about their own session's ARGUMENTS suffix. Y says a non-zero exit from `git diff HEAD` cancels the whole invocation without the exit-1 carve-out for search and comparison commands, and overstates budget overflow as Claude no longer being able to find skills; X's slips are smaller, such as naming only search commands in that carve-out and simplifying the argument-append condition. X also covers much more mechanism relevant to this reader: injected-command permission checks and auto mode, single-pass substitution, Skill permission rules, skillOverrides, that `user-invocable: false` keeps the description listed, the hooks/model/effort lifetimes, the fork default agent and `-p` waiting, and an explicit note on what the page leaves unsaid about `paths`. Y is easier to scan thanks to its tables, flow diagram and worked example, and says more about the CLAUDE.md-versus-skill cost trade-off, but it omits the compaction remedies and several behaviors X explains, while X is denser with line citations."
+ },
+ "x": "D2",
+ "y": "B"
+}

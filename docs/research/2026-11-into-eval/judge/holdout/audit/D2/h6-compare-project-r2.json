@@ -1,0 +1,102 @@
+{
+ "secs": 43.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/docs/agents-md.txt:32-34,224-233 — 문서는 여러 에이전트가 이 형식을 지원한다고 설명하고 Aider와 Gemini CLI의 설정 예를 든다. 모든 에이전트가 읽는다는 보장은 없다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/project/CLAUDE.md:1에는 `@AGENTS.md`가 있고, materials/project/AGENTS.md:26-29에는 약 400줄 중 12개 항목이 생략됐다고 적혀 있다. 이 자료만으로 매 세션에 400줄 전체가 로드된다고 단정할 수 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:1294는 Memory 문서의 링크만 제공한다. materials/project/CLAUDE.md:1에서 `@AGENTS.md` 표기는 확인되지만, 링크 대상 문서가 파일 전체를 포함하는 동작을 명시하는지는 제공 자료로 확인할 수 없다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:602-609,618-623 — `disable-model-invocation: true`여도 사용자가 문장 중간에 `/name`을 독립된 단어로 쓰면 Claude가 그 메시지에 응답하면서 스킬을 호출할 수 있다. 메시지 첫머리에서 직접 실행하는 경우 외에도 로드될 수 있다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/project/AGENTS.md:26-28 — ‘5분 내 #incident에 공유’는 결제 실패율 급증 항목의 마지막 단계다. 검색 지연 항목에는 클러스터 상태 확인과 조건부 노드 추가 요청이 적혀 있다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:553-564,629-633 — 참조 파일을 분리해도 압축 후 재첨부되는 스킬 본문에는 5,000토큰 한도가 적용된다. 분리 후 본문의 토큰 수가 제시되지 않아 한도 안에 든다는 보장은 없다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:553-564는 `SKILL.md`에 참조 파일 색인을 두는 구성을 뒷받침한다. 그러나 materials/project/AGENTS.md:26-28에서 5분 내 공유는 결제 실패율 급증에 딸린 지시다. 공통 규칙으로 옮기면 적용 범위가 바뀐다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:415 — 여는 `---`가 파일의 첫 줄이어야 Claude Code가 frontmatter를 인식한다. 경로 제목을 첫 줄에 넣으면 구분자를 포함한 파일 전체를 스킬 본문으로 처리한다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/docs/agents-md.txt:32-34,224-233 — 문서가 명시하는 범위는 이 형식을 채택한 여러 에이전트다. Aider와 Gemini CLI에는 파일을 읽도록 지정하는 설정 예도 있다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:553-564,633 — 항목별 분리는 필요한 파일만 읽게 한다. 압축 후 재첨부 예산은 스킬당 첫 5,000토큰, 전체 25,000토큰이며, 파일 분리만으로 그 한도에 걸리지 않는다고 판단할 수 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“AGENTS.md는 모든 에이전트가 읽는 공용 파일입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“그래서 400줄 런북이 Claude Code 세션마다 컨텍스트에 들어갑니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`@` import가 파일 전체를 CLAUDE.md에 포함시킨다는 동작은 Claude Code memory 문서에 나오며”"
+  },
+  {
+   "by": "score",
+   "claim": "“이 경우 사용자가 `/name`으로 직접 부를 때만 로드됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“공통 규칙(‘5분 내 #incident 공유’)”"
+  },
+  {
+   "by": "score",
+   "claim": "“이렇게 하면 compaction 뒤 5,000 토큰 한도에도 걸리지 않습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`SKILL.md`에는 증상별 파일 색인과 공통 규칙(\"5분 내 #incident 공유\")만 둡니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "릴리스 스킬 예시: the SKILL.md block starts with `# .claude/skills/release/SKILL.md` and only then the opening `---` frontmatter."
+  },
+  {
+   "by": "score-claude",
+   "claim": "AGENTS.md는 모든 에이전트가 읽는 공용 파일입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "(런북을 항목별 파일로 나누면) compaction 뒤 5,000 토큰 한도에도 걸리지 않습니다."
+  }
+ ]
+}

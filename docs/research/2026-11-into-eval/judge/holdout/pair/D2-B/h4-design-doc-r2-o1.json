@@ -1,0 +1,17 @@
+{
+ "secs": 31.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both answers explain all five rejected alternatives, but Y overstates the motivation when it says each project builds its own coroutine type. The PEP documents that for PyO3 and mypyc, while the pydantic-core example describes a contributor asking how to await a Python coroutine from Rust. X gives the stronger account of how the queue replaces explicit state tracking: the callback receiving `read_size()` can enqueue `readexactly(size)`, and X explains how callback return codes control exception propagation. X is imprecise about `PyAsync_DeferAwait`, which appends to the tail of the queue. Y is easier to scan in Korean and more directly connects PyAwaitable’s role as a proving ground to the decision to move the API into CPython, but X’s technical precision and explanation of the execution model give it a narrow overall edge."
+ },
+ "x": "D2",
+ "y": "B"
+}

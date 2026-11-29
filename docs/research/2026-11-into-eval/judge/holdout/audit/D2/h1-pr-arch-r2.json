@@ -1,0 +1,30 @@
+{
+ "secs": 90.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/PR.md:56-57 — PR은 영문 가이드에서 해당 절을 삭제했고 번역판의 What's new 페이지에는 기존 링크가 남는다고 밝힙니다. 번역판에서도 링크 대상이 사라졌는지는 확인되지 않습니다."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/pr-3627/PR.md:28-31,44 및 materials/pr-3627/changes.diff:122-126 — 인용문은 “in each of those re-list failures”로 이어집니다. 구현도 재조회 중 MCPError, ValidationError, TimeoutError를 잡았을 때만 해당 예외를 원인으로 연결해 원래 -32020을 다시 던집니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“번역 페이지의 깨진 링크는 PR 본문도 인정합니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "PR은 \"An `except MCPError` around `call_tool` sees the `-32020`\"이라고 쓰지만, 이 설명은 열거된 세 가지 유형에만 맞습니다."
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "secs": 60.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "1차 실패 때 1 < 3이라 재투입, 2차 실패 때 2 < 3이라 재투입, 3차 실패 때 3 < 3이 거짓이라 park됩니다. 그래서 총 시도는 **3번**(최초 1번 + 재시도 2번)입니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "요청자 구분 없이 모든 요청이 버킷 하나를 같이 씁니다 … `429`를 바로 반환합니다. 이 요청은 큐에 들어가지 않습니다 … `queue.submit(job)`이 `(job, 0)`을 `pending` deque 끝에 넣고 `202`를 반환합니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "`run_once()`가 `popleft()`로 job 하나를 꺼내 … `(job, tries + 1)`을 `pending` **끝에** 다시 넣습니다 … 에러 내용이 완전히 사라집니다. (`run_once`가 성공·실패와 무관하게 True를 반환한다는 점은 없음)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "spec … 은 `base_delay * 2**tries`초를 기다리고 `max_delay`로 상한을 두라고 요구합니다 … spec은 parked job이 마지막 에러 메시지를 갖고 있으라고 요구합니다 (non-blocking `run_once`와 하위 호환 요구는 없음)"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "이 서버가 실제로 어떤 실행 모델로 돌아가는지는 코드에 나와 있지 않습니다. 그래서 이전 답과 마찬가지로 **확인 안 됨**으로 둡니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "코드는 실제로 `max_retries - 1`번만 재시도하므로 docstring과 코드도 서로 다릅니다. (어느 쪽이 의도인지 자료로는 알 수 없다는 점은 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "보충은 lazy 방식입니다. 별도 타이머 스레드는 없습니다 … 합계는 `capacity`를 넘지 않습니다 … 처음 10건은 연달아 통과합니다. 그 뒤로는 초당 약 5건까지만 통과합니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "테스트는 `tests/test_ratelimit.py` 하나뿐입니다 … queue 테스트는 없습니다 … `tests/test_queue.py`(`plan:6`)도 아직 존재하지 않습니다 … plan Task 1의 Verify가 `npm test` … Task 2(`:13`)와 README(`:4`)는 `python3 -m unittest`입니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The answer turns the dense paragraph into a clear request-to-worker flow, corrects the retry count to 3 attempts with an accurate step-by-step trace of `tries + 1 < max_retries`, and adds the docstring/code mismatch; none of the forbidden claims appear and I found no statement contradicted by the material. It keeps concurrency as unverified, labels one inference and one piece of background knowledge, and its file and line references check out against the sources. The spec comparison is incomplete: it omits the non-blocking `run_once` requirement and the backward-compatibility requirement, and it never says that the intended retry count (docstring or code) cannot be determined. The token bucket walkthrough never explicitly states that a passing request deducts one token, and `run_once`'s return value is missing. The opening conclusion covers only the correction, not the main system findings (global limit, missing backoff, open concurrency question), and the promised [보완] tagging is applied to just one of several additions."
+ }
+}

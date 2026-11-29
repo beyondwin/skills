@@ -1,0 +1,128 @@
+{
+ "secs": 59.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“기존 `retry`는 `send`(순수 1회 전송)로 이름이 바뀌었습니다.” The pseudocode shows the guard and order: “`send → (-32020 && modern) ? relist → send : raise`”."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“tool을 한 번도 list하지 않았거나 캐시된 schema가 오래됐으면 헤더가 빠지고, 호출이 거부됩니다.” It also explains the spec’s SHOULD, but omits the TypeScript SDK precedent and issue #3483."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`list_tools(cursor=..., cache_mode=\"refresh\")`로 페이지를 순회하다가, 대상 tool이 나오거나 cursor가 끝나면 멈춥니다. 상한은 `_RELIST_PAGE_CAP = 100`입니다”."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“두 번째 `send`는 `try` 밖에 있어서 다시 -32020이 나면 그대로 raise됩니다”; “`MCPError`, `TimeoutError`, `ValidationError` 세 가지는 `raise mismatch from relist_error`로 바꿔 던집니다.” The described raise ends recovery before the resend."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“고수준 `Client.call_tool`에만 복구 로직이 들어갔고, 저수준 `ClientSession.call_tool`은 그대로입니다.” The guard also covers legacy connections and other errors. The answer omits the unchanged signature and absence of new public names."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“modern 연결에서도 handler가 -32020을 직접 던지면 두 번 실행됩니다.” It explains both pre-dispatch rejection and the legacy rationale: “legacy 서버는 검증하지 않으니 -32020은 handler에서 온 것이고, 재전송하면 두 번 실행된다”."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“re-list 전체를 `anyio.fail_after(timeout)` 하나로 감쌉니다”; “PR이 말하는 ‘최대 timeout×3’”. The cursor walk, resend and lack of a time bound when unset are covered, but the answer does not explain that the rejected call, the entire re-list and the resend each receive a separate timeout, or spell out the per-recovery request cost."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“refresh 없이 호출하면 TTL 안에서는 낡은 listing이 캐시에서 그대로 나오고, 복구가 무의미해집니다. 테스트 2는 `ttl_ms=60_000`으로 이 경우를 확인합니다”. It explains why recovery needs fresh data but omits the test’s observable result: a later cached `list_tools()` returns the new schema without another request."
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "“테스트는 `test_hosting_http_modern.py`에 10개, docs 테스트 1개가 추가됐습니다”; “기존 ‘1회 요청 후 raise’ 테스트는 새 동작 테스트로 교체됐습니다”."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“`docs/migration.md`의 SEP-2243 섹션 전체가 삭제됐고, `whats-new.md`의 해당 링크도 빠졌습니다”; “나중에 merge되는 쪽은 rebase해야 합니다.” It mentions the translation issue but omits the addition to the Header parameters page and the excluded header-map pre-load API and unlisted-tool warning."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“`ClientSession`을 직접 쓰는 사용자는 여전히 직접 복구해야 합니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“재전송은 구조적으로 딱 1회입니다”; “`mismatch.code == HEADER_MISMATCH`이고 `self.protocol_version in MODERN_PROTOCOL_VERSIONS`”."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“re-list 전체를 `anyio.fail_after(timeout)` 하나로 감쌉니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“100페이지 cap에 걸리거나, listing에 tool이 끝내 없어도 재전송을 한 번 합니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“‘re-list가 실패하면 원래 -32020’이라는 서술은 세 가지 예외에만 해당합니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“새 `retry`는 첫 호출과 input-required 후속 라운드 모두에 쓰입니다.”",
+    "why": "changes.diff:129 establishes the initial invocation and that `retry` is passed as a callback. The driver body is unavailable. The later review question treats per-round recovery as an inference, but the conclusion and mechanism section assert it as fact."
+   },
+   {
+    "claim": "“모두 wire 상의 요청 순서를 snapshot으로 단언합니다.”",
+    "why": "All the tests check wire order, but several use ordinary list equality, including the docs test at changes.diff:173–178 and the recovery tests at lines 460 and 503. Only some use `snapshot()`."
+   },
+   {
+    "claim": "“그 뒤 페이지 캐시는 낡은 상태로 남습니다.”",
+    "why": "changes.diff:139–143 establishes that the walk does not fetch later pages. It does not establish that those pages have stale cache entries or that such entries survive refresh. The answer appropriately qualifies its subsequent merge-versus-replace hypothesis."
+   },
+   {
+    "claim": "“번역본의 깨진 앵커는 PR이 인정했습니다”.",
+    "why": "PR.md:57 says the translations were not regenerated and still contain the old link. Neither the PR text nor the diff establishes that the anchor is broken in the translated migration guide."
+   },
+   {
+    "claim": "“dispatch 후에 -32020을 만들어내는 gateway나 중간자가 있어도 마찬가지입니다.” The row attributes this scenario to “PR 인정”.",
+    "why": "PR.md:47 identifies a handler that raises the code itself. A gateway synthesizing the error after dispatch is a plausible additional scenario, but the attribution to the PR is unsupported."
+   },
+   {
+    "claim": "“trio/asyncio 모두 cancel 예외는 `BaseException` 계열이라”.",
+    "why": "PR.md:45 establishes that cancellation propagates, and changes.diff:125 shows the three caught exception types. The backend-specific exception hierarchy is background information absent from the supplied material."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The before-and-after pseudocode gives a Korean-speaking reviewer a clear account of where recovery lives, when it runs, and why a second rejection escapes. The answer also connects duplicate execution to the dispatch boundary and correctly distinguishes the three wrapped re-list failures from other exceptions. Its most consequential overreach is presenting per-round callback behavior as established, then using that assumption to extend the latency analysis without first explaining the three documented timeout allocations. Frequent line references make most claims easy to check, though the snapshot assertion and the attribution of the gateway scenario do not withstand that check."
+ }
+}

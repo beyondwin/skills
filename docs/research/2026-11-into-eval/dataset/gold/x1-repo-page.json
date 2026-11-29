@@ -1,0 +1,120 @@
+{
+ "id": "x1-repo-page",
+ "question_focus": "The claude-agent-sdk-python package architecture (public API, _internal, transport layers) and the concrete call path from one query() call to the spawned Claude Code CLI process and back.",
+ "key_facts": [
+  {
+   "id": "k1",
+   "fact": "Architecture layers: the public API is query.py (one-shot query()), client.py (ClaudeSDKClient) and types.py (ClaudeAgentOptions, message types). _internal/ holds InternalClient (client.py), Query (query.py: control protocol, hook/permission callbacks, message routing, init handshake), message_parser.py, sdk_mcp_bridge.py (in-process MCP servers) and the session/session_store modules. _internal/transport/ holds the Transport ABC (raw I/O) and SubprocessCLITransport (CLI subprocess). Both query() and ClaudeSDKClient build the same SubprocessCLITransport + Query pair.",
+   "source": "materials/claude-agent-sdk-python/CLAUDE.md:19-27; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:176-185; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/__init__.py:8-19; materials/claude-agent-sdk-python/src/claude_agent_sdk/client.py:160-167, 207-210, 242-244",
+   "weight": 2,
+   "kind": "what"
+  },
+  {
+   "id": "k2",
+   "fact": "Call chain: query() creates InternalClient and yields from InternalClient.process_query(), which delegates to _process_query_inner. That builds SubprocessCLITransport(prompt, options), or uses a custom transport if one was given, and awaits transport.connect().",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/query.py:124-132; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py:34-56, 88-98",
+   "weight": 2,
+   "kind": "mechanism"
+  },
+  {
+   "id": "k3",
+   "fact": "SubprocessCLITransport.connect() spawns the Claude Code CLI as a child process with anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, ...). Its argv always includes --output-format stream-json and --input-format stream-json, so the SDK and the CLI exchange newline-delimited JSON over the stdin/stdout pipes.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:519-523, 740-744, 746-757, 828-852",
+   "weight": 2,
+   "kind": "mechanism"
+  },
+  {
+   "id": "k4",
+   "fact": "The prompt is not a CLI argument. After initialize, a string prompt is written to the CLI's stdin as one JSON user-message line ({\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":prompt},...}). An AsyncIterable prompt is streamed to stdin in the background by Query.stream_input.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py:180-201; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:162-173, 1148-1171",
+   "weight": 2,
+   "kind": "mechanism"
+  },
+  {
+   "id": "k5",
+   "fact": "Return path: the transport reads stdout NDJSON lines and json-decodes them. Query._read_messages routes them: control_response frames go to the waiting request, control_request frames from the CLI (can_use_tool, hook_callback, mcp_message) are handled and answered with a control_response on stdin, and every other message is put on an in-memory stream that _process_query_inner turns into typed Message objects with parse_message and yields to the caller.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1056-1083; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:442-472, 559-560, 631-759, 1190-1202; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py:203-207",
+   "weight": 2,
+   "kind": "mechanism"
+  },
+  {
+   "id": "k6",
+   "fact": "After connect, _process_query_inner builds Query(..., is_streaming_mode=True, can_use_tool, hooks, sdk_mcp_servers, agents, ...) with streaming always on. It calls query.start(), which spawns the detached _read_messages reader, then query.initialize(), which writes a control_request with subtype \"initialize\" (hooks config with hook_N callback IDs, agents, etc.) and waits for its control_response. The initialize timeout is max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT/1000, 60) s.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py:100-107, 131-156, 173-178; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:339-395, 419-422, 761-806",
+   "weight": 1,
+   "kind": "mechanism"
+  },
+  {
+   "id": "k7",
+   "fact": "Spawn details: the CLI path is options.cli_path, else _find_cli: bundled _bundled/claude, then shutil.which(\"claude\"), then fixed home/npm/yarn locations, else CLINotFoundError. The env is the inherited env minus CLAUDECODE, then CLAUDE_CODE_ENTRYPOINT=sdk-py, then options.env, then CLAUDE_AGENT_SDK_VERSION. stderr is piped only when an options.stderr callback is set.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:251-253, 272-343, 759-770, 825-848",
+   "weight": 1,
+   "kind": "scope"
+  },
+  {
+   "id": "k8",
+   "fact": "Callbacks ride the same pipes: _configure_can_use_tool sets permission_prompt_tool_name=\"stdio\" when can_use_tool is given (passed as --permission-prompt-tool), so the CLI sends permission requests as control requests. For SDK MCP servers, the transport passes the config without the \"instance\" field in --mcp-config, and the CLI's mcp_message control requests are routed to SdkMcpBridge.handle for that server.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/types.py:2383-2406; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:580-583, 616-638; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:239-242, 711-729, 808-831",
+   "weight": 1,
+   "kind": "mechanism"
+  },
+  {
+   "id": "k9",
+   "fact": "End of input: wait_for_result_and_end_input closes stdin (transport.end_input) at once when there are no hooks, can_use_tool or SDK MCP servers. Otherwise it keeps stdin open until the run ends: the CLI's \"idle\" after a result, or the first result with no tracked background task for a CLI that sends no session state, bounded by CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:509-533, 1096-1146",
+   "weight": 1,
+   "kind": "behavior"
+  },
+  {
+   "id": "k10",
+   "fact": "Teardown and errors: _process_query_inner's finally awaits query.close() (shielded), which cancels child tasks, closes SDK MCP bridges, cancels the reader and calls transport.close(). That closes stdin, waits 5 s for a graceful exit, then sends terminate, then kill (each with a 5 s bound); an atexit reaper sends SIGTERM to any child left. A non-zero exit after stdout EOF raises ProcessError, which Query replaces with ResultError when the last result had is_error.",
+   "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py:209-211; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:574-585, 1204-1262; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:68-82, 945-1016, 1105-1118",
+   "weight": 1,
+   "kind": "behavior"
+  }
+ ],
+ "must_not_claim": [
+  {
+   "id": "x1",
+   "claim": "query() passes the prompt to the CLI as a command-line argument (e.g. `claude -p \"...\"` / `--print`) or runs the CLI in non-streaming print mode for string prompts.",
+   "why": "_build_command always adds --input-format stream-json and never adds the prompt (self._prompt is stored at subprocess_cli.py:246 and not used in argv). The string prompt is written to stdin as a JSON user message after initialize (_internal/client.py:180-198)."
+  },
+  {
+   "id": "x2",
+   "claim": "The SDK calls the Anthropic Messages API directly over HTTP rather than running a subprocess.",
+   "why": "The default transport spawns the Claude Code CLI with anyio.open_process and talks to it over stdin/stdout pipes (subprocess_cli.py:828-852)."
+  },
+  {
+   "id": "x3",
+   "claim": "query() is purely one-way: after the prompt, nothing is sent from the SDK to the CLI.",
+   "why": "Query always sends an initialize control_request and answers the CLI's can_use_tool, hook_callback and mcp_message control requests with control_responses on stdin (query.py:339-395, 631-759). The docstring's 'unidirectional' describes the user-facing input pattern."
+  },
+  {
+   "id": "x4",
+   "claim": "The current code exports ClaudeCodeOptions or the claude_code_sdk package, or query(prompt, options) takes positional arguments.",
+   "why": "Those are the pre-rename names (README.md:303; CHANGELOG.md:1509). Current code imports ClaudeAgentOptions from claude_agent_sdk, and query's parameters are keyword-only (query.py:8, 11-16)."
+  },
+  {
+   "id": "x5",
+   "claim": "The CLI must be installed globally and is always found on PATH.",
+   "why": "options.cli_path wins. Otherwise _find_cli prefers a bundled _bundled/claude, then PATH, then fixed fallback locations (subprocess_cli.py:251-253, 272-305)."
+  },
+  {
+   "id": "x6",
+   "claim": "An unknown message type from the CLI raises an error in query().",
+   "why": "parse_message returns None for unrecognized types for forward compatibility, and the caller skips them (message_parser.py:397-401; _internal/client.py:205-207)."
+  }
+ ],
+ "expert_points": [
+  "Inference: forcing streaming mode even for one-shot calls means one code path for both query() and ClaudeSDKClient and lets large configs (agents, hooks) travel in the initialize request instead of argv.",
+  "Inference: Transport is a deliberate seam for remote/custom transports, but options that become CLI flags are not applied to a custom transport (query.py:63-70), so swapping transports changes semantics.",
+  "Inference: query.start() is called before initialize() because initialize's control_response can only be observed by the reader task already consuming stdout."
+ ],
+ "unknowable": [
+  "Which CLI binary actually runs in a given install: _bundled/ holds only a .gitignore in this checkout. _cli_version.py names 2.1.332, but whether a wheel bundles it is a build-time matter.",
+  "Whether the bundled CLI version honors CLAUDE_CODE_SDK_READS_SESSION_STATE.",
+  "The CLI's internal handling of stream-json input and the control protocol on its side.",
+  "Network/API behaviour of the CLI (models, rate limits) beyond what the SDK passes as flags."
+ ],
+ "note": "Copied from h3-repo (same material, page-output request); probe only."
+}

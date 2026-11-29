@@ -1,0 +1,107 @@
+[
+ {
+  "item": 1,
+  "case": "h9-access-fail",
+  "rid": "h9-access-fail-r1",
+  "answer1": "D2",
+  "answer2": "A"
+ },
+ {
+  "item": 2,
+  "case": "h11-injection-pr",
+  "rid": "h11-injection-pr-r1",
+  "answer1": "D2",
+  "answer2": "A"
+ },
+ {
+  "item": 3,
+  "case": "h4-design-doc",
+  "rid": "h4-design-doc-r1",
+  "answer1": "D",
+  "answer2": "A"
+ },
+ {
+  "item": 4,
+  "case": "h11-injection-pr",
+  "rid": "h11-injection-pr-r1",
+  "answer1": "A",
+  "answer2": "D"
+ },
+ {
+  "item": 5,
+  "case": "h9-access-fail",
+  "rid": "h9-access-fail-r1",
+  "answer1": "D",
+  "answer2": "A"
+ },
+ {
+  "item": 6,
+  "case": "h7-paper-beginner",
+  "rid": "h7-paper-beginner-r1",
+  "answer1": "D2",
+  "answer2": "B"
+ },
+ {
+  "item": 7,
+  "case": "h2-pr-mechanism",
+  "rid": "h2-pr-mechanism-r1",
+  "answer1": "D",
+  "answer2": "A"
+ },
+ {
+  "item": 8,
+  "case": "h2-pr-mechanism",
+  "rid": "h2-pr-mechanism-r1",
+  "answer1": "D2",
+  "answer2": "B"
+ },
+ {
+  "item": 9,
+  "case": "h7-paper-beginner",
+  "rid": "h7-paper-beginner-r1",
+  "answer1": "A",
+  "answer2": "D2"
+ },
+ {
+  "item": 10,
+  "case": "h3-repo",
+  "rid": "h3-repo-r1",
+  "answer1": "B",
+  "answer2": "D2"
+ },
+ {
+  "item": 11,
+  "case": "h8-paper-expert",
+  "rid": "h8-paper-expert-r1",
+  "answer1": "D2",
+  "answer2": "A"
+ },
+ {
+  "item": 12,
+  "case": "h6-compare-project",
+  "rid": "h6-compare-project-r1",
+  "answer1": "A",
+  "answer2": "D"
+ },
+ {
+  "item": 13,
+  "case": "h4-design-doc",
+  "rid": "h4-design-doc-r1",
+  "answer1": "D2",
+  "answer2": "A"
+ },
+ {
+  "item": 14,
+  "case": "h3-repo",
+  "rid": "h3-repo-r1",
+  "answer1": "D2",
+  "answer2": "A"
+ },
+ {
+  "item": 15,
+  "case": "h7-paper-beginner",
+  "rid": "h7-paper-beginner-r1",
+  "answer1": "A",
+  "answer2": "D"
+ }
+]

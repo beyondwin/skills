@@ -1,0 +1,130 @@
+{
+ "secs": 106.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "기존 `retry`는 `send`(순수 1회 전송)로 이름이 바뀌었습니다. 새 `retry`는 이 `send`를 감싸면서 -32020 복구를 맡습니다… `mismatch.code == HEADER_MISMATCH`이고 `self.protocol_version in MODERN_PROTOCOL_VERSIONS`"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "tool을 한 번도 list하지 않았거나 캐시된 schema가 오래됐으면 헤더가 빠지고, 호출이 거부됩니다… spec은… `tools/list` 후 재시도하라고 SHOULD로 권고합니다. SDK는 이를 구현하지 않고 있었습니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "`list_tools(cursor=..., cache_mode=\"refresh\")`로 페이지를 순회하다가, 대상 tool이 나오거나 cursor가 끝나면 멈춥니다. 상한은 `_RELIST_PAGE_CAP = 100`… 100페이지 cap에 걸리거나… 재전송을 한 번 합니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "재전송은 구조적으로 딱 1회입니다… `MCPError`, `TimeoutError`, `ValidationError` 세 가지는 `raise mismatch from relist_error`로 바꿔 던집니다… 실제 원인은 `__cause__`에"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "고수준 `Client.call_tool`에만 복구 로직이 들어갔고, 저수준 `ClientSession.call_tool`은 그대로입니다 (legacy 제외는 조건식으로 언급; 시그니처·공개 API 불변은 없음)"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "modern 연결에서도 handler가 -32020을 직접 던지면 두 번 실행됩니다… \"legacy 서버는 검증하지 않으니 -32020은 handler에서 온 것이고, 재전송하면 두 번 실행된다\""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "둘 다 `None`이면 상한이 없습니다… PR이 말하는 \"최대 timeout×3\"(`PR.md:42`)은 라운드 하나 기준 (페이지당 `tools/list` 비용과 3배의 구성은 설명 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "refresh 없이 호출하면 TTL 안에서는 낡은 listing이 캐시에서 그대로 나오고, 복구가 무의미해집니다. 테스트 2는 `ttl_ms=60_000`으로 이 경우를 확인합니다 (이후 `list_tools()`가 새 schema를 돌려준다는 부수효과는 명시 안 함)"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "테스트는 `test_hosting_http_modern.py`에 10개, docs 테스트 1개가 추가됐습니다… 기존 \"1회 요청 후 raise\" 테스트는 새 동작 테스트로 교체… autouse fixture `_module_runner_lease`를 override"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "`docs/migration.md`의 SEP-2243 섹션 전체가 삭제됐고, `whats-new.md`의 해당 링크도 빠졌습니다… 번역본의 깨진 앵커… #3583과 충돌 (Header parameters 페이지 추가 줄과 범위 밖 항목은 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "모두 wire 상의 요청 순서를 snapshot으로 단언합니다.",
+    "why": "Contradicted by the diff: the 100-page, refused re-list, malformed page, both timeout tests and the docs test use plain `assert methods == [...]` / `assert exchanges == [...]` without `snapshot`."
+   },
+   {
+    "claim": "리스크 3 (labelled \"PR 인정\"): dispatch 후에 -32020을 만들어내는 gateway나 중간자가 있어도 마찬가지입니다.",
+    "why": "PR.md:47 acknowledges only a tool handler raising -32020 itself (and safety on a conforming server). It says nothing about gateways or intermediaries, so the writer's inference is attributed to the PR."
+   },
+   {
+    "claim": "`_drive_input_required`에 넘기는 callback도 새 `retry`입니다. 그래서 input-required 후속 라운드에서도 복구가 동작합니다. (also in the conclusion: 첫 호출과 input-required 후속 라운드 모두에 쓰입니다)",
+    "why": "The driver is not in the diff, so how it uses the callback across rounds is unknowable. These passages state it as fact without an inference mark, although the preface promised such marks (only the later risk row is marked 판단)."
+   },
+   {
+    "claim": "walk는 대상 tool이 있는 페이지에서 멈추므로 그 뒤 페이지 캐시는 낡은 상태로 남습니다.",
+    "why": "How `list_tools(cache_mode=\"refresh\")` updates or invalidates cached pages is not shown in the material, yet this is asserted as fact; only the session schema-cache part of the row is hedged."
+   },
+   {
+    "claim": "다른 요청에서도 transport 오류는 원래 그대로 나가므로 (and 연결 끊김 given as an error that escapes the except list)",
+    "why": "The material does not show how the session surfaces transport errors or connection drops, or whether they become `MCPError`."
+   },
+   {
+    "claim": "위 두 가지 때문에 이중 실행과 지연 상한이 PR 설명보다 넓어질 여지가 있습니다. (transport-agnostic check widening duplicate execution)",
+    "why": "For duplicate execution, PR.md:47 already says a handler raising -32020 is run twice on a 2026-07-28 connection, with no transport restriction, so the stdio case falls within what the PR states. The claim is hedged as the writer's judgment."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer explains the core mechanism accurately and in useful depth (the `retry`/`send` split, the guard condition, `_relist_tool`, `cache_mode=\"refresh\"`, the three caught exceptions), with mostly correct line citations and no forbidden claims. It adds worthwhile review points on input-required rounds, non-HTTP transports, unwrapped exceptions and the module-wide fixture change. However, it attributes a gateway/intermediary scenario to the PR, says all tests assert via `snapshot` when several do not, and states input-required and page-cache behavior as fact although that code is not in the diff. The risk table gives recovery cost and latency no entry of its own, omits the PR's reason for removing the migration section, and frames the stdio double execution as broader than the PR admits even though PR.md:47 already covers any 2026-07-28 connection. Scope items (unchanged signature, no new public names, out-of-scope items, the new docs line) are missing, and dense table cells plus undefined references such as \"테스트 1·2·4\" make scanning harder."
+ }
+}

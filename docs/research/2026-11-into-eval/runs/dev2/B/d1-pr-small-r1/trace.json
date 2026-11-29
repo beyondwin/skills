@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/dev2/B/d1-pr-small-r1/repo/.claude/skills/into/formats/pr.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "find materials/pr-23394 -type f | head -50 && wc -c $(find materials/pr-23394 -type f)",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cat materials/pr-23394/PR.md; echo ----; cat materials/pr-23394/changes.diff",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

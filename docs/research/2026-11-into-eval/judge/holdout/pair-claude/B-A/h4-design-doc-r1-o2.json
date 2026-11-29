@@ -1,0 +1,19 @@
+{
+ "secs": 55.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "tie",
+  "reasons": "X makes a clear false claim in its critique section: it says the spec contradicts itself because non-PyAsync arguments are called undefined behavior while SetResult/SetValue/SetData raise TypeError, but the cited sentence begins 'Unless otherwise specified', which covers exactly those functions. X also lumps pydantic-core in with binding generators and says its issue has been open for years, which the PEP does not say, and it states unsupported rationales as the design's reasons (minimal public surface, abi3 wheels for the Limited API, why Cancel cannot fail, why a pending __aexit__ is kept). Y is largely faithful, with only milder overstatements (hand-writing a coroutine type presented as the only current route before listing three, 'most choices' reduced to two criteria, 'one slot per object' where there are two), and it covers all five rejected ideas correctly with a useful flow walkthrough and trade-off table. X is clearly stronger on coverage and mechanism: it includes the internal-helper and tight-coupling arguments, the Viktorin 'blessed users' point, AsyncWith, Cancel, the exception invariant, free-threading and the change history, most of which Y omits. Y edges ahead only because errors and invented reasons weigh more than omissions here, so the margin is narrow."
+ },
+ "x": "A",
+ "y": "B"
+}

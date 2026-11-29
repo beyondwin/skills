@@ -1,0 +1,110 @@
+{
+ "secs": 80.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "이 함수의 이름이 `send`로 바뀌었습니다. 그리고 `send`를 감싸는 새 `retry`가 추가됐습니다. … `mismatch.code != HEADER_MISMATCH`이거나 `self.protocol_version not in MODERN_PROTOCOL_VERSIONS`이면 예외를 그대로 다시 던집니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "다음 cursor가 없거나 해당 페이지에 `name`이 있으면 멈춥니다. 상한은 `_RELIST_PAGE_CAP = 100` … 100페이지를 다 돌면 예외 없이 그냥 반환합니다. 그 뒤 재전송은 그대로 진행됩니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "호출자는 원래의 `-32020`을 받고, 실제 원인은 `__cause__`에 들어 있습니다. 이 경우 재전송은 없습니다. … 이번에 실패하면 감싸지 않고 그대로 올라갑니다. 즉 재시도는 1회뿐입니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "공개 API와 `ClientSession`은 바뀌지 않습니다. (legacy 재발생 조건은 설명하지만, `ClientSession.call_tool`은 한 번만 보내고 복구를 호출자에게 맡긴다는 점은 명시하지 않음)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "PR 본문도 \"A tool handler that raises `-32020` itself is run twice on a 2026-07-28 connection\"이라고 인정합니다. (디스패치 전 거절이라 재전송이 안전하다는 전제와 legacy 제외 이유는 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "거절된 호출, re-list, 재전송에 타임아웃이 따로 적용됩니다. 그래서 최악의 경우 설정값의 3배가 걸립니다 … 100페이지 상한만 남습니다. (페이지당 `tools/list` 1회 + 재전송 1회라는 요청 비용은 명시하지 않음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "클라이언트는 `tools/list`를 다시 받아 캐시를 갱신하고 (이후 캐시된 `list_tools()`가 새 스키마를 돌려준다는 부수효과는 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "기존의 \"한 번 보내고 raise\" 테스트를 지우고 테스트 10개로 바꿨습니다. … autouse fixture `_module_runner_lease` … trio `MockClock`"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "migration 가이드의 SEP-2243 섹션이 삭제됐습니다 … header-parameters 페이지에는 한 줄이 추가 … 번역 페이지의 깨진 링크 … #3583이 같은 `client.py` 코드를 옮기므로 … rebase (범위 밖 항목인 pre-load API·경고와 What's new 링크 제거는 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "PR은 \"An `except MCPError` around `call_tool` sees the `-32020`\"이라고 쓰지만, 이 설명은 열거된 세 가지 유형에만 맞습니다.",
+    "why": "The quote is cut off. PR.md:44 reads 'sees the `-32020` in each of those re-list failures', so the author had already limited the statement to the listed failure types. The truncation makes the PR appear to overclaim."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The code-level walkthrough is accurate and well anchored: the send/retry split, the guard condition, the single timeout over the re-list, the silent 100-page cap, the __cause__ chaining and the diff line numbers all check out. The largest gap is motivation: it never says that unlisted or schema-drifted tools failed with -32020 because no Mcp-Param-* header was sent, never mentions x-mcp-header, the spec's SHOULD, the TypeScript SDK or #3483, which leaves a design-minded reader without the problem being solved. The stdio double-execution observation is a useful, clearly marked inference, and the input-required and concurrency points are labelled as well, but the answer omits the premise that makes the resend safe (rejection before dispatch) and why legacy connections are excluded. It also truncates the PR's 'except MCPError' sentence, dropping 'in each of those re-list failures', and so implies an overclaim the author did not make. The opening announces three risks while the risk section lists eight bullets, and the ClientSession scope boundary, request cost, cache side effect and out-of-scope items are only partly covered or missing."
+ }
+}

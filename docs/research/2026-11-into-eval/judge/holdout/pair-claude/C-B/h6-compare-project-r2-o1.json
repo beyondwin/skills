@@ -1,0 +1,19 @@
+{
+ "secs": 63.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y states as fact that `.claude/skills/` is read only by Claude Code and cites line 164 (\"Claude Code만 읽습니다(164줄)\", repeated in its diagram), but that row only says where Claude Code loads project skills; line 22 mentions the cross-tool Agent Skills standard and neither document says which other agents read that path, whereas X reports this correctly. Y also says an invoked skill body stays until the session ends, ignoring the compaction limits that X explains (first 5,000 tokens re-attached), and its opening line lists Claude Code among agents that read AGENTS.md wholesale before later hedging that this rests on the CLAUDE.md `@AGENTS.md` import. Y is stronger on coverage: it surfaces that the AGENTS.md page recommends putting deployment steps in AGENTS.md, conflicting with the skills page, and it raises hooks for must-hold rules such as the production-approval ban, both of which X omits entirely. X adds a fuller list of missing scripts and commands and a nested-file alternative, though it has glitches (\"판단 (판단)\", \"불러씀\") and an irrelevant note about the doc's index header. Because a falsely cited claim on the central portability trade-off weighs more than X's omissions, X serves this accuracy-focused reader somewhat better."
+ },
+ "x": "C",
+ "y": "B"
+}

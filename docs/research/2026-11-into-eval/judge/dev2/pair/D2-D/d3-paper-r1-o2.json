@@ -1,0 +1,17 @@
+{
+ "secs": 25.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y explains exactly what the grader tests establish: changing the projection or workbook cache changed the score, while the share of the +74.6 pp lift attributable to those rules remains unknown. It also explains why the residual −9.9 pp held-out loss cannot tell us what fraction of skills cause harm. For experiment planning, Y ties the 24 pp detection threshold to 80% power under the paper’s binary-trial, 18-configuration assumptions, whereas X later treats it as a hard cutoff and prescribes at least ten trials. Y’s Korean guidance stays focused on decisions the reader can make and avoids X’s unsupported claim that the repository contains only one named skill. Y does make one consequential wording error: it says no held-out strategy was significant, although Table V shows a significant Best-of-two loss of 1.61 pp (95% CI −3.01 to −0.16), so the conclusion applies only to improvements."
+ },
+ "x": "D",
+ "y": "D2"
+}

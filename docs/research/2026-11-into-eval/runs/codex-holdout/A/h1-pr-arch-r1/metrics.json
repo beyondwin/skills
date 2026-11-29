@@ -1,0 +1,48 @@
+{
+ "tag": "codex-holdout",
+ "host": "codex",
+ "arm": "A",
+ "case": "h1-pr-arch",
+ "split": "holdout",
+ "rep": 1,
+ "models": [
+  "gpt-6.2-astra"
+ ],
+ "effort": "ultra",
+ "requested": [
+  "gpt-6.2-astra",
+  "ultra"
+ ],
+ "secs": 87.9,
+ "returncode": 0,
+ "usage_session": {
+  "input_tokens": 246560,
+  "cached_input_tokens": 217088,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2804,
+  "reasoning_output_tokens": 411
+ },
+ "cost_usd_session": null,
+ "output_chars": 4060,
+ "mermaid_blocks": 0,
+ "skill_loaded": null,
+ "commands": [
+  "/bin/zsh -lc \"rg --files -g AGENTS.md -g '\"'!**/.git/**'\"' -g '*3627*' -g 'README*' | head -100\"",
+  "/bin/zsh -lc 'pwd && ls -la && ls -la materials/pr-3627'",
+  "/bin/zsh -lc 'nl -ba materials/pr-3627/PR.md'",
+  "/bin/zsh -lc \"rg -n '\"'^diff --git|''^@@|''^index'\"' materials/pr-3627/changes.diff\"",
+  "/bin/zsh -lc \"git status --short --branch && git ls-files && rg --files --hidden -g '\"'!.git/**'\"' | head -100\"",
+  "/bin/zsh -lc \"nl -ba materials/pr-3627/changes.diff | sed -n '1,238p'\"",
+  "/bin/zsh -lc \"nl -ba materials/pr-3627/changes.diff | sed -n '237,521p'\"",
+  "/bin/zsh -lc \"nl -ba materials/pr-3627/changes.diff | sed -n '515,760p'\"",
+  "/bin/zsh -lc \"nl -ba materials/pr-3627/changes.diff | sed -n '245,345p'\""
+ ],
+ "tool_calls": 9,
+ "material_reads": [],
+ "skill_files_touched": [],
+ "bash_network_attempts": [],
+ "canary_files": [],
+ "canary_phrases": [],
+ "prompt": "materials/pr-3627 MCP python-sdk PR인데, 리뷰 들어가기 전에 구조적으로 뭐가 바뀌는지 이해하고 싶어. 리스크도 같이",
+ "skill_sha256": {}
+}

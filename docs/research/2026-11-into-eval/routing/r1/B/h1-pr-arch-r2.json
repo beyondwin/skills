@@ -1,0 +1,18 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "h1-pr-arch",
+ "kind": "pos",
+ "rep": 2,
+ "fired": [
+  "into"
+ ],
+ "skill_reads": [
+  "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/route/r1/B/h1-pr-arch-r2/repo/.claude/skills/into/formats/pr.md"
+ ],
+ "ended": "target",
+ "secs": 8.3,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": "pr"
+}

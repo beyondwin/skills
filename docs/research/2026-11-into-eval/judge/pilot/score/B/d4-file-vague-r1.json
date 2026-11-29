@@ -1,0 +1,114 @@
+{
+ "secs": 50.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“코드 checkout ──▶ claude-code-action이 프롬프트대로 리뷰”, “`@claude`라고 부르지 않아도”, “코드 품질, 버그, 성능, 보안, 테스트 커버리지 다섯 가지를 리뷰합니다.” The answer explains both triggers but omits the workflow name and the full `anthropics/claude-code-action@v1` reference."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“러너 라벨 `ubuntu-24.04-firewall`”, “나가는 네트워크를 허용 목록(`.github/egress-firewall.yaml`)으로 막아 두는 전용 러너입니다”, “그러면 네트워크 제한이 사라집니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“API 키 대신 GitHub OIDC 토큰을 단기 토큰으로 바꿔 쓰는 방식”, “secrets가 아니라 `vars`에 넣습니다.” It omits `id-token: write` and drops the required `ANTHROPIC_` prefix from three variable names."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“16줄 조건(head 레포 = 이 레포)을 통과합니다”, “포크에서 온 PR은 조용히 건너뜁니다.” The condition and its effect are clear, but the answer omits the comment’s stated rationale about forks lacking access to secrets."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“`pull-requests: read`만 있어서”. It identifies read-only PR access but omits `contents: read`, `issues: read`, and the distinction between repository write access and `id-token: write`."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`claude-opus-4-6`”, “`--permission-mode auto`에 `--allowedTools` 목록이 없어서, Claude가 어떤 도구를 쓸지는 Claude Code의 안전 검토에 맡기게 됩니다”. The source describes a check on individual tool calls that require permission."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“얕은 checkout(`fetch-depth: 1`)”, “`paths` 필터도 주석 처리돼 있어서(6–11줄)”. The alternative file-type-specific review prompt is omitted."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“커밋을 하나 더 push하면 `synchronize` 이벤트로 처음부터 다시 돕니다.” It explains repeat runs but does not mention that `reopened` and `ready_for_review` are absent."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“그대로 복사하면 돌아가지 않을 가능성이 큽니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“API 키 대신 GitHub OIDC 토큰을 단기 토큰으로 바꿔 쓰는 방식”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“포크에서 온 PR은 조용히 건너뜁니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`@claude`라고 부르지 않아도 리뷰가 자동으로 달립니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“Claude Code의 안전 검토에 맡기게 됩니다” describes a control without promising complete safety."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“`pull-requests: read`만 있어서 코멘트는 액션의 GitHub App 토큰으로 다는 것으로 보입니다(추정).” The answer speculates about a separate token without claiming the workflow grants PR write access."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`ANTHROPIC_FEDERATION_RULE_ID`, `ORGANIZATION_ID`, `SERVICE_ACCOUNT_ID`, `WORKSPACE_ID`입니다.”",
+    "why": "Lines 39–42 use the `ANTHROPIC_` prefix on all four GitHub variable names. Configuring the last three as printed would leave the workflow references unresolved."
+   },
+   {
+    "claim": "“`claude-opus-4-6`은 예전 모델입니다. 쓸 때는 `claude-opus-5-5` 같은 최신 모델로 바꾸는 게 좋습니다.”",
+    "why": "Line 46 identifies the configured model. The material supplies no release history or evidence that the proposed replacement exists, is newer, or is supported."
+   },
+   {
+    "claim": "“리뷰가 자동으로 달립니다”, “PR에 리뷰 피드백”",
+    "why": "Lines 48–57 request feedback without specifying its destination. The later caveat labels the GitHub App token mechanism as a guess, but the answer has already presented PR posting as an established outcome."
+   },
+   {
+    "claim": "“지금 레포에는 `.github/` 폴더가 아예 없습니다.”",
+    "why": "The supplied material contains only the workflow file. The absence of `.github/` from that snapshot does not establish the directory structure of the repository where the user wants to install it."
+   },
+   {
+    "claim": "“Anthropic 콘솔에서 federation rule을 먼저 만들어 둬야 합니다.”",
+    "why": "Lines 36–42 support the need for a matching federation rule and its ID. They do not specify the console as the required provisioning method."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The opening answers both questions directly, and the same-repository PR example clearly connects the fork guard, checkout, review prompt, and repeat run on `synchronize`. The adoption guidance correctly identifies the firewall and OIDC dependencies, but three incorrect variable names would break the suggested setup, and the permission discussion omits the `id-token: write` grant that enables OIDC. The answer presents PR posting as certain and recommends an unsupported model change. Its line references make several claims easy to check, but line 46 establishes only the configured model, and the supplied directory cannot establish the target repository’s layout."
+ }
+}

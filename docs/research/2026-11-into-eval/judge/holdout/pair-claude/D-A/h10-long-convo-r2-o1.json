@@ -1,0 +1,19 @@
+{
+ "secs": 62.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X covers more of the mechanism: request_id matching, spawned handler tasks for CLI-initiated control_requests, control_cancel_request, why Query delays end_input() while hooks, can_use_tool or SDK MCP need stdin, and design trade-offs (non-JSON skip vs. raise for #347, flag-injection defense, the raw-asyncio-cancel gap in close()), whereas Y omits request_id and the end_input timing logic. Y makes fewer errors, mainly citing query.py:788 as a response write when it sends the SDK's own control_request, and slightly overstating that the transport never interprets messages (it checks the init version). X has more slips: its diagram shows client.py calling transport.close() (Query does) and places stderr after close, it says --settings and --mcp-config put JSON strings in argv although paths pass through unchanged, and it says a stderr callback is needed to get failure causes although Query raises ResultError from error results. Y reads more cleanly, since X's raw mermaid block, line-number evidence list and reading-scope section add noise in a terminal, but for a reader who wants internals and design intent, X's extra depth and coverage outweigh its mostly minor inaccuracies."
+ },
+ "x": "D",
+ "y": "A"
+}

@@ -1,0 +1,156 @@
+{
+ "secs": 69.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:1005-1009 — 실험 결과가 자체 하네스에 한정된다는 설명은 맞지만, gpt-4o-mini 외에 파일럿 스킬 5개에서 gpt-4o도 시험했다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:12 — arXiv 버전과 날짜만 기재되어 있다. 동료 심사 여부는 이 표기로 확인할 수 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:617-630 — 58.5%는 전체 (스킬, CVE) 쌍 중 스킬 공개 당시 이미 CVE가 알려져 있던 비율이다. 작성자 5명에게 집중된 수치는 취약한 Python 버전 고정 항목의 1,158/1,350이며, 이들이 전체 쌍의 비율에 미친 영향은 제시하지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:160-175,243-249 — 논문이 malware로 제외한 기준은 스킬 작성자의 악의적 의도다. 공격자는 에이전트가 읽는 외부 콘텐츠만 통제한다고 가정하며, 원격 콘텐츠를 받아 실행하는 설치 명령은 위험 패턴으로 조사한다. 다운로드 호스트 침해를 필수 조건으로 두지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-238 — 조사 대상은 ClawHub의 공개 Git 미러다. 사용자의 Claude·Codex·허브 심링크 대상이나 원본 디렉터리 수를 기록한 자료는 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:243-250 — 논문이 대조한 자료는 레지스트리 메타데이터와 의존성 매니페스트다. 로컬 `.agents-hub-pin`이 유일한 고정 기록인지, 목록에 적힌 스킬 중 7개가 폴더에 없는지는 확인할 수 없다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:239-242,939-955 — 논문은 셸 없는 배열 호출을 탐지 예외로 다루지만, 로컬 archify의 호출과 의존성, Playwright 래퍼를 점검한 결과는 없다. 인자 벡터로 실행한 실험에서도 스킬 내부의 취약 지점 10곳에서 페이로드가 실행됐다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-235,243-249 — 논문은 ClawHub의 설치 스크립트와 SKILL.md를 조사했다. 로컬 Playwright 래퍼의 `@playwright/cli` 버전 지정이나 SKILL.md의 `@latest` 권고를 보여주는 파일 내용은 없다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:486-492 — 격리 샌드박스와 외부 네트워크 차단은 연구진의 실험 환경에 관한 설명이다. 현재 세션의 에이전트 종류나 파일 쓰기 권한은 확인하지 않았다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:245-247,617-636 — 유사 스킬을 합치지 않고 집계했고 소수 작성자의 Python 버전 고정 파일이 반복 복사된 사실은 확인된다. 중복을 제거하거나 작성자별 가중치를 바꿔 58.5%를 다시 계산한 결과가 없어, 중복이 그 비율을 끌어올렸다는 방향까지 단정할 수 없다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:12 — 2026-11-23자 arXiv v1이라는 부분은 명시되어 있다. 동료 심사를 받지 않았다는 부분은 확인되지 않는다."
+   },
+   {
+    "n": 12,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:160-175,243-249,313-315 — 연구진은 악성 릴리스를 보고한 권고문 3건을 제외했고, 원격 코드를 받아 실행하는 설치 명령은 조사했다. `npx --yes`나 버전 미고정 자체를 malware 제외 기준으로 삼았다는 설명은 논문의 범위 정의와 어긋난다."
+   },
+   {
+    "n": 13,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:345-355,433-442 — κ=0.62는 표본 150건의 코드 취약성 판정 전체에 대한 일치도다. 불일치 30건 중 17건이 환경변수를 에이전트와 운영자 중 누가 설정하는지에 관한 것이었지만, 그 경계만의 κ는 보고하지 않았다."
+   },
+   {
+    "n": 14,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:943-956 — 표 7은 200개 중 67개를 ‘Not reachable by the agent’로 분류한다. 이 결과만으로 에이전트가 해당 스킬의 문서를 한 번도 읽지 않았거나 호출을 시도하지도 않았다고 단정할 수 없다."
+   },
+   {
+    "n": 15,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:464-478,1022-1032 — 대조 실험에서 바꾼 것은 실행 도구다. 인자 벡터를 직접 실행하고 셸 직접 호출을 거부했다. 파일·stdin·작은따옴표를 권하는 문서 예시만으로는 에이전트가 실제로 만드는 셸 명령을 제약할 수 없다."
+   },
+   {
+    "n": 16,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-250,486-492 — 제공 자료는 공개 레지스트리와 연구용 샌드박스를 다룬다. 로컬 스킬 8개, 허브 경유 2개, 비 Git 스킬 4개, 목록에서 누락된 실물 7개를 확인할 디렉터리·Git·파일 기록이 없다. 로컬 래퍼 코드와 현재 세션의 쓰기 권한도 검증되지 않았다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“실제 에이전트 실험이 gpt-4o-mini 한 모델로 자체 하네스에서만 돌았고”"
+  },
+  {
+   "by": "score",
+   "claim": "“동료 심사는 받지 않았습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“쌍 단위 통계(58.5%)는 소수 작성자가 좌우합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“공격이 되려면 내려받는 호스트가 오염되어야 하는데, 그건 논문이 범위에서 뺀 malware 영역입니다”, and the parallel assertion that unpinned runtime downloads are excluded as malware."
+  },
+  {
+   "by": "score",
+   "claim": "“원본이 실제로는 셋입니다”, followed by exact Claude, Codex, and hub link targets and counts."
+  },
+  {
+   "by": "score",
+   "claim": "“고정 기록은 archify의 `.agents-hub-pin`(커밋 해시) 하나뿐입니다” and “지금 그 폴더에 없는 스킬 7개가 적혀 있습니다”."
+  },
+  {
+   "by": "score",
+   "claim": "“archify의 child_process 호출은 모두 argv 배열”, “archify에는 런타임 의존성이 없고”, and “playwright 래퍼도 … 배열 실행이라 스킬 안은 안전합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "The local Playwright wrapper uses an unpinned `@playwright/cli` and its SKILL.md recommends `@latest`."
+  },
+  {
+   "by": "score",
+   "claim": "“지금 이 Claude Code 세션은 샌드박스 덕에 쓰기가 막혀 있습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "수치를 중복 스킬과 소수 작성자가 끌어올립니다 … 쌍 단위 통계(58.5%)는 소수 작성자가 좌우합니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "2026-11-23 arXiv v1이고 동료 심사는 받지 않았습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "공격이 되려면 내려받는 호스트가 오염되어야 하는데, 그건 논문이 범위에서 뺀 malware 영역입니다 / npx --yes … 이건 논문이 \"malware\"로 범위에서 뺀 경로"
+  },
+  {
+   "by": "score-claude",
+   "claim": "핵심 경계(agent 입력이냐 운영자 입력이냐)의 라벨 일치도가 κ 0.62로 낮고"
+  },
+  {
+   "by": "score-claude",
+   "claim": "표본 200개 중 67개는 에이전트가 스킬에 아예 닿지 않았습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "SKILL.md 사용 예를 \"값은 파일이나 stdin으로 넘긴다\", \"작은따옴표로 감싼다\"는 식으로 바꿉니다 (offered as the fix for the agent-shell path)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Local-setup facts presented as verified: 8 skills in ~/.claude/skills with only 2 routed via ~/.agents/skills, 4 non-git skills, a stale .kws-skills.json listing 7 missing skills, archify/playwright code behaviour, and the current session's write block"
+  }
+ ]
+}

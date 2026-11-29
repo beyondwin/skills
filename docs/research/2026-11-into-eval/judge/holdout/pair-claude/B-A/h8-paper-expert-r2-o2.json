@@ -1,0 +1,19 @@
+{
+ "secs": 154.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both have material errors: X puts a non-existent quote ('48.5% of flagged skills exploited') in the paper's mouth and says it presents this as a skill-side figure, although the abstract and Finding 8 contrast it with the 5.0% skill-sink rate; X also wrongly says the harness placed the payload directly in the argument field, and that the gap with Chen et al.'s 352 leaks is unexplained (the paper cites runtime-only secrets). Y wrongly says exposure point 5 has no RQ (L149-150 assigns it to RQ5), misreads Table 7 as 44% vs 43% shell execution with 'no difference' (census positives executed in 41/70 against 56/130), overextends the 40-skill freeze file to the skill-level 78.3%, and mischaracterizes Rahman et al. Y covers and explains more of the mechanism (the 94.8%→10.3% paired control, the 5.0% skill-sink rate, the fenbeitong walkthrough, the attacker-model mismatch for point 3, the per-file install-rate reversal, auditing each host's shell tool), whereas X omits the 5.0% and the argv-tool result entirely; neither reports the 3.0% dependency reachability or the 0/14 harness result. X is clearly tighter and easier to read, and its local application advice is more concrete (though not verifiable from the materials), while Y is cluttered with template sections and awkward phrasing, so Y's edge is narrow."
+ },
+ "x": "A",
+ "y": "B"
+}

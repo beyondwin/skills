@@ -1,0 +1,19 @@
+{
+ "secs": 79.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both get the core story right: the first result with an empty task ledger closed stdin too early, and the fix uses SDK_READS_SESSION_STATE, hides sdk_host_only frames, ends the run on idle after a result, adds a between-turns ceiling, and has no effect with bundled CLI 2.1.282 on the SDK-requested path. Y is somewhat more accurate: X wrongly presents the old AsyncIterable 'Known limitation' as resolved, although the new docstring keeps it for CLIs that report no state (its 'exactly the same as before' for old CLIs and '_result_received = ever received' are also loose). Y has smaller slips (it says the states mean 'two things' and brings in requires_action only later, cites the e2e skip at the wrong lines, and opens by saying it read the tests but ends by listing large unread parts), though it adds a correct observation that the diff removes no EMIT_SESSION_STATE_EVENTS setting relative to main. X better serves the interest in design intent and trade-offs by covering the rejected approaches and #1212, all three states, the state fields and more ceiling restart rules, though its stated reason for rejecting the EMIT approach is its own inference. X's headed structure, table and before/after traces also read more cleanly than Y's English-heavy numbered notes with process narration; neither mentions that background shells and persistent monitors do not extend the run."
+ },
+ "x": "F",
+ "y": "D2"
+}

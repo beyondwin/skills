@@ -1,0 +1,124 @@
+{
+ "secs": 74.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“3개 태스크는 채점기가 요구하는 조건이 프롬프트에는 없고 스킬에만 적혀 있었습니다.” “이 3개 태스크의 평균 lift는 +74.6pp입니다. 전체 셀의 4%인데 누적 lift의 18%를 차지합니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“다중검정 보정(FDR 10%) 후 유의한 태스크는 26개이고, 전부 이득 쪽입니다. 유의한 손실 태스크는 0개입니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“스킬 없이 3회 모두 실패한 셀(r0=0, 전체의 58%)은 산술적으로 손실이 나올 수 없습니다. 3회 모두 성공한 셀(r0=1)은 실패 한 번만 나와도 −33pp가 찍힙니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 효과가 0이라고 가정해도 손실 셀은 약 328개가 나와야 합니다. 실제로는 169개였습니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“r0≥0.8로 골라낸 셀은 같은 실행으로 보면 −16.1pp인데, 따로 떼어둔 실행으로 재보면 −0.5pp입니다.” “∆<0으로 골라낸 셀은 떼어둔 실행에서도 −9.9pp(95% CI −16.8 ~ −2.7)가 남습니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“같은 로그를 재생해서 평가하면 +2~3pp로 보입니다. 그런데 조건 라벨을 섞어서 스킬 효과를 없애도 +4.5~6.5pp가 나옵니다. 따로 떼어둔 실행으로 평가하면 유의한 개선이 없습니다.” “게이트 입력이고, 학습 타깃(∆ = r1 − r0)의 일부이고, 스킬을 끌 때의 점수 자체입니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“결정에 쓰지 않은 떼어둔 실행으로 채점하세요.” “교차검증 fold는 태스크 단위로 묶으세요.” “AUC는 r0>0인 셀 안에서도 보고하세요.” “80% 검정력으로 잡으려면 실제 손실이 약 24pp 이상이어야 합니다. 10회로 늘리면 약 13pp까지 잡힙니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“공개된 실행 기록 7,554건(1,421개의 (설정, 태스크) 쌍 셀)을 다시 분석했습니다.” “조건당 실행이 최대 3회뿐입니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“OpenHands 하니스는 대부분의 실행에서 내장 스킬 48개를 함께 주입했습니다. **\"스킬 없음\" 조건의 일부 실행에도** 들어가 있었습니다.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“임계값과 하이퍼파라미터는 결과를 보기 전에 정하세요.** 사전 등록입니다. 논문 저자들도 이 점을 스스로의 한계로 꼽았습니다.” “API나 컨테이너 장애가 한쪽 조건에만 몰려 교환가능성 가정이 깨집니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“모두가 노이즈라는 뜻은 아닙니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“전체 셀의 4%인데 누적 lift의 18%를 차지합니다.” The answer assigns the 18% share to the three tasks without explicitly assigning that percentage to the hidden rules."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“채점기가 요구하는 조건이 프롬프트에는 없고 스킬에만 적혀 있었습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“따로 떼어둔 실행으로 평가하면 유의한 개선이 없습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“OpenHands 하니스는 대부분의 실행에서 내장 스킬 48개를 함께 주입했습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“SkillsBench는 사람이 만든 스킬을 붙이면 통과율이 평균 +16.6pp 오르고 87개 중 13개 태스크에서는 오히려 떨어진다고 보고했습니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“EPSG:4087로 계산해야 0.01km 허용오차를 통과합니다.”",
+    "why": "The grader checks the resulting distance. EPSG:4087 was the only one of three tested methods to pass. The audit did not establish that using this projection is necessary for every passing output (lines 87–93, 110–117, Table II)."
+   },
+   {
+    "claim": "“스킬 없이 3회 모두 실패한 셀(r0=0, 전체의 58%)”",
+    "why": "The 58% counts cells in which every available no-skill trial failed. The paper reports at most three trials per condition and does not say all 823 zero-baseline cells had exactly three no-skill trials (lines 106–108, 197–204)."
+   },
+   {
+    "claim": "“음수 태스크 13개 중 8개가 배치 간에 부호가 바뀌었습니다.”",
+    "why": "The missing denominator qualification changes the reading. The reanalysis found 17 net-negative tasks. Only 13 appeared in both exports and thus qualified for the sign comparison, and eight of those changed sign (lines 235–241)."
+   },
+   {
+    "claim": "“‘스킬이 일을 잘하게 해줬다’가 아니라 ‘답안 형식을 알려줬다’를 재게 됩니다.”",
+    "why": "The checklist treats two contributions as mutually exclusive. A hidden grading requirement confounds the comparison, and a skill can also provide genuine procedural help. The authors did not rerun agents with patched prompts to separate those contributions (lines 141–156, 440–443)."
+   },
+   {
+    "claim": "“해를 잡아내는 게 목적이면, 기준 통과율이 이미 0이거나 1인 태스크는 정보가 거의 없습니다.”",
+    "why": "The two boundaries have different implications for harm detection. At r0 = 0 an observed loss is impossible. At r0 = 1 a loss is observable, and 66 of 259 such cells showed one. The issue there is whether a decline replicates after selection on a noisy baseline (Table IV, lines 289–294)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 3
+  },
+  "reasons": "The answer addresses both parts in scannable Korean and explains the gating artifact precisely by tracking the same noisy baseline through the decision, training target, and fallback score. Its distinction between high-baseline cells and apparent-loss cells preserves the important finding that the latter still averaged −9.9 pp on held-out trials. The main interpretive weakness is the suggestion that a hidden rule makes the experiment measure answer formatting alone, although the audit could not separate rule disclosure from procedural help. The summary omits the reanalysis-wide +18.7 pp lift and the significant held-out loss for Best of two, and it blurs the denominator for cross-batch sign changes. Naming the paper and labeling the Claude Code extrapolation help attribution, but references to Tables II, IV, and V would make the central claims easier to verify."
+ }
+}

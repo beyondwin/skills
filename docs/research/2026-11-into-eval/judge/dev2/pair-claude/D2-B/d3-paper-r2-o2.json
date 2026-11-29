@@ -1,0 +1,19 @@
+{
+ "secs": 77.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "X makes a serious error: under 'cells that looked harmful' it reports only the r0≥0.8 selection rebounding from −16.1 to −0.5 pp, omits that the Δ<0 cells stayed at −9.9 pp held out (95% CI [−16.8, −2.7]), and says there was no statistical evidence of skill harm; Y reports both results and the authors' warning against reading the ratio as the share of real harm. X also adds an unsupported claim that nobody had checked what the numbers measure, implies per-cell p-values although the permutation tests are per task, and presents items from §VII and its own advice as §VI recommendations. Y goes further on mechanism and critique (the AUC falling to 0.524 under task folds on r0>0 cells, thresholds fixed after seeing all trials, the batch sign flip) and labels its application advice as its own judgment. Y has smaller flaws (calling great-circle distance a projection, an unverifiable `kws-explain` example), and both drop the 18-configuration assumption behind the 10 pp standard error and 24 pp detection threshold. X's caution table and worked 0.7 example are compact and clear, but it puts cautions before the paper's core and has ambiguous wording, so readability is roughly even."
+ },
+ "x": "B",
+ "y": "D2"
+}

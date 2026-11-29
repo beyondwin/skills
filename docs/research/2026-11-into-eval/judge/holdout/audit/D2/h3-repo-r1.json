@@ -1,0 +1,129 @@
+{
+ "secs": 75.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/query.py:18-28은 query()와 ClaudeSDKClient가 대화 상태 유지, 후속 메시지 전송, 인터럽트 지원에서도 다르다고 설명한다. 입력 형식을 비교하더라도 _internal/client.py:181-201에서 문자열은 한 번 쓰고 AsyncIterable은 백그라운드에서 순회한다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:274-305에서 번들 확인 후 Windows는 PATH의 절대 경로에서 claude.exe를 직접 찾는다. shutil.which(\"claude\")는 Windows 이외의 분기에서만 호출한다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:68-82는 atexit 핸들러가 실행되면 추적 중인 자식에게 SIGTERM 전송을 시도하고 예외를 무시한다는 것만 보여 준다. 부모가 어떤 방식으로 죽든 신호가 전달된다는 보장은 없다."
+   },
+   {
+    "n": 4,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:42,262-266,1061-1083에서 기본값은 1024 × 1024이고, 완성된 NDJSON 한 줄이나 누적 중인 줄이 한도를 넘으면 CLIJSONDecodeError를 낸다. 실제로 비교하는 값은 디코딩된 문자열의 길이다."
+   },
+   {
+    "n": 5,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:258-261에서 메모리 스트림의 용량을 메시지 100개로 설정한다. 같은 파일의 559-560행에서 앞선 분기가 걸러 내지 않은 메시지를 이 스트림에 보낸다."
+   },
+   {
+    "n": 6,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1096-1106,1120-1127,1135-1146에 따르면 hooks나 can_use_tool이 있으면 stdin 종료를 미룰 수 있다. 기본 10분은 result 이후 CLI가 running인 채 다음 턴을 시작하지 않을 때의 대기 한도다."
+   },
+   {
+    "n": 7,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:534-546,574-585에서 마지막 오류 result가 보존된 상태로 ProcessError를 받으면 이를 ResultError로 바꾼다. 새 예외에는 result 데이터와 종료 코드가 담기고 원래 예외는 원인으로 연결된다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:621-629에서 end sentinel 삽입은 send_nowait로 시도한다. 버퍼가 가득 차면 WouldBlock을 무시하고 송신 스트림을 닫으므로 sentinel 없이도 종료된다."
+   },
+   {
+    "n": 9,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1111-1127은 hooks나 can_use_tool이 있을 때 결과 수신 후에도 stdin을 열어 두는 조건과 기본 10분을 명시한다. 진행 중인 턴, 응답 중인 요청, 추적 중인 백그라운드 작업은 이 타이머를 멈추므로 전체 호출 시간의 상한은 아니다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/_task_compat.py:1-15와 src/claude_agent_sdk/_internal/query.py:808에서 해당 구현은 확인할 수 있다. 저장소 소스에는 이전 답변 작성자가 어느 본문을 읽었는지 보여 주는 기록이 없다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1030-1088은 턴 상태와 추적 중인 작업에 따른 종료 조건을 설명한다. 이 부분의 복잡도를 다른 구현과 비교하거나 가장 복잡하다고 평가하는 근거는 제시하지 않는다."
+   },
+   {
+    "n": 12,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/session_resume.py:97-139는 저장소 기반 resume을 준비하고 미러링용 배처를 생성한다. 실제 미러 프레임을 분기하는 곳은 _internal/query.py:482-489이고, 누적과 저장을 담당하는 곳은 session_*.py 패턴 밖의 _internal/transcript_mirror_batcher.py:1-9,185다."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:274-305,330-341에 따르면 제시한 순서는 Windows 이외에서 성립한다. Windows에서는 _bundled/claude.exe, 절대 PATH 항목의 claude.exe, 사용자 홈의 .local/bin/claude.exe 순으로 찾는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“차이는 **stdin을 언제 닫느냐**입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`_find_cli`는 세 곳을 차례로 봅니다” with `shutil.which(\"claude\")` as the second step."
+  },
+  {
+   "by": "score",
+   "claim": "“그러면 파이썬이 죽어도 `atexit`이 SIGTERM을 보냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“한 메시지가 `max_buffer_size`(기본 1MB, `:42`)를 넘으면 에러를 냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“나머지: 버퍼 100짜리 memory stream으로 보냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“hooks나 `can_use_tool`을 붙이면 CLI가 `running`을 유지하는 동안 `query()`가 최대 ceiling(기본 10분)까지 열려 있을 수 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“마지막 `result`가 `is_error`였다면, `Query`가 이 에러를 … `ResultError`로 바꿉니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“끝으로 `{\"type\": \"end\"}` sentinel을 넣습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "hooks나 `can_use_tool`을 붙이면 CLI가 `running`을 유지하는 동안 `query()`가 최대 ceiling(기본 10분)까지 열려 있을 수 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "`session_*.py`, `_task_compat.py`, `_query.py`의 MCP 핸들러 본문 … 는 읽지 않았습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "종료 판단(11단계)이 이 코드에서 가장 복잡한 부분입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "`_internal/session_*.py` | `session_store` 기반 resume과 transcript mirroring을 처리합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "`_find_cli`는 세 곳을 차례로 봅니다: `_bundled/claude`, `shutil.which(\"claude\")`, 고정 경로 목록"
+  }
+ ]
+}

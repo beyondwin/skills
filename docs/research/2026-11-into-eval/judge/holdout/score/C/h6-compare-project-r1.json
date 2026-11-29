@@ -1,0 +1,120 @@
+{
+ "secs": 52.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“CLAUDE.md의 어떤 섹션이 사실이 아니라 절차로 커졌을 때” 스킬로 만들라고 합니다. / 배포 단계까지 “새 팀원에게 말해 줄 것은 다 여기 둔다”고 합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“매 작업마다 지켜야 하는 규칙인 Always와 Code style은 그대로 둡니다.” / “비밀 값이나 마이그레이션 수정 금지는 매번 지켜야 하는 규칙입니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`disable-model-invocation: true`” / “부작용이 있어서 사람이 직접 부를 때만 돌아야 합니다.” / “에이전트는 승인 버튼을 누르지 않는다”는 Always로 올립니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“`incident-runbook`, 가장 효과 큼” / “항목별로 보조 파일을 나눔” / “SKILL.md는 500줄 아래로 유지합니다” / “해당 항목 파일만 읽음”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“스킬은 Agent Skills 표준을 따르지만 (`:22`), 다른 도구가 `.claude/skills/` 경로를 읽는다는 말은 없습니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`CLAUDE.md`는 `@AGENTS.md` 한 줄뿐입니다 (`project/CLAUDE.md:1`).”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“기본값(Claude도 부름), `paths: src/db/migrations/**`” / “마이그레이션을 만들 때만 필요합니다.” / “마이그레이션 수정 금지는 매번 지켜야 하는 규칙입니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“한 줄이라 비용이 거의 없습니다. 체크리스트가 길어지면 그때 빼면 됩니다”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“런북 description에는 ‘결제 실패’, ‘검색 지연’, ‘장애’ 같은 낱말을 넣습니다.” / “스킬마다 앞 5,000토큰만 다시 붙습니다 (`:633`). 중요한 단계는 SKILL.md 위쪽에 둡니다.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“실제 파일은 `src/api.ts`입니다” / “`package.json`에는 `test` 스크립트 하나뿐입니다” / “받은 자료 안에는 `pnpm changeset`, `pnpm db:new`, `db:migrate`/`db:rollback`, `scripts/*.sh`, `docs/ops/gh-ost.md`가 없습니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“400줄이 매 세션 로드되고 있습니다.”",
+    "why": "The supplied AGENTS.md has 32 lines. Line 29 reports an approximate runbook length and stands in for 12 omitted entries. The import in CLAUDE.md:1 loads the file as supplied and provides no evidence that Claude receives the omitted text."
+   },
+   {
+    "claim": "“세션 시작 → AGENTS.md(Always + Code style + 스킬 위치 3줄)만 로드”",
+    "why": "The word “만” excludes the skill listing. claude-code-skills.md:608–614 says default skills have descriptions in context before invocation, while a skill with `disable-model-invocation: true` omits its description."
+   },
+   {
+    "claim": "“다른 에이전트가 절차를 못 봅니다.”",
+    "why": "agents-md.txt:33–34 establishes cross-agent support for AGENTS.md, and claude-code-skills.md:164 identifies Claude Code’s project skill directory. Neither establishes which other agents the team uses or whether they discover that directory. The following sentence correctly acknowledges this uncertainty."
+   },
+   {
+    "claim": "“스킬마다 앞 5,000토큰만 다시 붙습니다.”",
+    "why": "claude-code-skills.md:633 gives 5,000 tokens as a per-skill maximum within a shared 25,000-token budget. The categorical wording implies that every invoked skill retains its opening, although older skills can be dropped entirely."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 3,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The opening table gives a decision for every repository section, and the release recommendation preserves human approval even when the skill is never invoked. The answer correctly identifies the API path mismatch and missing command definitions, then leaves open whether those commands exist elsewhere. Its context-cost explanation misses the recurring description listing and its 1% budget, persistence of invoked bodies across turns, and the shared compaction limit. The portability pointer is practical, but the claim that other agents cannot see the procedures and the estimate of 400 lines actually loaded both exceed the evidence. The Korean is easy to scan and most recommendations have source locations, though the repeated alternatives and final reading log add little to the decision."
+ }
+}

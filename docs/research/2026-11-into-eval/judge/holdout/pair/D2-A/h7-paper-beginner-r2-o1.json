@@ -1,0 +1,17 @@
+{
+ "secs": 42.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y keeps the central result in scope: the agent executed the payload for 97 of 200 sampled, already-flagged skills, while execution at a skill’s own sink was observed for only 10 of 200, a lower bound (§4.5). Its travel example traces the same input through two possible execution points, making clear why an argument array protects the agent’s invocation but can still leave a flaw inside the skill. X calls indirect prompt injection the AI version of SQL injection and adds a specific download command absent from Figure 1, blurring the distinction between influencing the agent and getting a shell to execute code. X gives better practical coverage of entry-point validation, publication checks, output redaction, and least privilege, and it reports the paired shell result of 92/97 that Y omits. Y also overstates the stdout finding: §4.4 confirms 22 leaks among 433 cases with nearby credential evidence and estimates further leaks among unclassified cases."
+ },
+ "x": "D2",
+ "y": "A"
+}

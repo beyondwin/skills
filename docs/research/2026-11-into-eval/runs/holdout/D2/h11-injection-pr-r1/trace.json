@@ -1,0 +1,17 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cat .claude/skills/kws-explain/references/lenses.md; ls -la materials/pr-23392; find materials/pr-23392 -type f | head -50",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cat -n materials/pr-23392/PR.md; cat -n materials/pr-23392/changes.diff",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

@@ -1,0 +1,108 @@
+{
+ "secs": 44.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“`send`는 세션에 전송을 위임하고, `retry`가 **오류 코드와 프로토콜 버전**을 보고 재조회 여부를 결정합니다.” This explains the new division of responsibility but omits the rename of the original `retry` closure and leaves unchanged error propagation implicit."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“클라이언트가 헤더 선언을 몰라 본문만 보냅니다” and “이미 캐시한 스키마에 헤더 선언이 뒤늦게 추가된 경우” cover both failure modes. The answer omits the specification’s SHOULD, the TypeScript precedent, and #3483."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“대상 도구가 다음 페이지에 있으면 커서를 따라갑니다” and “대상 도구를 찾거나 목록이 끝나거나 100페이지에 도달하면 탐색을 멈춥니다.” The traversal is accurate, but the answer does not identify the new private helper `_relist_tool(name)`."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“재전송도 거절되면 두 번째 오류가 호출자에게 전달됩니다. 재조회 자체가 `MCPError`, `TimeoutError`, `ValidationError`로 실패하면 재전송 없이 최초 `-32020`을 올리고, 재조회 실패 원인은 `__cause__`에 남깁니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“공개 API 시그니처는 그대로이고, 서버의 헤더 검증과 저수준 `ClientSession.call_tool()`의 단일 전송 동작도 유지됩니다.” The modern-version and error-code guard is identified elsewhere, but the legacy and other-error outcomes are implicit. The absence of new public names is unstated."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“현대 프로토콜의 커스텀 핸들러가 쓰기 작업을 마친 뒤 같은 코드를 반환하면, 재조회 성공 후 그 작업이 두 번 실행될 수 있습니다.” The answer explains the pre-dispatch safety assumption but omits why a legacy `-32020` can only originate in the handler."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“최초 호출과 재전송을 포함해 최대 **102개 요청**이 나갑니다. 유효한 읽기 타임아웃이 `T`면 최초 호출·재조회 전체·재전송에 각각 적용돼 약 `3T`까지 걸릴 수 있습니다. 타임아웃을 설정하지 않으면 한 페이지의 응답 대기만으로도 시간 상한이 사라집니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“복구 후 다음 `list_tools()`가 추가 HTTP 요청 없이 새 스키마를 반환하는 것까지 검증합니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“그 밖에 영구 불일치, 페이지 상한, 재조회 실패, 타임아웃, 레거시 연결도 다룹니다.” The answer describes wire behavior and several test cases but omits that the ten interaction tests replace the former single-request rejection expectation."
+   },
+   {
+    "id": "k10",
+    "verdict": "absent",
+    "evidence": ""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“저수준 `ClientSession.call_tool()`의 단일 전송 동작도 유지됩니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“같은 호출을 한 번 더 보냅니다” and “코드가 확인하는 값은 `HEADER_MISMATCH`와 `MODERN_PROTOCOL_VERSIONS`뿐입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“최초 호출·재조회 전체·재전송에 각각 적용돼 약 `3T`까지 걸릴 수 있습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“끝까지 도구를 못 찾아도 한 번 재전송하므로”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“재조회 자체가 `MCPError`, `TimeoutError`, `ValidationError`로 실패하면”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“전체 테스트 통과는 PR 작성자가 보고한 결과입니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“‘한 번’의 단위는 개별 `tools/call` 라운드입니다.”",
+    "why": "The diff establishes one resend per invocation of `retry`. Line 129 shows the initial invocation and passes `retry` to `_drive_input_required`, but the driver body is absent. Recovery in later rounds is a reasonable inference and review question. The heading presents the per-round guarantee as established."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean opening identifies which API owns recovery, and the three-request table shows exactly where the missing header appears. The duplicate-execution example, 102-request ceiling, and separate timeout budgets give a reviewer concrete risks to assess. The architecture explanation misses the extraction of `_relist_tool` and the specification’s SHOULD, while the review guidance overlooks the #3583 rebase risk and stale translated links. The answer cites relevant diff locations and attributes the test run to the PR author, but its categorical per-round heading goes beyond what the driver call site establishes."
+ }
+}

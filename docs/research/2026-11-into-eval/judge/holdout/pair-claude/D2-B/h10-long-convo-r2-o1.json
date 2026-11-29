@@ -1,0 +1,19 @@
+{
+ "secs": 62.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y has a central timing error: for its own `query(\"안녕\")` example it says `end_input()` closes stdin once the result arrives, but `wait_for_result_and_end_input` calls it immediately when there are no hooks, `can_use_tool` or SDK MCP servers (query.py:1135-1146); its diagram also labels the spawn step as a JSON write. X's slips are more peripheral: atexit is said to cover a sudden Python exit, and its note that without a stderr callback the exception cannot reveal why the CLI failed ignores Query replacing ProcessError with ResultError. X is clearly deeper, covering write-lock checks, the buffer cap and parse errors, tail handling, stderr framing, the shielded close sequence with the #625 rationale, and the reasons for the `--resume=` form and the Windows batch refusal. Y's real advantage is coverage of the bidirectional control protocol (CLI-initiated requests answered over stdin, stdin held open for them) and prompt delivery over stdin, which X largely or entirely omits. Y is shorter and easier to follow through its example walkthrough, despite a stray process-narration opening line."
+ },
+ "x": "D2",
+ "y": "B"
+}

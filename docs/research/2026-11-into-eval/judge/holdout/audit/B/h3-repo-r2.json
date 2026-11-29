@@ -1,0 +1,147 @@
+{
+ "secs": 68.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/query.py:129-132, src/claude_agent_sdk/_internal/client.py:88-98, src/claude_agent_sdk/_internal/transport/subprocess_cli.py:828 — query()는 비동기 제너레이터다. 반환값을 순회할 때 기본 transport가 CLI를 띄우며, 커스텀 transport를 주면 SDK는 그 객체의 connect()를 호출한다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/session_resume.py:143-171, src/claude_agent_sdk/_internal/client.py:46-53 — resume만 지정하고 session_store를 생략하면 즉시 반환한다. 기본 transport에서 store의 세션을 찾았을 때 임시 폴더에 기록한다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:131-135, src/claude_agent_sdk/_internal/query.py:392-395,452-464,790-795 — 60초는 initialize 타임아웃 설정의 최솟값이다. 응답이 일찍 도착하면 이벤트가 설정되어 대기도 즉시 끝난다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:190-201, src/claude_agent_sdk/_internal/query.py:1135-1146 — 문자열 프롬프트를 쓰고 백그라운드 작업을 띄우는 것은 맞다. 이 작업은 양방향 통신이 필요할 때만 실행 종료를 기다리며, 기본 경로에서는 곧바로 end_input()을 호출한다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1066-1088,1120-1125, tests/test_query.py:1286-1308 — 결과 이후 턴 사이의 기본 상한은 10분이다. 그러나 running 상태에서 새 턴이 없어도 추적 중인 에이전트가 남아 있으면 상한에 도달해도 실행을 유지한다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:42,262-266,1065-1083 — 1024²은 변경 가능한 기본 한도다. stdout 검사는 디코딩된 문자열의 len()을 사용하므로 멀티바이트 문자가 든 줄은 1MiB를 넘어도 통과할 수 있다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:452-489,500-506 — control_request와 control_response 외에도 control_cancel_request, transcript_mirror, sdk_host_only로 표시된 세션 상태 프레임을 내부에서 소비한다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:143-149, src/claude_agent_sdk/_internal/query.py:640-645,664-665 — can_use_tool 설정도 적용된다. CLI가 권한을 요청하면 SDK가 이 콜백을 직접 호출한다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:251-253,274-305,330-339,751-752 — 제시한 순서는 비 Windows 경로에 해당한다. Windows에서는 번들 이름이 claude.exe이고, shutil.which() 대신 PATH의 절대경로 항목에서 claude.exe를 직접 찾는다."
+   },
+   {
+    "n": 10,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/query.py:127-132, src/claude_agent_sdk/client.py:125-131,159-167,207-216 — 공개 함수 query()는 InternalClient를 생성한다. ClaudeSDKClient.connect()는 자체 메서드에서 transport를 연결하고 Query를 직접 생성한다."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:88-98,137-142,173-198 — InternalClient가 transport.connect()를 호출한 뒤 Query를 생성한다. 초기화 후 문자열 프롬프트도 InternalClient가 chosen_transport.write()로 직접 보낸다."
+   },
+   {
+    "n": 12,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:181-198, src/claude_agent_sdk/_internal/query.py:1096-1106,1135-1146, tests/test_query.py:388-411 — 옵션 없는 문자열 예제에서는 백그라운드 작업이 대기 분기를 건너뛰고 stdin을 닫는다. 결과 수신은 stdin을 닫기 위한 조건이 아니다."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:515-533,1108-1127 — 콜백이 있어도 CLI가 세션 상태를 보내지 않고 추적 중인 작업이 없으면 첫 결과에서 stdin을 닫을 수 있다. 상태를 보내는 CLI에서도 턴 사이의 상한이 만료되면 idle 없이 대기가 끝날 수 있다."
+   },
+   {
+    "n": 14,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/query.py:63-70, src/claude_agent_sdk/_internal/client.py:88-98,190-197, src/claude_agent_sdk/_internal/query.py:162-173 — 커스텀 transport에는 SDK의 CLI 플래그가 적용되지 않는다. 그러나 verbatim_prompts는 initialize와 별개로 전송할 사용자 메시지에 client_composed를 설정한다."
+   },
+   {
+    "n": 15,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:42,262-266,1065-1083 — SubprocessCLITransport는 stdout 줄의 문자 수가 설정된 max_buffer_size를 초과하면 오류를 낸다. 기본값은 1024²이며, 한도를 올리면 그보다 긴 줄도 허용한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“`query()`를 한 번 부르면 SDK가 CLI를 하나 띄웁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“resume을 쓰면 store에서 세션을 꺼내 임시 config 폴더에 풀어 놓습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“기다리는 시간은 최소 60초입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“그다음 ‘결과를 기다렸다가 stdin을 닫는’ 작업을 백그라운드로 띄웁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“다음 턴 없이 계속 `running`이면 기본 10분 뒤 실행을 끝냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“한 줄이 1MB를 넘으면 오류를 냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`control_request`/`control_response`는 여기서 처리하고, 나머지는 사용자에게 넘깁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“hooks나 agents처럼 initialize로 가는 설정만 적용됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“순서는 `options.cli_path` → 패키지에 들어 있는 `_bundled/claude` → `which claude` → 잘 알려진 설치 경로입니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Diagram: `[① query() / ClaudeSDKClient] →① [InternalClient: 옵션 조립]`, i.e. ClaudeSDKClient also goes through InternalClient."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Diagram: steps ②③④ (including CLI spawn and prompt send) flow InternalClient → [Query] → [SubprocessCLITransport]."
+  },
+  {
+   "by": "score-claude",
+   "claim": "For the example query(prompt=\"2+2는?\"), the SDK starts a background task that \"waits for the result and then closes stdin\" (「결과를 기다렸다가 stdin을 닫는」 작업)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "When callbacks are configured, stdin is not closed on a result; the SDK waits until the CLI reports `idle`."
+  },
+  {
+   "by": "score-claude",
+   "claim": "With a custom transport, only settings that travel via initialize, such as hooks and agents, are applied (「initialize로 가는 설정만 적용됩니다」)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "The Transport raises an error if a line exceeds 1MB."
+  }
+ ]
+}

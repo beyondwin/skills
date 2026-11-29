@@ -1,0 +1,116 @@
+{
+ "secs": 57.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“세 과제는 전체 cell의 4%(63/1,421)입니다. 그런데 lift는 +74.6pp이고, 누적 lift의 18%를 차지합니다. 빼면 평균 lift가 18.7 → 16.1pp로 내려갑니다.” The answer identifies all three tasks, distinguishes the two grader checks from the source review, and calls the result descriptive."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“과제 단위로 FDR 10% 보정을 하면 26개 과제가 유의한 상승이고, 유의한 하락은 없습니다. 하락 과제 17개 중 보정 전 p값이 가장 작은 것도 0.15입니다.” It explains the low power, though it omits the 100,000 permutations and the named Benjamini–Hochberg procedure. A later sentence conflicts with the reported task count."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“r0 = 0인 cell 823개(전체의 58%)에서는 하락이 산술적으로 불가능합니다.” It also gives the 259 ceiling cells, the −33 pp change from one failure in three, and “하락이 가능한 r0 > 0 cell 598개 중 28%가 ∆ < 0입니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 효과가 0이라면 하락 cell이 약 327.7개(95% 범위 302–353) 나와야 합니다. 실제로는 169개였습니다.” The answer cautions against concluding universal harmlessness but omits the gain-cell comparison of 332.5 expected versus 547 observed."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“r0 ≥ 0.8로 고른 cell은 ∆가 −16.1pp에서 −0.5pp [−4.0, +3.1]로 돌아옵니다.” It also reports “−56.2pp에서 −9.9pp [−16.8, −2.7]” for apparent-loss cells and warns against interpreting the ratio as a fraction of real harm. It omits the 1,202 eligible cells and 2,000 splits."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“r0는 gate의 입력이고, 학습 타깃 ∆의 한 항이고, 스킬을 건너뛸 때 받는 점수입니다.” The replay, shuffled-label gains, and 0.7 example are accurate. “held-out 시행으로 채점하면 어떤 전략도 유의하지 않습니다” misses the significant Best-of-two loss despite quoting its interval."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“결정용 시행과 채점용 시행을 분리하세요. 같은 분석을 조건 라벨을 섞은 데이터에서도 돌려서 가짜 이득이 얼마나 나오는지 보세요.” The answer also covers task-grouped folds, positive-baseline evaluation, matched control skills, and the 24 pp versus 13 pp power estimates. It omits package scans for placeholders and non-skill directories and the recommendation to report task-level uncertainty intervals."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“공개된 실행 기록 7,554건을 \"(configuration, task) cell\" 1,421개로 묶었습니다.” It gives the trial cap and 219 low-trial cells. It omits the 28 configurations, 83 observable tasks, arm means, and full gain/tie/loss breakdown, then misattributes the original benchmark figures to this snapshot."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“OpenHands 하네스는 스킬 있는 시행 184건 중 155건에서 내장 스킬 48개를 함께 노출했습니다. 같은 48개가 \"스킬 없음\" 시행 6건 중 4건에도 나타났습니다.” It explains the comparability problem but omits the native CLI versus OpenHands lifts and the three-model limit on attributing that difference to dilution."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“프롬프트에 채점 규칙을 넣으면 lift가 얼마나 남는지는 모릅니다” and “held-out 결과는 사전에 정한 실험이 아니라 사후 robustness 검사입니다.” It omits the export-filter differences, held-out single-pair and exclusion limitations, and within-cell exchangeability assumption."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“저자도 스킬이 보편적으로 무해하다는 증명이 아니라고 씁니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“스킬이 일반적인 절차 지식도 함께 주기 때문에, 채점 규칙 몫이 얼마인지는 재지 못했습니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“신뢰구간이 0을 걸친다고 효과가 0이라는 뜻도 아닙니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“그래서 하네스끼리의 lift 비교는 like-for-like가 아닙니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": true,
+    "evidence": "“재분석 결과 평균 lift는 16.6pp였고, 87개 과제 중 13개에서 손실이 확인됐습니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“held-out 시행으로 채점하면 어떤 전략도 유의하지 않습니다.”",
+    "why": "Section V-C and Table V report that no strategy significantly improved on always loading. Best-of-two significantly underperformed it by 1.61 pp, with a 95% interval of −3.01 to −0.16 pp."
+   },
+   {
+    "claim": "“조건을 바꿔 고른 부분집합의 통계는 원래 차이보다 커 보입니다. 타임아웃 비율은 전체에서 1.26배였는데”",
+    "why": "Section IV-F reports 1.26 for the second export, which recorded timeout status. The increase to 2.3 after selecting loss cells illustrates selection bias in that sample. It establishes neither a pooled timeout ratio nor a general direction for selection bias."
+   },
+   {
+    "claim": "“논문 권고처럼 채점 계약을 base prompt에 명시한 대조군을 하나 더 두세요”",
+    "why": "Section VI recommends declaring grader rules in the task prompt and says patched-prompt reruns would be needed to estimate the remaining lift. Adding a separate control arm is a reasonable implementation proposal, but attributing that specific design to the paper overstates its recommendation."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both parts of the request with concrete grader examples and experimental advice a developer can apply. Its strongest explanation shows exactly how the same noisy baseline enters the gate input, training target, and fallback score. The main error is an internally contradictory headline that assigns the original benchmark’s 16.6 pp and 13 of 87 declines to the reanalysis, whose snapshot had 18.7 pp and 17 net-negative tasks out of 83. It also obscures the significant held-out loss for Best-of-two by saying no strategy was significant. The Korean organization and section references make most claims easy to check, and the answer generally distinguishes descriptive findings from causal conclusions."
+ }
+}

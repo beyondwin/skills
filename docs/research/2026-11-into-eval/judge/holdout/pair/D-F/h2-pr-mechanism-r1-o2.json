@@ -1,0 +1,17 @@
+{
+ "secs": 33.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both answers explain why an empty task ledger can coexist with a pending follow-up turn and why closing stdin prevents the SDK from answering that turn’s control requests. Y more precisely explains how `Query` remembers an `idle` received before the first `result`, then checks the ledger when the result arrives. Y also preserves the diff’s explicit `AsyncIterable` limitation: on a CLI that emits no state, an earlier prompt’s result can still release the wait while a later prompt is queued, a case X incorrectly presents as resolved. Both overstate the bundled CLI limitation, since the PR reports that 2.1.282 passed the caller-opt-in test despite lacking the SDK-only flag. X’s Korean walkthrough is easier to follow, while Y’s reading log and speculative two-ceiling runtime estimate distract from its stronger technical account."
+ },
+ "x": "F",
+ "y": "D"
+}

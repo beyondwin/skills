@@ -1,0 +1,19 @@
+{
+ "secs": 68.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X covers much more of the key material: the 4% of cells versus 18% of lift figures, the −9.9pp held-out result for apparent-loss cells, the warning that non-significance is not harmlessness, the three places noisy r0 enters the gating evaluation, and the r0>0 indicator alone reaching AUC 0.829. Y omits the −9.9pp finding and the harmlessness caveats entirely, so its '손해 쪽도 같습니다' plus '0 significant losses' invites the reader to think the losses are all noise. Both have real errors: X's opening applies the paper's three-component decomposition (stated for the 18.7pp snapshot) to SkillsBench's 16.6pp, overstates that negative results are mostly explained by noise (only partly corrected later), and muddles Best-of-two's significant loss under 'all non-significant'. Y asserts that nobody had checked whether the gains and losses were real (unsupported, and at odds with the related work on Wang et al.), says Table V's numbers come from 1,421 cells although held-out scoring uses 1,202, and describes p-values as per-cell when they are task-level. Y is shorter and easier to read, with a handy pitfall table, while X is denser and carries distracting repo-specific material such as the kws-explain example, but X's mechanism and critical judgment serve this concept-oriented reader better."
+ },
+ "x": "D",
+ "y": "B"
+}

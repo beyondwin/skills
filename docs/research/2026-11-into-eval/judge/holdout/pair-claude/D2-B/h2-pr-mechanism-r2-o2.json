@@ -1,0 +1,19 @@
+{
+ "secs": 63.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X makes a concrete false attribution: it says the PR's fake-CLI `wake` scenario follows a task_started → task_notification → result sequence, but FAKE_CLI in test_run_end_subprocess.py emits no task frames at all (that sequence is in the unit test Y correctly cites), even though X says it read that script. Y has its own flaws: its lead claim that the PR did not move toward holding stdin open longer conflicts with the PR's 'Behaviour change' section, it quotes 'only starts once stdin is closed' as the code comment at diff:498-500 (which says 'counts'), it calls a pre-result idle 'ignored' although the state is recorded, and its opening progress-note saying it read the whole diff clashes with its closing scope note. Y is deeper and more complete on mechanism: it states the control-request/stdin reply path, the full result branching including requires_action and no-bidirectional-needs, all the reopen triggers, the old docstring admitting no ledger can close the gap, and the remaining multi-prompt AsyncIterable limitation on older CLIs, which X omits. X reads more naturally, corrects the user's premise more cleanly, and has a clear 'two cases look like the same empty set' explanation and before/after sketch; both omit the excluded background-shell/monitor cases and the replaced earlier designs."
+ },
+ "x": "B",
+ "y": "D2"
+}

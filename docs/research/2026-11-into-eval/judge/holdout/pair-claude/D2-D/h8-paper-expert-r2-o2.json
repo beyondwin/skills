@@ -1,0 +1,19 @@
+{
+ "secs": 100.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "tie",
+  "reasons": "X's most serious error is saying 'born vulnerable' is inflated by a few authors and that the npm contrast is mainly a Python freeze-file effect: 78.3% is a per-skill figure (1,217 of 1,555), so one freeze file copied into 40 skills cannot drive it, and the cited npm 53.6% vs 58.0% does not show that. X also says the SQL-injection harness case was excluded for being outside the sink set, although it is counted as the one failure in 21/22. Y has smaller slips (it calls the live-agent bash tool sandbox-free although all dynamic runs were in an isolated sandbox, drops 'user' from the 81-skill SKILL.md finding, and asserts the preprint is not peer reviewed), but it adds well-grounded critiques: 47 cases reported as 3.3% and 3.0% on different denominators, the abstract calling purposive harness cases 'sampled', the §5.2 agreement sentence against the κ 0.645 full relabel, and the sink-set versus 'agent-relevant' asymmetry. X contributes a sharp point on selection bias in the paired execve control and treats per-host differences better, while Y gives a more concrete SKILL.md quoting fix for the shared directory, so request coverage and readability are about even."
+ },
+ "x": "D",
+ "y": "D2"
+}

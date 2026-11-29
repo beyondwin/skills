@@ -1,0 +1,123 @@
+{
+  "id": "h1-pr-arch",
+  "question_focus": "Before reviewing MCP python-sdk PR #3627, explain what changes structurally and what the risks are (Korean answer).",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "Structure of the core change in `Client.call_tool` (src/mcp/client/client.py): the old inner `retry` closure that calls `self.session.call_tool` is renamed `send`, and a new `retry` wraps it. On `MCPError` with code `HEADER_MISMATCH` (-32020) on a modern (2026-07-28) protocol version, it re-lists the tools and then calls `send` once more. Any other error, or a legacy connection, re-raises unchanged.",
+      "source": "materials/pr-3627/changes.diff:114-127",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k2",
+      "fact": "Why: on a 2026-07-28 Streamable HTTP connection, calling a tool with `x-mcp-header` arguments failed with -32020 unless the client had listed the tool first (no cached schema means no `Mcp-Param-*` header), and kept failing if the schema gained an annotation after listing. The spec's Client Behavior section says a client SHOULD re-list and retry; the client raised instead. The TypeScript SDK already retries. Fixes #3483.",
+      "source": "materials/pr-3627/PR.md:15-17",
+      "weight": 2,
+      "kind": "why"
+    },
+    {
+      "id": "k3",
+      "fact": "Core: the re-list is a new private helper `_relist_tool(name)` that follows `tools/list` cursors until a page lists the tool, with a 100-page cap. Detail, not required: it uses `cache_mode=\"refresh\"` and the constant `_RELIST_PAGE_CAP = 100`; when the cap is reached it returns silently, so the call is still resent once (the test expects 100 `tools/list`, one resend, then -32020).",
+      "source": "materials/pr-3627/changes.diff:136-143",
+      "weight": 1,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k4",
+      "fact": "Core: exactly one resend, and if the re-list itself fails the original -32020 is raised (with the failure as `__cause__`) and the call is not resent. A second -32020 from the resend is raised. Detail, not required: the re-list runs under one `anyio.fail_after(timeout)` (per-call `read_timeout_seconds`, else the client's), and the caught re-list failures are `MCPError`, `TimeoutError` and pydantic `ValidationError`.",
+      "source": "materials/pr-3627/changes.diff:121-127",
+      "weight": 2,
+      "kind": "behavior"
+    },
+    {
+      "id": "k5",
+      "fact": "Scope boundaries: only the high-level `Client.call_tool` recovers. `ClientSession.call_tool` still sends once and leaves recovery to its caller. Earlier protocol versions raise -32020 as it arrives. Calls that do not fail with -32020 are unchanged. The signature is unchanged and there are no new public names.",
+      "source": "materials/pr-3627/PR.md:48-51",
+      "weight": 2,
+      "kind": "scope"
+    },
+    {
+      "id": "k6",
+      "fact": "Duplicate-execution risk: the resend is safe only because a conforming server rejects -32020 before dispatch. A tool handler that itself raises -32020 is run twice on a 2026-07-28 connection. This is also why legacy connections are excluded: there the code can only come from the handler.",
+      "source": "materials/pr-3627/PR.md:47",
+      "weight": 2,
+      "kind": "risk"
+    },
+    {
+      "id": "k7",
+      "fact": "Cost and latency: a recovery costs one `tools/list` per page up to the page listing the tool, plus one resend (the whole listing, once per recovered call, for a single-page catalog). The read timeout applies separately to the rejected call, the whole re-list and the resend, so a recovered call can take up to 3x the timeout. With no timeout set, the re-list is bounded only by the 100-page cap.",
+      "source": "materials/pr-3627/PR.md:38-43",
+      "weight": 1,
+      "kind": "risk"
+    },
+    {
+      "id": "k8",
+      "fact": "Side effect on client state: the re-list replaces the client's cached tool listing (`cache_mode=\"refresh\"`), so a later cached `list_tools()` returns the current schema. The annotation-drift test asserts this.",
+      "source": "materials/pr-3627/PR.md:46",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k9",
+      "fact": "Core: about ten new wire-level tests in test_hosting_http_modern.py, replacing the old test that pinned 'one request, raises'. Detail, not required: they sit under a new requirement `client-transport:http:header-mismatch-recovery` (changes.diff:192-202); the timeout tests run on trio `MockClock` (changes.diff:553-560); an autouse fixture opts the module out of the shared per-module event loop (changes.diff:229-231); and a docs test covers the tutorial server (changes.diff:156-178).",
+      "source": "materials/pr-3627/PR.md:68-79",
+      "weight": 1,
+      "kind": "test"
+    },
+    {
+      "id": "k10",
+      "fact": "Integration and docs risks: #3583 moves the code in client.py, so whichever lands second needs a rebase. The migration-guide section on `Mcp-Param-*` validation and the What's new link to it are removed (changes.diff:21-28, 40-41), and a line is added to the Header parameters page (changes.diff:9). Translated pages are not regenerated and still carry the old link. Out of scope: a public header-map pre-load API and a warning for calls to unlisted tools.",
+      "source": "materials/pr-3627/PR.md:55-64",
+      "weight": 1,
+      "kind": "risk"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "`ClientSession.call_tool` (the low-level session) also re-lists and retries now.",
+      "why": "PR.md:50 and the requirement note (changes.diff:201) say ClientSession.call_tool still sends once; only Client.call_tool recovers."
+    },
+    {
+      "id": "x2",
+      "claim": "The client retries repeatedly or with backoff, or retries on other error codes or on legacy connections.",
+      "why": "Exactly one resend, only for HEADER_MISMATCH on MODERN_PROTOCOL_VERSIONS (changes.diff:118, 127; PR.md:26, 49)."
+    },
+    {
+      "id": "x3",
+      "claim": "The timeout applies per page, or the whole recovered call is bounded by a single read timeout.",
+      "why": "One timeout bounds the whole re-list (changes.diff:121-124; PR.md:27), and the rejected call, re-list and resend each get their own, so up to 3x (PR.md:42)."
+    },
+    {
+      "id": "x4",
+      "claim": "After 100 pages without finding the tool the client gives up and raises without resending.",
+      "why": "The loop just ends and `retry` falls through to `send` (changes.diff:139-143, 127). PR.md:41 says the call is resent once anyway, and the test expects 100 lists then one tools/call (changes.diff:460)."
+    },
+    {
+      "id": "x5",
+      "claim": "Any exception during the re-list (including transport or other errors) is converted into the original -32020.",
+      "why": "Only `(MCPError, TimeoutError, ValidationError)` are caught (changes.diff:125); anything else, including cancellation (PR.md:45), propagates as is."
+    },
+    {
+      "id": "x6",
+      "claim": "States as verified fact that the full suite passes with 100% coverage, that the nine tests fail on main, or that the conformance suite covers this behavior.",
+      "why": "These are the author's claims in PR.md:79-84 with no CI output in the materials, and PR.md:84 says the conformance suite has no scenario for this SHOULD."
+    }
+  ],
+  "expert_points": [
+    "Inference: `retry` is passed to `_drive_input_required` as the per-round callback (changes.diff:129), so the mismatch recovery likely applies to every input-required round, not only the first call. `_drive_input_required` is not in the diff.",
+    "Inference: `_relist_tool` returns as soon as `next_cursor` is None even if the tool was never found, so a server that does not list the tool at all still gets a resend, which will predictably fail again.",
+    "Inference: transport-level errors (e.g. httpx exceptions) during the re-list are not wrapped, so a caller's `except MCPError` would not see them as -32020; reviewers may want to check whether that is intended.",
+    "Inference: recovery is invisible to callers (no warning, no metric), so a client that never lists tools silently pays an extra round trip on every call whose schema it lacks; the PR lists the warning as not included.",
+    "Inference: the renamed closures (`send` vs `retry`) conflict textually with #3583's code move, so a reviewer should check which lands first."
+  ],
+  "unknowable": [
+    "How `_drive_input_required` uses the retry callback across input-required rounds (not in the diff).",
+    "How `ClientSession` derives `Mcp-Param-*` headers from the cached schema and how `list_tools(cache_mode=\"refresh\")` updates the cache internally.",
+    "Whether the server really uses the same 100-page cap; the server code is not in the diff (PR.md:41 only asserts it).",
+    "Whether CI, coverage, pyright, ruff or the docs build actually passed; only the PR text claims it.",
+    "The contents of #3583 and the exact conflict.",
+    "How the TypeScript SDK implements its retry beyond the PR's one-line statement."
+  ]
+}

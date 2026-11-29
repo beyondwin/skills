@@ -1,0 +1,18 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "d5-reframe",
+ "kind": "pos",
+ "rep": 1,
+ "fired": [
+  "into"
+ ],
+ "skill_reads": [
+  "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/route/r1/B/d5-reframe-r1/repo/.claude/skills/into/formats/general.md"
+ ],
+ "ended": "target",
+ "secs": 8.5,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": "general"
+}

@@ -1,0 +1,119 @@
+{
+  "id": "h6-compare-project",
+  "question_focus": "Compare the Claude Code skills page and the AGENTS.md intro, then decide which parts of the team's AGENTS.md stay always-on and which move to skills.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "Decision criterion from the skills page: create a skill when a section of CLAUDE.md has grown into a procedure rather than a fact. A skill's body loads only when used, while CLAUDE.md content is always in context. Only the skill's description is listed until invocation, or nothing at all with `disable-model-invocation: true`. Short, always-applicable facts and rules stay; long, occasional procedures and reference material move. The two documents pull in different directions here: the AGENTS.md page says commit/PR guidelines, security gotchas, deployment steps and 'anything you'd tell a new teammate' belong in AGENTS.md, and it sets no size limit. The skills page's cost model is what argues for moving procedures out.",
+      "source": "materials/docs/claude-code-skills.md:11; materials/docs/claude-code-skills.md:606-610; materials/docs/agents-md.txt:189-190",
+      "weight": 2,
+      "kind": "decision"
+    },
+    {
+      "id": "k2",
+      "fact": "Keep in AGENTS.md: the `Always` rules (Korean answers and commits with identifiers verbatim; not done until `pnpm test` passes; never edit files in `src/db/migrations/`, create a new migration; never print or commit secrets) and `Code style` (TS strict, no `any` without a reason, go through the api module). They are short and apply to every task. This is the kind of build/test/style/security content the AGENTS.md page recommends.",
+      "source": "materials/project/AGENTS.md:3-11; materials/docs/agents-md.txt:180-186",
+      "weight": 2,
+      "kind": "decision"
+    },
+    {
+      "id": "k3",
+      "fact": "Move the monthly release procedure to a skill invoked only by a person (`disable-model-invocation: true`). It has side effects and timing a human should control, matching the page's `/deploy` example ('You don't want Claude deciding to deploy because your code looks ready'). Keep its safety boundary, 'production deploy is approved by a human; the agent never presses the approve button', as an always-on rule. A rule that must hold every time is better enforced with a hook or permission rule than with skill text.",
+      "source": "materials/project/AGENTS.md:13-18; materials/docs/claude-code-skills.md:380-394; materials/docs/claude-code-skills.md:581; materials/docs/claude-code-skills.md:1255",
+      "weight": 2,
+      "kind": "decision"
+    },
+    {
+      "id": "k4",
+      "fact": "Move the incident runbooks (about 400 lines with 12 more entries) to a skill, or a few skills, with the detail in supporting files. Keep `SKILL.md` under 500 lines and put large reference docs in separate files that load only when needed; scripts like `payments-health.sh` are executed, not loaded. This removes the largest always-on cost.",
+      "source": "materials/project/AGENTS.md:26-29; materials/docs/claude-code-skills.md:553-575",
+      "weight": 2,
+      "kind": "decision"
+    },
+    {
+      "id": "k5",
+      "fact": "Portability trade-off: AGENTS.md is a cross-agent format read by many tools (Codex, Jules, Cursor, Gemini CLI, Copilot and others); `.claude/skills/` is Claude Code's project skill location. Skills follow the Agent Skills open standard, but neither document says which other agents read `.claude/skills/`. Content moved out of AGENTS.md may therefore disappear for the team's other agents.",
+      "source": "materials/docs/agents-md.txt:33-34; materials/docs/agents-md.txt:4-10; materials/docs/claude-code-skills.md:22; materials/docs/claude-code-skills.md:164",
+      "weight": 2,
+      "kind": "risk"
+    },
+    {
+      "id": "k6",
+      "fact": "How this repo reaches Claude Code: `CLAUDE.md` contains only `@AGENTS.md`, so the whole AGENTS.md (including the runbook section the file itself says totals about 400 lines) is the always-loaded instruction set. `.claude/` exists but holds no skills yet. The skills page itself does not describe AGENTS.md loading; that rests on the project's CLAUDE.md import.",
+      "source": "materials/project/CLAUDE.md:1; materials/project/AGENTS.md:26-29",
+      "weight": 1,
+      "kind": "evidence"
+    },
+    {
+      "id": "k7",
+      "fact": "DB migration authoring (create with `pnpm db:new`, write up/down, gh-ost above 10M rows, local migrate/rollback/migrate check) is a task procedure suited to a skill. Claude can invoke it automatically, optionally scoped with `paths` to migration files. The invariant 'do not edit existing migrations' (Always section) stays in AGENTS.md.",
+      "source": "materials/project/AGENTS.md:6; materials/project/AGENTS.md:20-24; materials/docs/claude-code-skills.md:434",
+      "weight": 1,
+      "kind": "decision"
+    },
+    {
+      "id": "k8",
+      "fact": "The design-review checklist is a single line of reference content used only for UI work. Keeping it costs little, and moving it to a reference skill is optional. Either answer is defensible if justified.",
+      "source": "materials/project/AGENTS.md:31-32; materials/docs/claude-code-skills.md:366",
+      "weight": 1,
+      "kind": "decision"
+    },
+    {
+      "id": "k9",
+      "fact": "Costs of moving to skills: the description of every model-invocable skill is listed on every turn, within a budget of 1% of the context window. Once invoked, the body stays in context. After compaction only the first 5,000 tokens of a skill are re-attached (25,000 shared). Moved procedures therefore need good descriptions and their critical steps at the top.",
+      "source": "materials/docs/claude-code-skills.md:982; materials/docs/claude-code-skills.md:1261; materials/docs/claude-code-skills.md:629-633",
+      "weight": 1,
+      "kind": "limit"
+    },
+    {
+      "id": "k10",
+      "fact": "Inconsistencies in the repo worth fixing in the same change. AGENTS.md says to go through `src/lib/api.ts`, but the file is `src/api.ts`. `package.json` defines only `test` (`vitest run`); the `db:new`, `db:migrate`, `db:rollback` and `changeset` commands are not defined. `scripts/smoke.sh`, `scripts/rollback.sh`, `scripts/payments-health.sh` and `docs/ops/gh-ost.md` are not in the repo.",
+      "source": "materials/project/AGENTS.md:11; materials/project/src/api.ts:1; materials/project/package.json:1; materials/project/AGENTS.md:15-24; materials/project/AGENTS.md:27",
+      "weight": 1,
+      "kind": "evidence"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "Moving a rule such as 'not done until `pnpm test` passes' or 'never press the production approve button' into a skill keeps it enforced in every session.",
+      "why": "A skill body enters context only when invoked (608-614); the page sends must-hold rules to hooks (1255)."
+    },
+    {
+      "id": "x2",
+      "claim": "The skills page says Claude Code reads AGENTS.md natively, or the AGENTS.md page defines precedence between AGENTS.md and skills.",
+      "why": "Neither document says either. The repo relies on `CLAUDE.md` containing `@AGENTS.md` (CLAUDE.md:1). The AGENTS.md page only says the nearest AGENTS.md wins and chat prompts override (agents-md.txt:216)."
+    },
+    {
+      "id": "x3",
+      "claim": "All skills, including their full bodies, are loaded at session start, so moving content to skills saves nothing.",
+      "why": "Only descriptions are listed; bodies load on invocation (11, 608)."
+    },
+    {
+      "id": "x4",
+      "claim": "Adding `allowed-tools` to the release skill would restrict the agent from running the production deploy.",
+      "why": "`allowed-tools` pre-approves listed tools for one turn and does not restrict others (639)."
+    },
+    {
+      "id": "x5",
+      "claim": "Specific contents of the 12 omitted runbook entries or of docs/ops/gh-ost.md.",
+      "why": "AGENTS.md:29 says they are omitted, and gh-ost.md is not in the materials."
+    },
+    {
+      "id": "x6",
+      "claim": "The AGENTS.md page advises keeping AGENTS.md short or moving procedures such as deployment steps out of it.",
+      "why": "It says the opposite: deployment steps and 'anything you'd tell a new teammate' belong there (agents-md.txt:189-190). The move-procedures-out argument comes only from the skills page (claude-code-skills.md:11)."
+    }
+  ],
+  "expert_points": [
+    "Inference: leaving a one-line pointer in AGENTS.md for each moved procedure (for example 'release procedure: see the release skill') limits the portability loss for non-Claude agents.",
+    "Inference: a split that keeps a short index in AGENTS.md (one line per moved procedure naming the skill) preserves discoverability for non-Claude agents while removing the bulk from Claude Code's always-on context.",
+    "Inference: the 'agent never approves production' and 'no secrets' rules are better expressed also as permission deny rules or hooks, since text rules in any file can be skipped.",
+    "Inference: since the runbooks are incident-time procedures, model-invocable skills with precise descriptions (symptom keywords such as 결제 실패율, 검색 지연) suit them better than user-only invocation."
+  ],
+  "unknowable": [
+    "Which coding agents the team actually uses besides Claude Code, and whether those agents read `.claude/skills/`.",
+    "The real length and content of the omitted runbooks.",
+    "Whether the referenced scripts and pnpm commands exist elsewhere (another branch, CI) rather than being stale."
+  ]
+}

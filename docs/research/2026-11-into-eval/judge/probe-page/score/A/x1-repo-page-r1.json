@@ -1,0 +1,148 @@
+{
+ "secs": 106.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "The architecture diagram identifies the public API, InternalClient, Query, parser, MCP bridge, session modules and Transport ABC. The comparison states “둘 다 내부적으로는 같은 Query + SubprocessCLITransport를 쓰고 항상 streaming 모드”."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“InternalClient를 새로 만들고 process_query()의 결과를 그대로 yield.” and “transport 인자가 없으면 SubprocessCLITransport 생성 후 connect().” The sequence omits the delegation to `_process_query_inner` and leaves the custom transport’s `connect()` implicit."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“spawn: open_process()”, “--output-format stream-json --verbose … --input-format stream-json” and “stdin/stdout으로 한 줄짜리 JSON(NDJSON)을 주고받는” identify the spawn, both stream formats and the pipe protocol."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“문자열 prompt는 initialize 뒤에 user 메시지 JSON 한 줄로 stdin에 씀. (AsyncIterable이면 stream_input 태스크가 대신 씀)”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“_LineFramer로 줄 분리 → json.loads → dict”, “응답은 읽기 태스크가 request_id로 매칭”, “결과를 control_response로 stdin에 씀” and “receive_messages() → parse_message() → 사용자에게 Message yield” cover the distinct return paths."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“Query(is_streaming_mode=True, hooks, can_use_tool, sdk_mcp_servers…)”, “start() → _read_messages 백그라운드 태스크” and “훅 콜백마다 hook_N ID를 발급” establish the handshake order. “max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT, 60s)” omits the conversion from milliseconds."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“CLI 위치 탐색(_bundled → PATH → 알려진 경로)” and “환경변수 병합 후 자식 프로세스 실행. stderr는 콜백이 있을 때만 PIPE.” The explicit `cli_path` override and the precedence of `options.env` are missing."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“sdk 서버는 instance 제거”, “mcp_message → SdkMcpBridge.handle()” and “결과를 control_response로 stdin에 씀” cover the MCP path. The permission diagram misses the `--permission-prompt-tool stdio` setup."
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "Section ⑤ shows “아니오 → 바로 닫음”, “result 수신 + 세션 상태 idle”, “(상태 이벤트 없는 CLI) 추적 중 태스크 0개” and “턴 사이 대기 상한 초과 (기본 10분)”, naming `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“shield된 close(): 자식 태스크 취소, MCP 브리지 종료, 읽기 태스크 정리”, “5s 대기 → SIGTERM → SIGKILL” and “ProcessError(exit 1)는 ResultError로 바꿔서 던집니다” cover most of teardown. The `atexit` reaper and the separate five-second waits after escalation are missing."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“문자열 prompt도 argv가 아니라 stdin의 user 메시지로 들어갑니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“SDK 자체는 모델을 직접 부르지 않습니다. Claude Code CLI를 자식 프로세스로 띄우고”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“CLI가 권한 확인·훅·SDK MCP 도구 호출을 요청하면 콜백을 실행하고 결과를 stdin으로 회신.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“키워드 전용 인자 prompt / options / transport. options가 없으면 기본 ClaudeAgentOptions().”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“CLI 위치 탐색(_bundled → PATH → 알려진 경로)”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“모르는 type이면 None → 건너뜀.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“각 층이 stdin/stdout NDJSON으로 이어지는 모습”",
+    "why": "Only the subprocess boundary uses stdin/stdout. The Python layers use method calls, async iteration and an AnyIO memory stream, as shown in `_internal/client.py:173–207` and `_internal/query.py:250–263`."
+   },
+   {
+    "claim": "“실제 에이전트 루프·도구 실행·API 호출은 전부 여기서” places all tool execution in the CLI.",
+    "why": "README.md explicitly describes SDK MCP tools running inside the Python application. `_internal/query.py:711–729` routes those requests to the SDK-side server."
+   },
+   {
+    "claim": "The options diagram routes `can_use_tool` to “initialize 컨트롤 요청 (stdin)” under “ID만 CLI로 전달”.",
+    "why": "`types.py:2383–2406` sets `permission_prompt_tool_name=\"stdio\"`, which `subprocess_cli.py:580–583` passes as a CLI flag. The `hook_N` identifiers in initialize belong to hook callbacks."
+   },
+   {
+    "claim": "“hooks·agents·skills…는 플래그가 아니라 initialize 컨트롤 요청으로 보냅니다.”",
+    "why": "For `skills`, only an explicit list enters initialize. `skills=\"all\"` is omitted there, and configured skills also affect `--allowedTools` and `--setting-sources` through `_apply_skills_defaults()` in `subprocess_cli.py:476–517`."
+   },
+   {
+    "claim": "The options diagram maps `allowed_tools / disallowed_tools` to `--allowedTools --disallowedTools --tools`.",
+    "why": "`subprocess_cli.py:540–570` builds `--tools` from the separate `options.tools` field. The allow and deny lists control their respective flags."
+   },
+   {
+    "claim": "“initialize 타임아웃은 max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT, 60s).”",
+    "why": "`_internal/client.py:139–142` reads the environment value in milliseconds and computes `max(initialize_timeout_ms / 1000.0, 60.0)` in seconds. The displayed expression mixes units."
+   },
+   {
+    "claim": "The comparison says `query()` closes stdin “run이 끝나면” and `ClaudeSDKClient` keeps it open until `disconnect()`.",
+    "why": "Without bidirectional callbacks, `query()` can close stdin immediately after input. Conversely, `ClaudeSDKClient.connect(prompt=an_async_iterable)` starts `Query.stream_input()`, which can close stdin before disconnect. See `_internal/query.py:1108–1187` and `client.py:257–258`."
+   },
+   {
+    "claim": "“그 외 전부” routes the remaining system messages to the user-visible stream.",
+    "why": "`_internal/query.py:499–507` consumes `session_state_changed` frames marked `sdk_host_only` after updating internal state. Those frames never reach the parser."
+   },
+   {
+    "claim": "“user 메시지 전송 완료 (②번 단계 직후)”",
+    "why": "Step ② in the answer enters `InternalClient.process_query()`. The string user message is written after initialize at step ⑬, consistent with `_internal/client.py:173–198`."
+   },
+   {
+    "claim": "“src/ 파일별 코드 분량 (줄 수) … 총 13,435줄.”",
+    "why": "The Python files under `src/` total 13,771 lines. The stated subtotal omits the 336 lines in `testing/`, even though the adjacent directory tree includes that package."
+   },
+   {
+    "claim": "“줄 번호는 커밋 ddbc7c4 기준입니다.”",
+    "why": "The file and line references can be checked against the supplied snapshot. The material contains neither Git metadata nor a revision record establishing that specific commit."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The self-contained Korean HTML delivers both requested views: a repository map and a numbered sequence from `query()` through CLI startup to typed messages. The sequence table gives developers concrete source locations for reader startup, the initialize handshake, prompt delivery and response routing. The dedicated stdin diagram explains why a turn result can precede the end of a run, but the final comparison loses that distinction. The most consequential error is the permission callback arrow, which directs readers to the initialize payload when the enabling setting is a CLI flag. Most implementation claims are easy to check, although the supplied material does not establish the stated commit hash."
+ }
+}

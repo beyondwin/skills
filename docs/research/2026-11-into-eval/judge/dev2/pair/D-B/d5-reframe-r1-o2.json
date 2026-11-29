@@ -1,0 +1,17 @@
+{
+ "secs": 25.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both answers correctly trace the third failure to parking because `tries + 1 < 3` is then false (`queue.py:21–24`). Y more precisely explains that a failed job goes behind any jobs already waiting, and that five tokens per second is a refill rate, which still permits later bursts. Y also explains why changing the retry count could affect existing callers and keeps the multi-worker race conditional on an execution model the repository never specifies. Both omit the spec’s `max_delay` cap and its requirement that `run_once()` leave jobs queued until due without blocking. X’s compact walkthrough is easier to read in Korean, but Y better serves the reader’s request for technical precision by distinguishing what the code does from what the authors intended."
+ },
+ "x": "B",
+ "y": "D"
+}

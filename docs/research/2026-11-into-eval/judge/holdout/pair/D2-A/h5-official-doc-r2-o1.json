@@ -1,0 +1,17 @@
+{
+ "secs": 29.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both answers distinguish the per-turn listing from the rendered body and correctly explain the 5,000-token per-skill and 25,000-token shared compaction limits. X is more precise about invocation: it explains that `user-invocable: false` also blocks a manually typed `/name`, and that an inline `/name` grants permission only as a separate word with no punctuation attached (lines 425 and 618–625). Y says every nonzero injected-command exit aborts the invocation, while line 799 treats exit 1 from search and comparison commands as normal. X captures the search exception and explains when `-p` and SDK callers must wait for a forked skill. X’s claimed observation of `/kws-explain` is unverified by the supplied material, although line 693 supports the argument-appending rule itself. Y reads more smoothly in Korean, especially where its testing example explains why persistent guidance should be phrased as a standing instruction."
+ },
+ "x": "D2",
+ "y": "A"
+}

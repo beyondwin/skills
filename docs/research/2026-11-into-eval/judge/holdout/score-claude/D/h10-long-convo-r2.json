@@ -1,0 +1,138 @@
+{
+ "secs": 81.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "추상 인터페이스(`connect` / `write` / `read_messages` / `close` / `is_ready` / `end_input`): `transport/__init__.py:8-84` ... Transport는 바이트를 줄로 자르고 JSON을 파싱하는 일만 합니다. 메시지 종류를 나누는 일은 위층의 `Query`가 맡습니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, ...)`로 띄웁니다 / 항상 `--output-format stream-json --verbose`로 시작하고 `--input-format stream-json`으로 끝납니다 / 줄 단위 JSON(NDJSON)"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "`write(data)`는 `_write_lock` 안에서 상태를 확인한 뒤 `TextSendStream.send()`로 stdin에 씁니다. 줄바꿈은 호출하는 쪽이 붙입니다. (CLIConnectionError를 내는 조건은 설명하지 않음)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "stdout 청크를 `_LineFramer`에 넣어 완성된 줄만 꺼냅니다 ... 빈 줄과 `{`로 시작하지 않는 줄은 건너뜁니다. `{`로 시작하는데 파싱이 안 되면 `CLIJSONDecodeError`... 기본 한도는 1MB"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`control_response`: `request_id`로 기다리던 요청을 깨웁니다. `control_request`: CLI가 SDK에 묻는 요청(훅, 권한, SDK MCP 등)... / Q->>T: write(control_response + \"\\n\")"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "양방향 통신이 필요한 기능이 있으면 `Query`가 run 종료 신호를 기다린 뒤 `end_input()`으로 stdin을 닫습니다 (기능이 없을 때 즉시 닫는 것, 프로세스와 stdout 읽기가 계속된다는 점은 명시하지 않음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "shield된 cancel scope ... lock 대기는 최대 5초 ... 5초 기다리고, 안 끝나면 `terminate()` 후 다시 5초, 그래도 안 끝나면 `kill()` ... #625 ... `atexit`의 SIGTERM"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "stdout이 EOF에 이르면 `process.wait()`로 종료 코드를 봅니다. 0이 아니면 `ProcessError`를 냅니다."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "stderr (콜백 있을 때만 PIPE) → options.stderr(line) / stderr 태스크를 취소하고"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "번들된 `_bundled/claude`를 먼저 찾고, 없으면 `shutil.which(\"claude\")` ... 부모 환경에서 `CLAUDECODE`를 뺍니다 ... 첫 `system/init` 메시지로 CLI 버전을 확인합니다 (options.cli_path, options.env, '미설정 시에만' 조건 누락)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "Sequence diagram: `C->>T: close() → 5초 대기 → terminate → kill` (client.py calls transport.close() directly)",
+    "why": "_internal/client.py:210 calls query.close(), and Query calls transport.close() (query.py:1262). The caller is misattributed."
+   },
+   {
+    "claim": "`connect()`가 먼저 `_find_cli()`를 부릅니다.",
+    "why": "_find_cli runs only when cli_path is None; an explicit options.cli_path skips discovery (subprocess_cli.py:751-752). The answer never mentions cli_path."
+   },
+   {
+    "claim": "번들 CLI가 없으면 `shutil.which(\"claude\")`, 그다음 설치 경로 목록 (stated for all platforms)",
+    "why": "On Windows shutil.which is not used; only claude.exe in absolute PATH entries and one fixed location are searched (subprocess_cli.py:280-292)."
+   },
+   {
+    "claim": "`CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 넣습니다.",
+    "why": "It is set only if the caller's or inherited env does not already contain the key (subprocess_cli.py:813-816)."
+   },
+   {
+    "claim": "청크는 최대 64KiB 단위로 오고",
+    "why": "The docstring limits the 64 KiB figure to the asyncio backend (subprocess_cli.py:180-181); trio chunk sizes are not established."
+   },
+   {
+    "claim": "Routing: apart from control_response, control_request, control_cancel_request and transcript_mirror, `나머지: 사용자 스트림으로 넘깁니다`.",
+    "why": "session_state_changed system frames marked sdk_host_only are also consumed and withheld from the caller (query.py:500-506)."
+   },
+   {
+    "claim": "`--mcp-config`와 `--settings`는 JSON 문자열을 argv에 그대로 넣습니다.",
+    "why": "A str/Path mcp_servers value may be a file path passed as is (subprocess_cli.py:639-641), and without sandbox a settings file path is also passed unchanged (457-459, 607-609)."
+   },
+   {
+    "claim": "stderr 콜백이 없으면... 프로그램에서 실패 원인을 받으려면 콜백을 직접 등록해야 합니다.",
+    "why": "Overgeneralized: when the CLI emitted an error result, Query replaces ProcessError with a ResultError carrying the CLI's reported cause, with no stderr callback needed (query.py:566-589)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer covers the whole communication path with real names (spawn, NDJSON framing via _LineFramer, locked writes, control_request/response routing, end_input, the close escalation), leads with a clear conclusion, and gives mostly accurate line references with some inferences marked and the read scope disclosed. It misses or thins out several points: CLIConnectionError conditions on write, the ResultError and fail-fast path on non-zero exit, stderr line framing and callback isolation, options.cli_path and options.env, and the separate reader task. Several statements are inaccurate against the source: the diagram has client.py calling transport.close() instead of query.close(), the routing list omits the dropped sdk_host_only frames, and the session-state env var is presented as unconditional. The review section is useful but overreaches on --mcp-config/--settings always being inline JSON and on needing a stderr callback to learn why a run failed, and parts of it (Windows batch and flag injection defenses) drift from the question."
+ }
+}

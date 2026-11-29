@@ -1,0 +1,93 @@
+{
+ "secs": 43.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:608-614 — 기본 설정에서는 호출 전에도 Claude가 스킬 설명을 볼 수 있다. 호출 시점에 로드되는 것은 본문이다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:66,1297 — 문서는 `.claude/skills/`에 저장한 절차를 레포의 다른 에이전트도 따른다고 설명한다. 커밋한 프로젝트 스킬이 Claude Tag 채널에도 로드된다는 구체적인 예가 있다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/project/AGENTS.md:13,26-32 — 릴리스에는 ‘월 1회’라고 적혀 있다. 런북에는 대응 조건과 절차만 있어 다른 절차와 사용 빈도를 비교할 수 없다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/project/AGENTS.md:26-32, materials/docs/claude-code-skills.md:11 — ‘총 약 400줄’은 생략된 항목을 포함한 런북의 대략적인 분량이다. 스킬 본문의 지연 로드는 문서로 확인되지만, 상시 로드 분량이 400줄을 넘었다거나 그중 얼마가 옮겨지는지는 확인되지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/docs/agents-md.txt:180-190, materials/docs/claude-code-skills.md:11 — 빌드·테스트, 스타일, 보안은 AGENTS.md의 예시이며 배포 단계도 예시에 포함된다. 스킬 문서의 절차 분리 조언은 CLAUDE.md를 대상으로 한다. 두 문서에서 ‘모든 작업에 늘 적용’이라는 AGENTS.md 수록 기준을 제시하지는 않는다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:608-614 — 일반 세션의 기본 설정에서는 스킬 설명이 호출 전에 이미 컨텍스트에 들어간다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:66-68,1297 — 다른 에이전트가 해당 경로에 저장된 절차를 따르는 예와 Claude Tag가 프로젝트 스킬을 로드하는 예가 모두 있다. 도구별 자동 탐색 범위는 명시되지 않았다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/project/CLAUDE.md:1, materials/project/AGENTS.md:13-32 — CLAUDE.md는 AGENTS.md를 참조하고 런북은 약 400줄로 표기된다. 분량은 비용을 추정할 단서지만, 세션별 비용 측정값이나 런북 사용 빈도의 비교 자료는 없다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/project/AGENTS.md:29 — 원문은 ‘(이하 런북 12개 항목 생략, 총 약 400줄)’이다. 약 400줄이라는 요지는 맞지만 직접 인용에서 ‘런북 12개 항목’이 빠졌다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“스킬은 호출되기 전까지 안 보입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`.claude/skills/`는 Claude Code 전용 위치입니다. 다른 에이전트도 쓰는 팀이라면, 스킬로 뺀 내용은 그 도구들에서 사라집니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "장애 대응 런북은 “쓰는 빈도는 가장 낮습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“400줄 넘던 상시 로드 내용 대부분이 필요할 때만 로드됩니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "AGENTS.md는 … 빌드·테스트 명령, 코드 스타일, 보안 주의사항처럼 **모든 작업에 늘 적용되는 맥락**을 두는 곳 (presented as a criterion drawn from the two documents)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "스킬은 호출되기 전까지 안 보입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "`.claude/skills/`는 Claude Code 전용 위치입니다 … 스킬로 뺀 내용은 그 도구들에서 사라집니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "런북은 매 세션 비용이 가장 큰데 쓰는 빈도는 가장 낮습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "런북은 \"(이하 생략, 총 약 400줄)\"로 되어 있어 (minor)"
+  }
+ ]
+}

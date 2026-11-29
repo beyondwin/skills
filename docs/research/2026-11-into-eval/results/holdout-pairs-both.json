@@ -1,0 +1,102 @@
+{
+ "B>A": {
+  "n": 22,
+  "both_B": 5,
+  "both_A": 11,
+  "judge_dependent_or_tie": 6,
+  "codex_B": 10,
+  "claude_B": 5,
+  "codex_A": 11,
+  "claude_A": 14
+ },
+ "C>B": {
+  "n": 22,
+  "both_C": 8,
+  "both_B": 5,
+  "judge_dependent_or_tie": 9,
+  "codex_C": 9,
+  "claude_C": 11,
+  "codex_B": 6,
+  "claude_B": 7
+ },
+ "D>A": {
+  "n": 22,
+  "both_D": 10,
+  "both_A": 1,
+  "judge_dependent_or_tie": 11,
+  "codex_D": 15,
+  "claude_D": 12,
+  "codex_A": 3,
+  "claude_A": 4
+ },
+ "D>B": {
+  "n": 22,
+  "both_D": 16,
+  "both_B": 2,
+  "judge_dependent_or_tie": 4,
+  "codex_D": 16,
+  "claude_D": 17,
+  "codex_B": 6,
+  "claude_B": 2
+ },
+ "D>F": {
+  "n": 22,
+  "both_D": 12,
+  "both_F": 1,
+  "judge_dependent_or_tie": 9,
+  "codex_D": 15,
+  "claude_D": 15,
+  "codex_F": 2,
+  "claude_F": 3
+ },
+ "D2>A": {
+  "n": 22,
+  "both_D2": 8,
+  "both_A": 4,
+  "judge_dependent_or_tie": 10,
+  "codex_D2": 10,
+  "claude_D2": 10,
+  "codex_A": 4,
+  "claude_A": 5
+ },
+ "D2>B": {
+  "n": 22,
+  "both_D2": 14,
+  "both_B": 3,
+  "judge_dependent_or_tie": 5,
+  "codex_D2": 15,
+  "claude_D2": 18,
+  "codex_B": 6,
+  "claude_B": 3
+ },
+ "D2>D": {
+  "n": 22,
+  "both_D2": 2,
+  "both_D": 9,
+  "judge_dependent_or_tie": 11,
+  "codex_D2": 8,
+  "claude_D2": 3,
+  "codex_D": 12,
+  "claude_D": 13
+ },
+ "D2>F": {
+  "n": 22,
+  "both_D2": 7,
+  "both_F": 3,
+  "judge_dependent_or_tie": 12,
+  "codex_D2": 12,
+  "claude_D2": 11,
+  "codex_F": 7,
+  "claude_F": 4
+ },
+ "E>D2": {
+  "n": 6,
+  "both_E": 1,
+  "both_D2": 5,
+  "judge_dependent_or_tie": 0,
+  "codex_E": 1,
+  "claude_E": 1,
+  "codex_D2": 5,
+  "claude_D2": 5
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 32.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gets the decisive lifecycle detail right in its prose: `_internal/query.py:1135–1146` waits only when hooks, `can_use_tool`, or SDK MCP servers need replies, while X incorrectly says the ordinary one-shot path waits for the first `result` before closing stdin. Y also explains why the reader starts before `initialize()` and how sending agent definitions through stdin trades argv space for a handshake and more complex shutdown logic. X is easier to follow in Korean and shows more directly how `query()` and `ClaudeSDKClient` share the same `Query` and transport layers. Both omit the `options.cli_path` override from CLI discovery, and Y’s wire example can still mislead by placing EOF after `result` without identifying a bidirectional configuration."
+ },
+ "x": "A",
+ "y": "D"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 28.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X connects the missing or stale `x-mcp-header` annotation to the absent `Mcp-Param-*` header, then uses the `check_stock` trace to show why refreshing the schema fixes the resend. Its Korean before-and-after table makes the failure paths easy to compare, and it explains why the public header-map preload API was left out. Y’s sequence diagram puts `cache_mode=\"refresh\"` on the wire, although `changes.diff:139-142` shows it as a client-side argument, and its claim that 101 requests are wasted goes beyond what the endless-cursor test establishes. X also overstates per-round recovery in its summary because the diff shows the callback being passed but omits the driver body. Both answers would explain duplicate execution more precisely by foregrounding the distinction in `PR.md:47` between a conforming server’s pre-dispatch rejection and a handler raising the same code after it has begun executing."
+ },
+ "x": "B",
+ "y": "D"
+}

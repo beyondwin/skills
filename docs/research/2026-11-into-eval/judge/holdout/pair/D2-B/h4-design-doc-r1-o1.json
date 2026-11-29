@@ -1,0 +1,17 @@
+{
+ "secs": 22.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both answers explain all five rejected alternatives, but X gives a more faithful account of the case for CPython integration: PyAwaitable’s vendoring makes it impractical for PyO3, and the reference implementation needs internal helpers. X also distinguishes the callback contracts precisely: returning 0 from a result callback routes the exception to the error callback if present, while returning 0 from an error callback restores the original exception. Y’s table presents the first meaning as a general callback rule. X’s dependent-read example shows how one await’s result determines what gets queued next, and its observation that the PEP provides no performance measurements puts the performance argument in perspective. Y is easier to read in Korean and gives a clearer account of the three existing workarounds, which X only partly covers."
+ },
+ "x": "D2",
+ "y": "B"
+}

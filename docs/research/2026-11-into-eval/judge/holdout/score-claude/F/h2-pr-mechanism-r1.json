@@ -1,0 +1,126 @@
+{
+ "secs": 75.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"A가 턴의 result보다 먼저 끝남 → ledger = {} … result 도착 → ledger가 비어 있음 → stdin 닫음 … 후속 턴의 Write hook / 권한 요청 / SDK MCP 호출 → \"Stream closed\" → 모델은 \"도구가 거부됐다\"고 보고함\"; \"장부만으로는 두 상황을 구분할 수 없다\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"CLI가 이걸 쓰려면 stdout으로 `control_request`를 보내고, SDK가 **stdin으로** 응답을 써줘야 합니다\"; \"`_has_bidirectional_needs()`가 참이면 `wait_for_result_and_end_input()`에서 … 기다린 뒤에 `transport.end_input()`을 호출\""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"transport가 `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 서브프로세스 env에 넣습니다. 호출자가 이미 같은 이름(대소문자 무관)을 지정했다면 건드리지 않습니다 … `sdk_host_only: true`를 붙여 보냅니다\""
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"`self._arm_run_end_ceiling()` # 아직 running이면 idle을 기다리면서 상한 타이머 시작\"; \"result를 이미 받았다면 실행을 끝냅니다. result 전에 온 `idle`은 무시\"; \"`_maybe_end_run()`은 #1088 장부를 한 번 더 확인\"; \"`_run_ended_event` | stdin을 닫는 쪽이 기다리는 이벤트\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"이 시계는 **stdin이 닫힌 뒤에야** 돌기 시작합니다 … 결과적으로 **영원히 대기**하게 됩니다. 그래서 SDK가 같은 환경변수 값으로 자체 타이머를 돌립니다 … 기본값은 10분이고, `0`이면 무제한\""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"값은 `options.env`를 먼저 보고, 없으면 `os.environ`\"; \"턴과 턴 사이의 대기만 셉니다\"; \"장부에 진행 중인 작업이 있으면 끊지 않습니다\" (잘못된/음수 값의 기본값 폴백, 2**31-1 상한, 양방향 필요가 없을 때 미설정은 빠짐)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"`sdk_host_only`가 붙은 프레임은 상태만 갱신하고 `continue` … 표시 없는 프레임이 오고, 그대로 호출자에게 전달 … 두 경우 모두 실행 종료 판단에는 똑같이 쓰입니다\""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"번들 CLI 2.1.282는 이 환경변수를 모릅니다 … `_session_state is None` 경로를 타서 기존 동작과 같습니다\" (background shell, persistent monitor, remote agent가 실행을 연장하지 않는다는 내용은 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "\"`_reopen_run()`으로 실행을 다시 엽니다. `_result_received = False`로 되돌립니다. 타이머를 끕니다\"; \"CLI가 새 일을 시작했으면 다시 엽니다\"; \"`_run_final` | stdin이 이미 닫혔거나 reader가 종료됨\""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"`end_user_input` 제어 요청 + `ResultMessage.turn_results`: 아직 어떤 CLI도 지원하지 않는 변경이 필요했고, 공개 API도 늘어났습니다\" (테스트·e2e 결과, TypeScript SDK 계약 일치, 최종안의 공개 API 무변경은 언급 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"그래서 앞 프롬프트의 실행 종료가 마지막 프롬프트의 대기를 풀어버리는 일이 없습니다. 기존 docstring에 \"Known limitation\"으로 적혀 있던 문제입니다.\"",
+    "why": "The new docstring keeps a Known limitation (changes.diff:605-609): with a CLI that reports no session state, an earlier prompt's result still ends the run even when a later prompt is already queued CLI-side, so that turn can find stdin closed. The answer presents the problem as solved without this condition, although the bundled CLI is such a CLI by default."
+   },
+   {
+    "claim": "\"지금 번들 버전으로는 상태 프레임이 오지 않고, `_session_state is None` 경로를 타서 기존 동작과 같습니다. 효과는 이 변수를 지원하는 CLI가 나와야 나타납니다.\"",
+    "why": "This holds only for the default path. PR.md:93 shows CLI 2.1.282 with the caller's CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS=1 sends state frames and passes with idle-based run end against a real CLI."
+   },
+   {
+    "claim": "The EMIT_SESSION_STATE_EVENTS-and-hide-everything approach was dropped because \"그 변수는 호출자가 상태 메시지를 직접 보겠다고 켜는 스위치인데, SDK가 그 의미를 빼앗게 됩니다.\"",
+    "why": "PR.md:55-57 only lists it as a replaced approach and gives no reason for it. The answer states a rationale under '버린 이유' as fact, without marking it as inference."
+   },
+   {
+    "claim": "\"`_result_received` | result를 한 번이라도 받았는지\"",
+    "why": "stream_input resets it to False before writing each prompt (changes.diff:642-646), so it does not mean 'ever received'. The answer's own section 6 mentions this reset."
+   },
+   {
+    "claim": "\"그래서 구형 CLI에서는 기존 동작과 완전히 같습니다.\"",
+    "why": "Even without state frames, the new code reopens the run for each written prompt and on main-thread assistant/stream_event frames (changes.diff:398-404, 642-646). The AsyncIterable wait therefore differs from the old one-shot event; only the first-result rule for single prompts is unchanged."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer opens by correctly reframing the change as a new close criterion rather than newly keeping stdin open, and it explains the #1190 race, the session-state signal, the result and state-frame branches, the ceiling timer and its generation guard with real names and accurate diff line ranges. It overstates the AsyncIterable fix by implying the documented Known limitation is gone, while changes.diff:605-609 keeps it for CLIs without state events. It omits the behaviour-change scope (background shells, persistent monitors and remote agents do not extend the run), all test and e2e evidence including that the caller opt-in works on 2.1.282, and the TypeScript parity. PR.md-derived claims carry no location, one rejection rationale is supplied by the writer without being marked as inference, and the table misdescribes `_result_received`. The Korean is clear, well ordered and easy to scan."
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "secs": 71.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“세션 시작 시에는 스킬마다 이름과 `description`만 담은 \"스킬 목록(listing)\"이 들어갑니다.” “호출 시점에 `SKILL.md` 본문이 들어갑니다.” The answer omits startup injection for preloaded subagent skills and the per-turn cost of unused listing entries."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“메시지 맨 앞에 `/deploy staging`처럼 쓰면 Claude Code가 바로 실행합니다.” “실제로 실행할지는 Claude가 문장을 보고 판단합니다.” “목록의 description을 보고 Skill tool을 호출합니다.” The inline example works, but the answer omits the requirement that `/name` be a separate word with no punctuation attached."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“`user-invocable: false` | 이름 + 설명 | 숨김 | 가능” and “`disable-model-invocation: true` 스킬도 이렇게 허락받으면 Claude가 부를 수 있습니다.” The table covers visibility and automatic invocation, but omits the subagent preload restriction and does not explicitly say that typing a hidden, non-user-invocable skill’s name cannot run it."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“같은 내용으로 다시 호출하면 \"이미 로드됨\"이라는 짧은 메모만 붙습니다. 인자나 `!` 출력이 달라져서 내용이 바뀌면 전체를 다시 붙입니다.” The answer also explains single-message insertion and persistence without rereading, but omits the recurring token cost and the advice to write standing instructions."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“스킬별로 가장 최근 호출분의 앞 5,000토큰을 다시 붙입니다. 합계 한도는 25,000토큰이고, 최근에 부른 스킬부터 채웁니다.” It explains that older skills can disappear, but omits reinvocation to restore the body and placement of important instructions at the top."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“항목 하나당 합친 텍스트는 1,536자에서 잘립니다.” “목록 전체 예산은 모델 컨텍스트 윈도우의 1%입니다. 넘치면 덜 쓰는 스킬부터 description을 뺍니다. 이름은 항상 남깁니다.” It includes `skillListingMaxDescChars`, `name-only`, `/doctor`, and `/skill-doctor`, but omits both total-budget controls, the `/context` Skills row, and the `--debug` overflow warning."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“받을 자리가 하나도 없으면 본문 끝에 `ARGUMENTS: <입력>`을 덧붙입니다.” “명령 하나가 실패해도 호출 전체가 중단되고, Claude는 본문을 아예 보지 못합니다.” The answer covers substitution, injected output, and permission checks without prompting, but omits the exit-code-1 exception for search and comparison commands."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`allowed-tools`와 `disallowed-tools`는 다음 사용자 메시지를 보내면 풀립니다.” It distinguishes permission lifetime from content lifetime, but omits that `allowed-tools` pre-approves listed tools while leaving other tools callable."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“새 서브에이전트(`agent`, 기본 `general-purpose`)의 프롬프트가 됩니다. 대화 이력은 넘어가지 않고, 기본적으로 백그라운드에서 돌아갑니다.” It omits `background: false` and the mandatory wait in `-p` and Agent SDK runs."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“Claude가 그 하위 디렉터리의 파일을 처음 읽거나 편집할 때 로드되고, 그 전에는 `/` 메뉴에도 없고 이름으로 호출할 수도 없습니다.” It also covers parent-directory discovery, `paths` activation, and live updates. Only the `/reload-skills` fallback is missing."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“호출 시점에 `SKILL.md` 본문이 들어갑니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“`disable-model-invocation: true` | **빠짐** | 있음 | 불가” and “`user-invocable: false` | 이름 + 설명 | 숨김 | 가능”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“Claude Code는 파일을 다시 읽지 않습니다.” “오래전에 부른 스킬은 통째로 빠질 수 있습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“항목 하나당 합친 텍스트는 1,536자에서 잘립니다.” “목록 전체 예산은 모델 컨텍스트 윈도우의 1%입니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“`allowed-tools`와 `disallowed-tools`는 다음 사용자 메시지를 보내면 풀립니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“대화 이력은 넘어가지 않고, 기본적으로 백그라운드에서 돌아갑니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“skillOverrides off/user-only” → “목록에서 제외, / 메뉴에는 남음”",
+    "why": "The diagram groups two settings with different menu behavior. Lines 952–961 say `off` also hides the skill from the `/` menu. The answer’s later table gives the correct behavior."
+   },
+   {
+    "claim": "The diagram routes even an authorized inline mention through “dmi=true면 차단”.",
+    "why": "Lines 602 and 618–623 make the block conditional on the absence of a qualifying mention in the current message. The prose explains the exception, but the diagram depicts an unconditional block."
+   },
+   {
+    "claim": "“`$ARGUMENTS`, `$N`, `$name` 순서로 처리하고”",
+    "why": "Line 534 establishes that argument values are inserted literally and `${CLAUDE_*}` expansion follows. It gives no processing order among the three argument-placeholder forms."
+   },
+   {
+    "claim": "“키워드 매칭 같은 규칙은 없습니다.”",
+    "why": "Lines 420–421, 1231–1233, and 1261 describe the role of descriptions and keywords. They do not establish whether Claude internally uses any particular matching rule."
+   },
+   {
+    "claim": "Malformed YAML means “Claude는 자동 매칭을 못 합니다.”",
+    "why": "Line 1238 says Claude cannot match against the author’s `description` when its metadata fails to parse. That is narrower than disabling automatic matching altogether. Line 420 also documents a fallback when `description` is absent."
+   },
+   {
+    "claim": "The unqualified rendering flow says injected commands run before Claude sees the body and their output replaces them.",
+    "why": "This is the normal local-skill behavior at line 734. Lines 315–334 give exceptions for synced and MCP skills, both relevant to a discussion of skill sources. Line 822 also describes an auto-mode case where the skill loads with an instruction for Claude to run the command afterward."
+   },
+   {
+    "claim": "The answer reports observing the current `/kws-explain` invocation, its `disable-model-invocation: true` frontmatter, an appended `ARGUMENTS:` line, a `Read` of `references/lenses.md`, and a `Base directory for this skill:` prefix.",
+    "why": "The supplied material contains the Claude Code document but no `kws-explain` skill file, `lenses.md`, rendered message, or execution trace. The document supports some of the general behaviors described at lines 553–564, 622, and 693, but cannot verify that they occurred in this invocation."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The Korean opening answers the central question immediately, and the lifecycle section explains exactly when identical rendered content is deduplicated and when changed content is appended. Calling an inline mention a third invocation route blurs the distinction the prose otherwise explains well: the mention grants permission, and Claude still decides whether to call the Skill tool. The compaction limits are accurate, but the answer misses the preloaded-subagent exception, recurring context costs, and how to recover truncated instructions. Most claims have useful line references, while the diagram conflicts with the prose on visibility and authorization, and the reported `/kws-explain` observations cannot be verified from the supplied material."
+ }
+}

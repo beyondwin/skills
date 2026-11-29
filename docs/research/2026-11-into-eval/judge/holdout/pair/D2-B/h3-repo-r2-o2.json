@@ -1,0 +1,17 @@
+{
+ "secs": 22.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y explains why a one-shot call still needs bidirectional I/O: the reader matches an initialize response to its waiting request, and later permission or hook requests may need replies on stdin. Y correctly identifies 60 seconds as the minimum configured timeout and explains that stdin closes immediately when no callbacks or SDK MCP servers need it, two points X blurs. Y also traces how an error result followed by a nonzero CLI exit becomes a typed `ResultError` carrying the CLI’s explanation. X gives the clearer Korean walkthrough and correctly covers two branches Y misses: `options.cli_path` bypasses automatic discovery, and an `AsyncIterable` prompt is sent through `Query.stream_input`. X’s diagram does imply that `ClaudeSDKClient` goes through `InternalClient`, while Y correctly explains that the two entry points assemble `Query` and the transport separately."
+ },
+ "x": "B",
+ "y": "D2"
+}

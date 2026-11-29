@@ -1,0 +1,19 @@
+{
+ "secs": 85.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both trace the core path correctly against the source (InternalClient, SubprocessCLITransport.connect, always-on stream-json, initialize before the stdin prompt, control-request routing, stdin-close logic, shutdown escalation), and each has only minor slips. X wrongly implies query() stays open at most up to the 10-minute ceiling, although the ceiling restarts between turns, does not cut off tracked in-flight agents and can be disabled with 0; it also overstates that atexit covers Python dying and points to step 10 where it means step 11. Y's layer diagram misleadingly places message_parser beneath the transport next to the CLI, its initialize-timeout note drops the millisecond unit and 60 s floor, its stdin-close summary omits the fallback for CLIs that send no session state, and its env list omits the options.env override. X is somewhat deeper on why and trade-offs (forced streaming rationale, end-of-run complexity, the #625 grace period, background-turn reasoning, correct old-CLI fallback), while it omits the AsyncIterable prompt path entirely. Y covers that path, the sdk_host_only frame drop and the fuller close() sequence, and is easier to follow with its routing table, JSON frames and sequence diagram, so neither is clearly better for this reader."
+ },
+ "x": "D2",
+ "y": "F"
+}

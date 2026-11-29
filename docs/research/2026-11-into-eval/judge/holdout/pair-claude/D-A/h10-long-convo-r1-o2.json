@@ -1,0 +1,19 @@
+{
+ "secs": 54.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y covers the bidirectional control protocol that X reduces to a single mention of Query: request_id matching through anyio.Event, CLI-initiated control_request for hooks, can_use_tool and SDK MCP, control_cancel_request, and why end_input() must wait until the run ends (\"Stream closed\"), which are gold k5 and much of k6. Y also explains design reasons and limits that match the source (the #625 flush grace period, <defunct> children, the raw-asyncio shield caveat, the 1MB default cap), which suits a reader who wants mechanisms and trade-offs. Accuracy is roughly even: X says under write() that a newline is appended to the JSON (write sends the string unchanged; callers add \"\\n\") and names the internal alias SDKJSONDecodeError, while Y's diagram wrongly has Query call connect() (client.py does), attributes prompt writing to stream_input although string prompts are written from client.py, and loosely says all remaining message types go to the user. X is shorter and easier to scan, while Y is dense with line citations, a Mermaid block that may not render in a terminal, and a closing note on what was read."
+ },
+ "x": "A",
+ "y": "D"
+}

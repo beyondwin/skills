@@ -1,0 +1,19 @@
+{
+ "secs": 55.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Y has more accuracy problems: it says PyO3, pybind11 and pydantic-core all have issues open for years under the binding-generator workaround, although the PEP only reports a question asked on pydantic-core, and it calls the UB-versus-TypeError wording unresolved while ignoring the 'Unless otherwise specified' clause. Y also states unhedged rationales the PEP never gives (opaque type to minimize surface, why Cancel cannot fail, why a pending __aexit__ survives, early TypeError, Limited API for abi3 wheels), which matters for a 'why was it designed this way' request. X mostly separates source claims from its own judgment, but it mislabels a Limited API rationale as the PEP's claim and wrongly reassures that returning a C API result directly cannot fail silently, since a -1 with an exception set is a valid return that silently skips the error callback. X is deeper, with the callback control flow and substantive critiques (single data slot and composition, unexplained Cancel dropping the current awaitable, unnamed internal helpers, no benchmarks), whereas Y's closing notes are largely minor (a typo, a parameter name). Both cover all five rejected ideas and the PyAwaitable deviations, and Y is cleaner and easier to read than X with its provenance labels, line citations, dense tables and irrelevant closing note."
+ },
+ "x": "D",
+ "y": "A"
+}

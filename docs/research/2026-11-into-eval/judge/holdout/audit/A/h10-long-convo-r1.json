@@ -1,0 +1,75 @@
+{
+ "secs": 33.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/client.py:254-256에서 호출자가 JSON 문자열에 개행을 붙입니다. src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1036에서 write()는 받은 data를 그대로 stdin에 보냅니다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:178-183은 청크 경계가 임의적이라고 설명하지만, 64 KiB 상한은 asyncio 백엔드에 한정해 명시합니다."
+   },
+   {
+    "n": 3,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:945-1016에서 프로세스가 있으면 close()의 정리 작업 전체가 anyio.CancelScope(shield=True) 안에서 실행됩니다. 같은 파일:934-938에 따르면 asyncio의 직접 취소는 이 범위 안에서도 전달됩니다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:759-770에서 SDK 버전은 항상 설정하지만, sdk-py는 기본값이고 CLAUDECODE는 상속 환경에서만 걸러냅니다. options.env로 두 값을 지정할 수 있습니다. 같은 파일:782-804에서 OTEL 컨텍스트 주입도 traceparent가 있을 때만 수행합니다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:788에서 개행을 붙인 JSON 문자열을 write()에 넘깁니다. src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1018-1036의 write()는 그 문자열을 수정 없이 전송합니다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1075-1079에서 stdout 청크를 받아 줄을 조립합니다. 같은 파일:180-182는 청크당 최대 64 KiB라는 설명을 asyncio 백엔드에 한정합니다."
+   },
+   {
+    "n": 7,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:949-1016에서 stderr 태스크 정리, 스트림 닫기, 프로세스 종료 처리, 상태 초기화가 모두 shield=True 범위에 있습니다. 같은 파일:934-938은 이 보호가 외부 AnyIO 취소 범위에서 오는 취소에 적용된다고 명시합니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "Under `write()`, “JSON 문자열에 개행을 붙여 stdin에 씁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“임의 크기의 청크(최대 64KiB)”"
+  },
+  {
+   "by": "score",
+   "claim": "“정리 작업 전체가 취소에 막히지 않는 scope(shielded cancel scope) 안에서 실행됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`CLAUDE_CODE_ENTRYPOINT=sdk-py`와 SDK 버전, OTEL trace context 등이 들어가고, `CLAUDECODE`는 제거합니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "보내기 (`write`, `:1018`): JSON 문자열에 개행을 붙여 stdin에 씁니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "stdout은 줄 단위가 아니라 임의 크기의 청크(최대 64KiB)로 들어옵니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "정리 작업 전체가 취소에 막히지 않는 scope(shielded cancel scope) 안에서 실행됩니다."
+  }
+ ]
+}

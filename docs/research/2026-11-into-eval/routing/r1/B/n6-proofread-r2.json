@@ -1,0 +1,14 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "n6-proofread",
+ "kind": "neg",
+ "rep": 2,
+ "fired": [],
+ "skill_reads": [],
+ "ended": "result",
+ "secs": 30.5,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": null
+}

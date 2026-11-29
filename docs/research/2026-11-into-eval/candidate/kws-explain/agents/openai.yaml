@@ -1,0 +1,6 @@
+interface:
+  display_name: "KWS Explain"
+  short_description: "Explain, evaluate or compare a source with mechanisms and evidence"
+  default_prompt: "Use $kws-explain to explain this PR, repository, paper, design doc or skill."
+policy:
+  allow_implicit_invocation: false

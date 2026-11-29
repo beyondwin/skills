@@ -1,0 +1,32 @@
+{
+ "B>A": {
+  "n": 5,
+  "both_B": 0,
+  "both_A": 5,
+  "judge_dependent_or_tie": 0,
+  "codex_B": 0,
+  "claude_B": 0,
+  "codex_A": 5,
+  "claude_A": 5
+ },
+ "D2>A": {
+  "n": 5,
+  "both_D2": 1,
+  "both_A": 2,
+  "judge_dependent_or_tie": 2,
+  "codex_D2": 1,
+  "claude_D2": 1,
+  "codex_A": 2,
+  "claude_A": 3
+ },
+ "D2>B": {
+  "n": 5,
+  "both_D2": 4,
+  "both_B": 0,
+  "judge_dependent_or_tie": 1,
+  "codex_D2": 4,
+  "claude_D2": 5,
+  "codex_B": 0,
+  "claude_B": 0
+ }
+}

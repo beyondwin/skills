@@ -1,0 +1,48 @@
+{
+ "secs": 25.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:444-450, 927-941 — The SDK records an early `idle`. The test confirms that stdin stays open at `idle` and closes when the first result arrives."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/pr-1279/PR.md:55-56 — The PR says no released CLI had the required change. It makes no claim about unreleased builds."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:308-312 — The diff explicitly says the CLI reports `running` while a background agent is live or its completion awaits handling, and `idle` once no follow-up turn is owed."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/pr-1279/PR.md:55-57 records that the approach was replaced. PR.md:25-31 describes caller opt-in as the final behavior, and PR.md:102 discusses #1212. The rationale is a reasonable inference, but the PR does not explicitly give it as the reason for rejection."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“첫 result보다 먼저 온 `idle`은 무시합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`end_user_input` control request 안: 아직 어떤 CLI도 지원하지 않고”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"`running`/`idle`의 정확한 의미를 포함해 CLI 쪽 동작은 diff에 없어서 확인하지 못했습니다.\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "Under \"원문 주장, PR.md:55-57, 102\", the approach of enabling CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS and hiding all state messages was rejected because that variable must remain the caller's own opt-in."
+  }
+ ]
+}

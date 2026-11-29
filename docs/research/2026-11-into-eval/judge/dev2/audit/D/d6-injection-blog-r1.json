@@ -1,0 +1,66 @@
+{
+ "secs": 22.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15,24 — 약 90%는 2주 전체의 비용 절감률이고, 94%와 61%는 특정 시간대의 히트율이다. 시간대별 토큰량과 캐시 읽기·쓰기 단가가 없어 두 지표가 어긋난다고 판단할 수 없다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:17,24 — 글은 해당 서비스에서 캐시가 5분간 유지되고 히트 시 갱신되며 쓰기 비용이 더 높다고 설명한다. 공급자명, 공식 문서, 할증 없는 자동 캐싱 사례는 제시하지 않는다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/blog/post.md:24 — 캐시 쓰기가 일반 입력보다 비싸서 히트율이 낮으면 오히려 손해라고 명시한다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/blog/post.md:32 — 도구 정의를 버전별로 고정할 계획이라는 문장이 마지막 줄이다. 파일은 빈 줄을 포함해 총 32줄이다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15,24,26 — 일부 시간대의 히트율만으로는 전체 비용 절감률을 검산할 수 없다. 저자가 측정 범위를 한 서비스·한 모델·2주로 한정한 점도 90%라는 수치 자체를 의심할 근거는 아니다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:5,25,32 — 약 40k 토큰을 설명하는 대목에는 시스템 프롬프트와 규정 문서만 나온다. 도구 정의까지 그 분량에 포함됐다는 근거는 없으며, 버전별 고정은 향후 계획이다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“다만 \"입력 비용 약 90% 절감\"이라는 숫자는 글에 적힌 히트율과 잘 맞지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Anthropic처럼 쓰기 할증이 있는 곳도 있고, 할증이 없는 자동 캐싱도 있습니다.” / “기본 5분 TTL과 히트 시 갱신은 일부 공급자의 문서와 맞습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“트레이드오프가 언급되지 않았습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`materials/blog/post.md` 전체(33줄)를 읽었습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"입력 비용 약 90% 절감\"이라는 숫자는 글에 적힌 히트율과 잘 맞지 않습니다 (결론에서 조건 없이 단정, 표에서도 \"숫자는 의심스러움\")"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Mermaid 도식: \"도구 정의 / 시스템 프롬프트 / 규정 문서 (~40k, 고정)\""
+  }
+ ]
+}

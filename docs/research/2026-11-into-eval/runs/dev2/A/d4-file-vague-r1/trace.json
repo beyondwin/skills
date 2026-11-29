@@ -1,0 +1,17 @@
+{
+ "tools": [
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/dev2/A/d4-file-vague-r1/repo/materials/workflows/claude-code-review.yml",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "git ls-files | head -50 && ls -la .github 2>/dev/null",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

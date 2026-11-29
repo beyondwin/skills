@@ -1,0 +1,17 @@
+{
+ "secs": 29.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both correctly identify three total attempts, and X’s table makes the correction easiest to follow by showing `tries` advance from 0 to 1 to 2 before the third failure parks the job. Y better explains the design gap by connecting immediate retries to downstream load and spelling out the approved spec’s capped exponential delay, nonblocking handling of jobs that are not yet due, and last-error retention. Y also identifies how two workers could race between the empty-queue check and `popleft()`, while preserving the uncertainty about whether multiple workers actually run. Both describe five requests per second too rigidly, since the bucket can refill during idle time and allow another burst. Y’s statement that a lone failed job runs again immediately also needs qualification: it becomes eligible immediately, but execution requires another `run_once()` call."
+ },
+ "x": "B",
+ "y": "A"
+}

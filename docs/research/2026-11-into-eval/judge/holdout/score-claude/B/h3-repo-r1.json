@@ -1,0 +1,138 @@
+{
+ "secs": 85.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "`query()` / `ClaudeSDKClient` | 공개 입구 … `Query` … `SubprocessCLITransport` … `parse_message`; \"ClaudeSDKClient도 같은 `Query`와 `SubprocessCLITransport`를 씁니다\" (no types.py, sdk_mcp_bridge, session modules, or Transport ABC as a layer)"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "\"`InternalClient().process_query()`에 넘깁니다\"; \"내 코드 ─①→ InternalClient ─②→ Transport ─② spawn→ claude CLI\" (no _process_query_inner or connect())"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"`claude --output-format stream-json --verbose …옵션 플래그… --input-format stream-json`\"; \"`anyio.open_process`로 stdin과 stdout을 PIPE로 연결해 띄웁니다\"; \"JSON 줄(NDJSON)을 주고받는\""
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "\"프롬프트를 CLI 인자로 넘기지 않고 stdin JSON으로 보냅니다\"; \"응답이 오면 {\"type\":\"user\",...} 한 줄을 stdin에 씁니다\" (AsyncIterable / stream_input path not covered)"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"`Query._read_messages`가 받은 메시지를 종류별로 보냅니다\" (control_response / control_request / 내부 메모리 스트림); \"`parse_message`를 거쳐 … 객체가 되어 `yield`됩니다\""
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "\"`Query.start()`가 stdout 읽기 태스크를 먼저 띄웁니다. 이어서 `initialize()`가 stdin에 {\"type\":\"control_request\",...\"initialize\"...}를 씁니다 … `control_response`가 올 때까지 기다립니다(최소 60초)\"; \"안에서는 늘 스트리밍 모드\""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "\"`_bundled/claude` → `shutil.which(\"claude\")` → … 알려진 경로 … `CLINotFoundError`\"; \"`CLAUDE_CODE_ENTRYPOINT=sdk-py`를 넣고\" (no cli_path override, CLAUDECODE removal, env precedence, or stderr condition)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"`control_request` (`can_use_tool`, `hook_callback`, `mcp_message`) | 내 콜백을 실행하고 결과를 stdin으로 답함\" (no permission_prompt_tool_name=\"stdio\", --mcp-config instance stripping, or SdkMcpBridge)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"hooks, `can_use_tool`, SDK MCP 서버 중 하나라도 있으면 … CLI가 \"idle\"이 될 때까지 열어 둡니다\" (immediate close without these is misstated as \"`result`가 오면 stdin을 닫습니다\"; no fallback or ceiling)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"stdin EOF 후 5초를 기다리고, 그래도 살아 있으면 SIGTERM을 보내고 5초, 그다음 SIGKILL 순서입니다\" (no task/bridge cancellation, shield, atexit reaper, or ProcessError→ResultError)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`result`가 오면 stdin을 닫습니다 (in the walkthrough of query(prompt=\"2+2는?\"); the later note implies only hooks/can_use_tool/SDK MCP delay closing past the result)",
+    "why": "_internal/query.py:1135-1146: with no hooks, can_use_tool or SDK MCP servers (this example), wait_for_result_and_end_input skips the wait and calls end_input() immediately after the prompt is written, without waiting for any result."
+   },
+   {
+    "claim": "넘기기 전에 `session_store` 옵션 조합을 검사합니다 (before query() hands off to InternalClient().process_query())",
+    "why": "query.py:124-132 does no validation; validate_session_store_options is called inside process_query (_internal/client.py:44), after the handoff."
+   },
+   {
+    "claim": "resume이 걸려 있으면 저장된 세션을 임시 `CLAUDE_CONFIG_DIR`에 풀어 둡니다",
+    "why": "materialize_resume_session returns None when options.session_store is None (session_resume.py:143-147). It requires a session_store plus resume or continue_conversation, and is skipped with a custom transport."
+   },
+   {
+    "claim": "둘(query()와 ClaudeSDKClient)의 차이는 연결을 얼마나 오래 쥐고 있느냐뿐입니다",
+    "why": "query.py:24-42 lists further differences (interrupts, follow-up messages, bidirectional use). ClaudeSDKClient also does not go through InternalClient, exposes set_model/set_permission_mode etc., and does not close stdin via wait_for_result_and_end_input for string prompts. The answer also says it did not read the client.py body."
+   },
+   {
+    "claim": "stdout은 대화 메시지와 제어 메시지가 섞인 양방향 채널입니다",
+    "why": "stdout carries only CLI→SDK data. Bidirectionality comes from stdout together with stdin, where the SDK writes control requests and responses (subprocess_cli.py:828-852; _internal/query.py:743, 788)."
+   },
+   {
+    "claim": "control_request는 Query가 stdin으로 바로 답함(내 코드로 안 감)",
+    "why": "can_use_tool and hook_callback requests invoke the user's callbacks, and mcp_message reaches the user's in-process MCP server, before a response is written (_internal/query.py:640-729). This also conflicts with the answer's own table (\"내 콜백을 실행\")."
+   },
+   {
+    "claim": "Routing table: everything other than control_response and control_request (\"그 밖\") goes to the internal memory stream",
+    "why": "_internal/query.py:474-506: control_cancel_request cancels a handler, transcript_mirror frames are diverted to the batcher, and sdk_host_only session_state_changed frames are dropped; none reach the stream."
+   },
+   {
+    "claim": "한 줄이 1MB를 넘으면 오류를 냅니다",
+    "why": "1MB is only the default; options.max_buffer_size overrides it (subprocess_cli.py:262-266)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 3,
+   "traceability": 4
+  },
+  "reasons": "The answer gives a compact and mostly correct spine of the flow (InternalClient, CLI spawn with stream-json, start/initialize, stdin prompt, control routing, terminate/kill escalation) with useful file:line citations and an explicit read/unread list. It gets stdin closing wrong for the very example it traces, saying stdin closes when `result` arrives, whereas without hooks, can_use_tool or SDK MCP servers it closes right after the prompt is written. It also misstates the resume condition (omits session_store) and where validation happens, calls stdout a bidirectional channel, claims connection lifetime is the only difference from ClaudeSDKClient, and says control requests do not reach user code although they run user callbacks. The architecture overview is thin (no types.py, Transport ABC as a seam, SdkMcpBridge, AsyncIterable path, cli_path override or ProcessError/ResultError handling), and design intent and trade-offs, which this reader values, get little beyond the custom-transport and stdin-hold notes. The layout is scannable and leads with the conclusion, but the diagram is muddled and wording such as \"상자\", \"인사하고\" and \"나누기\" is looser than a practitioner needs."
+ }
+}

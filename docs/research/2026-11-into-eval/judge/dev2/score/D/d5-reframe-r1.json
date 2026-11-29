@@ -1,0 +1,97 @@
+{
+ "secs": 45.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“총 3번 시도(최초 1 + 재시도 2)입니다.” The walkthrough gives each failure condition in order: “1 < 3 참”, “2 < 3 참”, and “3 < 3 거짓 | **parked**”."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“bucket (전역)<br/>rate=5, capacity=10”; “bucket은 하나이고 모든 요청이 같이 씁니다.” The accepted path shows “queue.submit(job)” and “`(job, 0)`이 `pending`에 들어가고 202를 반환합니다.” The denied path says “바로 429를 반환하고, job은 큐에 들어가지 않습니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“맨 앞 job 하나를 꺼내 `handler(job)`을 호출합니다”; “큐 **맨 뒤**에 넣고, 대기 시간은 없습니다”; “parked list<br/>job만 저장”. It omits that `run_once()` returns `True` even when the handler fails."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“spec 공식은 `base_delay * 2**tries`입니다”; “parked에 job만 남고 에러는 저장 안 됨, spec과 불일치”; “기존 `JobQueue(handler, max_retries)` 호출자가 그대로 동작해야 한다”. It also explains the downstream risk, but omits the `max_delay` cap and the requirement that `run_once()` leave jobs queued without blocking until they are due."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“락이 없는 read-modify-write인 것은 확인했습니다(`ratelimit.py:13-16`). 하지만 repo에 실제 서버 실행 코드가 없어서, 멀티스레드로 도는지는 알 수 없습니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“docstring(`queue.py:5`)은 \"retried up to `max_retries` times\"라고 하는데, 그러면 4번 시도가 맞아야 합니다. 실제 코드에서 `max_retries`는 \"총 시도 횟수\"처럼 동작합니다.” It preserves the uncertainty: “문서와 코드 중 어느 쪽이 의도인지는 코드만으로 판단할 수 없습니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`경과 시간 × rate`만큼 토큰을 채우고, `capacity`를 넘지 않게 자릅니다”; “토큰이 1 이상이면 1개를 빼고 통과합니다”; “시작할 때 토큰 10개로 시작하고(`ratelimit.py:9`), 소진한 뒤에는 초당 5개씩 채워집니다”. It explains lazy refill but omits the injectable clock and its `time.monotonic` default."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“테스트는 `test_ratelimit.py` 하나”; “burst 소진과 1초 뒤 refill만 검증합니다”; “plan Task 1의 verify가 `npm test`인데 잘못된 듯”; “README와 Task 2는 `python3 -m unittest`를 씁니다”; “`tests/test_queue.py`를 만들 예정이지만 아직 파일은 없습니다.” It omits that the test advances a fake clock."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“총 4번이 아니라 **3번 시도한 뒤 park**됩니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“bucket은 하나이고 모든 요청이 같이 씁니다. 클라이언트별로 나뉘지 않습니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“backoff를 요구하는데 미구현”; “parked에 job만 남고 에러는 저장 안 됨”."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“⚠️ 추정을 유지합니다”; “멀티스레드로 도는지는 알 수 없습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“대기 없이 큐 맨 뒤로”; “별도 timer thread는 없습니다(lazy refill).”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“queue 쪽은 테스트가 전혀 없어서 위의 off-by-one이 잡히지 않았습니다.”",
+    "why": "The test directory establishes that no queue test checks the retry count. The material gives no review history showing that the discrepancy went unnoticed or that missing tests caused anyone to miss it."
+   },
+   {
+    "claim": "“파일 전부(src 3개, tests, spec, plan, README)”",
+    "why": "The literal source-file count is four, including the empty `materials/relay/src/__init__.py`. Three is the count of nonempty implementation modules."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The answer puts the retry correction first, and the three-row walkthrough makes it easy to verify exactly when the job is parked. The Korean request and worker sections are clear, though the diagram, numbered steps, and long verification table repeat much of the same flow. The main mechanism gaps are the meaning of `run_once()` returning `True` after failure and the spec’s capped delay and nonblocking treatment of jobs that are not due. File and line references make the central claims traceable, and the concurrency discussion correctly distinguishes an unlocked update from an observed production race. The claim that missing tests caused the retry discrepancy to go unnoticed exceeds the evidence."
+ }
+}

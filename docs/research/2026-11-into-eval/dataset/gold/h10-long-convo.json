@@ -1,0 +1,119 @@
+{
+  "id": "h10-long-convo",
+  "question_focus": "How the _internal/transport layer (Transport ABC + SubprocessCLITransport) communicates with the Claude Code CLI child process: spawn, the stdin/stdout NDJSON framing, writes, reads, end of input, shutdown and errors.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "The transport folder holds two files. __init__.py defines the abstract Transport class with six methods: connect, write, read_messages, close, is_ready, end_input. subprocess_cli.py holds the default SubprocessCLITransport. The transport is raw I/O only; the Query class builds the control protocol and message routing on top of it.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/__init__.py:8-84 (raw I/O note at 16-18); materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:238-239",
+      "weight": 2,
+      "kind": "what"
+    },
+    {
+      "id": "k2",
+      "fact": "connect() starts the CLI as one long-lived child process via anyio.open_process with stdin=PIPE and stdout=PIPE, wrapped in TextSendStream/TextReceiveStream. The argv includes --output-format stream-json and --input-format stream-json, so both pipes carry newline-delimited JSON.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:519-523, 740-744, 746-757, 825-854",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k3",
+      "fact": "SDK to CLI: write(data) sends a string, by convention one JSON object plus a newline, to stdin while holding _write_lock. It raises CLIConnectionError if the transport is not ready, the process has exited, or the send fails. Query and InternalClient are its callers, writing user messages, control_request frames (e.g. initialize) and control_response frames.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1018-1042; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py:190-197; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:743, 788",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k4",
+      "fact": "CLI to SDK: read_messages() reads stdout as arbitrary text chunks, not lines. _LineFramer reassembles complete newline-terminated lines, and each line that starts with \"{\" is json.loads-ed into a dict and yielded. Blank and non-JSON lines are skipped, a JSON-looking line that fails to parse raises SDKJSONDecodeError, and a single message is capped at max_buffer_size (1 MB default).",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:42, 177-235, 1052-1103",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k5",
+      "fact": "The same pipes carry a bidirectional control protocol, implemented in Query rather than the transport. Query writes control_request frames and matches control_response frames by request_id. It also handles control_request frames from the CLI (can_use_tool, hook_callback, mcp_message) and writes a control_response back to stdin; control_cancel_request cancels an in-flight handler.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:442-480, 631-759, 761-806",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k6",
+      "fact": "end_input() closes only stdin (EOF to the CLI) under the write lock; the process keeps running and stdout is still read. Query decides when to call it: immediately if there are no hooks, can_use_tool or SDK MCP servers, otherwise only once the run is over, because later control requests need stdin for their replies.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1044-1050; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:1096-1146",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k7",
+      "fact": "close() runs in a shielded cancel scope with every await bounded (about 20 s worst case). It cancels the stderr reader and closes stdin under the write lock (5 s bound), then waits up to 5 s for a graceful exit so the CLI can flush its session file (#625). After that it sends terminate(), waits 5 s, then kill(). A child that is not reaped stays in _ACTIVE_CHILDREN, which an atexit hook SIGTERMs.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:68-82, 917-1016",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k8",
+      "fact": "Exit and errors: after stdout ends, _read_messages_impl awaits process.wait(), and a non-zero return code raises ProcessError(exit_code). Query turns that into ResultError when the last result had is_error, fails pending control requests fast, and puts an error item in the message stream.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1105-1118; materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py:566-608",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k9",
+      "fact": "stderr is piped only when the caller registers options.stderr. A detached _handle_stderr task frames the lines with _LineFramer and calls the callback once per line, isolating callback exceptions. Messages never come over stderr.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:825-848, 872-907",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k10",
+      "fact": "Spawn context: the CLI path comes from options.cli_path or _find_cli (bundled _bundled/claude, then PATH, then fixed locations; on Windows npm's .cmd shim is refused). The env passes the inherited environment minus CLAUDECODE, plus CLAUDE_CODE_ENTRYPOINT=sdk-py, options.env, CLAUDE_AGENT_SDK_VERSION and CLAUDE_CODE_SDK_READS_SESSION_STATE=1 unless the caller set it. The first system/init message on stdout is used to warn about an old CLI version.",
+      "source": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:251-253, 272-343, 759-770, 808-816, 1153-1175",
+      "weight": 1,
+      "kind": "scope"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "The transport talks to the CLI over a socket, HTTP/WebSocket, or a pseudo-terminal (PTY).",
+      "why": "It uses the child process's stdin/stdout pipes (anyio.open_process with stdin=PIPE, stdout=PIPE) carrying stream-json NDJSON (subprocess_cli.py:828-852, 523, 742)."
+    },
+    {
+      "id": "x2",
+      "claim": "SubprocessCLITransport implements the control protocol, hooks or permission callbacks itself.",
+      "why": "The transport is raw I/O. Query routes control_request and control_response frames and runs the callbacks (transport/__init__.py:16-18; query.py:442-480, 631-759)."
+    },
+    {
+      "id": "x3",
+      "claim": "A new CLI process is launched per message or per turn, or the prompt is passed as a `-p` command-line argument.",
+      "why": "connect() starts one process and returns early if one exists (subprocess_cli.py:748-749). Prompts and control frames are written to stdin as JSON lines (_internal/client.py:190-197), and argv has no prompt."
+    },
+    {
+      "id": "x4",
+      "claim": "stdout is read with readline() one line at a time, and malformed JSON lines are silently ignored.",
+      "why": "The stream yields arbitrary chunks that _LineFramer reassembles. Only blank and non-'{' lines are skipped; a JSON-looking line that fails to parse raises SDKJSONDecodeError (subprocess_cli.py:177-235)."
+    },
+    {
+      "id": "x5",
+      "claim": "stderr is always captured, and CLI messages or errors are parsed from it.",
+      "why": "stderr is piped only when options.stderr is set, and then only forwarded line by line to that callback (subprocess_cli.py:825-848, 872-907)."
+    },
+    {
+      "id": "x6",
+      "claim": "close() kills the CLI immediately, or end_input() terminates the process.",
+      "why": "end_input closes only stdin. close() sends EOF and waits 5 s before escalating to terminate and then kill (subprocess_cli.py:979-1001, 1044-1050)."
+    }
+  ],
+  "expert_points": [
+    "Inference: NDJSON over pipes gives a simple full-duplex channel: the SDK can answer a CLI control_request while the CLI is still streaming output, which is why reading runs in a separate detached task (Query.start).",
+    "Inference: the write lock serializes concurrent writers (prompt streaming task, control responses from spawned handler tasks), preventing interleaved partial JSON lines on stdin.",
+    "Inference: the 1 MB max_buffer_size is a per-message cap; large tool outputs may need options.max_buffer_size raised."
+  ],
+  "unknowable": [
+    "How the CLI itself parses stream-json input or schedules control requests.",
+    "Behaviour of any custom/remote Transport implementation beyond the ABC contract.",
+    "Which CLI version a given install runs (_bundled/ holds only a .gitignore in this checkout).",
+    "Exact chunk sizes on the trio backend (the comment states up to 64 KiB on asyncio)."
+  ]
+}

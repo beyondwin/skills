@@ -1,0 +1,39 @@
+{
+ "secs": 18.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:102 — 주석은 같은 ZIP에서 두 리더가 서로 다른 바이트를 추출할 수 있다고 설명합니다. 압축 방식 값이 다를 때마다 결과가 달라진다는 주장은 이보다 강합니다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:25-26,138-146 — 새 테스트는 async_zip을 0.0.22에서 0.0.24로 올린 상태에서 seekable 경로의 LocalFileHeaderCompressionMismatch 오류를 기대합니다. 이전 버전의 동작은 자료에서 확인할 수 없습니다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:81-90,125-145 — PR은 스트리밍 경로에 불일치 검사를 추가하고, 새 테스트는 같은 ZIP을 두 경로 모두 거부하는지 확인합니다. 다만 의존성도 함께 갱신되어 seekable 경로가 PR 전부터 거부했다는 전제는 확인되지 않습니다 (materials/pr-23392/changes.diff:25-26)."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“두 값이 다르면 같은 파일에서 다른 결과가 나옵니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“seekable 쪽은 async_zip이 이미 막고 있었고”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "즉 seekable 쪽은 async_zip이 이미 막고 있었고, 이번 PR은 스트리밍 쪽 구멍을 메워 두 경로를 맞추는 변경입니다."
+  }
+ ]
+}

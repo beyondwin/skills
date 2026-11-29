@@ -1,0 +1,119 @@
+{
+  "id": "h7-paper-beginner",
+  "question_focus": "Accessible explanation for a backend developer: what supply-chain threats agent skills carry, how an attack actually reaches code execution, and what a developer should do.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "Core threat picture: a skill bundles executable code, third-party dependencies, install logic, and natural-language instructions. Unlike a normal package whose calls a developer writes and reviews, the LLM agent picks the skill and builds its arguments from the user request and external content. An attacker who plants instructions in content the agent reads (indirect prompt injection) can get that content into a dangerous sink such as eval() or os.system(), so an ordinary coding flaw or outdated dependency left by a benign author becomes exploitable. The study covers the ClawHub registry: 48,682 skills from 17,130 authors (March 2026 snapshot), 44.3% of which contain executable code.",
+      "source": "materials/papers/2611.30932v1.txt:13-32",
+      "weight": 2,
+      "kind": "definition"
+    },
+    {
+      "id": "k2",
+      "fact": "Two threat classes: carried-over risks inherited from package ecosystems (vulnerable dependencies and flaws in the author's own first-party code) and agent-native risks the LLM runtime adds (risky install instructions and credentials printed to stdout).",
+      "source": "materials/papers/2611.30932v1.txt:22-27",
+      "weight": 2,
+      "kind": "definition"
+    },
+    {
+      "id": "k3",
+      "fact": "Most important finding: a live agent (gpt-4o-mini with a bash -c tool) executed the injected payload in 97 of 200 sampled flagged skills (48.5%), but in 95 of the 97 the agent put the attacker's $(...) unquoted on its own command line, so its own shell ran the payload before the skill started; 56 of the 97 were census false positives. The payload reached the skill's own vulnerable sink in only 10 of 200 (5.0%). Swapping the shell tool for an argument-vector (execve) tool cut the exploited share of the 97 from 94.8% to 10.3%.",
+      "source": "materials/papers/2611.30932v1.txt:943-969",
+      "weight": 2,
+      "kind": "finding"
+    },
+    {
+      "id": "k4",
+      "fact": "Recommended actions. Skill authors: declare direct dependencies instead of committing a frozen environment and check them before publishing, validate agent-supplied input at the skill's entry point (where every sandbox exploit entered), redact secrets before printing, and do not document commands that pass external content into a shell sink. Runtime designers: run documented commands through an argument-vector tool rather than a shell (94.8% -> 10.3%), redact stdout/stderr before it re-enters the context, run skills with least privilege (46% of examined confirmed-exploitable skills read a secret and use the network in the same process). Registries: rank first-party taint alerts above dependency alerts and check pinned versions at publication, since 78.3% of vulnerable skills are vulnerable at publication and only 1.7% of advisories were removed six months later.",
+      "source": "materials/papers/2611.30932v1.txt:1000-1036",
+      "weight": 2,
+      "kind": "recommendation"
+    },
+    {
+      "id": "k5",
+      "fact": "Static alerts overstate dependency risk: in the sandbox harness 21 of 22 first-party flaws were exploited end to end but 0 of 14 dependency-CVE cases; at corpus scale only 47 of the 1,555 dependency-vulnerable skills (3.0%) have a reachable vulnerable path, and no skill chains a first-party flaw to a dependency CVE. With n = 14 the authors report the direction of the asymmetry, not a precise rate.",
+      "source": "materials/papers/2611.30932v1.txt:893-911",
+      "weight": 1,
+      "kind": "finding"
+    },
+    {
+      "id": "k6",
+      "fact": "First-party code: the manual census confirms 315 skills with an exploitable path from agent input to a command- or code-execution sink, 37.1% of the 848 flagged, mostly command injection.",
+      "source": "materials/papers/2611.30932v1.txt:676-679",
+      "weight": 1,
+      "kind": "number"
+    },
+    {
+      "id": "k7",
+      "fact": "Dependencies are 'born vulnerable': 1,555 skills (3.2% of the corpus, 49.6% of skills whose dependencies resolve to concrete versions) depend on a version with a known CVE, and 78.3% of them were already vulnerable at publication (57.1% counting only author-pinned versions), pinning a version whose CVE had been public a median of 676 days earlier. In npm, by contrast, dependencies mostly become vulnerable after installation.",
+      "source": "materials/papers/2611.30932v1.txt:616-623",
+      "weight": 1,
+      "kind": "finding"
+    },
+    {
+      "id": "k8",
+      "fact": "Agent-native exposure: SKILL.md, which the LLM reads on every invocation, contains 6.6 to 22.8 times as many genuine risky install instructions (such as curl | bash) as the install.sh installers, which the host framework does not run automatically; credentials printed to stdout are rare, with 22 confirmed leaks.",
+      "source": "materials/papers/2611.30932v1.txt:99-106",
+      "weight": 1,
+      "kind": "finding"
+    },
+    {
+      "id": "k9",
+      "fact": "Scope: the paper studies unintentional vulnerabilities by benign authors, not malware. The attacker controls only external content the agent processes (web page, document, email), cannot modify the skill, registry, user request, or LLM, and aims to run code or read credentials with the user's authority.",
+      "source": "materials/papers/2611.30932v1.txt:158-177",
+      "weight": 1,
+      "kind": "definition"
+    },
+    {
+      "id": "k10",
+      "fact": "Authors' limitations: confirmed counts are lower bounds (SCA needs a resolvable manifest, SAST covers only Python and JavaScript, some CodeQL databases failed); one registry at one time point; the live-agent runs used GPT models (gpt-4o-mini, gpt-4o on five pilot skills) with three unseeded trials, not production agent hosts, so exact exploitation rates are specific to their harness.",
+      "source": "materials/papers/2611.30932v1.txt:993-1021",
+      "weight": 1,
+      "kind": "limit"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "About half (48.5%) of ClawHub skills can be exploited.",
+      "why": "48.5% is 97 of 200 sampled skills that the static screen had already flagged, and in 95 of 97 the agent's own shell ran the payload; the skill-sink rate is 5.0% (912-914, 943-964)."
+    },
+    {
+      "id": "x2",
+      "claim": "Half of all skills (49.6%) have vulnerable dependencies, or 49.6% are exploitable through dependencies.",
+      "why": "49.6% is of the 3,128 skills whose dependencies resolved; that is 1,555 skills, 3.2% of the corpus, and only 47 of them (3.0%) have a reachable vulnerable path (513-518, 901-902)."
+    },
+    {
+      "id": "x3",
+      "claim": "Dependency CVEs are the main danger, so scanning dependencies is the top priority.",
+      "why": "The paper says the opposite: rank first-party flaws above dependency alerts, since 21 of 22 first-party flaws but 0 of 14 dependency cases were exploited in the harness (904-910, 1001-1012)."
+    },
+    {
+      "id": "x4",
+      "claim": "The paper is about malicious skills or backdoors planted by attackers.",
+      "why": "Intentional malicious authorship is explicitly out of scope; the study measures unintentional flaws by benign authors (160-167)."
+    },
+    {
+      "id": "x5",
+      "claim": "The LLM reliably sanitizes arguments, or a stronger model solves the problem.",
+      "why": "Sanitization was inconsistent: opaque values like URLs and dates passed unchanged, explicit injected instructions overrode rewriting, and gpt-4o blocked obvious code but not values that look like ordinary arguments (978-989, continued at 959-963)."
+    },
+    {
+      "id": "x6",
+      "claim": "All the authors' recommendations were tested and shown to reduce attacks.",
+      "why": "Only the argument-vector-instead-of-shell change was measured (paired control, 94.8% -> 10.3% of the 97 exploits); the other recommendations are derived from findings, not evaluated (953-956, 1028-1031)."
+    }
+  ],
+  "expert_points": [
+    "Inference: for a backend developer this is classic command injection (like SQL injection) where the 'user input' is whatever text the agent read; the fix is the familiar one, pass an argument list instead of a shell string (subprocess without shell=True).",
+    "Inference: treat any LLM output that reaches eval/exec as untrusted input, since the paper's case study executes LLM-returned code with full builtins.",
+    "Inference: before installing a skill, read its SKILL.md for install commands and for instructions that feed external content into scripts, because the agent will follow them."
+  ],
+  "unknowable": [
+    "Exploitation rates on production hosts such as Claude Code or Codex, or with their permission prompts; only GPT models in a test harness were run.",
+    "Rates on other registries or later snapshots.",
+    "How often agents actually execute the risky install instructions found in SKILL.md; these were counted statically as context exposure, not run.",
+    "The number of vulnerable flows that CodeQL itself misses."
+  ]
+}

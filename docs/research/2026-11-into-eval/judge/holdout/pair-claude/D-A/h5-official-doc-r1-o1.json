@@ -1,0 +1,19 @@
+{
+ "secs": 79.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both get the core mechanics right against the doc: listing versus body loading, the invocation-control table, mid-message `/name` as permission only, identical re-invocation notes, the 5,000/25,000-token compaction limits and fork behavior; both also omit that `allowed-tools` does not restrict tools and most of the listing-budget settings. Y overgeneralizes in its summary that re-invoking restores the body whenever instructions fade in a long session, although the doc ties this to compaction and Y's own section 5 says an identical re-invocation adds only a short note; it also files session-long `hooks` under a 'this turn only' heading. X goes further on reasoning, with stated design trade-offs, a flagged inference about rendering order, and the untrusted-folder `allowed-tools` and `PreToolUse` bypass cautions. Y covers more of the request: compaction remedies (re-invoke, front-load instructions), `paths` activation limits, `/add-dir` and `/reload-skills`, and supporting files, whereas X leaves out the remedies and supporting files and wrongly implies the page says little about `paths`. Y is also cleaner to read, while X adds an unverifiable anecdote about its own `kws-explain` run and a reading-scope/llms.txt footer that do not help the reader."
+ },
+ "x": "D",
+ "y": "A"
+}

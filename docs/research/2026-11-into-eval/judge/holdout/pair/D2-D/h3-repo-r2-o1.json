@@ -1,0 +1,17 @@
+{
+ "secs": 28.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y explains why the reader starts before `initialize()`: it must match the CLI’s `control_response` to the waiting request. It also covers the `AsyncIterable` input path that X omits and traces an SDK MCP callback from `--mcp-config` through `SdkMcpBridge` to the reply on stdin. Y is more precise about shutdown: `_maybe_end_run()` checks for active background tasks even after `idle`, while X presents `idle` and an empty task set as alternatives. Y’s routing list does leave one ambiguity: after updating run state, `_read_messages()` also sends the `result` frame to the caller’s stream. X’s compact Korean walkthrough is easier to scan, while Y’s explanations of the handshake and callback lifecycle better serve this reader’s interest in internal mechanisms."
+ },
+ "x": "D2",
+ "y": "D"
+}

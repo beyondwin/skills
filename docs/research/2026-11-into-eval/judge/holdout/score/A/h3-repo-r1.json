@@ -1,0 +1,136 @@
+{
+ "secs": 82.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“`query()`와 `ClaudeSDKClient`는 결국 같은 부품(`SubprocessCLITransport`와 `Query`)을 조립합니다.” The layer diagram identifies the public API, control protocol and raw I/O, and the module list covers parsing, MCP and session storage."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`InternalClient().process_query()`가 내놓는 메시지를 그대로 yield합니다.” The answer names `_process_query_inner`, then says “`SubprocessCLITransport(prompt, options)`를 만들고 `connect()`를 호출합니다.” It also covers the `transport=` alternative."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, stderr=PIPE 또는 None)`로 실행합니다.” The argv example shows both `--output-format stream-json` and `--input-format stream-json`, and the opening identifies the wire format as NDJSON."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“문자열 프롬프트도 argv로 넘기지 않고 stdin으로 씁니다.” After initialize, step ⑦ shows the JSON user-message line and says “**AsyncIterable 프롬프트**는 `stream_input()`이 하나씩 쓴 다음, 같은 대기 로직으로 넘어갑니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“대기 중인 `_send_control_request`의 Event를 깨워 응답을 넘김”, “결과는 `control_response`로 stdin에 씁니다”, and “모르는 타입이면 `None`이라 건너뜁니다.” The routing table and sequence diagram connect stdout decoding, the memory stream, `parse_message()` and the caller."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`is_streaming_mode=True`로 고정입니다”, “`query.start()`는 백그라운드 태스크 `_read_messages()`를 띄웁니다”, and “타임아웃은 기본 60초이고 `CLAUDE_CODE_STREAM_CLOSE_TIMEOUT`으로 조정할 수 있습니다.” The handshake and hook IDs are covered, but the timeout is specified in milliseconds and has a 60-second floor."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“패키지 안의 `_bundled/claude`를 먼저 봅니다. 없으면 `shutil.which(\"claude\")`” and “stderr는 `options.stderr` 콜백이 있을 때만 파이프로 받습니다.” It covers fallback locations and several environment variables but omits the `options.cli_path` override, `CLINotFoundError` and `options.env` merge precedence."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`permission_prompt_tool_name=\"stdio\"`로 바꿉니다”, “`instance` 필드를 뺀 설정만 `--mcp-config`로 넘깁니다”, and “`SdkMcpBridge`가 JSON-RPC를 인프로세스 MCP 서버에 넘깁니다.” It explains both callback paths but omits the `--permission-prompt-tool stdio` argv link."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“하나도 없으면 첫 `result`에서 바로 stdin을 닫습니다” gives the wrong trigger for the simple case. The callback case correctly mentions “`session_state_changed`가 `idle`이 되는지”, tracked tasks and the ceiling, but does not identify the no-session-state fallback precisely."
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“`query.close()`가 shield된 스코프 안에서”, “안 끝나면 SIGTERM을 보내고 5초, 그래도 안 끝나면 SIGKILL을 보냅니다”, and “`ProcessError` 대신 `ResultError`로 바꿔서 올립니다.” The answer also names the child-task, bridge and reader cleanup order and the atexit reaper."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“입력과 출력은 항상 `stream-json`입니다. 문자열 프롬프트도 argv로 넘기지 않고 stdin으로 씁니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“이 SDK는 Claude Code CLI(`claude`)를 자식 프로세스로 띄웁니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“결과는 `control_response`로 stdin에 씁니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`async for m in query(prompt=\"hi\", options=opts)`” uses keywords, and the diagram names `ClaudeAgentOptions`."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“패키지 안의 `_bundled/claude`를 먼저 봅니다. 없으면 `shutil.which(\"claude\")`”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“모르는 타입이면 `None`이라 건너뜁니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“hooks, `can_use_tool`, SDK MCP가 하나도 없으면 첫 `result`에서 바로 stdin을 닫습니다. CLI는 EOF를 받으면 종료합니다.”",
+    "why": "`_internal/query.py:1135-1146` waits for the run-ended event only when bidirectional callbacks are configured. Otherwise the input task closes stdin after sending input, without waiting for any result. EOF ends input and does not establish that the child has exited. The transport checks process exit separately."
+   },
+   {
+    "claim": "“모델 호출, 도구 실행, 세션 관리는 모두 CLI가 맡습니다. Python 쪽은 세 가지 일만 합니다.”",
+    "why": "The absolute division of responsibility contradicts Python tool execution at `__init__.py:633` and Python-managed session materialization and mirroring in `_internal/session_resume.py` and `_internal/client.py`. The answer itself later describes both responsibilities."
+   },
+   {
+    "claim": "“`PermissionResultAllow`/`Deny`를 `{\"behavior\":\"allow\",\"updatedInput\":...}` 형태로 바꿉니다.”",
+    "why": "`_internal/query.py:670-689` uses that payload for an allow decision. A denial produces `behavior: \"deny\"` and `message`, with an optional `interrupt` field. Grouping both under the allow payload misstates the permission protocol."
+   },
+   {
+    "claim": "“바이트 청크를 `_LineFramer`로 줄 단위로 자르고”",
+    "why": "`_internal/transport/subprocess_cli.py:839-840` wraps stdout in `TextReceiveStream` before framing. `_LineFramer.push` receives a `str` at line 195, so its length checks operate on decoded text."
+   },
+   {
+    "claim": "“이 디렉터리에는 `.credentials.json` 사본이 들어 있습니다.”",
+    "why": "The file is conditional. `_internal/session_resume.py:344-367` looks for credentials, and `_write_redacted_credentials` at lines 431-455 returns without writing when none are available. When present, the OAuth refresh token is removed from valid credential data."
+   },
+   {
+    "claim": "“`CLAUDE_CODE_SDK_READS_SESSION_STATE=1`도 넣는데”",
+    "why": "`_internal/transport/subprocess_cli.py:808-816` sets `1` only when the merged environment has no value for that variable, checking the key case-insensitively. A preconfigured value survives."
+   },
+   {
+    "claim": "“initialize 요청으로 보내는 hooks, agents, skills는 그대로 동작합니다.”",
+    "why": "The SDK can send an explicit skills list during initialize, but identical skill behavior is not guaranteed with a custom transport. `_internal/transport/subprocess_cli.py:476-515` independently adds skill permissions and default discovery settings, and `_internal/query.py:384-388` sends the skills field only for an explicit list."
+   },
+   {
+    "claim": "“대부분의 설계 결정에 ‘TypeScript SDK와 동일하게’라는 주석이 붙어 있습니다.”",
+    "why": "The repository documents TypeScript parity for specific choices, including streaming initialization in `_internal/client.py:138-139` and parent-exit cleanup in `_internal/transport/subprocess_cli.py:68-71`. It does not establish the claim about most design decisions."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean layer diagram and numbered walkthrough answer both parts of the request and let a developer follow one prompt from the public iterator through process creation to a typed response. The most consequential error reverses the dependency between input closure and output in the ordinary one-shot case: stdin can close before the first result arrives. The answer explains why callbacks can keep stdin open, but its denial payload and its claim that the CLI owns all tool execution obscure the Python side of that boundary. Most mechanisms have usable file and symbol references, although several citations say `client.py` where they mean `_internal/client.py`."
+ }
+}

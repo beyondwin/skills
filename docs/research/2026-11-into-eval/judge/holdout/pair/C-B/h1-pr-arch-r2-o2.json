@@ -1,0 +1,17 @@
+{
+ "secs": 16.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X connects the missing or stale schema to the missing `Mcp-Param-*` header and explains why the PR leaves a public header-map preload API out of scope. X also distinguishes two failure paths that Y blurs: the three caught re-list failures become the original mismatch’s `__cause__`, while a second rejection from `send` propagates directly (`changes.diff`, lines 121–127). Y further claims test coverage for an initial `tools/call` error other than `-32020`, a case absent from the listed tests. Y’s opening table and call-flow diagram make the closure change easier to grasp. Both answers could explain the central safety assumption more explicitly: a conforming server rejects the call before dispatch, while a handler that emits the same code can execute twice (`PR.md`, line 47)."
+ },
+ "x": "B",
+ "y": "C"
+}

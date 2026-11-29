@@ -1,0 +1,17 @@
+{
+ "secs": 26.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y correctly identifies all five rejected alternatives and treats an asyncio futures API as outside the proposal’s scope, while X adds it to the rejection table (PEP lines 510–522 and 966–1048). X also reports a contradiction about passing the wrong object type, but the phrase “unless otherwise specified” at lines 200–203 explicitly allows the setters to specify `TypeError`. Y’s worked `factor` example makes it easy to follow how state survives suspension, and its trade-off table explains what shared storage costs a wrapper that needs per-callback closures. X has greater technical depth on cleanup and exception handling, particularly how `PyAsync_Cancel` preserves a pending `__aexit__` and how result and error callbacks interpret `0` differently. Y’s return-code summary should qualify its mapping as specific to result callbacks, but its account of the design choices is more focused and faithful overall."
+ },
+ "x": "A",
+ "y": "B"
+}

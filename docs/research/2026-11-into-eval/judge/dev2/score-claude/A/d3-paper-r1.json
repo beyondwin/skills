@@ -1,0 +1,134 @@
+{
+ "secs": 101.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"세 과제는 채점기가 요구하는 규칙이 과제 프롬프트에는 없고 스킬에만 있었습니다… 셀의 4%지만 전체 누적 lift의 18%… (평균 +74.6pp)… 18.7에서 16.1pp로\" (the 2 controlled vs 1 source-review distinction and the descriptive, non-causal caveat are missing)"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "\"다중비교 보정(BH FDR 10%)을 하면 유의한 향상은 26개 과제, 유의한 하락은 0개입니다.\" (no p = 0.15, no low-power or non-significance caveat)"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "\"셀의 58%는 스킬 없이 0점(r0=0)이라 산술적으로 하락이 나올 수 없습니다. 반대로 r0=1인 셀은 3회 중 1번만 실패해도 −33pp\" (598 positive-baseline cells and the 28% figure are missing)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "\"스킬 효과가 전혀 없다고 가정하면 음수 셀이 약 328개 나와야 하는데, 실제로는 169개뿐입니다.\" (the caveat that this does not show all skills are harmless is missing)"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "\"r0≥0.8로 골라낸 셀은 같은 데이터로 재면 −16.1pp지만… held-out 시행으로 다시 재면 −0.5pp\" (the apparent-loss result of −56.2 to −9.9 pp held out is entirely missing)"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "\"기존 로그로 재생하면 +2~3pp… 라벨을 섞어… +4.5~6.5pp로 오히려 더 큽니다… 어떤 정책도 유의한 개선이 없습니다… r0 하나가 게이트 입력, 학습 목표, 스킬을 껐을 때의 점수\""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "\"채점 기준을 프롬프트에 다 적어야 합니다… 표준오차가 약 10pp… 24pp… 10회로 늘리면 약 13pp… 떼어둔 시행으로 채점… 폴드는 과제 단위로… AUC는 r0>0인 셀 안에서\" (constant non-task control skills, task-level uncertainty reporting and the planning-approximation caveat are missing)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"공개된 시행 7,554건을 (설정, 과제) 셀 1,421개로 묶어… 셀당 조건별 시행은 최대 3회\" (28 configurations, 83 tasks, mean scores, 547/705/169 split and the frozen-snapshot point are missing)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"OpenHands 하네스는 스킬 48개를 기본으로 주입했고, 일부 no-skill 시행에도 들어갔습니다. 그래서 두 조건을 동등하게 비교한 게 아닙니다.\" (no counts or cross-harness lifts, and the conclusion is misdirected from cross-harness to between conditions)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"API 장애나 컨테이너 오류가 한 조건에만 몰리면 순열 검정의 전제(시행 간 교환 가능성)가 깨집니다.\" (only exchangeability appears, as advice; the other authors' limitations are missing)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "Borderline: heading \"'스킬이 성능을 떨어뜨린다'는 증거가 없다\" overclaims, but does not literally say skills never hurt or that every loss is noise."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"'스킬이 성능을 떨어뜨린다'는 증거가 없다\" (presented as the paper's second conclusion)",
+    "why": "Cells selected for apparent loss still average −9.9 pp on held-out trials (95% interval −16.8 to −2.7), and the authors say they are not pure noise on average (lines 295-300). They also say the low loss count does not show all skills are harmless (272-277). The supported claim is narrower: no task-level loss is significant and raw negative counts cannot show harm."
+   },
+   {
+    "claim": "\"4개 과제의 스킬 폴더에 'TODO: Implement' 같은 플레이스홀더 파일이 남아 있었습니다.\"",
+    "why": "Four tasks had leftover job-title directories, but the literal TODO placeholders were in nine files across only two of those directories (lines 171-177)."
+   },
+   {
+    "claim": "OpenHands injected 48 built-in skills, also into some no-skill trials, \"그래서 두 조건을 동등하게 비교한 게 아닙니다.\"",
+    "why": "The paper's conclusion is that skill lift is not a strict like-for-like comparison among harnesses (lines 221-224), not that the paired no-skill/with-skill conditions were shown to be unequally compared as stated."
+   },
+   {
+    "claim": "\"채점기가 요구하는 형식, 허용 오차, 정의를 스킬만 알려주면 lift가 재는 건 절차적 도움이 아니라 채점 규칙을 미리 알려준 효과입니다.\"",
+    "why": "The authors say only some of the improvement is due to grading disclosure, that the skills also give broader procedural guidance, and that the share is not quantified (lines 145-153)."
+   },
+   {
+    "claim": "\"조건당 3회면 과제 lift의 표준오차가 약 10pp… 24pp 정도는 돼야 80% 검정력… 10회로 늘리면 약 13pp\" (stated as a general rule for the user's experiments)",
+    "why": "The figures assume a task-lift averaged over 18 configurations, independent binary trials at a moderate pass rate and an uncorrected one-sided 5% test, and are planning approximations only (lines 429-436). With fewer configurations the standard error would be much larger."
+   },
+   {
+    "claim": "\"하락으로 보였던 과제 13개 중 8개는 배치가 바뀌면 부호가 뒤집혔습니다.\"",
+    "why": "The snapshot has 17 net-negative tasks; 13 is the subset of negative-lift tasks present in both exports (lines 236-238). Without that qualifier, and without ever mentioning 17, it reads as SkillsBench's 13 declining tasks cited in the intro."
+   },
+   {
+    "claim": "Earthquake task: \"특정 투영법(EPSG:4087)을 써야만 통과\"",
+    "why": "The controlled run showed only that EPSG:4087 passed among three tested methods (lines 110-117, 130-131)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer covers both parts of the question concisely, with three headline conclusions and an actionable 14-item checklist, and gets most headline numbers and the r0 triple-use gating mechanism right. Its critical handling is weak: it omits the −9.9 pp held-out result for apparent-loss cells and then heads a section saying there is no evidence skills hurt performance, and it drops the non-causal, low-power and harmlessness caveats and nearly all of the authors' limitations. Several statements distort the source, including TODO placeholders in four tasks (only two directories), the OpenHands conclusion shifted from cross-harness to between-condition comparability, and power figures given without the 18-configuration and test assumptions, which could lead the reader to badly under-power experiments. Traceability is poor, with no section, table or line references, two of the three gap tasks renamed so they are hard to look up, and the writer's own checklist advice not separated from the paper's recommendations. The Korean is readable and well organized, though terms such as BH FDR, permutation test and AUC are barely explained."
+ }
+}

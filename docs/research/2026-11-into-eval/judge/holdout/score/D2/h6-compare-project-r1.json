@@ -1,0 +1,120 @@
+{
+ "secs": 61.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“배포 절차까지 AGENTS.md에 넣으라고 권합니다” and “CLAUDE.md 섹션이 사실이 아니라 절차로 커졌다면 스킬로 만들라고 하고, 스킬 본문은 쓸 때만 로드된다고 설명합니다.” The comparison is clear, but it omits the description-loading exception for user-only skills."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“그대로 둘 것: `Always`, `Code style`, `디자인 리뷰 체크리스트`입니다.” The table preserves the migration invariant and corrects the API path, but the final example drops `Code style` and leaves the four `Always` rules implicit."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“스킬, `disable-model-invocation: true`”, “프로덕션 배포 승인은 사람이 한다. 에이전트는 승인하지 않는다”, and “매번 반드시 지켜야 하는 규칙은 hook으로 옮기라고 합니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“SKILL.md는 목차만 두고, 항목별 파일로 나눕니다.” It gives the 500-line guidance and identifies the largest potential saving, but misses the distinction between executing scripts and loading references. It also treats the omitted runbooks as currently loaded."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“AGENTS.md는 Codex, Cursor 등 여러 에이전트가 읽습니다” and “`.claude/skills/`를 다른 도구가 읽는지는 자료에 없습니다. 스킬 문서는 Agent Skills 오픈 표준을 따른다고만 합니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`materials/project/CLAUDE.md:1`이 `@AGENTS.md` 한 줄뿐이기 때문입니다.” It identifies the project import and its evidentiary basis, but does not say that the existing `.claude/` directory is empty."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“마이그레이션 작업 때만 필요한 절차입니다. Claude가 알아서 불러야 하므로 기본 호출 설정을 그대로 둡니다. 필요하면 `paths`(`:434`)도 씁니다.” It preserves the edit prohibition but does not identify the up/down requirement, the `gh-ost` threshold, or the migrate–rollback–migrate verification sequence."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“한 줄뿐입니다. 스킬로 빼도 description이 매 턴 목록에 올라가므로 (`:982`) 절약되는 양이 거의 없습니다.” This justifies keeping it, but the opening calls it applicable to every task and the final example omits it."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“호출된 본문은 이후 턴에도 대화에 남지만, 파일을 다시 읽지는 않습니다” and “스킬마다 앞부분 5,000 토큰만 다시 붙습니다.” It also recommends putting rollback criteria first, but omits the 1% listing budget and the shared 25,000-token reattachment limit."
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“`src/lib/api.ts`는 레포에 없고, 실제 파일은 `src/api.ts`입니다” and “`package.json`에는 `test` 스크립트만 있습니다. 절차에 나오는 `db:new`, `db:migrate`, `db:rollback`, `changeset`은 없습니다. `scripts/*.sh`, `docs/ops/gh-ost.md`, `src/db/migrations/`도 자료에 없습니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“에이전트는 승인 버튼을 누르지 않는다”는 스킬 밖에서도 지켜져야 합니다."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“우리 레포는 `CLAUDE.md`가 `AGENTS.md`를 통째로 import합니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“본문은 호출될 때 로드됩니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“배포 절차까지 AGENTS.md에 넣으라고 권합니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“이 400줄이 지금 매 세션 상주합니다.”",
+    "why": "The supplied AGENTS.md ends at line 32. Lines 27–29 contain two entries and a note reporting 12 omitted entries and approximately 400 lines in total. The import loads the supplied text. The note supports an estimate for the full runbook, not this claim about current context use."
+   },
+   {
+    "claim": "“모두 짧고, 모든 작업에 해당하는 규칙입니다.”",
+    "why": "This includes the design-review checklist. Project AGENTS.md:31–32 lists contrast, touch targets, dark mode, and empty states, all specific to UI review."
+   },
+   {
+    "claim": "“평소에 컨텍스트에 올라가는 것은 description뿐입니다.”",
+    "why": "The answer presents this as a general loading rule. The table at claude-code-skills.md:608–610 explicitly says a skill with `disable-model-invocation: true` has no description in context before invocation. This exception matters for the proposed release skill."
+   },
+   {
+    "claim": "“Claude Code가 중첩 AGENTS.md를 직접 읽지 않는다면 `src/db/CLAUDE.md`에 `@AGENTS.md`를 함께 둬야 합니다.”",
+    "why": "The root CLAUDE.md demonstrates an import pattern, and the skills guide mentions nested CLAUDE.md files. Neither establishes that this particular nested import is required. The answer labels the claim as background knowledge."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The Korean comparison table gives a decision for every section, but the final instruction to keep only `Always` and procedure pointers contradicts the earlier decisions to retain `Code style` and the design checklist. The answer explains why human invocation and production approval are separate controls, and its cross-agent path pointers address a concrete portability risk. It distinguishes verified repository gaps from possible staleness, yet presents the omitted 400-line runbook as a measured current context cost. The line citations make most claims easy to check, including the missed user-only description exception and the aggregate context budgets. Its recommendation to rewrite a time-bounded post-deployment check as a task-wide instruction goes beyond the cited lifecycle guidance."
+ }
+}

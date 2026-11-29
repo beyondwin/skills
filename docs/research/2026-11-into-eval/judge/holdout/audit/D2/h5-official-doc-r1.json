@@ -1,0 +1,75 @@
+{
+ "secs": 37.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:631 — Claude가 재호출할 때 렌더링 결과가 현재 컨텍스트의 사본과 같으면 이미 로드됐다는 짧은 메모만 추가한다."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:816-820 — 기존 권한 규칙에 매칭되지 않은 주입 명령은 `allowed-tools`로 미리 허용해 중단을 피할 수 있다. 적용 조건이 붙는다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:428 — 사용자 `/name` 직접 호출 조건은 세션의 턴 모델에 적용된다. `context: fork`에서는 `model`이 호출별 서브에이전트 모델을 지정한다."
+   },
+   {
+    "n": 4,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:534 — 두 문자열 치환의 상대 순서는 명시돼 있다. 인자를 삽입한 뒤 `${CLAUDE_*}` 변수를 치환한다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:814-820 — auto mode 밖에서 allow 이외의 판정이 호출을 중단시킨다는 부분은 맞다. 다만 deny나 ask 규칙에 매칭된 명령은 `allowed-tools`에 넣어도 중단된다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:534,734,756 — 인자 삽입 뒤 `${CLAUDE_*}`를 치환하고, 셸 명령은 본문이 Claude에 전달되기 전에 실행한다. 문서는 셸 실행이 모든 변수 치환 뒤에 온다는 전체 순서까지 확정하지 않는다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:609,940 — 609행의 표는 설명이 컨텍스트에 없다고 요약한다. 940행은 이 설정이 스킬 전체를 Claude의 컨텍스트에서 제외한다고 명시하므로 호출 전 목록에 이름도 남지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“같은 내용으로 다시 호출하면 \"이미 로드됨\"이라는 짧은 메모만 붙습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`allowed-tools`로 미리 허용하면 이 중단을 피할 수 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`model`은 사용자가 `/name`으로 실행했을 때만 바뀝니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“인자 치환이 먼저입니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "auto mode가 아니면 allow가 아닌 판정은 모두 중단으로 이어집니다. `allowed-tools`로 미리 허용하면 이 중단을 피할 수 있습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "렌더링 단계에서 \"인자 치환이 먼저입니다\", followed by `${CLAUDE_*}` substitution and then shell command execution"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Table column \"listing에 들어가는 것\": for `disable-model-invocation: true` only \"description이 빠짐\" (versus \"이름과 description\" in the other rows), implying the name stays in the listing"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 70.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both correctly trace the #1190 ordering (task settles, ledger empties, stdin closes, follow-up turn fails), the sdk_host_only handling, the result/idle decision, the ceiling and _reopen_run. X has a few more overstatements: its summary says the SDK abandoned the task-ledger inference (\"태스크 장부로 추측하던 방식을 버리고\"), although the ledger still gates _maybe_end_run and the ceiling (as X itself says earlier); \"result와 idle이 둘 다 갖춰져야 끝나는 구조\" ignores the no-state and ceiling paths, and the \"CLI 내부 큐\" detail is not in the material. Y adds material this reader values: the rejected alternatives, the remaining unbounded wait for tracked agents, the 1e6 parsing mismatch between SDK and CLI, and reliance on the CLI's state reporting, though its deadlock framing is somewhat overstated and its remark that multiple ResultMessages become a normal path is loosely reasoned. X is clearly easier to read and states the ceiling re-arm conditions more completely, while Y is cluttered with line citations, \"원문 주장/판단/확인함\" tags and an irrelevant closing note on what was read and the absence of AI-directed instructions."
+ },
+ "x": "F",
+ "y": "D"
+}

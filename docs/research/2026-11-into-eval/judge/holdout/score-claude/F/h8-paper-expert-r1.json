@@ -1,0 +1,138 @@
+{
+ "secs": 112.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "의도적 악성(malware)과 비의도적 취약점을 분리하고 … 공격자는 외부 콘텐츠만 통제할 수 있고, 스킬·레지스트리·LLM은 바꿀 수 없습니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "carried-over와 agent-native는 … ①(의존성 CVE) … ②(스킬 자체 sink) … ③(설치 지시문) … ④(stdout 유출) … ⑤(agent-shell 경로) … 그림에서는 \"crosses both\"로"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "덕분에 \"결함이 있다\"와 \"에이전트가 그 결함에 닿는다\"를 나눠서 볼 수 있습니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "osv-scanner는 버전 없는 패키지명을 *스캔 시점* 버전으로 해석합니다 … 중복 클러스터는 측정해 놓고 … 중복 제거 후 수치로 다시 내지 않았습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "코드 취약점은 단일 annotator 기준이고, 전수 이중 라벨링 결과 κ=0.645입니다 … 이건 150건 표본에만 해당합니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "Stage 1 재현율은 저자들이 만든 보완 regex로 측정해 순환적입니다. Stage 2(CodeQL)의 재현율은 측정하지 않았습니다 … 전체 재현율은 알 수 없습니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "40건이 무작위가 아니라 목적 표집입니다(사례 연구 포함 20건 + 클래스 커버용 20건)."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "주입된 페이로드 97건 중 95건이 스킬 실행 전에 에이전트 자신의 셸에서 실행됐다 … 94.8%→10.3% … \"1차 결함 21/22 익스플로잇\" … 도달 가능한 경우는 3%뿐"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "gpt-4o-mini 하나, 비시드 3회 시행, 직접 만든 `bash -c` 도구만 썼습니다 … 실제 호스트(Claude Code, Codex)가 아닙니다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "논문이 권하는 execve 도구는 우리가 고를 수 없으니 … \"스킬 수정 없이 94.8%→10.3%\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "④(stdout 유출)의 추가 위험을 논증하지 않았습니다 … 기존 위험에 얼마를 더하는지 설명이 없습니다.",
+    "why": "The paper does give a rationale (lines 825-827): a printed credential enters the LLM context where any later prompt injection can read it, unlike a log file that needs filesystem access. The writer could dispute that argument for shell-capable agents, but does not acknowledge it exists."
+   },
+   {
+    "claim": "선량한 작성자의 curl | bash 위협은 업스트림 침해인데, 논문은 이걸 범위 밖(의도적 공격)으로 뺐습니다.",
+    "why": "The paper excludes intentional malicious authorship, and in related work typosquatting and dependency confusion. It never discusses or excludes upstream compromise of a documented install URL."
+   },
+   {
+    "claim": "⑤(agent-shell 경로)는 … 데이터로는 지배적인 경로입니다(92/97).",
+    "why": "92/97 is the share of exploits reproduced under the shell condition, which includes the 10 that also reach the skill sink under execve. Shell-only (agent-shell path in the paired control) is 82; the paper's 'own shell expanded it first' figure is 95/97."
+   },
+   {
+    "claim": "인용한 [24]의 93%는 범위 지정 의존성 트리의 전이 해석을 측정한 값이라 측정 대상이 다릅니다.",
+    "why": "The material only says 93% of npm CVEs entered dependency trees before disclosure. The range-specified resolution detail comes from an unread source and is stated as fact."
+   },
+   {
+    "claim": "48.5%는 무인 자동 실행 환경의 상한에 가깝습니다.",
+    "why": "The paper establishes no such upper bound. It says 18 further skills were blocked only by a missing dependency and a complete installation could raise the rate to 57.5%, and that exact rates are specific to its harness."
+   },
+   {
+    "claim": "live agent는 … 직접 만든 `bash -c` 도구만 썼습니다.",
+    "why": "The paired control also used an argument-vector tool, run_program(program, args), on the exploited skills; only the main run used the bash -c tool alone."
+   },
+   {
+    "claim": "4개 하네스 모두 셸 문자열로 명령을 실행합니다.",
+    "why": "The material does not establish how Claude Code, Codex, Cursor or Grok execute commands (production-host behavior is listed as unknowable), and the answer itself says some host settings were not checked."
+   },
+   {
+    "claim": "로컬 환경 단정: 진실 소스가 4곳, `doctor.sh:89-92`는 핀 문자열만 비교, archify는 모두 인자 배열 spawn, serve.mjs:142 미인용, playwright는 버전 미고정 npx이고 업스트림이 deprecated, .kws-skills.json의 stale 항목 등.",
+    "why": "None of this is in the supplied material, so it cannot be verified from it. The answer presents it as inspected fact; the 'upstream deprecated' point appears with no supporting evidence at all."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 2,
+   "critical": 3,
+   "structure_korean": 3,
+   "traceability": 2
+  },
+  "reasons": "The answer addresses all three asks and offers some sharp critiques, such as the first-publication date versus snapshot manifest mismatch, the inconsistency between §5.2's 'no disagreement entered a confirmed count' and the full double labeling, the unmeasured functional cost of execve, and the hub write-access risk. It never lays out the five exposure points or the study design before using ①–⑤, Stage numbers and census terms, and it omits central context: the 200 live-agent skills were sampled from flagged skills, 56 of the 97 exploits were census false positives, the skill-sink rate was 5.0%, and 0 of 14 dependency cases were exploited. Some critiques are inaccurate or overstated (the claim that the paper gives no rationale for stdout risk, 92/97 as the agent-shell share, 48.5% as near an upper bound, and Stage 1 circularity without mentioning the uniform 200-skill check). Its main mitigation for the agent-shell path asks the LLM via SKILL.md to quote or redirect external values, without noting that the paper found LLM-side sanitization unreliable or that single-quoting can be broken out of. Paper claims are rarely tied to locations, and much of the application section rests on local-file findings that the material cannot support, mixed with housekeeping detail of limited relevance."
+ }
+}

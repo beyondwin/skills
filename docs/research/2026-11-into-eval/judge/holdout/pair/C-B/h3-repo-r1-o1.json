@@ -1,0 +1,17 @@
+{
+ "secs": 21.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y’s compact Korean walkthrough is easier to scan, but its claim that stdin closes on `result` contradicts both its later explanation and `_internal/query.py:1096-1146`. X correctly explains that a plain string query can close stdin immediately after sending the prompt, while hooks, permission callbacks, and SDK MCP servers may still need it for replies. X also connects the `initialize` handshake to a design choice: even one-shot calls use streaming mode so agent definitions can travel over stdin and stay out of argv (`_internal/client.py:131-156`). It accurately identifies follow-up messages and `interrupt()` as capabilities of `ClaudeSDKClient`, which Y reduces to a difference in connection lifetime (`client.py:272-308`). X does overstate the ten-minute ceiling, which pauses for active work, and both answers omit the background `Query.stream_input` path for async iterable prompts (`_internal/client.py:198-201`)."
+ },
+ "x": "C",
+ "y": "B"
+}

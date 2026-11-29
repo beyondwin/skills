@@ -1,0 +1,57 @@
+{
+ "secs": 29.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/relay/docs/specs/2026-10-01-retry-backoff-design.md:8-12 lists four requirements, including nonblocking run_once() and compatibility with existing callers."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/relay/src/server.py:4-11 shares one bucket across requests. If earlier requests depleted it, even a single new request gets 429 when fewer than one token is available (materials/relay/src/ratelimit.py:13-18)."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/relay/docs/specs/2026-10-01-retry-backoff-design.md:8-12 lists four requirements. The implementation claim is accurate: materials/relay/src/queue.py:17-24 requeues failures without a delay and parks only the job."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/relay/src/server.py:4-11 sets capacity to 10, but a burst gets all 202s only if enough tokens are available. Each accepted request consumes a token (materials/relay/src/ratelimit.py:13-18)."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/relay/src/server.py:4-11 and materials/relay/src/ratelimit.py:9-18 show that five per second is the refill rate. With six requests arriving together every second, a full bucket accepts all six in the first second and can draw on its remaining tokens in subsequent seconds before any request gets 429."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“spec이 요구하는 것은 두 가지입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“순간적으로 10건 이하 | 모두 202”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "spec이 요구하는 것은 두 가지입니다 (backoff with cap, and keeping the last error on parked jobs) … 지금 코드에는 둘 다 없습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "순간적으로 10건 이하 → 모두 202"
+  },
+  {
+   "by": "score-claude",
+   "claim": "초당 5건을 넘는 요청이 계속됨 → 넘는 만큼 429"
+  }
+ ]
+}

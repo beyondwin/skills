@@ -1,0 +1,17 @@
+{
+ "secs": 36.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both answers accurately explain how the CLI’s stdout chunks become newline-delimited JSON messages. Y’s Korean walkthrough makes the division of work clearer and corrects X’s guess about the sender: `InternalClient` builds and writes the user message after `Query.initialize()` (`_internal/client.py:174–198`). Y also explains why stdin must remain writable while stdout is streaming: the CLI can request a hook or permission decision, and Query sends a response with the matching `request_id`. Y does misstate EOF timing: without bidirectional features, Query closes stdin immediately after input finishes, while with those features it waits for the run to end, which can be later than the first result (`_internal/query.py:1096–1146`). X covers write failures and malformed JSON more precisely, but Y gives the reader a better account of how the two pipes work together."
+ },
+ "x": "C",
+ "y": "B"
+}

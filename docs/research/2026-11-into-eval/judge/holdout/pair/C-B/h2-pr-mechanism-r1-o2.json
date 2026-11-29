@@ -1,0 +1,17 @@
+{
+ "secs": 26.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X explains the decisive race clearly: the SDK’s task list can already be empty while the CLI still reports `running` because it owes the parent a follow-up turn. X also correctly limits the ten-minute default to waiting between turns, whereas Y’s warning presents it as a maximum extension for the whole query, even though the timer restarts and spares tracked agents. Y adds depth by explaining the rejected designs and caller-visible state frames, and it correctly identifies stdin as the path for the SDK’s reply, which X describes ambiguously. Y overstates the test evidence, however: the cited unit test checks stdin across two results but never issues a `Write` hook, and the PR establishes only that CLI 2.1.282 predates the host-only flag, not that no released CLI supported it. X’s shorter account keeps the Korean explanation focused on the shutdown decision the reader asked about."
+ },
+ "x": "B",
+ "y": "C"
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 36.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y covers more of what matters for adoption: the read-only permissions and the role of id-token: write, the Anthropic-side federation rule and service account that X never clearly states as a prerequisite, the commented paths filter and fetch-depth, the runner-swap trade-off, and a useful hedged observation that line 15's 'secrets' rationale does not match a file that uses OIDC. Y has real errors: shallow checkout on pull_request fetches the merge ref by default rather than the PR head commit, synchronize fires per push rather than per commit ('커밋 수만큼'), and its inline concurrency snippet with an unquoted ${{ }} inside a YAML flow mapping would not parse. X is not clean either: it says safety review applies on every tool use ('도구를 쓸 때마다') although the file limits it to calls needing permission, and it advises narrowing tools with --allowedTools, which pre-approves tools rather than restricting them. X is shorter and easier to scan, but for a reader who wants mechanisms and trade-offs, Y's greater depth and coverage outweigh its denser presentation."
+ },
+ "x": "B",
+ "y": "D2"
+}

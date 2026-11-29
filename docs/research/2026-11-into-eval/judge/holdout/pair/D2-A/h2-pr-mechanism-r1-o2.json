@@ -1,0 +1,17 @@
+{
+ "secs": 35.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X’s frame sequence makes the race easy to follow: `task_notification` empties the ledger before `result`, yet the parent still owes a follow-up turn whose hook needs a reply on stdin. X also explains why replacing `_run_ended_event` affects later waiters and why waiting for one extra result can hang a foreground run. Each answer loses some precision on `idle`: Y calls an early `idle` ignored even though Query stores it for the next result, while X omits the in-flight-task check from its description of `idle` after a result (`changes.diff:444–477`). Both overstate the version limit: the default SDK path needed a newer CLI, but the caller-opt-in test passed on 2.1.282. X’s Korean explanation connects the failure sequence to the design choices more directly, without Y’s distracting account of which tests it read."
+ },
+ "x": "A",
+ "y": "D2"
+}

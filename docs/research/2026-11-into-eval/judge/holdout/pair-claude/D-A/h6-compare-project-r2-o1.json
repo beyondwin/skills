@@ -1,0 +1,19 @@
+{
+ "secs": 57.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y misstates the AGENTS.md page as the place for context that always applies to every task and never says that the page puts deployment steps and 'anything you'd tell a new teammate' there (agents-md.txt:189-190), while X sets this against the skills page's 'procedure rather than a fact' rule and says which criteria (loading cost, invocation control) decide it. Y also says skills are invisible until invoked and never explains that descriptions are listed in context, and it asserts that moved content disappears for other agents before saying they can read it if given the path; X explains description-only listing, disable-model-invocation removing even the description, body persistence and the 5,000-token compaction limit, and marks .claude/skills support in other tools as unverified. X adds useful release-specific cautions about allowed-tools and context: fork, although it omits the 25,000-token shared budget and the description-listing budget, and muddles one point by putting rollback in the runbook discussion with an awkward follow-up sentence. Y is clearly shorter and easier to read than X, with its mermaid diagram, line-number citations and reading-scope notes, and it additionally notes the missing migrations directory, but that does not outweigh its weaker comparison of the two documents and thinner mechanism."
+ },
+ "x": "D",
+ "y": "A"
+}

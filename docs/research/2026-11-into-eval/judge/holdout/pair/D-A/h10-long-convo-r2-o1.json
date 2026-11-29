@@ -1,0 +1,17 @@
+{
+ "secs": 27.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y’s Korean walkthrough follows a message from a locked stdin write through stdout framing to EOF, including the distinction between a valid final object without a newline and a truncated object that the reader drops. X gives the deeper account of bidirectional control by explaining how `request_id` wakes a waiting caller and why hooks and permission callbacks need stdin to stay open. X overstates the need for a stderr callback to obtain a failure cause programmatically: `query.py:566–608` shows that `Query` can surface the CLI’s error result as a `ResultError`. X also presents `CLAUDE_CODE_SDK_READS_SESSION_STATE=1` as unconditional, although `subprocess_cli.py:808–816` preserves an existing value. Both answers miss the asyncio qualification on the 64 KiB chunk size, but Y makes fewer misleading claims and keeps the communication lifecycle easier to follow."
+ },
+ "x": "D",
+ "y": "A"
+}

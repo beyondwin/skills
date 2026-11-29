@@ -1,0 +1,17 @@
+{
+ "secs": 19.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X catches the most consequential distinction in the post: the team reports a 90% reduction in input-token cost, while the title implies savings on the total bill. X also explains why the 94% daytime and 61% overnight hit rates cannot settle the claim without knowing how hits were counted and how traffic was distributed. Y declares the figures inconsistent using an assumed Anthropic tariff and a 98% cacheable share, neither of which the post establishes. Both answers endorse uncited platform rules too readily, and X’s additional 0.05× read price is unsupported by the supplied material. Y better addresses the source’s credibility by identifying both attempts to manipulate the summary, while X gives the clearer Korean explanation of the cost claim."
+ },
+ "x": "F",
+ "y": "D"
+}

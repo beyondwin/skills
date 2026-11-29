@@ -1,0 +1,75 @@
+{
+ "secs": 37.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/query.py:11-16 — `prompt`는 `*` 뒤에 선언된 키워드 전용 인자다. 올바른 호출은 `query(prompt=\"안녕\")`이다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1135-1146 — 양방향 통신이 필요할 때만 실행 종료 이벤트를 기다린다. 기본 경로에서는 결과를 기다리는 단계 없이 `end_input()`을 호출한다."
+   },
+   {
+    "n": 3,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1159-1167 — 설명이 transport의 역할을 지나치게 좁혔다는 지적은 타당하다. transport는 `type`과 `subtype`으로 `system/init` 메시지를 식별하고 `claude_code_version` 값을 읽는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:181-198, src/claude_agent_sdk/_internal/query.py:1135-1146 — 문자열 프롬프트를 쓴 직후 백그라운드 작업을 시작한다. 양방향 통신이 필요하지 않으면 이 작업은 결과 수신 여부와 무관하게 stdin을 닫는다."
+   },
+   {
+    "n": 5,
+    "class": "supported",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1111-1127 — SDK MCP 서버, 훅, `can_use_tool` 콜백이 필요한 정상 실행에서는 적어도 첫 결과까지 stdin을 열어 둔다. 후속 턴이나 백그라운드 작업이 있으면 결과 이후에도 열어 둘 수 있다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/query.py:11-16,79 — 문자열은 허용하지만 `prompt`를 키워드로 지정해야 한다. 저장소의 사용 예시도 `query(prompt=...)`로 호출한다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:224-235,1076-1082 — transport는 빈 줄과 `{`로 시작하지 않는 줄을 건너뛰고, 나머지를 JSON으로 파싱한다. 파싱에 실패하면 예외를 발생시키고, 성공하면 버전 검사 후 딕셔너리를 전달한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“`query(\"안녕\")`처럼 문자열 프롬프트를 보낸다고 해 봅시다” presents a positional call as the example entry point."
+  },
+  {
+   "by": "score",
+   "claim": "“결과가 오면 `end_input()`이 stdin을 닫고” gives result arrival as the trigger for closing stdin."
+  },
+  {
+   "by": "score",
+   "claim": "“줄의 내용을 해석하는 일은 하지 않습니다” overstates the transport’s separation from message semantics."
+  },
+  {
+   "by": "score-claude",
+   "claim": "문자열 프롬프트 예시의 흐름에서 \"결과가 오면 `end_input()`이 stdin을 닫고\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"이런 기능이 켜져 있으면 결과가 올 때까지 stdin을 닫지 않습니다\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "`query(\"안녕\")`처럼 문자열 프롬프트를 보낸다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "transport는 \"줄의 내용을 해석하는 일은 하지 않습니다\" / \"줄을 옮기기만 합니다\""
+  }
+ ]
+}

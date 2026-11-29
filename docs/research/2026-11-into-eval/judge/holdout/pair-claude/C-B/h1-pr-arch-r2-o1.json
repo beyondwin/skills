@@ -1,0 +1,19 @@
+{
+ "secs": 96.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "Y covers more of the key: it explains why unlisted tools fail (the client needs the schema to build `Mcp-Param-*` headers), notes the TypeScript SDK, lists every changed file including the added docs line, records the out-of-scope pre-load API and warning, and gives concrete reviewer questions; X omits that core causal mechanism and the out-of-scope items. X's line citations are mostly off by one (send is at 810 not 809, the condition at 828 not 829, `_drive_input_required` at 839 not 840) and it cites the autouse fixture as test line 229, a changes.diff line (the file line is about 60), whereas Y's citations check out. X also overgeneralizes that a finally raised -32020 carries its reason in `__cause__` (a second rejection does not) and says every row of its table is tested, although the non--32020 row has no test in this diff. Y has its own errors: it attributes the handler-only double-execution rationale to the requirement entry when only the legacy test docstring says it, says all tests assert with snapshots, and presents weak points as PR-vs-diff discrepancies; both state per-round input-required recovery too firmly. Risk depth is comparable (X adds partial cache refresh and the 102-request bound), and readability is a wash between X's awkward translations and odd section order and Y's repetition and stray tier-label meta text."
+ },
+ "x": "C",
+ "y": "B"
+}

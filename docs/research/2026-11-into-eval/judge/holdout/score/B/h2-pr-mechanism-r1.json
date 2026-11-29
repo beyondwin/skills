@@ -1,0 +1,116 @@
+{
+ "secs": 62.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "result가 왔을 때 작업 목록은 이미 비어 있어서 SDK가 실행이 끝났다고 보고 stdin을 닫습니다. 그 서브에이전트의 완료는 그 뒤에도 부모를 깨워 후속 턴을 시작시킵니다. 그 턴의 hook·권한·MCP 요청은 \"Stream closed\"로 실패하고, 모델은 도구가 거부됐다고 보고합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“CLI는 stdin으로 SDK에 질문하고 답을 받습니다.” The answer identifies the correct callbacks and the no-wait path (“hook·`can_use_tool`·MCP 없음”), but misidentifies the channel carrying the CLI's request."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`SubprocessCLITransport.connect()`가 환경변수 `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 넣습니다. 호출자가 대소문자 상관없이 같은 이름을 이미 넣었다면 넣지 않습니다” and “백그라운드 에이전트가 살아 있거나 그 완료를 아직 처리하지 않았으면 `running`, 더 해야 할 턴이 없으면 `idle`을 보냅니다.” The answer also identifies the `sdk_host_only: true` marker."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“상태가 `None`(옛 CLI)이거나 `idle`이면 … `_maybe_end_run()`을 부릅니다” and “`_run_ended_event`를 set합니다. 이 이벤트를 기다리던 `wait_for_result_and_end_input()`이 깨어나 `transport.end_input()`으로 stdin을 닫습니다.” It covers the tracked-task guard and the `running` branch, but calls an early `idle` ignored and does not identify the `_first_result_event` it replaced."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“CLI 자신의 백그라운드 대기 상한은 stdin이 닫힌 뒤에야 셉니다. 그래서 SDK가 `idle`만 기다리면 끝나지 않는 작업이 stdin을 영원히 붙잡을 수 있습니다.” It names `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` and states “기본값은 10분이고 `0`은 상한 없음입니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“주 스레드의 `assistant`/`stream_event`가 오거나 상태가 `requires_action`(SDK가 요청에 답하는 중)이면 타이머를 끕니다” and “그 에이전트가 끝난 뒤 타이머를 다시 겁니다.” It omits configuration precedence, invalid-value handling, the numeric cap, and rearming when `running` is reported again between turns."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`_read_messages`가 상태를 `_on_session_state()`로 넘기고 `self._session_state`에 저장합니다. `sdk_host_only`가 붙은 메시지는 `continue`로 건너뛰므로 호출자에게 가지 않습니다.” It omits the caller's `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS` opt-in and the resulting unmarked frames that reach the caller."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“CLI가 상태를 안 보냄(옛 CLI) … 같음 (#1088 작업 목록이 그대로 보호)”, “함께 번들된 CLI 2.1.282는 이 환경변수를 모르기 때문에”, and “백그라운드 셸, 계속 도는 모니터, 오래 도는 원격 에이전트는 CLI가 `running`에서 빼므로 실행을 늘리지 않습니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“한 번 set된 `_run_ended_event`는 `_reopen_run()`이 새 이벤트로 바꿔 끼워 실행을 다시 엽니다” and “`AsyncIterable` 프롬프트를 하나 쓸 때마다, 또는 `idle` 뒤에 CLI가 다시 일을 잡으면 이렇게 됩니다.” It mentions finality after stdin closure but omits the per-prompt result and timer resets and finality on reader exit."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“공개 API는 바뀌지 않았습니다” and “테스트 `test_task_settled_before_result_keeps_stdin_open_until_idle`, changes.diff:862”. It traces the race to a specific test but omits the superseded designs, TypeScript contract, and subprocess and e2e evidence."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "그 전에도 stdin은 열어 뒀습니다. 문제는 닫는 시점이 너무 빨랐다는 것입니다."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“hook·`can_use_tool`·MCP 없음 | 기다리지 않고 닫음 | 같음” and “기본값은 10분이고 `0`은 상한 없음입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "공개 API는 바뀌지 않았습니다."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 넣습니다” and “`sdk_host_only`가 붙은 메시지는 `continue`로 건너뛰므로 호출자에게 가지 않습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "함께 번들된 CLI 2.1.282는 이 환경변수를 모르기 때문에, 그 CLI로는 동작이 예전과 같습니다(첫 result에서 닫힘)."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "백그라운드 셸, 계속 도는 모니터, 오래 도는 원격 에이전트는 CLI가 `running`에서 빼므로 실행을 늘리지 않습니다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "CLI는 stdin으로 SDK에 질문하고 답을 받습니다.",
+    "why": "The CLI emits its hook control request on stdout. The SDK writes the response to the CLI's stdin. Closing stdin prevents the reply, as the stand-in CLI demonstrates in changes.diff:1470–1505."
+   },
+   {
+    "claim": "result가 오기 전에 온 `idle`은 무시합니다.",
+    "why": "Query stores `idle` before checking `_result_received`. The early frame does not end the run immediately, but a subsequent result uses the stored state to call `_maybe_end_run()` (changes.diff:378–382, 444–450)."
+   },
+   {
+    "claim": "고친 동작은 새 CLI에서만 나타납니다.",
+    "why": "That restriction applies to the SDK's automatic request for host-only frames. PR.md's e2e table reports that CLI 2.1.282 also performed idle-based run termination when the caller explicitly enabled `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 5
+  },
+  "reasons": "The Korean before-and-after timeline answers the central question directly by showing how an empty task ledger can coexist with a pending parent turn. The answer traces the path from `session_state_changed` through `_run_ended_event` to `transport.end_input()` and anchors its example to the test at changes.diff:862. Its main technical errors concern the direction of the control request and the effect of an `idle` received before a result. It explains the SDK-side timeout and tracked-agent exception well, but omitting the caller opt-in makes its conclusion about CLI 2.1.282 too broad."
+ }
+}

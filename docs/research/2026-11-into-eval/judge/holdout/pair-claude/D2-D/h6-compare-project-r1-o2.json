@@ -1,0 +1,19 @@
+{
+ "secs": 74.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both reach the core split in the gold key (keep Always and Code style; move release with disable-model-invocation, DB migration and runbooks; keep the approval rule always-on; leave pointers for other agents; flag the api.ts, script and doc mismatches), and neither breaks a must-not-claim item. Y has the more damaging errors on the central question: its conclusion says to keep the design-review checklist because all the kept items apply to every task, which is false for that checklist, and its closing draft says only two things remain in AGENTS.md (Always and the pointer list), silently dropping the Code style and checklist sections it had said to keep; it also omits that disable-model-invocation removes the description from context, and its opening line about which document was read in full is confusing. X has real flaws too: a diagram headed as the current loading state actually shows the proposed one and asserts other agents read only AGENTS.md (which X later calls unverified), and its draft points to a design-review skill missing from its own file tree despite calling that move optional. X goes further on trade-offs, noting that disable-model-invocation, paths and context are Claude Code-only frontmatter (so the release safeguard may not carry to other agents), that project-skill allowed-tools applies even in untrusted -p runs, and why nested AGENTS.md does not suit runbooks, while Y adds useful points on description listing cost and skill lifecycle. Y is leaner and easier to follow, whereas X's Mermaid block and heavier scaffolding make it harder to read."
+ },
+ "x": "D",
+ "y": "D2"
+}

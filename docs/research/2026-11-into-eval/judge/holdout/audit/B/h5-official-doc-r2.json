@@ -1,0 +1,75 @@
+{
+ "secs": 35.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:693 — 어떤 자리표시자도 인수를 받지 않으면 본문 끝에 `ARGUMENTS: <your input>`을 붙인다고 설명한다. `/into`의 본문이나 이 대화에서 실제로 전달된 인수는 자료에 없다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:797-804 — 명령이 실패하면 호출 전체가 취소되고 Claude는 본문을 받지 못한다. 다만 일부 검색·비교 명령의 종료 코드 1은 정상 결과로 처리되어 출력이 본문에 들어간다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:1261 — 예산을 넘으면 호출 빈도가 낮은 스킬부터 설명을 통째로 생략한다. 요청과 대조할 키워드는 줄어들지만 모든 스킬 이름은 목록에 남는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:124,1261 — 인용한 문구는 예시 스킬의 `description` 값이다. Claude가 받는 목록에는 설명과 함께 스킬 이름 `summarize-changes`도 들어간다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:136,797-804 — `git diff HEAD`는 출력을 본문에 삽입하는 예시다. 종료 코드 1의 예외는 셸에 따라 다르며, PowerShell에서는 `git diff`가 명시적으로 예외에 포함된다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:693 — 문서는 인수를 받는 자리표시자가 없을 때의 일반 규칙을 설명한다. 이 대화에서 `/into` 본문 끝에 `ARGUMENTS: materials/docs/...`가 붙었다는 실행 기록은 없다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:1261 — 예산 초과 시 일부 설명이 생략되어 키워드 매칭이 어려워질 수 있다. 모든 이름은 계속 표시되고 자주 호출한 스킬은 설명 전문도 유지한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“이 대화에서도 같은 일이 있었습니다. `/into` 스킬 본문에는 `$ARGUMENTS` 자리가 없어서, Claude Code가 본문 끝에 `ARGUMENTS: materials/docs/...`를 붙여 넣었습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“이 명령이 0이 아닌 코드로 끝나면 호출 전체가 취소되고, Claude는 본문을 보지 못합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“목록이 예산을 넘으면 설명이 잘려서 Claude가 스킬을 찾지 못하게 됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“세션이 시작되면 목록에는 `Summarizes uncommitted changes and flags anything risky. Use when the user asks what changed...` 한 줄만 있습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "(`git diff HEAD` 예시에서) 이 명령이 0이 아닌 코드로 끝나면 호출 전체가 취소되고, Claude는 본문을 보지 못합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "이 대화에서도 같은 일이 있었습니다. `/into` 스킬 본문에는 `$ARGUMENTS` 자리가 없어서, Claude Code가 본문 끝에 `ARGUMENTS: materials/docs/...`를 붙여 넣었습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "목록이 예산을 넘으면 설명이 잘려서 Claude가 스킬을 찾지 못하게 됩니다."
+  }
+ ]
+}

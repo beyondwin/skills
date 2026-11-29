@@ -1,0 +1,17 @@
+{
+ "secs": 31.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X explains the process boundary more precisely: initialization sends `hook_N` IDs while Python retains the callbacks, and `--mcp-config` omits the live server instance that handles later `mcp_message` requests. X also covers the background `AsyncIterable` input path and distinguishes `control_cancel_request` and `transcript_mirror` from messages yielded to the caller. Both answers misstate ordinary stdin closure: `_internal/query.py:1135-1146` waits for run completion only when hooks, permission callbacks, or SDK MCP servers need replies, so a plain string query can close stdin immediately after writing the prompt. X’s opening claim that the CLI executes all tools conflicts with its own accurate account of in-process MCP tools, while Y incorrectly calls stdout itself bidirectional. Y’s five-step Korean walkthrough makes the default path easier to follow, but X better explains how the same pipes support a one-shot call and later callbacks."
+ },
+ "x": "A",
+ "y": "B"
+}

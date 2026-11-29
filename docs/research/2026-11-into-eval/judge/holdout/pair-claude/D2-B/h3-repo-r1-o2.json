@@ -1,0 +1,19 @@
+{
+ "secs": 69.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X gets a central step of the traced path wrong: it says stdin is closed when `result` arrives, but `wait_for_result_and_end_input` (_internal/query.py:1135-1146) closes it immediately after the user line when there are no hooks, `can_use_tool` or SDK MCP servers, which is exactly X's `2+2` example; its note that those features delay closing past `result` reinforces the wrong model. X also says any resume materializes a temp CLAUDE_CONFIG_DIR in step 1, although this requires `session_store` and no custom transport, and it overstates that `query()` and `ClaudeSDKClient` differ only in how long the connection is held. Y states the close rule correctly (immediate versus idle or older-CLI fallback plus ceiling), and has smaller slips: a wrong step cross-reference (10 instead of 11), atexit cleanup 'even if Python dies', and the 10-minute ceiling framed as a maximum despite exceptions for in-flight tasks, active turns and a 0 setting. Y is also much deeper and closer to this reader's interests, covering the Transport ABC and SDK MCP bridge, argv/env construction and injection defenses, control-request routing, ProcessError-to-ResultError conversion, shutdown rationale (#625), and design intent with trade-offs, most of which X omits. X is shorter and easier to scan, though its ASCII diagram is awkward and Y's opening line and density cost it some readability."
+ },
+ "x": "B",
+ "y": "D2"
+}

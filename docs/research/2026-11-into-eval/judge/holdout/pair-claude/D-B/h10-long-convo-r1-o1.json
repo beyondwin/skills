@@ -1,0 +1,19 @@
+{
+ "secs": 62.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X covers the central two-way mechanism that Y largely leaves out: CLI-initiated control_request frames (hooks, can_use_tool, SDK MCP) answered over stdin, request_id and anyio.Event matching with a 60s default timeout, and why stdin must stay open until the run ends; Y mentions only the initialize request, never says when end_input() is called, and states it did not read query.py's control protocol. X also gives more design reasoning that checks out in the source (close() shield and its raw-asyncio limitation, #625, equals-form --resume against flag injection, JSON parse errors versus skipped non-'{' lines). Y is somewhat more accurate: X's diagram wrongly shows Query calling connect() (InternalClient and ClaudeSDKClient do, at client.py:98 and 167), and X says user prompts are sent by stream_input, although string prompts are written directly by client.py:190 and ClaudeSDKClient. Y's main gaps are omissions, such as not saying that a mid-stream JSON-looking parse failure raises, while its note that a truncated tail is silently dropped is correct and useful. Y is shorter and reads more smoothly than X's dense, citation-heavy layout, but for a reader who wants internals and trade-offs, X's added mechanism outweighs its slips."
+ },
+ "x": "D",
+ "y": "B"
+}

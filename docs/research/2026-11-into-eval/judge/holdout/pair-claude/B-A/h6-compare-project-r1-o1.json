@@ -1,0 +1,19 @@
+{
+ "secs": 76.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X does the requested document comparison more fully: it shows that the AGENTS.md intro puts 'deployment steps … anything you'd tell a new teammate' in AGENTS.md while the skills page (line 11) says to move procedures out, then reconciles the two with pointers; Y never raises this conflict. X also adds the 5,000-token post-compaction limit and correctly says neither document states whether other agents read `.claude/skills/`, whereas Y flatly calls that location Claude Code-only and asserts that Claude Code does not read AGENTS.md directly, neither of which the materials establish. Y is stronger on enforcement, citing hooks and permission deny rules for must-hold prohibitions (X omits this entirely, apparently having read the skills page only to line 640), and it gives clearer per-section reasoning such as symptom keywords in the runbook description. X has its own slips: the approval rule is cited as line 18 instead of 17, the one-line design checklist is grouped with multi-step procedures, and its 'descriptions always loaded' diagram ignores the `disable-model-invocation` exception. Y reads more cleanly in Korean (X's diagram and '남기는 칸도 틀려 있습니다' are awkward), so X's edge overall is narrow."
+ },
+ "x": "B",
+ "y": "A"
+}

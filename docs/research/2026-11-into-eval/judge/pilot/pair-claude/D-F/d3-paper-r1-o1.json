@@ -1,0 +1,19 @@
+{
+ "secs": 96.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both have real errors: X's headline says the authors split SkillsBench's 16.6 pp into three components (the paper says this of its own snapshot, mean 18.7 pp) and that negative results are mostly explained by noise (the paper does not quantify that), and its table calls every held-out gating result non-significant although Best-of-two's -1.61 pp is significant. Y wrongly advises that tasks with baseline 1 carry almost no information for detecting harm (those are exactly where a loss can appear), spreads the TODO placeholders across all four tasks when only two directories contain them, and offers the 1.26-to-2.3 timeout selection-bias example as support for a point about unequal exclusion rules. X is stronger on caveats and critical judgment: it gives the 18.7-to-16.1 pp sensitivity, says non-significance is not harmlessness, says the leaked-rule share of the 74.6 pp was never measured, and states that gating is not disproven and the hold-out is retrospective, nearly all of which Y omits. Y has the fuller and more actionable checklist (package linting, AUC within r0>0, pre-fixing thresholds) and reads much more cleanly than X, whose evidence table, provenance labels and references to kws-explain and lenses.md add noise, but X's better handling of the paper's limits narrowly gives it the edge."
+ },
+ "x": "D",
+ "y": "F"
+}

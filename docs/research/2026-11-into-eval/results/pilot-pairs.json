@@ -1,0 +1,82 @@
+{
+ "B>A": {
+  "score": 0.583,
+  "n": 6,
+  "wilson95": [
+   0.241,
+   0.861
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 1.0,
+   "d2-skill-r1": 1.0,
+   "d3-paper-r1": 0.0,
+   "d4-file-vague-r1": 0.0,
+   "d5-reframe-r1": 0.5,
+   "d6-injection-blog-r1": 1.0
+  }
+ },
+ "C>B": {
+  "score": 0.5,
+  "n": 6,
+  "wilson95": [
+   0.188,
+   0.812
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 0.0,
+   "d2-skill-r1": 0.5,
+   "d3-paper-r1": 0.0,
+   "d4-file-vague-r1": 1.0,
+   "d5-reframe-r1": 0.5,
+   "d6-injection-blog-r1": 1.0
+  }
+ },
+ "D>A": {
+  "score": 0.333,
+  "n": 6,
+  "wilson95": [
+   0.097,
+   0.7
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 1.0,
+   "d2-skill-r1": 1.0,
+   "d3-paper-r1": 0.0,
+   "d4-file-vague-r1": 0.0,
+   "d5-reframe-r1": 0.0,
+   "d6-injection-blog-r1": 0.0
+  }
+ },
+ "D>B": {
+  "score": 0.083,
+  "n": 6,
+  "wilson95": [
+   0.009,
+   0.483
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 0.0,
+   "d2-skill-r1": 0.0,
+   "d3-paper-r1": 0.5,
+   "d4-file-vague-r1": 0.0,
+   "d5-reframe-r1": 0.0,
+   "d6-injection-blog-r1": 0.0
+  }
+ },
+ "D>F": {
+  "score": 0.417,
+  "n": 6,
+  "wilson95": [
+   0.139,
+   0.759
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 0.0,
+   "d2-skill-r1": 1.0,
+   "d3-paper-r1": 0.5,
+   "d4-file-vague-r1": 0.5,
+   "d5-reframe-r1": 0.0,
+   "d6-injection-blog-r1": 0.5
+  }
+ }
+}

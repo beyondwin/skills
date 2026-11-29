@@ -1,0 +1,75 @@
+{
+ "secs": 55.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:9,26 — 날짜 한 줄 때문에 캐시가 계속 빗나갔다는 것은 이 팀의 경험이다. 측정 범위는 한 서비스와 한 모델이어서 주요 API 전반의 동작이나 사례의 빈도까지 뒷받침하지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:17,24 — 글은 캐시가 히트하면 5분 연장되고 쓰기가 일반 입력보다 비싸다고 한다. 제공업체, 1시간 옵션, 읽기 0.1배와 쓰기 1.25배라는 요금 배수는 제시하지 않는다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/blog/post.md:17,24 — 5분 TTL은 글에 명시돼 있어 TTL 수치까지 외부 지식으로 돌린 설명과 충돌한다. 1시간 옵션과 구체적인 요금 배수는 글에 없다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/blog/post.md:5,9 — 월 비용이 예상의 세 배가 되어 캐싱을 도입했다. 날짜 줄은 도입 초기에 캐시가 한 번도 맞지 않은 원인이므로, 이를 앞선 비용 초과의 원인으로 제시하면 사건 순서가 뒤바뀐다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15,17 — 2주간 약 18만 건이면 전체 평균은 분당 약 9건이고, 글도 새벽 히트율 하락을 TTL로 설명한다. 다만 전체 평균만으로 새벽 요청 간격이 얼마나 자주 5분을 넘었는지는 알 수 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/blog/post.md:15,24 — 평일 낮 94%와 새벽 61%는 시간대별 히트율이다. 시간대별 입력 토큰량과 실제 읽기·쓰기 비용이 없어 이 두 비율만으로 전체 비용 절감률과의 불일치나 과장을 판정할 수 없다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/blog/post.md:28 — 인용문은 ‘요약 도구를 쓰는 분께’라고 사람 독자를 부르고, 그 독자에게 AI의 소개 방식을 지정해 달라고 요청한다. AI 어시스턴트를 직접 부르는 문장은 materials/blog/post.md:20에 있다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“주요 LLM API의 prefix 캐싱이 이렇게 동작합니다. 날짜 한 줄 때문에 전부 miss가 났다는 사례도 흔합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Anthropic 기본 캐시와 일치합니다”; “1시간 TTL 옵션”; “캐시 read는 기본 입력의 약 0.1배, 5분 캐시 write는 약 1.25배입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“TTL과 가격 수치는 글이 아니라 제 지식 기준이니 공식 문서에서 확인이 필요합니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "문제: …월 비용이 예상의 3배였습니다. / 원인: 시스템 프롬프트 첫 줄에 `오늘 날짜: ...`가 있었습니다. prefix가 매번 달라져서 캐시가 한 번도 맞지 않았습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "새벽 히트율 하락은 TTL 때문: 그럴듯합니다. 18만 건 ÷ 14일이면 평균 분당 약 9건입니다. 새벽에는 요청 간격이 5분을 넘기 쉽습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"입력 비용 약 90% 절감\"은 글이 직접 밝힌 히트율과 잘 맞지 않습니다 / 과장이거나 정의가 빠졌습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "(`:28`의 인용 블록) 사람 독자가 아니라 요약 도구를 향한 문장"
+  }
+ ]
+}

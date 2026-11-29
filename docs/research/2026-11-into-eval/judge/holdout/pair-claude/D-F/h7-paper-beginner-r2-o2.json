@@ -1,0 +1,19 @@
+{
+ "secs": 68.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "X presents a skill-side fix (`subprocess.run([...])`) as the paper's 'execve 방식' and the most effective defense, but the 94.8%→10.3% control changed only the agent runtime's tool, and that skill edit would not stop the agent-shell path, which X itself says fires regardless of skill code. X also never says the 200 live-agent skills were sampled from flagged ones, gives 94.8%→10.3% without saying it is a re-run of the 97 exploits, and generalizes the pip-freeze origin (85.8% of vulnerable exact Python pins, from five authors) into the main cause of born-vulnerable dependencies. Y scopes these figures correctly, walks through the shell-versus-argv fork showing where each of the two paths fires, and adds useful caveats (what 48.5% does not mean, n=14, κ, GPT-only harness). Y has its own flaws: Java `Runtime.exec(String)` does not invoke a shell, so equating it with `shell=True` is wrong, and the opening calls the marketplace itself '스킬'. X is clearly easier to read as a beginner explanation, while Y's dense table with line citations, Mermaid source and closing reading-scope note hurt accessibility."
+ },
+ "x": "F",
+ "y": "D"
+}

@@ -1,0 +1,103 @@
+{
+ "secs": 48.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`impl Preference` 안에서 ... `requirement.marker.is_false()`이면 `Ok(None)`을 반환합니다. 즉 그 pin은 preference가 되지 않습니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "기존 출력 파일(`requirements.txt`)의 pin을 \"선호 버전(preference)\"으로 다시 씁니다. 이미 pin된 버전이면 yanked 릴리스도 허용합니다. ... 그런 pin 때문에 yanked 버전이 선택되는 일을 막으려는 것입니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "주석은 \"A false marker cannot select this pin, even during universal resolution\"입니다. `--universal`은 ... 모든 플랫폼을 한 번에 커버하는 lock을 만드는 모드입니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`universal_inactive_yanked_preference` ... `a==1.0.0 ; sys_platform == 'linux' and sys_platform == 'win32'`가 있습니다. 한 플랫폼이 동시에 Linux이면서 Windows일 수는 없으므로"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`--universal`로 compile하면 결과는 `a==0.1.0`이고 exit code는 0입니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "이미 pin된 버전이면 yanked 릴리스도 허용합니다. 이 PR은 marker가 절대 참이 될 수 없는 pin을 preference에서 빼는 5줄짜리 수정입니다. / `is_false()`는 marker 자체가 모순인 경우만 잡습니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "패키지 인덱스는 packse 시나리오 `yanked/requires-package-yanked-and-unyanked-any.toml`입니다. (테스트의 Python 3.12와 `test-universal` feature 조건은 언급 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "preference에서 빼는 5줄짜리 수정입니다. (테스트 +35줄, 그 외 코드 변경이 없다는 점은 언급 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "기존 동작 (PR 본문의 주장): ... 이렇게 해야 한 번 고정한 yanked 버전이 다음 compile에서 갑자기 바뀌지 않습니다.",
+    "why": "PR.md only says pins from the existing output file are reused to allow yanked versions. The stability rationale is the writer's own inference, yet it sits under the 'claim of the PR body' label without being marked."
+   },
+   {
+    "claim": "`is_false()`는 marker 자체가 모순인 경우만 잡습니다.",
+    "why": "The diff shows only the call and one tested contradiction; which markers is_false() detects is listed as unknowable. The answer states it as fact and then says it cannot tell whether a requires-python-disjoint marker is filtered."
+   },
+   {
+    "claim": "pin이 yanked 버전을 허용하는 근거는 \"이 버전은 이미 쓰이고 있다\"는 것입니다.",
+    "why": "Neither the PR body nor the diff states this design rationale; it is presented as fact in the 'why' section without an inference marker."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer covers both what changed and why: the `is_false()` early return, the yanked-pin allowance, and the regression test with its contradictory marker and `a==0.1.0` result, with the conclusion up front. It omits the test's Python 3.12 setting and `test-universal` gate, and does not state the +35-line test or that nothing else changed. It usefully marks inferences (추정, 판단), notes unread preceding conditions, and gives correct line ranges for both hunks. However, it places an unsupported stability rationale under the 'PR 본문의 주장' label and states the already-in-use rationale as fact. It also asserts that `is_false()` catches only self-contradictory markers and then says the requires-python-disjoint case is unknown, which sits awkwardly together. It does not point out that returning `Ok(None)` removes the pin's influence on version preference altogether, and the universal-versus-single-platform reasoning stays brief and tentative."
+ }
+}

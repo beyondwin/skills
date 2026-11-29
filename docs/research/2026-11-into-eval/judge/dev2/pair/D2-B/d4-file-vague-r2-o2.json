@@ -1,0 +1,17 @@
+{
+ "secs": 19.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives a direct adoption answer in natural Korean: it identifies the same-repository PR trigger, explains the firewall runner and allow list, and names all four federation variables. Y explains the mechanism better when it connects `id-token: write` to OIDC and correctly limits the safety check to tool calls that require permission, a distinction X misses. Y loses accuracy by saying reviews run once per commit when one push can contain several commits, and by claiming `fetch-depth: 1` selects the PR head when that setting controls history depth. Its claim that Opus 5.5 is current and its instruction to install the Claude GitHub App are unsupported by the supplied material. X also speculates about an App token, but labels that inference and recommends verifying comment delivery with a test PR."
+ },
+ "x": "B",
+ "y": "D2"
+}

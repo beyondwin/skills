@@ -1,0 +1,17 @@
+{
+ "secs": 24.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X distinguishes the two controlled grader tests from the flood-task source review and correctly treats the three tasks’ 18% share of cumulative lift as descriptive. Y overstates what the audit establishes when it attributes the measured gain to disclosure of grading rules, since the skills also provide procedural help. X reports that cells selected for an apparent loss still averaged −9.9 pp on held-out trials, a result that qualifies Y’s broad claim of no evidence of harm. X’s worked example shows how reusing a lucky baseline can manufacture about 10 pp of replay gain and explains why policy decisions need fresh scoring trials. Y’s Korean checklist is easier to scan, and Y phrases one result more precisely: no policy significantly improved on always loading, while Table V shows a significant 1.61 pp loss for Best of Two."
+ },
+ "x": "D2",
+ "y": "A"
+}

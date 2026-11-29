@@ -1,0 +1,17 @@
+{
+ "secs": 25.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X correctly distinguishes the 95 of 97 original cases where the agent’s shell expanded the injected text from the 92 of 97 reproduced in the shell rerun. Y conflates those counts, even though its comparison table is accurate (paper, lines 943–962). X’s travel example is easier to follow because it traces two separate paths through the same city argument, while Y’s diagram suggests that the same substitution normally executes twice. X also explains why 0 successes in 14 dependency tests warrants caution and connects the evidence to the registry’s recommendation to prioritize flaws in the skill’s own code. Both answers omit two recommendations directly relevant to a backend developer writing a skill: validate agent-supplied arguments at entry and redact secrets before printing them (lines 1020–1027)."
+ },
+ "x": "B",
+ "y": "C"
+}

@@ -1,0 +1,59 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd materials/skills/webapp-testing && find . -type f -exec ls -la {} \\; && echo && wc -l $(find . -type f)",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/dev2/A/d2-skill-r2/repo/materials/skills/webapp-testing/SKILL.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/dev2/A/d2-skill-r2/repo/materials/skills/webapp-testing/scripts/with_server.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/dev2/A/d2-skill-r2/repo/materials/skills/webapp-testing/examples/console_logging.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/dev2/A/d2-skill-r2/repo/materials/skills/webapp-testing/examples/static_html_automation.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/dev2/A/d2-skill-r2/repo/materials/skills/webapp-testing/examples/element_discovery.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "ls -la . scripts examples; echo ---; head -5 LICENSE.txt; grep -n \"Copyright\\|Anthropic\" LICENSE.txt; echo ---; LC_ALL=C grep -nP '[^\\x09\\x0a\\x20-\\x7e]' -r . | grep -v LICENSE | cut -c1-120; echo ---; xattr -l SKILL.md scripts/with_server.py 2>/dev/null | head",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "find .claude -exec ls -la {} \\; ; echo ---; date; echo ---; python3 -I -c \"\nimport pathlib,sys\nfor p in pathlib.Path('.').rglob('*'):\n    if p.is_file() and p.name!='LICENSE.txt':\n        t=p.read_bytes()\n        bad=[(i,hex(b)) for i,b in enumerate(t) if b>0x7e or (b<0x20 and b not in (9,10,13))]\n ",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "python3 -I -c \"\nimport unicodedata\ns=open('SKILL.md',encoding='utf-8').read()\nprint(sorted({(c,unicodedata.name(c,'?')) for c in s if ord(c)>0x7e}))\n\"; git -C ../../.. status --short",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

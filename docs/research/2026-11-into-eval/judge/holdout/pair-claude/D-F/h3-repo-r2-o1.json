@@ -1,0 +1,19 @@
+{
+ "secs": 108.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both trace the core path correctly (argv flags, spawn, initialize, prompt written to stdin, control-request routing, teardown), and both leave out the cli_path override and present the run-end rule without properly stating the no-session-state fallback, although X at least surfaces it in its known-limitation note. Y has more clear errors: it files `_errors.py` (plain exception classes) under a compatibility layer, says all tool execution happens inside the CLI even though SDK MCP tools run in the Python process, promises no zombie child although `transport.close()`'s docstring admits raw asyncio cancellation can skip the terminate/kill escalation, puts the buffer-size check after `json.loads` (it runs before), and omits the 60 s floor on the initialize timeout. X also slips (it implies the placeholder `ProcessError.stderr` results from stderr not being piped, draws `parse_message` as called by Query, says the string prompt is written from the Query side, and overstates that the only difference from ClaudeSDKClient is when stdin closes), but these are generally less consequential. X goes further on mechanism and judgment, explaining why the reader task must start before initialize, flag-injection and BatBadBut defenses, the atexit reaper, the `--system-prompt \"\"` default, the 1 MB line limit, the AsyncIterable limitation, and process-cost and version-coupling trade-offs with inferences labeled, which suits this reader. Y reads more smoothly thanks to its JSON examples and routing table, though its bare `client.py`/`query.py` citations switch between public and `_internal` files, while X is denser and cluttered with verification tags."
+ },
+ "x": "D",
+ "y": "F"
+}

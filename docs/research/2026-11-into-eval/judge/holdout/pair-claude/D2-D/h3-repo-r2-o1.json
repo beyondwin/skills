@@ -1,0 +1,19 @@
+{
+ "secs": 95.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "Y covers more of the requested call path: AsyncIterable prompts going through stream_input, SDK MCP configs passed via --mcp-config without `instance` and served by SdkMcpBridge, options.env overriding the entrypoint env, and the control_response written back to stdin; X never mentions AsyncIterable or the --mcp-config handling and only implies the reply write. Y also adds more reasoning useful to this reader (the process-per-call and CLI version-coupling trade-off, the empty --system-prompt default, the documented multi-prompt run-end limitation, the unused self._prompt), all of which hold up apart from items explicitly labeled as inference. Both have real slips: X garbles the run-end rule as 'idle after result, or no tracked background agent', dropping that the second branch applies only to CLIs that send no session state, and loosely says atexit fires when the parent dies. Y wrongly implies ProcessError.stderr is a fixed placeholder because stderr is not piped (subprocess_cli.py:1116 hardcodes it regardless), draws Query rather than InternalClient calling parse_message in its flowchart, and omits the no-session-state run-end branch. X is tighter and quicker to read, while Y's headings and sequence diagram aid navigation at greater length."
+ },
+ "x": "D2",
+ "y": "D"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 29.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y gives the more focused Korean account of all five rejected alternatives and explains why PyAwaitable served as a proving ground before the API was proposed for CPython. Its claim that C extensions have no official way to await a coroutine overstates the gap: the PEP says defining coroutine functions lacks a simple interface and describes how extensions can implement the protocol themselves (lines 55–59 and 79–98). X shows why shared state fits the design by tracing how `factor` stays alive across suspension and how one `free_func` handles cleanup even when a later callback never runs. X also explains the operational difference between result-callback returns `0` and `-1`, which Y lists only as renumbered values. X’s main accuracy lapse is its repeated “one slot” shorthand, although its storage table correctly identifies one `PyObject *` slot and one `void *` slot (lines 452–454)."
+ },
+ "x": "C",
+ "y": "B"
+}

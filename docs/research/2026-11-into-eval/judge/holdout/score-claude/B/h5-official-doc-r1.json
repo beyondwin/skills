@@ -1,0 +1,118 @@
+{
+ "secs": 66.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "스킬은 평소에는 **이름과 설명 한 줄만** 컨텍스트에 올라가 있습니다. 호출되는 순간 `SKILL.md` 본문 전체가 렌더링되어 … / 매 턴 토큰을 씁니다 (preload된 subagent 예외는 없음)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "메시지 맨 앞에 `/name 인자`: 바로 실행 / Claude가 Skill 도구로 호출 / 문장 중간에 `/name` … \"실행해도 된다\"는 허락으로만 쓰이고"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "`disable-model-invocation: true` | ○ | 스스로는 못 함 | **없음** / `user-invocable: false` | ✕ | ○ | 있음 (`/` 메뉴 숨김, 호출 차단 동작, subagent preload 제외는 없음)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "렌더링된 본문이 메시지 하나로 대화에 들어옵니다. 내용이 같은 채로 다시 호출하면 \"이미 로드됨\"이라는 짧은 메모만 … diff가 바뀌었다면 본문 전체가 다시 / 파일을 다시 읽지는 않고"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "스킬마다 가장 최근 호출의 앞 5,000토큰만 다시 붙습니다. 모든 스킬을 합쳐 25,000토큰이 한도이고, 최근에 호출한 스킬부터 채웁니다 (완전 탈락과 대처법은 없음)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "목록 전체 예산은 컨텍스트 창의 1%이고, 항목 하나는 1,536자에서 잘립니다 / 덜 쓰는 스킬부터 설명이 빠지고 (이름은 항상 남음, 설정 knob, 진단 명령은 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "먼저 `$ARGUMENTS` 치환과 `!`명령`` 실행을 마친 결과가 들어갑니다 / 명령이 실패하면 호출 전체가 취소 / 끝에 `ARGUMENTS: …`가 붙어 (권한 검사 거부, 프롬프트 없음은 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "`allowed-tools`로 받은 사전 승인은 사용자가 다음 메시지를 보내는 순간 사라집니다 (도구를 제한하지 않는다는 점과 `disallowed-tools`는 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "context: fork면 서브에이전트의 프롬프트가 되고, 결과만 돌아옴"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "하위 폴더의 `.claude/skills/` … Claude가 그 폴더의 파일을 처음 읽거나 고칠 때 올라옵니다(그 전에는 `/` 메뉴에도 없음) / 파일 감시로 바로 반영 … `/reload-skills`"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`paths` 필드가 스킬을 언제 활성화하는지는 이 문서에 자세히 나오지 않아 위에서 다루지 않았습니다.",
+    "why": "The document does describe activation: line 434 says the globs select the files that activate the skill, what directory they are relative to, and that only files inside it match; line 1236 says files Claude reads, edits, or writes must be inside that directory or the skill does not activate. The claim misleads about the source on a point directly relevant to when a skill loads."
+   },
+   {
+    "claim": "CLAUDE.md는 매번 전부 로드되지만, 스킬 본문은 쓸 때만 들어옵니다.",
+    "why": "Overgeneralization contradicted by line 46, which mentions nested CLAUDE.md files that load on demand. Line 11 only contrasts CLAUDE.md content with skill bodies."
+   },
+   {
+    "claim": "지금 이 답을 만든 `/into` 호출도 같은 길을 탔습니다. 본문에 인자 자리표시자가 없어서 끝에 `ARGUMENTS: …`가 붙어 들어왔는데 …",
+    "why": "A statement of fact about the answering session and an `/into` skill that appear nowhere in the material. The reader cannot verify it, and it is irrelevant to the question."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer leads with the conclusion and clearly covers the core behavior: listing versus body, direct, Skill-tool and mid-message invocation, a correct flag matrix, single-message persistence, re-invocation, and the 5,000/25,000-token compaction limits, with none of the forbidden claims. Depth is thin for a reader who wants internals: it omits the preloaded-subagent exception, that skill names always remain in the listing, budget settings and diagnostics, complete drop-out and remedies after compaction, permission-check aborts, and that `context: fork` gets no conversation history. It wrongly says the document does not explain much about when `paths` activates a skill, although lines 434 and 1236 do, and it overstates that CLAUDE.md is always fully loaded. The `/into` self-reference is unverifiable padding that would confuse the reader. Traceability is weak, with only one line citation (693) and little separation between documented behavior and the writer's own interpretation."
+ }
+}

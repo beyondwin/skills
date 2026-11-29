@@ -1,0 +1,124 @@
+{
+ "secs": 65.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“원시 I/O 계층입니다”, “`Query`가 이 transport 위에 control protocol과 메시지 라우팅을 얹습니다”, “`Transport` 메서드 6개 구현”. 두 파일을 짚었지만 여섯 메서드 중 `is_ready()`는 언급하지 않는다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“자식 프로세스로 띄우고 **stdin과 stdout 파이프로 줄 단위 JSON(NDJSON)을 주고받는**”, “시작 시 1회”, “`connect()`: 환경 변수 구성, `anyio.open_process`”. 두 `stream-json` 플래그와 수신용 `TextReceiveStream`을 명시한다. 송신 래퍼 `TextSendStream`의 이름은 빠졌다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“`_write_lock`으로 하나씩 씀. 준비 상태와 종료 여부도 잠금 안에서 확인”, “stdin 쓰기 실패 | `_ready=False`, `CLIConnectionError`”. 다만 줄바꿈을 붙이는 주체를 `write()`로 잘못 설명했고, `InternalClient`의 사용자 메시지와 `Query`의 제어 응답은 보여주지 않는다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`_LineFramer.push()`가 덩어리를 쌓아 두다가 `\\n`이 오면 완성된 줄만 돌려줍니다”, “`{`로 시작하면 `json.loads`로 바꿉니다”, “`{`로 시작하는데 파싱이 안 되는 줄은 예외를 냅니다”, “`max_buffer_size`(기본 1MB)”. 예외의 구체적인 이름은 생략했다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“`Query`가 이 transport 위에 control protocol과 메시지 라우팅을 얹습니다”, “stdin의 initialize 요청으로 보냄”. `request_id`로 응답을 연결하는 과정, CLI가 보낸 요청에 SDK가 회신하는 과정, 처리 중인 요청의 취소는 설명하지 않는다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`end_input()/close()` ──stdin EOF──▶ CLI가 마무리 후 종료”. EOF는 짚었지만 `end_input()` 후에도 stdout을 읽을 수 있다는 점과 `Query`가 제어 요청에 답하기 위해 stdin을 열어 두는 조건은 빠졌다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“취소를 막는 scope 안에서 stdin을 닫고 5초 기다림 → 안 끝나면 terminate, 5초 → 그래도 안 끝나면 kill”, “`atexit`가 남은 자식 프로세스에 SIGTERM을 보냄”. stderr 리더 취소와 세션 파일 기록을 끝낼 시간을 주는 이유는 빠졌다."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“stdout이 끝나고 프로세스 종료 코드가 0이 아님 | `ProcessError`”. 이후 `Query`가 오류 결과를 `ResultError`로 전달하는 조건과 대기 중인 요청 및 메시지 스트림에 오류를 전파하는 과정은 없다."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“진단: `options.stderr` 콜백”에 해당하는 도식과 “stderr를 줄 단위로 콜백에 전달”, “stdout과 stderr가 같이 씀”이라는 설명이 있다. 별도 태스크에서 읽으며 콜백 예외가 다음 줄의 전달을 막지 않는다는 점은 빠졌다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“CLI 찾기(번들 → PATH → 알려진 경로), Windows `.bat`/`.cmd` 실행 거부”, “부모의 `CLAUDECODE` 변수는 지움”, “처음 오는 `system/init`에서 버전을 읽습니다”. 명시적 `options.cli_path`의 우선순위와 세션 상태 환경 변수의 기존 값 보존 조건은 빠졌다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“stdin과 stdout 파이프로”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“`Query`가 이 transport 위에 control protocol과 메시지 라우팅을 얹습니다”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“시작 시 1회”, “그 뒤로는 계속 두 길로 오갑니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“줄이 덩어리 둘에 걸쳐 올 수 있습니다”, “`{`로 시작하는데 파싱이 안 되는 줄은 예외를 냅니다”. 깨진 JSON을 버린다는 설명은 EOF에 남은 조각에 한정한다."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“진단: options.stderr 콜백 ◀── stderr (콜백을 줬을 때만 파이프 연결)”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“stdin EOF──▶ CLI가 마무리 후 종료”, “5초 기다림 → 안 끝나면 terminate, 5초 → 그래도 안 끝나면 kill”. EOF를 보낸 뒤 CLI가 마무리한다고 설명한다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`write()`가 JSON 문자열에 줄바꿈을 붙여 stdin에 씁니다.”",
+    "why": "`subprocess_cli.py:1035-1036` forwards `data` unchanged. The callers append the newline before invoking `write()`, as shown in `_internal/client.py:190-197` and `_internal/query.py:743,788`. The answer’s own diagram shows the caller supplying the delimiter."
+   },
+   {
+    "claim": "“anyio의 `TextReceiveStream`은 줄이 아니라 최대 64KiB 덩어리로 줍니다.”",
+    "why": "`subprocess_cli.py:177-184` attributes the 64 KiB bound specifically to the asyncio backend. The material establishes arbitrary chunk boundaries but gives no corresponding maximum for Trio."
+   },
+   {
+    "claim": "“설정은 프로세스를 띄울 때 명령줄 플래그와 환경 변수로 한 번 넘깁니다.”",
+    "why": "This generalizes startup configuration to all settings. `subprocess_cli.py:675-676,740-742` explicitly says agents are sent through the initialize request on stdin. The answer identifies this exception later."
+   },
+   {
+    "claim": "“프로세스에 넣는 환경 변수: … `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`.”",
+    "why": "`subprocess_cli.py:808-816` inserts `1` only if the merged environment has no matching key, checked case-insensitively. A caller-supplied value survives."
+   },
+   {
+    "claim": "“stdout에서 `{`로 시작하지 않는 줄은 오류 없이 버려지고 debug 로그만 남습니다.”",
+    "why": "The logging claim is too broad. After stripping whitespace, `_parse_stdout_line()` returns immediately for an empty line. Only a nonempty line that fails the opening-brace check gets the debug log (`subprocess_cli.py:224-229`)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The opening gives the reader the process model immediately, and the numbered stdout example explains why a pipe read can split a JSON message. The outbound explanation assigns the newline to the wrong layer, a mistake that matters to anyone calling `write()` directly. The largest omission is a control round trip showing how `Query` matches a response by `request_id` and why permission or hook callbacks require stdin to remain open while stdout is being read. The Korean is easy to scan and most implementation claims have line references, though the flag-editing guide and file map receive more space than the missing protocol explanation."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 73.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "The two are close, with the same structural walkthrough (send/retry split, a single fail_after around _relist_tool, the 100-page fall-through) and nearly the same risk list. Y truncates PR.md:44 to \"sees the -32020\", dropping \"in each of those re-list failures\", and so faults the PR for an overbroad claim it did not make; Y also asserts that disconnect-type errors escape unwrapped, where X correctly says this depends on unseen conversion to MCPError. X has its own overreach (a modern-stdio -32020 \"can only\" come from the handler, per-round recovery stated flatly in the summary, cache_mode drawn as part of the wire request), while Y hedges the first two better, so the accuracy edge is narrow. X covers more of the request: the before/after wire sequence, the spec SHOULD and TypeScript SDK rationale (only in a table), and the cached list_tools() replacement, whereas Y gives essentially no motivation, though both miss the stale-schema bug framing and the reject-before-dispatch safety argument. Y is somewhat easier to read because X repeats material across its diagram, evidence table and nine-item risk list and ends with an irrelevant note about AI-directed instructions."
+ },
+ "x": "D",
+ "y": "D2"
+}

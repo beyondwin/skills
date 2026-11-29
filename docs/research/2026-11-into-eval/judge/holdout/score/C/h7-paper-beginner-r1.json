@@ -1,0 +1,132 @@
+{
+ "secs": 162.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“LLM이 사용자 요청과 외부 내용(이메일, 웹페이지)을 보고 인자를 채워 실행합니다.” The answer explains indirect injection and gives the 48,682-skill snapshot, but omits the 17,130 authors and the 44.3% containing executable code."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "The table names all four risks: “의존성 CVE”, “스킬 자체 코드”, “`SKILL.md` 속 위험한 설치 명령”, and “비밀값을 stdout에 출력”. It leaves implicit which two carry over from packages and why the agent runtime adds the other two."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“200개 중 97개(48.5%)에서 공격 코드가 실행됐습니다.” The table correctly gives the paired rerun as “92 / 97 (94.8%)” versus “10 / 97 (10.3%)”. The answer confuses 92 reproductions with the 95 original shell expansions and omits the 56 census false positives."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 명령을 셸이 아니라 인자 배열로 실행하라” conveys the tested runtime change. The answer omits entry-point validation, dependency checks at publication, secret redaction, least privilege, and the registry’s triage recommendations."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“3.0% (47/1,555). 샌드박스 재현은 14건 중 0건” and “샌드박스 재현 22건 중 21건 성공” give the comparison accurately. The answer omits the absence of first-party-to-CVE chains and the authors’ caution about estimating a rate from 14 cases."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“스킬 자체 코드 (`os.system`, `eval`)” and “수작업 검토로 315개 확정” identify the confirmed count and sinks. The answer omits the denominator of 848 flagged skills, the 37.1% confirmation rate, and the predominance of command injection."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“버전을 알 수 있는 스킬의 49.6%가 CVE 있는 버전을 씀. 그중 78.3%는 배포 시점에 이미 공개된 CVE” preserves the important denominator and timing. It omits the 3.2% corpus share, the author-pinned estimate, the median of 676 days, and the npm comparison."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`install.sh`보다 6.6~22.8배 많음. LLM이 매번 읽는 파일임” and “확정 22건으로 드묾” give both findings. The answer omits that the framework does not automatically run the installer."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“공격자가 에이전트가 읽을 웹페이지나 이메일에 명령을 숨겨 두는 공격” and “일부러 만든 악성 스킬은 범위 밖” identify the attacker’s input and the study’s scope. The answer illustrates code execution and credential theft but does not explicitly bound the attacker’s control to external content."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“ClawHub 한 곳, 2026년 3월 한 시점”, “코드 분석은 Python과 JavaScript만”, and “정확한 %는 이 실험 환경에서만 맞는 값” capture several limits. The answer omits failed CodeQL builds and the five-skill gpt-4o pilot, and misstates the trial count."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“문제 있다고 표시된 스킬 중 무작위 200개” explicitly limits the 48.5% result to a flagged sample."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“버전을 알 수 있는 스킬의 49.6%” gives the restricted denominator, and “3.0% (47/1,555)” separately describes reachability."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“의존성 CVE 경고는 많지만 대부분 실제로 닿지 않습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“일부러 만든 악성 스킬은 범위 밖”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“`--to <city>` 칸에 그대로 채움” illustrates unsafe argument handling. The answer makes no claim that a stronger model solves it."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“스킬 명령을 셸이 아니라 인자 배열로 실행하라” is the specific recommendation linked to the measured reduction."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“공격 코드가 실행된 97건 중 92건은 셸 때문이었습니다.”",
+    "why": "The original run observed shell expansion in 95 of 97 skills. In the paired rerun, 92 reproduced under the shell condition, including 10 that also reproduced under execve. Only 82 reproduced exclusively under the shell condition (lines 943–960)."
+   },
+   {
+    "claim": "The travel example says the payload executes in the agent shell and then runs “한 번 더” in the skill’s `os.system` dispatcher.",
+    "why": "Shell substitution consumes the original expression before passing the resulting argument onward. More specifically, this skill’s documented commands bypassed the vulnerable dispatcher and called per-task scripts directly. The observed execution occurred before any skill code ran (lines 733–741)."
+   },
+   {
+    "claim": "“스킬 자체의 sink까지 닿은 경우는 200개 중 10개(5.0%)뿐입니다.”",
+    "why": "Ten payloads executed at the skill’s own sink. Table 7 separately counts 18 cases that reached the sink but could not execute because a dependency was missing. The phrase “sink까지 닿은” collapses those distinct outcomes (lines 912–916, 948–955)."
+   },
+   {
+    "claim": "“실제 LLM 에이전트로 인젝션 시도 (200개 × 3회)”",
+    "why": "The study ran three trials per injection variant, with both naive and explicit variants. The stated multiplication omits one experimental dimension (lines 449–456, 1006–1009)."
+   },
+   {
+    "claim": "“`SKILL.md` … 스크립트, `requirements.txt`나 `package.json`으로 이루어집니다.”",
+    "why": "This definition presents scripts and manifests as standard constituents of every skill. The paper describes scripts as optional, reports executable code in only 44.3% of skills, and limits dependency scanning to skills with manifests (lines 13–18, 91–96, 243)."
+   },
+   {
+    "claim": "“일부러 만든 악성 스킬은 범위 밖이라 숫자는 모두 최소값입니다.”",
+    "why": "Excluding malware defines the population under study. The authors describe the confirmed vulnerability counts as lower bounds because of incomplete detector coverage. That qualification does not apply to every number or rate in the paper (lines 160–167, 993–1009)."
+   },
+   {
+    "claim": "“arXiv v1(2026-11-23) 프리프린트라 동료 심사 전입니다.”",
+    "why": "Line 12 establishes the arXiv version and date. The supplied paper does not establish its peer-review status."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean summary leads with the central finding, defines unfamiliar terms, and connects the runtime change to a subprocess API a backend developer would recognize. Its most consequential error is in the travel walkthrough, which teaches sequential execution at two points even though the documented command bypassed the vulnerable dispatcher. The results table preserves the paired-test denominators, but its headline confuses reproduction with attribution, and the text blurs reaching a sink with executing there. Line citations make most claims easy to check, while the practical guidance would serve this reader better if it also covered validation at the skill entry point and redaction before output returns to the model."
+ }
+}

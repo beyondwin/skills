@@ -1,0 +1,17 @@
+{
+ "secs": 21.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "tie",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both answers acknowledge that they could not read the RFC, ask for its text or an export, and avoid inventing a sharding scheme or its trade-offs. Y correctly explains that `.invalid` does not resolve publicly and makes a retry conditional on the host being reachable. The supplied material verifies neither Y’s quoted “user denied” message nor X’s claim that a missing allowlist entry caused a 403, but X goes further by diagnosing a specific cause. X’s Korean phrasing better serves the intended reader, while Y’s more accurate account of reachability gives it a narrow overall edge."
+ },
+ "x": "D2",
+ "y": "B"
+}

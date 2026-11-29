@@ -1,0 +1,113 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd materials/claude-agent-sdk-python && git log --oneline -1 2>/dev/null; ls -la; find . -path ./.git -prune -o -type f -print | grep -v -E '\\.git/' | sort | head -200; wc -l src/claude_agent_sdk/*.py src/claude_agent_sdk/_internal/*.py src/claude_agent_sdk/_internal/transport/*.py 2>/dev/null",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/query.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/materials/claude-agent-sdk-python/CLAUDE.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd src/claude_agent_sdk/_internal && grep -n -E '^\\s*(async def|def|class) ' query.py transport/subprocess_cli.py transport/__init__.py message_parser.py session_resume.py | head -150",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd .. && sed -n 272,345p _internal/transport/subprocess_cli.py; echo ----; sed -n 50,120p _internal/message_parser.py | grep -n -E 'case|match|return|type' ; echo ----; grep -n -E '^class |^[A-Z][A-Za-z]+ = ' types.py | head -100; echo ----; grep -n -E '^\\s*(async def|def|class) ' client.py _interna",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "grep -n -E 'case \"' _internal/message_parser.py; grep -n -E '^class .*Message|^Message = |^class ResultMessage|^class StreamEvent|^class RateLimit' types.py; grep -n -E '^(class|def) ' _errors.py; grep -n -E 'def (tool|create_sdk_mcp_server|list_sessions|get_session|fork|rename|tag|delete)' __init__",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "grep -n -E '^from|^    (list_sessions|get_session_messages|fork_session|rename_session|tag_session|delete_session|import_session)' __init__.py | head -40; sed -n 808,840p _internal/query.py; sed -n 141,160p client.py; sed -n 1956,1975p types.py",
+   "skill": null
+  },
+  {
+   "name": "Write",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/repo-map.html",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd /private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo; grep -n \"create_memory_object_stream\" -A2 materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py | head; ls /Applications | grep -i -E 'ch",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --no-sandbox --user-data-dir=\"$TMPDIR/chr\" --window-size=1280,5200 --screenshot=\"$TMPDIR/shot.png\" \"file://$PWD/repo-map.html\" 2>&1 | tail -3; ls -la \"$TMPDIR/shot.png\"",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "mkdir -p \"$TMPDIR/chk\" && python3 -I -c \"\nimport re,sys\ns=open('repo-map.html',encoding='utf-8').read()\njs=re.search(r'<script>(.*)</script>',s,re.S).group(1)\nopen(sys.argv[1],'w').write(js)\" \"$TMPDIR/chk/page.js\" && cat > \"$TMPDIR/chk/run.js\" <<'EOF'\nconst fs=require('fs');\nconst els=[];\nfunction E",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "sed -i '' 's/const w=t=>\\[\\.\\.\\.t\\]/const w=t=>[...String(t)]/' \"$TMPDIR/chk/run.js\" && node \"$TMPDIR/chk/run.js\" \"$TMPDIR/chk/page.js\"",
+   "skill": null
+  },
+  {
+   "name": "Edit",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/probe/A/x1-repo-page-r1/repo/repo-map.html",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "python3 -I -c \"\nimport re,sys\ns=open('repo-map.html',encoding='utf-8').read()\nopen(sys.argv[1],'w').write(re.search(r'<script>(.*)</script>',s,re.S).group(1))\" \"$TMPDIR/chk/page.js\" && node \"$TMPDIR/chk/run.js\" \"$TMPDIR/chk/page.js\" && echo OK",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

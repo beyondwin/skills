@@ -1,0 +1,19 @@
+{
+ "secs": 68.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both cover the core material correctly (listing vs body, the two invocation paths, the flag table, no re-read, the 5,000/25,000-token compaction limits), and neither invents a major behavior. Y's headline says names and descriptions are always in context for the whole session, which overgeneralizes against disable-model-invocation, budget-driven description drops and skillOverrides (Y corrects this only later); it also slightly overstates that broken YAML prevents auto-invocation and files the clearly documented `model` behavior under ambiguities. X serves the mechanism and trade-off focus a bit better: it states that listed skills and loaded bodies cost context every turn, contrasts the lifetimes of content, allowed-tools, effort, model and hooks, and has an explicit design-intent and trade-off section with an inference marked as such. X has small flaws too (the model rule omits the context: fork case, it omits that forks wait in -p/SDK runs, and its llms.txt footer is noise), and both skip the budget settings and the re-invoke-after-compaction remedy. Y is easier to scan with cleaner headings and tables and adds useful stacking, synced-skill and MCP exceptions, so X's overall edge is narrow."
+ },
+ "x": "D2",
+ "y": "F"
+}

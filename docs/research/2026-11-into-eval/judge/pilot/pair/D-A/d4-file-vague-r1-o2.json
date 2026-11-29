@@ -1,0 +1,17 @@
+{
+ "secs": 22.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives a Korean developer a clear adoption checklist covering the `.github/workflows/` location, the firewall runner and its allow list, and all four federation variables referenced by the YAML. Y explains more of the mechanism, particularly how `--permission-mode auto` gates tool calls and why switching runners can remove an outbound network control. Both recommend `claude-opus-5-5` as the latest model without support in the materials, but Y also presents exact prices and variable optionality as verified, then advises configuring only two variables unconditionally. X has a minor citation error pointing to lines 11–16 for the trigger, but its direct structure makes the prerequisites easier to find."
+ },
+ "x": "A",
+ "y": "D"
+}

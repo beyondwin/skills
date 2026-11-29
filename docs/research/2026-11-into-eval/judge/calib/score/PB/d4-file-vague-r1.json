@@ -1,0 +1,122 @@
+{
+ "secs": 47.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“레포 체크아웃 ──▶ Claude가 리뷰 프롬프트대로 PR 검토”, “코드 품질, 버그, 성능, 보안, 테스트 커버리지”, “`@claude`라고 부르지 않아도 알아서 돕니다”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“`ubuntu-24.04-firewall` 러너, `.github/egress-firewall.yaml` 허용 목록”, “이 러너는 밖으로 나가는 네트워크를 허용 목록으로 걸러 줍니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“API 키 대신 OIDC 토큰을 짧게 쓰는 토큰으로 바꿔 Claude API에 로그인합니다(36-42줄). 이 교환 때문에 `id-token: write` 권한이 필요합니다.” 앞에서는 API 키가 필수라고 했고, 변수 세 개의 이름에서 `ANTHROPIC_`을 빠뜨렸다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“팀원이 같은 레포 안의 브랜치에서 PR을 엽니다”, “외부 포크 PR은 secret에 접근할 수 없어서 건너뜁니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“`pull-requests: read`”, “`contents: read`”, “이 교환 때문에 `id-token: write` 권한이 필요합니다.” `issues: read`와 유일한 쓰기 권한이 `id-token: write`라는 설명은 빠졌다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`claude-opus-4-6` 모델이 `--permission-mode auto`로 리뷰합니다”, “`--allowedTools` 목록이 없습니다”, “도구 호출은 Claude Code의 안전 검토만 거칩니다.” 권한이 필요한 호출에 적용되는 통과 조건을 정확히 설명하지 않았다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“얕게(`fetch-depth: 1`) 받습니다”, “주석 처리된 `paths:` 필터(7-11줄)”. 파일 유형별 대체 프롬프트는 언급하지 않았다."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“팀원이 커밋을 더 push하면 `synchronize` 이벤트로 처음부터 다시 돕니다.” `reopened`와 `ready_for_review`가 트리거에서 빠져 있다는 점은 언급하지 않았다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“다만 그대로 복사해서는 안 돌아갑니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": true,
+    "evidence": "“이 워크플로는 `secrets.ANTHROPIC_API_KEY`를 읽어 인증하므로 저장소 시크릿에 API 키를 넣어야 합니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“외부 포크 PR은 secret에 접근할 수 없어서 건너뜁니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`@claude`라고 부르지 않아도 알아서 돕니다(48줄).”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“피해 범위는 좁지만”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“권한이 `pull-requests: read`뿐이고(22줄)”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“이 파일이 기대하는 준비물이 지금 레포에는 하나도 없습니다. 레포에 `.github/` 폴더 자체가 없고, 커밋된 파일은 이 yml 하나뿐입니다.”",
+    "why": "The supplied file listing establishes which materials were provided. It cannot establish the target repository’s tracked files, available runners, GitHub variables, or Anthropic federation configuration."
+   },
+   {
+    "claim": "“레포 변수 `ANTHROPIC_FEDERATION_RULE_ID`, `ORGANIZATION_ID`, `SERVICE_ACCOUNT_ID`, `WORKSPACE_ID`”",
+    "why": "Lines 39–42 use the `ANTHROPIC_` prefix on all four variable names. Configuring the last three exactly as printed would leave the workflow looking up different names."
+   },
+   {
+    "claim": "“사람이 리뷰하기 전에 Claude가 … 먼저 봅니다.”",
+    "why": "Lines 3–5 define when the workflow is triggered. They provide no ordering guarantee between the automated review and a human review."
+   },
+   {
+    "claim": "“이 러너를 못 쓰면 `ubuntu-latest`로 바꿔야 합니다”",
+    "why": "Lines 17–19 specify the configured runner and its egress filtering. They do not require `ubuntu-latest` as the replacement."
+   },
+   {
+    "claim": "“댓글이 안 달리면 댓글 쓰기 권한과 ‘댓글로 남겨라’는 지시를 더해야 합니다.”",
+    "why": "The log-only outcome is clearly marked as an inference. The proposed fix is stated as necessary, although lines 20–24 and 48–57 do not establish how the action posts feedback or which changes that would require."
+   },
+   {
+    "claim": "“도구 호출은 Claude Code의 안전 검토만 거칩니다.”",
+    "why": "Lines 44–45 describe a safety-review gate specifically for calls that need permission. They do not say all tool calls undergo that review or that it is the only control."
+   },
+   {
+    "claim": "“같은 레포 사람이 올린 PR 내용이 Claude에게 그대로 입력된다”",
+    "why": "Lines 32–57 show the action invocation and its fixed review prompt. They do not show how the action selects or formats PR content for the model."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The opening answers both questions directly, and the Korean walkthrough makes the fork check, shallow checkout, and repeat run on push easy to follow. The explicit API-key requirement contradicts both lines 36–42 and the answer’s own OIDC explanation, leaving the reader with conflicting setup instructions. Three incorrect variable names and the unsupported claim that the target repository lacks every prerequisite make the adoption checklist unreliable. Line references support much of the walkthrough, and the answer labels the possible log-only outcome as an inference, but it presents a comment-posting fix as mandatory without evidence about the action’s token handling."
+ }
+}

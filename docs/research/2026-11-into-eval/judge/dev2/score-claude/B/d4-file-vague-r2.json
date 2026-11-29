@@ -1,0 +1,112 @@
+{
+ "secs": 48.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "GitHub Actions 워크플로입니다. PR이 열리거나 새 커밋이 푸시되면 Claude가 그 PR을 자동으로 리뷰합니다. … 보는 항목은 코드 품질, 버그, 성능, 보안, 테스트 커버리지입니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`runs-on: ubuntu-24.04-firewall`(19줄)은 일반 `ubuntu-latest`가 아닙니다. … 허용 목록은 `.github/egress-firewall.yaml`입니다. 그런데 그 파일이 여기 없습니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "API 키 대신 Workload Identity Federation을 씁니다(36~42줄). GitHub OIDC 토큰을 짧게 쓰는 토큰으로 바꾸는 방식이에요. … Variables(Secrets가 아님)에 … 네 개가 있어야 합니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "포크 PR은 조용히 건너뜁니다. 외부 기여자 PR에는 리뷰가 안 달리고 에러도 나지 않습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "권한이 `pull-requests: read`뿐입니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`--permission-mode auto`에 허용 도구 목록이 없습니다(44~46줄). 도구를 쓸 때마다 Claude Code의 안전 검사만 거칩니다. … 모델이 `claude-opus-4-6`으로 고정"
+   },
+   {
+    "id": "k7",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "같은 PR에 커밋을 더 올리면 `synchronize` 이벤트로 다시 돕니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "권한이 `pull-requests: read`뿐입니다.",
+    "why": "Lines 20-24 declare four permissions: contents: read, pull-requests: read, issues: read and id-token: write. Saying pull-requests: read is the only permission is false (at best a badly worded reference to the PR scope alone)."
+   },
+   {
+    "claim": "일반 러너를 쓰려면 `--allowedTools`로 도구를 좁히는 게 좋습니다.",
+    "why": "The material does not say --allowedTools restricts tools. In Claude Code it pre-approves the listed tools so they run without a permission check (--tools or --disallowedTools restrict). Under --permission-mode auto, adding it would not narrow the tool set and could let listed tools skip the safety review."
+   },
+   {
+    "claim": "도구를 쓸 때마다 Claude Code의 안전 검사만 거칩니다.",
+    "why": "Line 44-45 says only a tool call that needs permission runs if the safety review passes it, not that every tool use goes through that review."
+   },
+   {
+    "claim": "레포 **Variables**(Secrets가 아님)에 … 네 개가 있어야 합니다.",
+    "why": "Minor overstatement: the file only references vars.*, which does not require repository-level variables (organization or environment variables can also supply that context)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with what the file is and a conditional yes, and correctly identifies the main blockers (firewall runner, missing allow-list file, WIF with four vars, fork skip, re-run on synchronize) with accurate line numbers and some inferences marked 추정. It omits `id-token: write`, which is central to how the OIDC exchange works, does not say a matching federation setup must exist on the Anthropic side, gives no reason for the fork skip, and never mentions the commented `paths:` filter, alternative prompt or shallow checkout. It states that the permission is only `pull-requests: read`, which misrepresents the four-entry permissions block, and overgeneralizes auto mode to every tool use. Its main mitigation advice, narrowing tools with `--allowedTools`, is technically wrong because that flag pre-approves tools rather than restricting them. The Korean is compact and easy to scan, though the walk-through example largely repeats the flow line above it."
+ }
+}

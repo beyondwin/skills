@@ -1,0 +1,119 @@
+{
+  "id": "h2-pr-mechanism",
+  "question_focus": "Why PR #1279 changed when the SDK closes stdin (hold it open until the CLI reports idle), explained through the internal mechanism: what broke, what signal replaced it, and how Query now decides the run is over.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "The bug (#1190): stdin was already held open for runs with hooks, can_use_tool or SDK MCP servers, but it was closed at the first result frame that arrived with no tracked background task in flight. A subagent that finishes just before the turn's result is already untracked at that result, yet its completion still wakes the parent for a follow-up turn; that turn's hook, permission and SDK MCP requests then fail with \"Stream closed\" and the model reports the tool as refused. Task bookkeeping cannot tell that result apart from the last one.",
+      "source": "materials/pr-1279/PR.md:15-17; materials/pr-1279/changes.diff:353-367, 422-436",
+      "weight": 2,
+      "kind": "why"
+    },
+    {
+      "id": "k2",
+      "fact": "stdin matters because hooks, can_use_tool and SDK MCP servers are answered over the control protocol: the CLI sends a request and the SDK must write its reply to stdin. The hold therefore applies only when Query._has_bidirectional_needs() is true (sdk_mcp_servers or hooks or can_use_tool); otherwise wait_for_result_and_end_input closes stdin via transport.end_input() without waiting.",
+      "source": "materials/pr-1279/changes.diff:561-565, 611-624; materials/pr-1279/PR.md:15",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k3",
+      "fact": "The new signal is the CLI's session_state_changed message: \"running\" while a background agent is live or its completion is still to be handled, \"idle\" only once no further turn is owed. SubprocessCLITransport asks for it by setting CLAUDE_CODE_SDK_READS_SESSION_STATE=1 in the CLI's env, unless the caller already named that variable in any case. The CLI then sends these frames marked sdk_host_only: true.",
+      "source": "materials/pr-1279/PR.md:21-26, 30; materials/pr-1279/changes.diff:666-669, 677-685",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k4",
+      "fact": "Run-end logic in Query: a result no longer ends the run by itself. If the CLI reported \"running\", Query keeps stdin open and arms the ceiling. It ends the run at the \"idle\" that follows a result, at a result that follows \"idle\", or at a result when the CLI sends no state. An idle before any result does not end it. Even then _maybe_end_run still defers while a tracked background task is in flight. Ending sets _run_ended_event, which replaces the one-shot _first_result_event and is what wait_for_result_and_end_input awaits before closing stdin.",
+      "source": "materials/pr-1279/changes.diff:302-306, 368-386, 444-450, 460-482, 619-624; materials/pr-1279/PR.md:32-36",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k5",
+      "fact": "Bounded wait: the CLI's own background-wait ceiling only starts once stdin is closed, so without an SDK-side bound, work that never finishes would hold \"running\", and stdin, open forever. Query therefore ends the run if the CLI still reports \"running\" CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS after a result with no new turn (default 10 minutes; 0 = no limit).",
+      "source": "materials/pr-1279/changes.diff:234-237, 495-504, 531-553; materials/pr-1279/PR.md:37-38",
+      "weight": 2,
+      "kind": "risk"
+    },
+    {
+      "id": "k6",
+      "fact": "Ceiling details: run_end_ceiling_ms() reads the value from options.env before os.environ, falls back to 600_000 ms for invalid or negative values, and caps at 2**31-1 ms. It counts only the wait between turns. It restarts at each result and whenever the CLI reports running again, and is cleared by main-thread assistant/stream_event frames (parent_tool_use_id None; these also reopen the run) and by requires_action. It is not armed mid-turn, after stdin is closed, or without bidirectional needs. When it fires with a tracked background agent still in flight, it leaves the agent alone and starts over once the agent settles.",
+      "source": "materials/pr-1279/changes.diff:238-262, 333-338, 398-404, 505-516, 521-529, 537-548, 555-559; materials/pr-1279/PR.md:38-41",
+      "weight": 1,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k7",
+      "fact": "Hidden messages: Query calls _on_session_state for every session_state_changed frame, then drops (continue) only frames marked sdk_host_only so they never reach the caller of query() or ClaudeSDKClient. Unmarked frames, which the CLI sends when the caller set CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS, pass through; both kinds drive the run end. The SDK no longer sets CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS itself.",
+      "source": "materials/pr-1279/changes.diff:339-345; materials/pr-1279/PR.md:27, 30-31",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k8",
+      "fact": "Fallback and scope: a CLI too old to know CLAUDE_CODE_SDK_READS_SESSION_STATE sends no state, so the SDK keeps the previous behaviour (close at the first result with no tracked task in flight, with the #1088 task ledger). The bundled CLI 2.1.282 predates the variable, so with it runs still close stdin at the first result; the fix takes effect only with a newer CLI. Background shells, persistent monitors and long-running remote agents do not extend the run because the CLI excludes them from its running report.",
+      "source": "materials/pr-1279/PR.md:43, 49-53; materials/pr-1279/changes.diff:378-382, 433-436",
+      "weight": 1,
+      "kind": "limit"
+    },
+    {
+      "id": "k9",
+      "fact": "AsyncIterable prompts: stream_input calls _reopen_run(), resets _result_received and clears the ceiling before writing each prompt, so the last prompt waits for its own run, not an earlier one's. Work the CLI takes up after the run ended (running, requires_action, a main-thread turn) also reopens it. Once stdin is closed or the reader is gone, _run_final keeps the run ended.",
+      "source": "materials/pr-1279/changes.diff:484-493, 642-646, 622, 654, 417-418; materials/pr-1279/PR.md:42",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k10",
+      "fact": "Design alternatives and evidence: the PR replaced two earlier approaches, a new end_user_input control request plus ResultMessage.turn_results (which needed an unreleased CLI change and added public API) and enabling CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS while hiding every state message. It has no public API changes and matches the TypeScript SDK's contract. Tests: TestStdinStaysOpenUntilIdle, TestRunEndCeiling, TestRunEndCeilingFromEnv, a stand-in-CLI subprocess test, and e2e on CLI 2.1.282, where the caller variant passed and the sdk variant was skipped; with a shim, the ceiling closed stdin 5.0 s after the first result.",
+      "source": "materials/pr-1279/PR.md:45, 55-57, 61-98",
+      "weight": 1,
+      "kind": "test"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "Before this PR the SDK closed stdin right after sending the prompt, and the PR introduced holding stdin open.",
+      "why": "stdin was already held open for runs with hooks/can_use_tool/SDK MCP until the first result with no tracked task in flight (#1088). The PR changes when it closes: at the CLI's idle after a result (PR.md:15; changes.diff:353-367)."
+    },
+    {
+      "id": "x2",
+      "claim": "stdin now stays open for every query() call, or indefinitely until the user closes it.",
+      "why": "The hold applies only when _has_bidirectional_needs() is true (changes.diff:561-565, 611-620), and the wait between turns is bounded by CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS, 10 minutes by default; only an explicit 0 removes the bound (changes.diff:234-262)."
+    },
+    {
+      "id": "x3",
+      "claim": "The PR adds a new end_user_input control request, ResultMessage.turn_results, or another public API.",
+      "why": "Those were earlier approaches that the PR replaced. The final change has no public API changes (PR.md:45, 55-57)."
+    },
+    {
+      "id": "x4",
+      "claim": "The SDK turns on CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS and hides all session_state_changed messages.",
+      "why": "The transport sets CLAUDE_CODE_SDK_READS_SESSION_STATE=1. Query drops only frames marked sdk_host_only, and EMIT_SESSION_STATE_EVENTS stays the caller's own opt-in, whose frames reach the caller (PR.md:26-31; changes.diff:339-345, 677-685)."
+    },
+    {
+      "id": "x5",
+      "claim": "The fix is active with the CLI bundled at the time (2.1.282).",
+      "why": "PR.md:53: the bundled 2.1.282 predates the variable, so with it runs still close stdin at the first result."
+    },
+    {
+      "id": "x6",
+      "claim": "Any background work, including background shells and persistent monitors, now keeps the run and stdin open.",
+      "why": "Only background agents, bounded monitors and MCP tasks keep it open. Background shells, persistent monitors and long-running remote agents are excluded from the CLI's running report (PR.md:49-51)."
+    }
+  ],
+  "expert_points": [
+    "Inference: this replaces an inference from the SDK side (task ledger) with an authoritative run-boundary signal from the producer (the CLI), which is the only party that knows whether a follow-up turn is owed; the docstring itself says no ledger can close that gap (changes.diff:433-436).",
+    "Inference: the ceiling is a liveness guard that trades a possible late 'Stream closed' after 10 minutes for never hanging a one-shot query(); setting 0 restores unbounded waiting at the cost of possible hangs.",
+    "Inference: requiring a result before an idle can end the run guards against hosts that emit idle before the first turn's result arrives (an idle before any result does not end it)."
+  ],
+  "unknowable": [
+    "Which released CLI version first honors CLAUDE_CODE_SDK_READS_SESSION_STATE (the PR only says 2.1.282 predates it).",
+    "The CLI-side implementation of session_state_changed and how it decides running vs idle beyond the PR's description.",
+    "The TypeScript SDK's code (the PR only asserts it follows the same contract).",
+    "Real-world frequency of the #1190 race or production impact."
+  ]
+}

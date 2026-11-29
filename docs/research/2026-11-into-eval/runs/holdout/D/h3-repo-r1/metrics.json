@@ -1,0 +1,98 @@
+{
+ "tag": "holdout",
+ "arm": "D",
+ "case": "h3-repo",
+ "split": "holdout",
+ "rep": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 157.1,
+ "turns": [
+  {
+   "secs": 157.1,
+   "rc": 0,
+   "cost": 0.9691255999999999
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 0.9691255999999999,
+ "cost_usd_session": 0.9691255999999999,
+ "usage_final_turn": {
+  "input_tokens": 15,
+  "output_tokens": 124,
+  "cache_read_input_tokens": 439828,
+  "cache_creation_input_tokens": 74005
+ },
+ "usage_session": {
+  "input_tokens": 15,
+  "output_tokens": 124,
+  "cache_read_input_tokens": 439828,
+  "cache_creation_input_tokens": 74005
+ },
+ "assistant_msgs": 8,
+ "tool_calls": 14,
+ "tool_names": [
+  "Bash",
+  "Grep",
+  "Read"
+ ],
+ "skill_loaded": true,
+ "skill_files_touched": [
+  ".claude/skills/kws-explain/references/lenses.md"
+ ],
+ "material_reads": [
+  "claude-agent-sdk-python/src/claude_agent_sdk/query.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/client.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/__init__.py",
+  "claude-agent-sdk-python/CLAUDE.md",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/query.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/types.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/_internal/message_parser.py",
+  "claude-agent-sdk-python/src/claude_agent_sdk/client.py"
+ ],
+ "bash_network_attempts": [],
+ "permission_denials": 0,
+ "output_chars": 13142,
+ "mermaid_blocks": 2,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 24,
+  "broken": [
+   {
+    "cite": "_internal/query.py:419-422",
+    "why": "past end (132 lines)"
+   },
+   {
+    "cite": "_internal/query.py:1148-1188",
+    "why": "past end (132 lines)"
+   },
+   {
+    "cite": "_internal/query.py:442-629",
+    "why": "past end (132 lines)"
+   },
+   {
+    "cite": "_internal/query.py:1108-1146",
+    "why": "past end (132 lines)"
+   },
+   {
+    "cite": "_internal/query.py:1204-1262",
+    "why": "past end (132 lines)"
+   },
+   {
+    "cite": "_internal/query.py:1129-1133",
+    "why": "past end (132 lines)"
+   }
+  ]
+ },
+ "is_error": false,
+ "skill_sha256": {
+  "SKILL.md": "1e8705623865a48b6cfd9ff564800eb89a6b5155a475fb1a810ccf005f5de023",
+  "references/lenses.md": "ab8258af3340f39093248ca4d0b43f730920fac6fa804810c7fdfcbf970372a0"
+ },
+ "prompt": "/kws-explain materials/claude-agent-sdk-python 저장소 아키텍처랑, query() 한 번 호출하면 CLI 프로세스까지 어떻게 흘러가는지 설명해줘"
+}

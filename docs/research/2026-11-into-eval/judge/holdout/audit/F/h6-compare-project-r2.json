@@ -1,0 +1,39 @@
+{
+ "secs": 24.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:22,66–68 — Agent Skills는 여러 도구에서 쓰이는 공개 표준이며, 다른 에이전트가 프로젝트 스킬에 기록된 절차를 따르는 예도 있다. 옮기는 것만으로 해당 도구가 내용을 볼 수 없게 된다는 근거는 없다."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/project/AGENTS.md:3–32, materials/docs/claude-code-skills.md:11 — 런북은 생략된 항목까지 약 400줄이라고 명시돼 있고 다른 절은 짧다. 스킬 본문은 사용할 때만 로드되므로, 평소 컨텍스트에서 덜어내는 분량은 런북이 가장 크다는 판단이 타당하다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/docs/agents-md.txt:33–37,79–80, materials/docs/claude-code-skills.md:22 — Codex와 Cursor는 AGENTS.md 호환 도구로 열거된다. 스킬 문서는 여러 도구가 Agent Skills 표준을 쓴다고 설명하며, 두 도구가 옮긴 파일을 읽을 수 있는지는 명시하지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“내용을 옮기기만 하면 그 도구들은 릴리스 절차나 런북을 더 이상 볼 수 없습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“런북이 약 400줄로 파일 대부분을 차지하니 효과가 가장 큰 쪽은 런북입니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "팀에서 Codex나 Cursor 같은 다른 에이전트도 쓴다면, 내용을 옮기기만 하면 그 도구들은 릴리스 절차나 런북을 더 이상 볼 수 없습니다."
+  }
+ ]
+}

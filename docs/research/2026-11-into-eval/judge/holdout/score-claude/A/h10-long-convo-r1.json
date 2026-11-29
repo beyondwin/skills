@@ -1,0 +1,118 @@
+{
+ "secs": 66.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`Transport` (`__init__.py`): 추상 인터페이스... `connect`, `write`, `read_messages`, `end_input`, `close`, `is_ready` / `SubprocessCLITransport` (`subprocess_cli.py`) / 제어 프로토콜과 메시지 라우팅은 그 위의 `Query` 클래스가 맡습니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "CLI를 자식 프로세스로 띄우고... `--output-format stream-json --verbose ... --input-format stream-json`... `anyio.open_process`로 stdin과 stdout을 파이프로 연결합니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "JSON 문자열에 개행을 붙여 stdin에 씁니다. `_write_lock`으로 동시 쓰기를 막고, 쓰기 전에 프로세스가 이미 종료됐는지 확인합니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`_LineFramer`가 청크를 이어 붙여 완성된 줄을 만듭니다... `{`로 시작하지 않는 줄은 무시... 파싱에 실패하면 `SDKJSONDecodeError`... `max_buffer_size`를 넘으면 에러 (1MB 기본값은 없음)"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "제어 프로토콜과 메시지 라우팅은 그 위의 `Query` 클래스가 맡습니다 (control_request/control_response, request_id, CLI가 보내는 요청에 대한 설명은 없음)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "`end_input()`은 stdin을 닫아 CLI에 EOF를 보냅니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "shielded cancel scope... stdin을 닫고 최대 5초... SIGTERM을 보내고 5초, 그다음 SIGKILL을 보내고 5초... `_ACTIVE_CHILDREN`에 남겨 두고, 프로그램 종료 시 정리 루틴이 처리"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "stdout이 끝나면 종료 코드를 확인하고, 0이 아니면 `ProcessError`를 던집니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "stderr는 사용자가 `options.stderr` 콜백을 등록했을 때만 파이프로 받습니다... 백그라운드 태스크가 stderr도 같은 방식으로 줄 단위로 나눠 사용자 콜백에 넘깁니다. 콜백에서 예외가 나도 읽기 루프는 계속 돕니다"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "CLI 위치를 찾고 명령을 조립합니다... `CLAUDE_CODE_ENTRYPOINT=sdk-py`와 SDK 버전, OTEL trace context 등이 들어가고, `CLAUDECODE`는 제거합니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "보내기 (`write`, `:1018`): JSON 문자열에 개행을 붙여 stdin에 씁니다.",
+    "why": "SubprocessCLITransport.write() sends `data` unchanged (subprocess_cli.py:1036). The newline is appended by callers in Query and the client (`json.dumps(...) + \"\\n\"`, query.py:743/759/788, client.py:190-197). The bullet attributes framing to write(); only the closing diagram hints that the argument already includes the newline."
+   },
+   {
+    "claim": "stdout은 줄 단위가 아니라 임의 크기의 청크(최대 64KiB)로 들어옵니다.",
+    "why": "The source limits the 64KiB bound to the asyncio backend (subprocess_cli.py:180-181). The answer drops that qualifier, and the trio chunk size is unknown from the material."
+   },
+   {
+    "claim": "정리 작업 전체가 취소에 막히지 않는 scope(shielded cancel scope) 안에서 실행됩니다.",
+    "why": "Stated without limit, but the close() docstring (subprocess_cli.py:934-943) says the shield only defers anyio-originated cancellation. A raw asyncio cancellation is still delivered and can skip the terminate/kill escalation."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with a correct summary (child process, stdin/stdout NDJSON, Query layered above raw I/O) and walks through spawn, write, read, stderr and close with real names and mostly accurate line numbers. It never explains the bidirectional control protocol on those pipes (control_request/control_response, request_id, CLI-initiated permission, hook and MCP requests), nor why stdin must stay open before end_input, which is a central mechanism for this reader. The write section says a newline is appended under write(), although the transport sends the string unchanged and callers add the newline. Limits and caveats are largely missing or flattened: no 1MB buffer default, the 64KiB bound loses its asyncio qualifier, the shield is described without the raw-asyncio exception, and Query's ResultError handling is omitted. The Korean is concise and easy to scan, though the closing ASCII diagram is somewhat awkward, and design intent or trade-offs appear only briefly (session-file flush, buffer guard)."
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "secs": 61.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"악성 코드나 외부 네트워크 호출은 없습니다. 실제 코드는 ... `with_server.py` 105줄이 전부\", \"이 사본이 공식 배포본과 같은지는 이 저장소만으로 확인할 수 없습니다\" (stdlib 전용 import 등 import 수준의 근거는 없음)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"`shell=True`로 실행되는 문자열은 에이전트가 만듭니다. 결국 Bash 명령 하나를 실행하는 것과 위험도가 같습니다.\""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"`--server`와 `--port`를 반복 인자로 받아 짝을 맞춥니다 ... 순서대로 띄웁니다\", \"0.5초 간격으로 TCP 연결\", \"`subprocess.run`으로 실행 ... 종료 코드는 그대로 전달\", \"5초 안에 안 끝나면 `kill()`\" (RuntimeError는 언급 없음)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"`SKILL.md:14`가 에이전트에게 \"스크립트 소스를 읽지 말고 `--help`부터 실행하라\"고 지시합니다. 이유로 \"very large\"를 드는데, 실제로는 105줄입니다 ... 사람이 diff를 직접 봐야 합니다.\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"정적 HTML이면 파일을 직접 읽어 selector를 찾습니다. 동적 앱인데 서버가 꺼져 있으면 `with_server.py`... `networkidle`까지 기다린 뒤 스크린샷이나 DOM으로 selector를 찾고\""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"frontmatter에는 `name`과 `description`만 있습니다(`SKILL.md:1-5`). `allowed-tools` 같은 제한은 없습니다.\" (`license` 필드 누락, 도구 사전 승인이 없다는 의미와 hooks 부재는 설명하지 않음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"`PIPE`로 잡지만 어디서도 읽지 않습니다 ... 서버 에러 로그도 사용자에게 보이지 않습니다\", \"HTTP 응답은 보지 않고 포트가 열렸는지만 확인\", \"다른 프로세스가 이미 쓰고 있으면 즉시 \\\"ready\\\"\""
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"예제 두 개가 `/mnt/user-data/outputs/`에 씁니다 ... 로컬 Mac에는 이 디렉터리가 없어서 저장 단계에서 실패합니다.\" (placeholder URL·selector는 언급 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "\"Playwright 설치 안내나 requirements 파일이 없습니다. `pip install playwright`와 `playwright install chromium`을 직접 해야 합니다.\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "frontmatter에는 `name`과 `description`만 있습니다(`SKILL.md:1-5`).",
+    "why": "Contradicted by the cited lines: the frontmatter also has `license: Complete terms in LICENSE.txt` (SKILL.md:4)."
+   },
+   {
+    "claim": "git 기록도 `materials` 커밋 하나뿐입니다.",
+    "why": "The material contains no git history or commit information; it says nothing about the skill's provenance and is not part of the skill folder."
+   },
+   {
+    "claim": "Claude Code 권한 프롬프트에 전체 명령이 보이므로 그때 확인하면 됩니다.",
+    "why": "The host and permission mode are unknowable from the material. Under auto-approval or an allow rule no prompt appears, yet the answer states this unconditionally (labelled only as background knowledge)."
+   },
+   {
+    "claim": "이 지시 때문에 에이전트가 나중에 바뀐 스크립트를 검토하지 않고 실행하게 됩니다.",
+    "why": "Stated as a certain outcome. SKILL.md:14 only defers reading until the script has been tried and customization proves absolutely necessary, a condition the answer's paraphrase drops, and nothing in the material establishes how an agent will behave."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both questions concisely, leads with the verdict, and traces the with_server.py flow with accurate line references (argument pairing, shell=True Popen, TCP polling, non-shell subprocess.run, finally cleanup). It adds well-grounded defects (unread PIPEs, port collision, missing poll(), possible orphaned grandchildren) and mostly labels inference and background knowledge. It misreads the frontmatter by omitting the `license` field while citing those very lines, and it never gives the import-level evidence (stdlib only; examples use only playwright and os) behind its no-malicious-code verdict. The shell risk is treated briefly, with an unconditional reliance on Claude Code permission prompts and no mention of missing sandboxing or of what happens if the command is auto-approved. It also includes an irrelevant git-history remark, assumes a Mac, and its closing fix list covers only the stdout pipe and example paths, leaving stderr and the other listed defects without a remedy."
+ }
+}

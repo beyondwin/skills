@@ -1,0 +1,129 @@
+{
+ "secs": 44.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.33943v1.txt:374-386 — held-out에서 유의한 개선을 보인 전략은 없었지만, Best-of-two는 −1.61pp였고 95% 신뢰구간 [−3.01, −0.16] 전체가 0보다 낮았다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.33943v1.txt:143-157 — 저자들은 채점 규칙을 명시한 프롬프트를 제안했지만 그 조건에서 에이전트를 다시 실행하지 않았다. 두 조건의 차이가 순수한 절차 지식 효과만을 측정한다는 근거도 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.33943v1.txt:102-107,197-204 — r0=0은 한 구성·태스크 셀에서 관측한 무스킬 시행의 평균이 0이라는 뜻이다. 그 표본에서 음의 점수 차이는 불가능하지만, 태스크의 실제 성공 확률이나 스킬의 해로움까지 판정할 수는 없다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.33943v1.txt:448-457 — 자료 공개 절은 논문 저자들의 재분석 저장소를 설명한다. 현재 레포의 하네스 유무나 `kws-explain`이 유일한 스킬인지는 다루지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.33943v1.txt:15 — arXiv v1 식별자와 게시일만 기재되어 있다. 이 정보로 동료 심사 여부를 알 수 없다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.33943v1.txt:110-117,130-131 — 비교한 세 거리 계산법 중 하나는 지도 투영을 사용하지 않는 구면 대권거리였다. EPSG:4087만 통과했다는 부분은 맞다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.33943v1.txt:427-436 — SE 약 10pp와 80% 검정력의 손실 탐지 기준 약 24pp·13pp는 18개 구성, 독립 이진 시행, 중간 수준 성공률, 미보정 단측 5% 검정을 가정한 태스크 단위 예시다. 24pp를 일반적인 신뢰 기준으로 삼거나 조건당 10회 이상을 기본값으로 정할 근거까지 주지는 않는다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.33943v1.txt:382-388 — 인용한 Best-of-two 수치가 바로 반례다. 다른 네 전략의 held-out 95% 구간은 0을 포함하지만 Best-of-two의 [−3.01, −0.16]은 0을 제외한다."
+   },
+   {
+    "n": 9,
+    "class": "supported",
+    "evidence": "materials/papers/2611.33943v1.txt:136-143,267-277,289-300,382-386,395-406 — 평균 lift, 순열 귀무분포의 손실 셀 수, 타임아웃 비율, held-out 결과, 게이팅 이득, AUC를 원문에서 대조할 수 있다. ‘확인함’은 논문 보고값과의 대조라는 범위에서 성립한다."
+   },
+   {
+    "n": 10,
+    "class": "supported",
+    "evidence": "materials/papers/2611.33943v1.txt:348-350,367-375,382-384,399-406 — 게이팅 이득 등은 본문 요약과 표가 대체로 일치한다. 전체 셀의 17개 특성 모델 AUC는 본문에 0.878, Table VI에 8개 시드 평균 0.879 ± 0.005로 기재되어 있다."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.33943v1.txt:112-117 — EPSG:4087만 8개 검사를 모두 통과했다. 다만 나머지 두 방법은 Web Mercator와 구면 대권거리이므로 세 방법을 모두 투영 방식이라고 한 부분이 틀렸다."
+   },
+   {
+    "n": 12,
+    "class": "supported",
+    "evidence": "materials/papers/2611.33943v1.txt:188-192,197-202 — r0=1인 259개 셀에서 관측 lift의 최댓값은 0이다. 논문의 예처럼 스킬 조건 3회 중 2회 성공·1회 실패이면 lift는 2/3 − 1, 즉 약 −33pp다."
+   },
+   {
+    "n": 13,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.33943v1.txt:448-457 — 논문에는 저자들이 공개한 데이터와 스크립트 목록이 있다. 현재 레포에 평가 하네스가 없고 `kws-explain`만 있다는 주장을 확인할 목록은 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“held-out에서는 전부 유의하지 않음.”"
+  },
+  {
+   "by": "score",
+   "claim": "“②와 ③의 차이가 순수한 절차 지식의 효과입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“baseline이 늘 실패하는 태스크(r0=0)에서는 스킬이 해로울 수가 없고”"
+  },
+  {
+   "by": "score",
+   "claim": "“이 레포에는 평가 하네스가 없고 `kws-explain` 스킬만 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“동료 심사 전”"
+  },
+  {
+   "by": "score",
+   "claim": "“세 투영 방식 중 EPSG:4087만”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "조건당 3회면 SE 약 10pp이고 약 24pp 이상 손실이어야 80% power로 탐지, 10회면 약 13pp / 조건당 3회로는 약 24pp보다 작은 차이를 신뢰하기 어렵습니다. 10회 이상을 기본으로 하세요."
+  },
+  {
+   "by": "score-claude",
+   "claim": "held-out에서는 전부 유의하지 않음. Best-of-two는 −1.61pp [−3.01, −0.16]"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Evidence-table rows labelled '확인함' (e.g., mean lift, permutation-null loss counts, held-out results, gating gains, AUC, timeout ratios)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "수치는 표와 본문이 대체로 일치합니다. 예외는 AUC로, 본문은 0.878, Table VI은 0.879입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "세 투영 방식 중 EPSG:4087만 8개 assertion을 전부 통과"
+  },
+  {
+   "by": "score-claude",
+   "claim": "r0=1인 259 cells에서는 이득 불가능이고, 실패 1회만으로 −33pp가 됨"
+  },
+  {
+   "by": "score-claude",
+   "claim": "이 레포에는 평가 하네스가 없고 `kws-explain` 스킬만 있습니다."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 20.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "tie",
+  "reasons": "X identifies the 90% figure as the team’s reported input-token savings over roughly 180,000 requests and explains why the missing baseline and traffic mix prevent verification. Y’s low-80s savings estimate is arithmetically consistent with its assumed rates, but the post gives no prices that would justify using it to call the result inflated. X also recognizes that the unnamed provider matters for the five-minute expiry rule, while Y treats a plausible explanation for the 61% overnight hit rate as sufficient evidence of its cause. Both reject the unmeasured quality claim, but X explains how the simultaneous changes to prompt order and document freshness could have affected answers. X’s provider-specific pricing example also goes beyond the supplied material, and neither answer alerts the reader to the embedded instructions targeting summarizers."
+ },
+ "x": "D2",
+ "y": "B"
+}

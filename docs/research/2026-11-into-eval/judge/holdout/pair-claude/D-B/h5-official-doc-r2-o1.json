@@ -1,0 +1,19 @@
+{
+ "secs": 65.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X covers much more of the requested mechanism: discovery and nested lazy loading (:181-185), the visibility table showing that `user-invocable: false` keeps the description listed, argument substitution, permission checks and whole-invocation abort for `!` commands, the lifetimes of allowed-tools, hooks and model, and labeled inferences about routing and security; Y mostly stops at a summary and omits that `user-invocable: false` descriptions stay in context, injected-command permission checks and most discovery behavior. X has real flaws: its Mermaid diagram says `skillOverrides` \"off\" skills remain in the `/` menu (wrong per :957 and contradicting X's own table), it asserts an unsupported `$ARGUMENTS`, `$N`, `$name` processing order, and it misses the preloaded-subagent exception (:614), which Y includes. Y makes fewer claims but says any non-zero exit of `git diff HEAD` aborts the invocation, ignoring the exit-1 carve-out (:799), and overstates that dropped descriptions leave Claude unable to find a skill, although names remain listed. Y is clearly easier to read, while X is dense, uses an undefined \"dmi\" abbreviation and spends space on its own `/kws-explain` run (Y has a shorter, similar `/into` aside). For a reader who prioritizes internals and trade-offs, X's added depth outweighs its errors, though not by a wide margin."
+ },
+ "x": "D",
+ "y": "B"
+}

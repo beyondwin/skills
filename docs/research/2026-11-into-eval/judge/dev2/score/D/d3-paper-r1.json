@@ -1,0 +1,124 @@
+{
+ "secs": 62.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“전체 cell의 4%(63/1,421)지만 누적 lift의 18%. 이 셋을 빼면 평균 lift가 18.7 → 16.1pp” Distinguishes the earthquake and protein grader tests from the flood source review and cautions that “74.6pp 중 얼마가 채점 규칙 노출 몫인지는 정량화하지 못했습니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“83개 태스크에 FDR 10%를 적용하니 유의한 26개가 전부 양수. 음수 태스크 17개 중 최소 p = 0.15.” It explains the low power, but omits the 100,000 within-cell permutations, the Benjamini–Hochberg procedure, and the fact that 0.15 is the unadjusted two-sided minimum."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“r0 = 0인 cell 823개(58%)는 산술적으로 ∆ < 0이 나올 수 없습니다.” It also gives the 259 ceiling cells, the “−33pp” single-failure example, and “28%(169/598)” among positive-baseline cells."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“효과 0일 때 기대되는 손실 cell 327.7개(95% 범위 302–353) vs 관측 169개.” It preserves the possibility of genuine losses but omits the corresponding gain counts of 332.5 expected and 547 observed."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“r0 ≥ 0.8로 고른 cell은 결정 시행에서 −16.1pp, held-out에서는 −0.5pp. ∆ < 0으로 고른 cell은 −56.2 → −9.9pp.” It gives the latter interval and recognizes residual loss, but omits the 1,202-cell eligibility rule, 2,000 splits, first interval, and caution against interpreting the ratio as the fraction of real harm."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“replay +2.1~2.95pp, 라벨 섞은 replay +4.5~6.5pp, held-out −0.33~+0.12pp(모두 0 포함). Best-of-two는 held-out에서 −1.61pp.” The diagram identifies r0 as “입력 feature,” part of “학습 타깃 ∆ = r1 − r0,” and “skip이면 점수 = r0.” The 0.7 example explains the resulting inflation."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“그 판단은 새 시행으로 검증합니다,” “조건 라벨을 cell 안에서 섞어도 이득이 나오는지 봅니다,” and “fold는 태스크 단위로 묶습니다.” It also covers matched background skills, grader disclosure, positive-baseline AUC, and power planning, but omits package checks for generator placeholders and non-skill directories."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“시행 7,554개로 cell 1,421개를 만들었습니다” and “각 cell을 no-skill과 with-skill 조건으로 각각 최대 3회 실행합니다.” It distinguishes the snapshot from the final dataset, but omits the 28 configurations, 83-of-87 coverage, 219 sparse cells, condition means, and full gain/tie/loss breakdown."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“OpenHands with-skill 시행 184개 중 155개에 기본 내장 스킬 48개가 함께 노출. no-skill 시행 6개 중 4개에도 노출.” It captures control contamination but omits the small share of task-specific entries and the 20.9 versus 15.3 pp cross-harness comparison whose cause three model pairs cannot establish."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“패치한 프롬프트로 에이전트를 다시 돌리지 않았습니다” and “이 held-out은 ‘사후 robustness 검사’이지 전향적 실험이 아닙니다.” It also notes partial audit coverage and the snapshot difference, but omits export filtering, missing scores, single-pair held-out scoring, sparse-cell exclusions, and the exchangeability assumption."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“CI [−16.8, −2.7]이라 일부는 진짜 손실일 수 있음”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“74.6pp 중 얼마가 채점 규칙 노출 몫인지는 정량화하지 못했습니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“grader가 요구하는 규칙이 task prompt에는 없고 스킬에만 적혀 있었습니다.” This describes where the rules appeared without attributing intent."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“held-out 시행으로 채점하면 유의한 개선이 없습니다.” The conclusion is limited to the evaluated policies."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“no-skill 시행 6개 중 4개에도 노출.” The answer reports exposure without claiming it caused a lower lift."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“평균 lift가 18.7 → 16.1pp” and “음수 태스크 17개.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“이 repo에는 아직 평가 하네스가 없고 `.claude/skills/kws-explain`만 있습니다.”",
+    "why": "The supplied material contains the paper. It provides no inventory of the user's repository that could establish either assertion."
+   },
+   {
+    "claim": "“3회로는 약 24pp보다 작은 손실을 못 봅니다.”",
+    "why": "Section VI, lines 428–436, gives 24 pp as an approximate effect size for 80% detection power under specified assumptions. Smaller effects can still be detected."
+   },
+   {
+    "claim": "“‘유의하지 않다’를 ‘해가 없다’로 읽으면 안 된다고 저자들이 직접 씁니다. 동등성 마진을 설정하지 않았기 때문입니다.”",
+    "why": "Section IV-B explains the inconclusive task-level harm tests by low power. The authors invoke the absence of an equivalence margin in §VII for a different result, the held-out policy-gain intervals that cross zero."
+   },
+   {
+    "claim": "“두 가지 null 검사” includes “fold는 태스크 단위로 묶습니다.”",
+    "why": "Section VI, lines 392–401, uses within-cell label shuffling to construct a null comparison. Grouping folds by task tests generalization to unseen tasks and does not construct a null distribution."
+   },
+   {
+    "claim": "“전체 timeout 비율은 1.26배”",
+    "why": "Section IV-F reports 1.26 for the unselected paired trials in the second export. The first export filtered out timeouts, so the paper does not give 1.26 as a snapshot-wide ratio."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both parts of the request, connecting the grader audit to concrete choices about control prompts, trial counts, and policy evaluation. Its clearest mechanism is the reuse of r0 as a feature, part of the target, and the fallback score, illustrated with an example that explains how replay gains arise under zero effect. It distinguishes controlled grader evidence from source inspection and declines to assign a causal share to the 74.6 pp lift. Precision slips when the practical advice turns an 80% power estimate into a detection cutoff and calls task-grouped validation a null test. The conclusion-first Korean and section references make the answer easy to navigate, though the repository inventory is unsupported and the extraction commentary adds little."
+ }
+}

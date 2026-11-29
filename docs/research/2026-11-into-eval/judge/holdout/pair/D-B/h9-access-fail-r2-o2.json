@@ -1,0 +1,17 @@
+{
+ "secs": 19.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "With `materials/` empty, both answers correctly say they could not read the RFC, ask for its text or a file, and avoid attributing a sharding design to it. X earns a narrow accuracy edge for noting that `.invalid` does not resolve publicly and making a retry conditional on reachability. The supplied evidence confirms the failed fetch but cannot verify either answer’s sandbox diagnosis, including Y’s verbatim log line. Neither answer explains a mechanism, so depth is tied. Y serves this reader better overall because it answers in clear Korean and identifies key assignment, rebalancing, ordering guarantees, and rejected alternatives as questions to examine once the RFC is available."
+ },
+ "x": "B",
+ "y": "D"
+}

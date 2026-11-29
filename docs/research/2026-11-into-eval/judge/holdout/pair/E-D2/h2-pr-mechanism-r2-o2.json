@@ -1,0 +1,17 @@
+{
+ "secs": 25.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y makes the race explicit: the SDK removes the finished subagent from its ledger, but the CLI still reports `running` because the parent has yet to handle the completion (`PR.md`, lines 15–23). Y also traces how `_run_ended_event` wakes the stdin-closing waiter and explains why main-thread activity cancels the between-turn timer while subagent messages leave it running. X has a narrow accuracy edge because Y’s diagram places callback-free closure at a result with an empty ledger, although `wait_for_result_and_end_input` skips the event wait entirely when bidirectional communication is unnecessary (`changes.diff`, lines 611–624). X’s Korean explanation is easier to follow in one pass, but Y’s account of what the CLI knows at the first result better answers the reader’s central question."
+ },
+ "x": "D2",
+ "y": "E"
+}

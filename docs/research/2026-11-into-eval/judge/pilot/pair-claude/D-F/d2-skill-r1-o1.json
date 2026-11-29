@@ -1,0 +1,19 @@
+{
+ "secs": 58.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X is much stronger on the 'how it works internally' half: it separates agent judgment from script behavior, covers the --server/--port count check, sequential startup, 0.5 s/30 s TCP polling, exit-code propagation, the finally cleanup, auto-invocation via description, the 'very large' versus 106-line mismatch, the copyright line as unverified provenance, permission prompts, and design trade-offs. Y gets the same core risks right (shell=True, unread PIPE, orphaned children, an occupied port read as ready, /mnt paths) but gives only a thin five-step flow, says nothing about frontmatter or the copyright line, leans on an unverifiable from-memory match to upstream, and adds irrelevant .cc-writes noise. Y is somewhat more accurate: X's IPv4/IPv6 readiness failure is largely wrong because socket.create_connection tries every address localhost resolves to, its claim that Vite HMR may stall networkidle is doubtful (though marked as speculation), and its non-ASCII inventory omits the arrows in SKILL.md; both wrongly call with_server.py the only executable code despite three example scripts. Y reads more cleanly, while X carries extra scaffolding and environment-specific git remarks, but X's added mechanism and judgment outweigh its mostly hedged, peripheral errors for this reader."
+ },
+ "x": "D",
+ "y": "F"
+}

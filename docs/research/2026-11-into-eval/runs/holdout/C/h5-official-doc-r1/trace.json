@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/C/h5-official-doc-r1/repo/.claude/skills/into/formats/general.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "wc -l materials/docs/claude-code-skills.md; ls materials materials/docs",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/C/h5-official-doc-r1/repo/materials/docs/claude-code-skills.md",
+   "cmd": "",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

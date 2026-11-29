@@ -1,0 +1,17 @@
+{
+ "secs": 27.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X’s event trace makes the race clear: the subagent leaves `_inflight_tasks` before the first `result`, yet its completion still wakes the parent, whose hook needs a reply on stdin. X then explains why `running` carries information the ledger lacks and why the SDK needs its own between-turn ceiling when the CLI’s timer starts only after stdin closes. Y has a factual edge because it covers the branch for runs without bidirectional needs and the explicit `0` opt-out, while X attributes the pending completion to a specific internal CLI queue that the material does not establish. X’s Korean explanation is easier to follow from failure to design decision, while Y’s progress preface and closing reading inventory interrupt that thread."
+ },
+ "x": "F",
+ "y": "D2"
+}

@@ -1,0 +1,114 @@
+{
+ "secs": 84.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "C 확장에서 `async def`와 같은 함수를 만들 수 있도록 `PyAsync` 객체를 추가하자는 제안… 불투명 타입 / `PyAsync_New()`로 빈 객체… 큐가 비면 `StopIteration(result)`… 지정하지 않으면 `None`"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "사용자가 상태 머신을 직접 짜지 않게 하는 것 / 동기의 하나로 \"확장을 쓰는 흔한 이유가 성능\"이라고 하지만 (:84-86)… Python shim의 오버헤드 비교는 없습니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "확장에 의존성을 추가하는 문턱이 높습니다. 바인딩 라이브러리(PyO3 등)는 CPython 밖에서 온 API를 감쌀 수 없습니다… 최근 편의 API 선례가 많습니다… 레퍼런스 구현이 내부 helper를 필요로 하므로 / 설계 결함을 걸러낸 시험장"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "await보다 generator API에 가깝고… 상태 머신 부담을 다시 사용자에게 넘깁니다. `static` 변수 사용을 부추겨 free threading과 충돌합니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "콜백들은 독립 컴포넌트가 아니라 한 함수의 조각… 큐잉 함수마다 인자가 두 개 늘고 큐 항목마다 포인터가 두 개… 포인터마다 수명 관리가 필요… data 슬롯에 클로저 큐를 넣고 trampoline"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "목표는 `async def`를 C로 쓰게 하는 것 하나입니다. `collections.abc.Coroutine`만 구현하므로 Twisted, Tornado, Trio 루프에서도 돌아갑니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "C API는 C API입니다. 확장 생태계와 바인딩 생성기 대부분은 C++ 인터페이스를 쓸 수 없습니다 / 네이티브 코루틴은 bytecode가 있는 Python frame에 묶여 있어서… 새 타입이 더 단순"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "이름 `PyAwaitable` → `PyAsync`… 가변 인자 배열 저장소 → 슬롯 두 개… 콜백 반환값 `0/-1/-2` → `1/0/-1` / PyAwaitable의 borrowed reference는 PEP 703 이전 설계"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "`0`: 예외를 설정한 채 error callback으로 넘김 / `-1`: error callback을 건너뛰고 바로 전파 / 구동은 한 번에 한 스레드만 (SystemError 규칙, 1회 await, 실행 중 재개 불가, throw/close 동작 설명은 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "상태는 **Draft**이고, 작성일은 2026-11-02, 목표 버전은 Python 3.16 / Open Issues는 \"TBD\" / \"no known concerns\" / `AddExpr`의 이름을 `AddAwaitSteal`로… `free_func`를 추가"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "result callback의 3단 반환값 | \"error callback으로 보냄\"(`0`)과 \"error callback을 건너뜀\"(`-1`)을 구분하기 위해서입니다 (`:315-321`), under a column declared to be entirely 원문 주장 (the author's argument).",
+    "why": "Lines 315-321 only specify what each return value does and give no rationale; the PEP's only discussion of the values (569-576) concerns the renumbering from PyAwaitable. The writer's inference is presented as the author's stated reason."
+   },
+   {
+    "claim": "배열 방식은 순수 C에서는 편했지만 FFI와 바인딩 생성기가 다루기 어려웠고, 복잡성과 버그의 원인이었습니다 (`:551-561`).",
+    "why": "Minor overstatement: the PEP says the new API is also designed to be accessible from binding generators and FFIs, so a single pointer 'felt like the better call'. It does not report that the array approach had proved hard for them to handle; only the complexity and bugs are reported as experience."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The rejected alternatives are covered accurately and completely: all five, with proposers, reasons and escape hatches, plus the PyAwaitable deviations kept in a clearly separate group. The largest gap is that the Motivation is essentially skipped: the answer never says the C API lacks an easy way to define coroutine functions, omits the mypyc, PyO3, pydantic-core and pybind11 evidence and the three poor workarounds, and mentions the performance motive only inside a critique. Mechanism coverage of the queue, callback return codes and AsyncWith is good, but the exception-iff-failure SystemError rule, single-await and re-entrancy limits, and throw()/close() behavior are missing. The marked judgments are useful, notably the correct observation that the C++ trampoline's closure queue misaligns if an error callback handles an exception and continues, although the closing sentence of that bullet is garbled Korean and the typo note is padding. Line citations are dense and mostly accurate, but the reason column labeled wholly as the author's claims includes an unstated rationale for the three-valued return and some plain spec behavior."
+ }
+}

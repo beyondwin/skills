@@ -1,0 +1,17 @@
+{
+ "secs": 27.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X correctly explains that the live agent executed the payload in 97 of 200 flagged skills, that its shell expanded the payload first in 95 of those 97, and that only 10 of 200 were exploited at the skill’s own sink. Y blurs the original observation with the 92/97 shell-control rerun and calls 48.5% an approximate upper bound, which the experiment does not establish. X also distinguishes a credential reaching stdout from demonstrated exfiltration and connects the shared directory to both centralized fixes and persistent cross-host changes. X still misplaces the 3.2% corpus share beside the 3,128 resolved skills when it belongs to the 1,555 affected skills, and its prediction of equal shell-exploitation rates in unflagged skills is unsupported. Both answers claim local inspections absent from the supplied material, but Y goes further by using unverified host and package details to justify reducing dependency scanning. Y’s shorter, more idiomatic Korean makes its critique easier to scan."
+ },
+ "x": "D",
+ "y": "F"
+}

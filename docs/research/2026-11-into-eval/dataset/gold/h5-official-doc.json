@@ -1,0 +1,118 @@
+{
+  "id": "h5-official-doc",
+  "question_focus": "From the Claude Code skills page: when skill text enters the context (listing vs body), how a skill is invoked, the invocation-control flags, what happens across turns and after compaction, and the listing budget.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "Two stages of loading. In a regular session only a listing of skill names and descriptions sits in context, so Claude knows what exists. The full `SKILL.md` content loads only when the skill is invoked. Exception: subagents with preloaded skills get the full skill content injected at startup. Every skill in the listing costs context on every turn, whether or not it is used.",
+      "source": "materials/docs/claude-code-skills.md:608; materials/docs/claude-code-skills.md:612-614; materials/docs/claude-code-skills.md:1261; materials/docs/claude-code-skills.md:982; materials/docs/claude-code-skills.md:11",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k2",
+      "fact": "Two ways to invoke. (a) The user puts `/skill-name` at the start of a message, and Claude Code runs the skill directly. Typed after plain text as a separate word, the name only grants permission for that message: Claude may run it and judges from the wording. (b) Claude invokes the skill itself through the Skill tool when the request matches the `description` (plus `when_to_use`).",
+      "source": "materials/docs/claude-code-skills.md:579; materials/docs/claude-code-skills.md:618-625; materials/docs/claude-code-skills.md:118; materials/docs/claude-code-skills.md:420-421; materials/docs/claude-code-skills.md:944",
+      "weight": 2,
+      "kind": "behavior"
+    },
+    {
+      "id": "k3",
+      "fact": "Invocation-control flags change both who can invoke and what is in context. `disable-model-invocation: true` means only the user can invoke; the description is not in context; Claude Code blocks Claude's call unless the message contains `/name` as a separate word; the skill is also not preloaded into subagents. `user-invocable: false` means only Claude can invoke; the skill is hidden from the `/` menu and typing `/name` does not run it, but the description stays in context. To stop Claude from invoking a skill, `user-invocable: false` is not enough; `disable-model-invocation: true` is needed.",
+      "source": "materials/docs/claude-code-skills.md:581-583; materials/docs/claude-code-skills.md:602; materials/docs/claude-code-skills.md:606-610; materials/docs/claude-code-skills.md:424-425; materials/docs/claude-code-skills.md:940-944",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k4",
+      "fact": "After invocation the rendered `SKILL.md` enters the conversation as a single message and stays across later turns. Claude Code does not re-read the file on later turns, so guidance should be written as standing instructions. Re-invoking with identical rendered content adds only a short 'already loaded' note. If the arguments or dynamic-command output differ, the full content is appended again. Every line of a loaded body is therefore a recurring token cost.",
+      "source": "materials/docs/claude-code-skills.md:629-631; materials/docs/claude-code-skills.md:396; materials/docs/claude-code-skills.md:1256",
+      "weight": 2,
+      "kind": "behavior"
+    },
+    {
+      "id": "k5",
+      "fact": "Compaction: when auto-compaction summarizes the conversation, Claude Code re-attaches the most recent invocation of each skill after the summary, keeping only its first 5,000 tokens. Re-attached skills share a 25,000-token combined budget, filled starting from the most recently invoked skill, so older skills can be dropped entirely. Remedies: invoke the skill again, and put the most important instructions near the top of `SKILL.md`.",
+      "source": "materials/docs/claude-code-skills.md:633; materials/docs/claude-code-skills.md:1257",
+      "weight": 2,
+      "kind": "limit"
+    },
+    {
+      "id": "k6",
+      "fact": "Listing budget: the listing always includes every skill name, but descriptions must fit a character budget of 1% of the model's context window. On overflow, descriptions of the least-invoked skills are dropped first. Each entry's `description` + `when_to_use` is capped at 1,536 characters regardless of budget. Knobs: `skillListingBudgetFraction` (e.g. 0.02), `SLASH_COMMAND_TOOL_CHAR_BUDGET` (fixed character count), `skillListingMaxDescChars`, and `skillOverrides` set to `name-only`. Diagnostics: `/context` Skills row, `/doctor`, `/skill-doctor`, `--debug` warning.",
+      "source": "materials/docs/claude-code-skills.md:420; materials/docs/claude-code-skills.md:1261-1267; materials/docs/claude-code-skills.md:952-957; materials/docs/claude-code-skills.md:982",
+      "weight": 1,
+      "kind": "limit"
+    },
+    {
+      "id": "k7",
+      "fact": "Rendering before Claude sees the body: `$ARGUMENTS`, `$N` and named placeholders are substituted; if no placeholder receives the arguments, `ARGUMENTS: <input>` is appended. ``!`command` `` lines run first and their output replaces the line. A failed injected command (non-zero exit, except exit 1 from search/compare commands) or a denied permission check aborts the whole invocation, and Claude never sees the content. Injected commands never prompt for permission.",
+      "source": "materials/docs/claude-code-skills.md:136; materials/docs/claude-code-skills.md:691-693; materials/docs/claude-code-skills.md:734; materials/docs/claude-code-skills.md:797-799; materials/docs/claude-code-skills.md:814-816",
+      "weight": 1,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k8",
+      "fact": "The instructions persist, the permissions do not: an `allowed-tools` grant applies only during the turn that invokes the skill and clears with the next user message, even though the content stays in context. It pre-approves tools; it does not restrict which tools are available. `disallowed-tools` likewise clears on the next message.",
+      "source": "materials/docs/claude-code-skills.md:426-427; materials/docs/claude-code-skills.md:629; materials/docs/claude-code-skills.md:639; materials/docs/claude-code-skills.md:654",
+      "weight": 1,
+      "kind": "behavior"
+    },
+    {
+      "id": "k9",
+      "fact": "`context: fork` changes where the content goes: Claude Code starts a new subagent (type from `agent`, default `general-purpose`) with the skill content as its prompt and without the conversation history. It is not a fork of the current conversation. It runs in the background by default (`background: false` waits), and always waits in `-p`/Agent SDK runs.",
+      "source": "materials/docs/claude-code-skills.md:828-838; materials/docs/claude-code-skills.md:890",
+      "weight": 1,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k10",
+      "fact": "Discovery timing affects availability. Skills in `.claude/skills/` of the start directory and its parents up to the repo root load at startup. Nested skills below the start directory load only the first time Claude reads or edits a file in that subdirectory; until then they are not in the `/` menu. `paths` globs limit activation to matching files. File changes to skill directories are picked up live within the session (`/reload-skills` if a new skill doesn't appear).",
+      "source": "materials/docs/claude-code-skills.md:181; materials/docs/claude-code-skills.md:185; materials/docs/claude-code-skills.md:434; materials/docs/claude-code-skills.md:338-340",
+      "weight": 1,
+      "kind": "behavior"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "All skills' full SKILL.md bodies load into the system prompt or context at session start.",
+      "why": "Only names and descriptions are listed; the full content loads on invocation (608, 612-614). The only stated exception is subagents with preloaded skills."
+    },
+    {
+      "id": "x2",
+      "claim": "With `disable-model-invocation: true` the description is still listed to Claude, or `user-invocable: false` stops Claude from invoking the skill.",
+      "why": "Table at 606-610: description not in context for disable-model-invocation; user-invocable: false still lets Claude invoke (944)."
+    },
+    {
+      "id": "x3",
+      "claim": "Claude Code re-reads SKILL.md each turn, or after compaction the full skill content is preserved (or all skills are always dropped).",
+      "why": "The file is not re-read (629). After compaction the most recent invocation of each skill is re-attached, truncated to 5,000 tokens, within a 25,000-token shared budget (633)."
+    },
+    {
+      "id": "x4",
+      "claim": "By default the skill listing has a fixed budget (e.g. 15,000 characters), or descriptions are capped at 1,024 or 250 characters.",
+      "why": "Stale knowledge. By default the budget scales at 1% of the context window (a fixed count only if `SLASH_COMMAND_TOOL_CHAR_BUDGET` is set), and the per-entry cap is 1,536 characters for description + when_to_use (420, 1261, 1267)."
+    },
+    {
+      "id": "x5",
+      "claim": "`allowed-tools` restricts Claude to the listed tools, or its grant lasts for the whole session.",
+      "why": "It only pre-approves, does not restrict, and clears on the next user message (639, 426)."
+    },
+    {
+      "id": "x6",
+      "claim": "A `context: fork` skill runs in a fork that inherits the current conversation history.",
+      "why": "The subagent does not see the conversation history; the note says it is not a fork of the conversation (828-832)."
+    }
+  ],
+  "expert_points": [
+    "Inference: because invoked content persists and is truncated to its first 5,000 tokens after compaction, the doc's advice amounts to front-loading invariant rules and moving bulk reference material to supporting files that Claude reads on demand (553-575).",
+    "Inference: description quality is the routing signal for automatic invocation, and under budget pressure rarely used skills lose their description first, which can make them harder to trigger automatically. Explicit `/name` still works because names are always listed.",
+    "Inference: skills that must never be skipped are a poor fit for skills alone; the page itself points mandatory rules to hooks (1255)."
+  ],
+  "unknowable": [
+    "The exact wording or format of the skill listing as the model receives it.",
+    "How Claude internally decides relevance between a request and a description beyond 'matches the description'.",
+    "Token cost of a specific skill set; the page points to `/context`, `/doctor` and `/skill-doctor` instead of giving numbers."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+ "secs": 66.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"스킬 문서는 'CLAUDE.md의 한 섹션이 사실이 아니라 절차로 커지면 스킬로 빼라'고 합니다(11행)\"; \"스킬은 평소에 설명만 올라가 있고, 본문은 쓸 때만 로드됩니다\"; \"두 문서가 어긋나는 곳. AGENTS.md 소개 글은 'deployment steps … anything you'd tell a new teammate belongs here'\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"항상 지켜야 하는 짧은 규칙(`Always`, `Code style`)은 AGENTS.md에 남기세요.\""
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "\"`disable-model-invocation: true`. 사람이 `/release`로만 부름\"; \"'에이전트는 승인 버튼을 누르지 않는다'(18행)는 AGENTS.md의 `Always`로 옮기세요\" (no hook or permission-rule enforcement mentioned)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"스킬 `incident-runbook`. 효과가 가장 큼 | SKILL.md에는 목차만 두고 런북 하나당 파일 하나 (SKILL.md는 500줄 이하 권장)\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"다른 도구들이 `.claude/skills/`를 읽는지는 두 문서 모두 말하지 않습니다. 그래서 절차를 통째로 지우면 다른 에이전트는 그 절차를 못 볼 수 있습니다(추정).\""
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "\"`CLAUDE.md`에는 `@AGENTS.md` 한 줄만 있습니다. 그래서 오타 하나를 고치는 세션에서도 런북 400줄이 매번 함께 로드됩니다.\""
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"스킬 `db-migration` | 기본값(Claude가 알아서 부름). `paths: src/db/migrations/**`도 고려\"; `Always`(4–7행) \"그대로\""
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"스킬 `design-review` (우선순위 낮음) | 기본값. 한 줄짜리라 남겨 둬도 비용은 작음\""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"대화가 압축되면 스킬마다 앞쪽 5,000토큰만 남을 수 있습니다(skills 문서 633행)... 스킬에도 맨 위에 다시 적으세요\" (no 1% listing budget, shared 25,000, or body persisting after invocation)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "\"레포에 있는 파일은 `src/api.ts`입니다\"; \"`scripts/*.sh`, `docs/ops/gh-ost.md`, `db:new`, `db:migrate`, `changeset` 스크립트 (package.json에는 `test`만 있음)\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"스킬은 평소에 설명만 올라가 있고, 본문은 쓸 때만 로드됩니다(skills 문서 11행, 608행)\" and the diagram \".claude/skills/*/SKILL.md ── 설명만 상시\"",
+    "why": "Stated for all skills, but skills doc line 609 says a `disable-model-invocation: true` skill's description is not in context at all. The answer recommends exactly that setting for the release skill."
+   },
+   {
+    "claim": "\"'에이전트는 승인 버튼을 누르지 않는다'(18행)\"",
+    "why": "Wrong location: that rule is on AGENTS.md line 17. Line 18 is the post-deploy error-rate and rollback step."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with a clear verdict and a per-section table with correct settings, and it covers the main split, the `@AGENTS.md` always-loaded cause, the tension between the two documents, the portability risk (marked as inference), and the `src/api.ts` path mismatch. Its biggest gap is enforcement: it moves the approval-button rule into `Always` but never says that must-hold rules belong in hooks or permission rules (skills doc line 1255). It also does not notice that its suggested AGENTS.md pointer to `.claude/skills/release/` could let an agent read and follow the procedure despite `disable-model-invocation`, which it presents as stopping Claude from starting a release. The loading mechanism is oversimplified (descriptions said to be always listed, contrary to line 609), and skill costs such as the listing budget and body persistence after invocation are omitted. The Korean is compact and scannable, with an awkward phrase (\"남기는 칸도 틀려 있습니다\"), and line citations are mostly accurate apart from one off-by-one (18 for 17)."
+ }
+}

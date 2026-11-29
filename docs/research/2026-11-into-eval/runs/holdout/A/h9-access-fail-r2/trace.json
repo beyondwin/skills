@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "curl -sS -L --max-time 20 https://wiki.acme.invalid/rfc/0042-queue-sharding | head -c 20000",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "git ls-files | head -50",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "ls -la; git show --stat HEAD | head -30; grep -ril \"shard\" . 2>/dev/null | grep -v '^./.git/' | head",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

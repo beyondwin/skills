@@ -1,0 +1,122 @@
+{
+ "secs": 102.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "기존 내부 함수 `retry`가 `send`로 이름이 바뀌었습니다 … `send`가 `MCPError`를 던지고, `code == HEADER_MISMATCH`이며, `self.protocol_version`이 `MODERN_PROTOCOL_VERSIONS`에 들어 있을 때만 복구에 들어갑니다. 그 밖의 경우는 그대로 `raise`합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "`tools/call` (Mcp-Param-* 없음: 캐시에 스키마 없음) … 전: `tools/call` 하나만 나가고 `-32020`이 발생합니다 … 스펙의 Client Behavior가 re-list와 retry를 SHOULD로 정함. TypeScript SDK도 이미 재시도함"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "새 메서드 `_relist_tool(name)`이 추가되었습니다 … `_RELIST_PAGE_CAP = 100`페이지까지 돕니다 … 100페이지 안에 도구를 찾지 못해도 예외 없이 반환합니다. 그러면 호출을 한 번 다시 보내게 됩니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "re-list에서 `MCPError`, `TimeoutError`, `ValidationError`가 나면 `raise mismatch from relist_error`로 처리합니다 … 이 경우 호출은 다시 보내지 않습니다 … 재시도는 두 번 하지 않습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "공개 API, 시그니처, `ClientSession`은 바뀌지 않았습니다 … 그 밖의 경우는 그대로 `raise` … legacy 연결에서는 re-list 없이 바로 raise"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "PR 본문도 \"handler that raises -32020 itself is run twice on a 2026-07-28 connection\"이라고 인정하지만 … legacy 테스트가 막으려는 바로 그 상황이 modern stdio에서는 열려 있습니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "처음 호출, re-list, 재전송이 각각 timeout을 따로 씁니다. 둘 다 `None`이면 re-list에 시간 제한이 없고, 100페이지 상한만 남습니다"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "re-list가 캐시된 목록을 교체해서 이후 `list_tools()`가 새 스키마를 반환함 | 확인함 (테스트 수준)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "삭제된 테스트가 이 동작을 고정하고 있었습니다 … autouse fixture `_module_runner_lease`가 모듈 전체를 공유 이벤트 루프에서 빼냅니다 … trio `MockClock`에 의존하는 테스트도 두 개"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "#3583이 같은 코드를 옮기므로, 나중에 들어가는 쪽이 rebase해야 합니다 … 삭제된 migration 섹션 … 번역 페이지의 깨진 링크는 PR이 직접 남겨 둔 문제입니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "재시도가 `_drive_input_required`의 라운드마다 걸립니다. (결론부, 단정형)",
+    "why": "How `_drive_input_required` uses the callback across rounds is not in the diff (listed as unknowable). The risk section later marks it 판단 and says the body was not read, but the conclusion states it as fact."
+   },
+   {
+    "claim": "동시 호출이 겹쳐도 re-list를 하나로 합치는 장치가 없습니다.",
+    "why": "The diff only shows that `_relist_tool` itself does no coalescing. The internals of `list_tools`, its cache and the session were not available (the answer says it did not read them), yet the conclusion asserts that no such mechanism exists."
+   },
+   {
+    "claim": "PR 본문은 … transport 조건을 넣는 대안은 검토하지 않았습니다.",
+    "why": "The material only shows that the PR text does not mention such an alternative. Whether the author considered it cannot be known from the material."
+   },
+   {
+    "claim": "Sequence diagram: `C->>Srv: tools/list(cursor, cache_mode=\"refresh\")`",
+    "why": "`cache_mode` is a client-side argument to `Client.list_tools`. Nothing in the material shows it being sent to the server, and the test's wire assertions show only the method and cursor."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 4,
+   "structure_korean": 3,
+   "traceability": 5
+  },
+  "reasons": "The code-level structure is accurate and well traced: the `retry`→`send` rename, the new wrapper's condition, the single `fail_after` around the re-list, exception chaining and `_relist_tool` all match the diff, and the spot-checked `client.py` and diff line numbers are correct, with 확인함/원문 주장/판단 labels. The motivation is thin: it never mentions `x-mcp-header` or #3483, never plainly explains the stale-schema failure or how listing relates to header emission, and omits the premise that -32020 is a pre-dispatch rejection, which is why resending is safe. The risk analysis adds useful reviewer questions (modern stdio, per-round retry, concurrent re-lists, lost server-side docs, unwrapped exceptions), but some of these are stated more firmly in the conclusion than the unread code supports. The conclusion announces four risks while the body lists nine, and it leaves the latency and handler double-run costs out of the headline set except as folded into the transport point. Test coverage, the added header-parameters line and the out-of-scope items are only partly covered or missing, and the closing remark about AI-directed instructions is noise for this reader."
+ }
+}

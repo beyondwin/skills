@@ -1,0 +1,17 @@
+{
+ "secs": 26.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X better explains the two-way exchange: Query matches a `control_response` by `request_id`, handles CLI-initiated hook and permission requests, and keeps stdin open so it can reply while stdout continues streaming. That gives the reader a concrete reason for delaying `end_input()`, which Y describes only as closing stdin. Y has a slight accuracy edge: it correctly distinguishes an invalid complete JSON line from a truncated tail at EOF, and X’s claim that all remaining frames reach the user overlooks the `sdk_host_only` session-state frames filtered in `query.py`. Both answers present CLI discovery as unconditional even though `options.cli_path` bypasses it, and both generalize a 64 KiB chunk limit documented only for asyncio. Y’s Korean walkthrough is easier to follow, but X’s account of how prompts, callbacks, and replies share the same pipes better serves the request."
+ },
+ "x": "D",
+ "y": "D2"
+}

@@ -15,6 +15,7 @@ or current support claim. The
 
 | Study | Date | What |
 | --- | --- | --- |
+| [into skill evaluation](2026-11-into-eval/README.md) | 2026-11-28 | External `into` versus no skill, minimal fix, intent-first redesign (`kws-explain` D/D2), CLAUDE.md lines and how-it-works on 11 holdout cases × 2 with two judges: no arm beats no skill on the registered metrics; into trails, D2 kept as an on-demand prototype; no human evaluation |
 | [kws-book-writer evaluation](2026-11-kws-book-writer-eval/README.md) | 2026-11-20 | Synthetic smoke, seeded-defect gate comparison (24/24 vs 22/24, gate simplified), private six-chapter pilot; reader adoption not measured |
 | [grok-video held-out travel check](2026-10-grok-video-heldout/README.md) | 2026-10-25 | Three new travels and one bare apple: 2/3 pinned first takes passed, bare end difference 47; hold plan has no start prompt; no skill edit |
 | [First-image visual direction with Grok alone](2026-10-image-first-direction/README.md) | 2026-10-23 | Four fresh one-call pairs: candidate 1 win, 2 losses, 1 disagreement; craft 4.30 vs 4.25, confirmed compliance 4/4 vs 3/4; no product change |

@@ -1,0 +1,17 @@
+{
+ "secs": 23.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both answers cover all six repository sections and preserve the human-only production approval rule in AGENTS.md. The decisive error is in Y’s release example. It puts a Markdown heading before the opening `---`, so copying it would cause Claude Code to ignore `disable-model-invocation: true` and leave the release skill eligible for automatic invocation (`claude-code-skills.md` lines 415 and 424). X better explains why a payment-failure symptom should surface the runbook automatically and why the release skill should avoid pre-approving rollback through `allowed-tools` (line 639). Y’s Korean is more concise, and it correctly identifies the four supplied project files, while X incorrectly reports five."
+ },
+ "x": "D",
+ "y": "D2"
+}

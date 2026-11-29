@@ -1,0 +1,124 @@
+{
+ "secs": 56.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "기존 `retry` 클로저는 이름만 `send`로 바뀌었고 하는 일은 같습니다. … 새 `retry`가 `send`를 감쌉니다 … `MCPError`이고, 코드가 `HEADER_MISMATCH`이고, `protocol_version ∈ MODERN_PROTOCOL_VERSIONS`일 때만 복구에 들어갑니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "tool을 한 번도 list하지 않았거나 schema가 바뀐 뒤에는 호출이 거부됩니다. spec은 이때 클라이언트가 \"re-list 후 retry\"하라고 SHOULD로 권고합니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "`list_tools(cursor=..., cache_mode=\"refresh\")`로 페이지를 차례로 받습니다. 대상 tool이 나온 페이지에서, 또는 cursor가 끝나면 멈춥니다. … 100페이지 안에서 tool을 못 찾아도 **재전송은 합니다.**"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`raise mismatch from relist_error`로 **원래의 -32020**을 올리고, 재전송은 하지 않습니다 … re-list가 성공하면 `send`를 한 번 더 부르고, 그 결과나 예외를 그대로 내보냅니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "공개 API, `ClientSession`, 서버 쪽은 바뀌지 않습니다. … `session.call_tool`을 한 번 보냅니다 … `protocol_version ∈ MODERN_PROTOCOL_VERSIONS`일 때만 복구에 들어갑니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "legacy 연결에서 재시도하지 않는 이유를 이렇게 댑니다. \"legacy server never validates headers, so the code can only come from the tool's own handler, which a resend would run twice.\" … \"A tool handler that raises -32020 itself is run twice on a 2026-07-28 connection\""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "`T`(거부된 call) + `T`(re-list 전체) + `T`(재전송), 즉 최대 3T입니다. … re-list에는 시간 제한이 없고 100페이지 상한만 남습니다 … 클라이언트 요청 3건: call, 해당 페이지까지의 list, call"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "`list_tools(cursor=..., cache_mode=\"refresh\")`로 페이지를 차례로 받습니다. … 이 PR은 그 캐시를 다시 채우는 일만 합니다."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "테스트 10개를 추가했습니다. 기존의 \"한 번 보내고 raise\" 동작을 고정하던 테스트는 반대 동작을 검증하는 테스트로 교체됐습니다."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "`migration.md`에서 SEP-2243 절 전체를 지웠습니다 … `header-parameters.md`에는 한 줄을 더했습니다. … 번역 문서의 What's new에는 지워진 anchor로 가는 죽은 링크가 남는다고 PR이 직접 밝히고 있습니다. … 나중에 들어가는 쪽이 rebase해야 합니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "공개 API, `ClientSession`, 서버 쪽은 바뀌지 않습니다."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "`MCPError`이고, 코드가 `HEADER_MISMATCH`이고, `protocol_version ∈ MODERN_PROTOCOL_VERSIONS`일 때만 복구에 들어갑니다"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "`T`(거부된 call) + `T`(re-list 전체) + `T`(재전송), 즉 최대 3T입니다."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "100페이지 안에서 tool을 못 찾아도 **재전송은 합니다.**"
+   },
+   {
+    "id": "x5",
+    "asserted": true,
+    "evidence": "re-list가 실패한 경우에도 항상 `-32020`이 보입니다. … 이 경로로 잡는 예외는 `MCPError`, `TimeoutError`, `pydantic.ValidationError` 세 가지뿐입니다. … 위의 세 가지가 아닌 transport 예외(연결 끊김 등)가 나면 그대로 밖으로 나갑니다."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "드라이버의 후속 라운드도 복구 로직을 거치게 됩니다.",
+    "why": "changes.diff:129 establishes that the driver receives the new callback. Its implementation is unavailable. R2 correctly makes callback use conditional, but the architecture section presents it as verified."
+   },
+   {
+    "claim": "클라이언트 요청 3건: call, 해당 페이지까지의 list, call",
+    "why": "Three requests describes a one-page recovery. PR.md:38–39 specifies one request per page, and changes.diff:414–416 shows four wire requests when the tool is on page two."
+   },
+   {
+    "claim": "여러 요청을 하나로 합치는 single-flight 처리가 없습니다.",
+    "why": "changes.diff:136–143 shows that each recovery invokes `list_tools`. The implementation of `list_tools` is unavailable, so the diff cannot establish whether concurrent refreshes generate separate wire requests."
+   },
+   {
+    "claim": "지워진 문서를 보면 `-32020`은 … 헤더 중복, `Mcp-Name`/`Mcp-Method` 불일치, base64 디코딩 실패가 그렇습니다.",
+    "why": "changes.diff:23–27 says malformed base64 is rejected but does not assign that rejection code. Lines 424–425 support `-32020` for a rewritten `Mcp-Name`. The supplied text does not establish that every listed failure returns that code."
+   },
+   {
+    "claim": "이 모듈의 기존 테스트 전부의 실행 방식과 시간이 바뀝니다.",
+    "why": "changes.diff:229–231 establishes the module-wide event-loop fixture override. The materials contain no timing comparison showing that every existing test's runtime changes."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The Korean answer leads with the architectural change and traces the version guard, cursor walk, exception chain, and single resend to specific diff lines. It identifies the pre-dispatch condition that makes a resend safe, but gives more space to speculative risks than to the schema-drift test, which shows that a later cached `list_tools()` returns the updated schema. Its three-request count misses pagination, and its statement that callers always see `-32020` conflicts with its own accurate account of the three caught exception types. Most source references are precise, but the answer presents callback use in later rounds as verified in one section and conditional in another."
+ }
+}

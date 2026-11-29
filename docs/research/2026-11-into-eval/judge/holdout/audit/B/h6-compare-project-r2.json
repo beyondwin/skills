@@ -1,0 +1,102 @@
+{
+ "secs": 44.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:164는 Claude Code가 프로젝트 스킬을 찾는 경로를 설명한다. 다른 에이전트가 그 경로를 무시하는지, 그때 오류를 내는지는 명시하지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/docs/agents-md.txt:33-35,80,193-194는 Codex·Cursor 호환성과 가장 가까운 AGENTS.md를 읽는 동작을 설명한다. materials/project/CLAUDE.md:1에는 @AGENTS.md 참조가 있다. 세 에이전트가 매 세션 전문을 읽는다는 근거는 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/project/AGENTS.md:26-32에서 29행은 생략 표시와 함께 런북을 ‘총 약 400줄’이라고 한다. 현재 32줄에 약 400줄을 더한다는 산식은 제시하지 않는다. materials/docs/agents-md.txt:193-194도 매 세션의 전체 로드량을 명시하지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:629,633에 따르면 호출한 본문은 이후 턴에도 남지만, 대화가 압축되면 일부가 잘리거나 오래된 스킬이 통째로 빠질 수 있다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/project/AGENTS.md:10은 TypeScript strict를 요구하되, any가 불가피하면 이유를 주석으로 적고 쓸 수 있다는 예외를 둔다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:22,164는 여러 도구가 쓰는 스킬 표준과 Claude Code의 프로젝트 탐색 경로를 설명한다. 다른 도구의 경로 탐색이나 오류 처리까지 규정하지 않는다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/docs/agents-md.txt:33-35,80,193-194는 여러 에이전트의 호환성과 파일 선택 규칙을 설명한다. materials/project/CLAUDE.md:1의 참조까지 고려해도 ‘모든 에이전트가 세션마다 전부’ 읽는다는 보장은 없다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:618-622,629,633에 따르면 등록된 스킬 이름을 메시지 맨 앞에 쓰면 본문이 로드된다. 이후 압축에서 본문 일부나 전부가 빠질 수 있어 세션 끝까지 유지된다는 주장은 어긋난다."
+   },
+   {
+    "n": 9,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:581,585,602는 disable-model-invocation: true를 설정한 배포 스킬을 Claude가 스스로 호출할 수 없다고 명시한다. 이 보장의 범위는 해당 스킬 호출이다."
+   },
+   {
+    "n": 10,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:118,164에 따르면 SKILL.md는 저장소 경로에 커밋하는 Markdown 파일이다. materials/project/AGENTS.md:23도 경로로 별도 문서를 안내한다. 저장소 읽기 권한이 있는 에이전트가 안내된 경로로 파일을 직접 열 수 있다는 추론은 타당하다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“`.claude/skills/`는 Claude Code만 읽습니다(164줄).” Other agents will lose visibility “오류도 나지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“AGENTS.md는 Codex·Cursor·Claude Code 같은 코딩 에이전트가 세션마다 통째로 읽는 팀 규칙 파일입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“지금:  AGENTS.md(32줄 + 생략된 런북 약 400줄) ──세션마다 전부──▶”"
+  },
+  {
+   "by": "score",
+   "claim": "“그때 SKILL.md 본문이 들어오고, 세션이 끝날 때까지 남습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“strict, `any` 금지”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`.claude/skills/`는 Claude Code만 읽습니다(164줄). … 그 에이전트들에게 보이지 않게 되고, 오류도 나지 않습니다. (the diagram also says 'Claude Code만')"
+  },
+  {
+   "by": "score-claude",
+   "claim": "AGENTS.md는 Codex·Cursor·Claude Code 같은 코딩 에이전트가 세션마다 통째로 읽는 팀 규칙 파일입니다 (the diagram repeats '세션마다 전부' for Codex·Cursor and '모든 에이전트')"
+  },
+  {
+   "by": "score-claude",
+   "claim": "사람이 `/release`를 치면 그때 SKILL.md 본문이 들어오고, 세션이 끝날 때까지 남습니다(629줄)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "코드가 준비돼 보여도 Claude가 스스로 배포를 시작하지 않습니다(581줄)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "다른 에이전트는 이 경로를 보고 파일을 직접 열 수 있습니다."
+  }
+ ]
+}

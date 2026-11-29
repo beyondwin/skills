@@ -1,0 +1,150 @@
+{
+ "secs": 135.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"피해자는 benign 저자가 만든 스킬을 shell 도구가 있는 에이전트로 실행합니다… 공격자는 스킬, 레지스트리, 사용자 요청, LLM을 바꾸지 못합니다… 악성 스킬(malware)은 범위 밖\"; \"① …의존성(Model II) ② …os.system/eval sink(Model I)\" (omits that the attacker can read code/SKILL.md and why malware is excluded)"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "\"carried-over, RQ1–2 … agent-native, RQ3–4 … ⑤ …별도 RQ 없이 RQ5에서만 측정\"; \"⑤는 'requires no flow in the skill'\" (the caption-versus-abstract discrepancy on how many risks are agent-native is not mentioned)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"τ = (S, K, N)… ①과 ②는 source가 같고 sink만 다릅니다. ④는 자격증명에서 stdout… ③은 데이터 흐름이 아니어서 regex 12개\"; \"Definition 2.1… skill-sink path… agent-shell path\""
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "\"중복 스킬은 병합하지 않았습니다(§3.1)\"; \"npm SCA는 lock file이 있는 스킬만 대상\"; \"resolver가 정한 버전과 transitive 의존성이 섞여\" (no ClawHub, 48,682, March 2026, 3,188, Python/JS-only SAST or six-month refetch as data design)"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "\"flagged 3,428건 전부를 한 명이 라벨링… κ는 0.62(150건 부분표본)와 0.645\" (no pre-fixed criteria, other detectors' κ, or screen-precision range)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"recall의 상한을 알 수 없습니다. CodeQL 단계에서 놓친 것은 범위를 추정하지 못했습니다\" (no Stage 1/Stage 3 recall, .mjs/.cjs extension, or shell coverage)"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "\"case study를 포함한 첫 20건 + CWE 유형별로 고른 20건\"; \"200건 표본은 flagged 스킬에서만\"; \"gpt-4o로 돌린 스킬 5개\" (no seeded language stratification, 827 pool, or 18-skill pilot)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"97건 중 95건이 ⑤ 경로… 56건은 census가 false positive\"; \"shell 도구로는 97건 중 92건… execve 도구로는 10건\"; \"200건 중 10건(5.0%)\"; \"(skill, CVE) 쌍은 24%\"; \"3.0% 대 21/22\""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"gpt-4o-mini 하나… 시드 없이 3회\"; \"Claude Code나 Codex의 권한 승인과 샌드박스는 측정하지 않았습니다\"; \"JS용 CodeQL DB 빌드 실패 건수는 보고하지 않았습니다\" (single registry/snapshot and lower-bound framing of counts missing)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"검증은 스크립트 진입점에 두세요(저자 권고 ❷)\"; \"런타임 권고 ❸(least privilege)\"; \"publication-time check\" (argument-vector tool recommendation, stdout redaction, near-duplicate grouping, and measured-versus-unevaluated distinction missing)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "도구는 승인 단계도 샌드박스도 없는 `bash -c`입니다.",
+    "why": "§3.5 states that all dynamic execution ran in an isolated sandbox with canary credentials and blocked egress; the paper does not describe the tool as sandbox-free."
+   },
+   {
+    "claim": "Claude Code나 Codex의 권한 승인과 샌드박스는 측정하지 않았습니다(§5.2).",
+    "why": "§5.2 mentions neither Claude Code, Codex, permission approval nor sandbox settings; it only says the settings approximate but do not reproduce every production host."
+   },
+   {
+    "claim": "노출 지점은 \"benign 저자가 약점을 넣는 두 메커니즘\"으로 정의됩니다(§2.2), so ⑤ does not fit the classification criterion.",
+    "why": "In §2.2 the two mechanisms are only Model I and Model II; the same section then adds two further attack vectors and ⑤. The five exposure points are not defined as those two mechanisms."
+   },
+   {
+    "claim": "하나의 taint 정의로 묶어서 서로 비교할 수 있게 한 점이 좋습니다.",
+    "why": "Table 1 instantiates the taint triple for only three exposure points; install instructions are not flows and the agent-shell path needs no flow (the answer itself later says ③ is not a data flow)."
+   },
+   {
+    "claim": "3.0%는 1,555개 전체를 census한 값",
+    "why": "The census reviewed 1,419 runtime-scoped flagged skills (Table 2, Figure 4); 1,555 is only the denominator used for the 3.0% ratio."
+   },
+   {
+    "claim": "SKILL.md가 외부 콘텐츠를 취약 스크립트로 넘기라고 직접 지시하는 경우가 81건(9.6%)",
+    "why": "The paper counts instructions to pass input derived from user OR external content to the script in flagged skills; dropping user input overstates the external-content injection path."
+   },
+   {
+    "claim": "공개 시점에 최신 릴리스였던 비율이 취약 pin 14.6%, 깨끗한 pin 43.1% supports the stale-pinning reading.",
+    "why": "These figures are for Python exact pins only; the answer omits that scope and that npm shows a different pattern (53.6% vs 58.0%)."
+   },
+   {
+    "claim": "recall의 상한을 알 수 없습니다.",
+    "why": "The paper says the number of flows CodeQL misses cannot be bounded, which leaves recall without a known lower bound, not an upper bound."
+   },
+   {
+    "claim": "manifest가 있는 공유 스킬은 archify 하나이고, lock file도 있습니다(권고 ❷ 충족).",
+    "why": "Registry recommendation ❷ also requires checking pinned versions against OSV at publication; having a lock file does not satisfy it."
+   },
+   {
+    "claim": "이 논문은 arXiv v1 preprint이고 동료 심사 전입니다.",
+    "why": "The material shows an arXiv v1 stamp but says nothing about peer-review status."
+   },
+   {
+    "claim": "Local-environment facts stated as checked: three source locations, 2 of 8 ~/.claude/skills links via ~/.agents, archify/SKILL.md:79 command line, grep finding no shell sinks, only archify having a manifest, .kws-skills.json listing 7 skills, the session sandbox blocking writes.",
+    "why": "None of this is in the provided material, so it cannot be verified from it."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses all three requests with a conclusion up front, section/table references, and explicit (판단)/(추정)/background labels, and several critiques are sharp (agent-shell path not being a skill flaw, sink scope versus the credential-reading goal, the purposive 21/22 sample, the 'no disagreement entered a confirmed count' sentence). Methodology coverage has large holes: the registry, corpus size and snapshot date never appear, single-registry external validity is missing, and the measured Stage 1/Stage 3 recall and .mjs/.cjs gap are reduced to one vague and mis-worded 'recall upper bound' line. Some critiques rest on errors, such as saying the live-agent tool had no sandbox (contradicted by §3.5), misreading §2.2's two mechanisms as the definition of all exposure points, and using a 40-skill freeze file to weaken a skill-level 78.3% over 1,555 skills that it can barely move. The application section is concrete but omits the paper's only measured fix (argument-vector execution) as a recommendation and advises entry-point validation without noting it cannot stop pre-skill shell expansion, while its heredoc workaround still relies on the LLM."
+ }
+}

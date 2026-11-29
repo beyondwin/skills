@@ -1,0 +1,17 @@
+{
+ "secs": 36.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Both answers explain the race clearly: a subagent can leave the task ledger before `result` arrives while its completion still owes the parent a turn that needs stdin for control replies. X is more precise about the central close decision. Y says `idle` after a result ends the run, but X follows that path through `_maybe_end_run()` and explains why stdin stays open if a tracked task remains, exactly as `test_idle_with_a_tracked_task_in_flight_keeps_stdin_open` verifies. Y is easier to follow in Korean and usefully distinguishes bounded monitors from persistent monitors, which the CLI excludes from `running`. X’s suggestion that process exit might take roughly twice the ceiling is speculative: the reported shim test measured 5.0 seconds to stdin closure, and the PR gives no corresponding process-exit measurement."
+ },
+ "x": "D",
+ "y": "A"
+}

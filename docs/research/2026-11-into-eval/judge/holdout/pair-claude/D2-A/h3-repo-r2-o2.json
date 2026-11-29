@@ -1,0 +1,19 @@
+{
+ "secs": 97.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X covers more of the requested path: string and AsyncIterable prompts, the control_request to control_response round trip, stripping the SDK MCP `instance` and routing `mcp_message` to SdkMcpBridge, and a correct three-way stdin-close rule; Y omits AsyncIterable input and SDK MCP routing. Both have real errors: X says options.env overrides CLAUDE_AGENT_SDK_VERSION (the SDK applies the version after options.env) and that ClaudeSDKClient closes stdin only at disconnect (an AsyncIterable passed to connect() goes through stream_input, which closes it). Y garbles the end-of-run rule by presenting 'no tracked background agent' as an alternative to idle without limiting it to CLIs that send no session state, and says query() waits at most until the ceiling, although the ceiling counts only time between turns, skips tracked agents, and can be disabled with 0. Y adds worthwhile depth and judgment that X lacks (write lock, line framing, BatBadBut, forward-compatible parsing, custom-transport semantics, duplicated assembly with differing session_id) with precise citations, so depth is even. X's staged walkthrough and routing and sequence diagrams are easier to follow than Y's citation-dense list, which returns to stdout reading after describing stdin closure."
+ },
+ "x": "A",
+ "y": "D2"
+}

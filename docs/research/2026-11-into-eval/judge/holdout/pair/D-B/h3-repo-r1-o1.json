@@ -1,0 +1,17 @@
+{
+ "secs": 28.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X correctly explains the most consequential lifecycle detail in `_internal/query.py`: a plain string query can close stdin immediately after sending the prompt, while hooks, permission callbacks, or SDK MCP servers can require it to stay open across turns. Y says stdin closes on `result`, which gives the wrong sequence for its own callback-free example, and calls stdout bidirectional even though replies travel on stdin. X also explains why the reader starts before `initialize()`, how request IDs match responses to waiters, and how `AsyncIterable` input is written in the background. Y’s compact Korean walkthrough is easier to scan, but X better serves a developer seeking the reasoning behind the design. Both CLI discovery summaries omit the explicit `options.cli_path` override that takes precedence over the bundled binary."
+ },
+ "x": "D",
+ "y": "B"
+}

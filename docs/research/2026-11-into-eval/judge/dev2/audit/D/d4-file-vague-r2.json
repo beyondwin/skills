@@ -1,0 +1,138 @@
+{
+ "secs": 50.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/workflows/claude-code-review.yml:44-46 — `auto`는 권한이 필요한 도구 호출의 실행을 심사한다. `--allowedTools` 목록을 생략했다는 설명을 모든 도구의 선택까지 `auto`가 맡는다는 뜻으로 바꿨다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:15-16 — 포크에서 온 PR은 리뷰 job을 건너뛴다. 조건식은 소스 저장소 이름만 비교하므로 작성자의 조직 소속이나 write 권한까지 확정할 수 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:20-24,48-57 — 프롬프트는 피드백을 요청하지만 게시 위치는 지정하지 않는다. `pull-requests: read` 설정도 PR 코멘트 작성을 뒷받침하지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:34-45,48-57 — 인증 주석은 Claude API 접속을 설명한다. GitHub App 설치나 코멘트용 토큰 사용 절차는 없고, 프롬프트에도 `gh pr comment`나 인라인 코멘트 도구 지시가 없다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:36-42 — 정적 API 키 대신 OIDC를 쓴다고 설명한다. 대체 입력명 `anthropic_api_key`나 secret 이름 `ANTHROPIC_API_KEY`, 전환 절차는 제시하지 않는다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:17-19 — `runs-on`이 요구하는 러너 라벨은 확인된다. 해당 러너가 없을 때의 큐 상태와 최종 실패 여부는 설명하지 않는다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:46 — `--model`은 사용할 모델을 `claude-opus-4-6`으로 지정한다. 출시 시점이나 후속 세대에 관한 정보는 없다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:27-30 — `fetch-depth: 1`은 최초 체크아웃의 깊이를 정한다. base 커밋이 로컬에 있는지 확인한 결과는 없고, 추가 fetch 후의 `git diff`까지 불가능하다는 근거도 없다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:1-5 — 제공본의 경로는 확인된다. GitHub의 워크플로 검색 경로나 원본 저장소에서의 배치 위치는 자료에 명시되지 않았다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:3-16 — `opened`와 `synchronize`가 트리거다. 파일에는 PR별 `concurrency` 설정이 없고, 중복 실행 취소로 비용이 줄었다는 근거도 없다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:17-19 — `ubuntu-24.04-firewall` 라벨을 지정한다. 일치하는 러너가 없을 때 얼마나 대기하는지, 이후 실패하는지는 자료에서 알 수 없다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:17-18 — 주석은 `.github/egress-firewall.yaml` 경로를 참조한다. 제공된 워크플로 하나로 원본 저장소의 `.github/` 디렉터리 유무나 전체 파일 수를 확인할 수 없다."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "materials/workflows/claude-code-review.yml:44-46 — 주석은 `auto`의 심사 대상을 권한이 필요한 도구 호출로 한정한다. 어떤 도구를 선택할지 전부 결정하는 모드라는 설명과 다르다."
+   },
+   {
+    "n": 14,
+    "class": "unsupported",
+    "evidence": "materials/workflows/claude-code-review.yml:3-5,32-35,48-50 — PR 이벤트로 액션을 실행하고 액션에 `prompt`를 입력하는 것은 확인된다. 액션이 별도의 PR 컨텍스트를 구성해 Claude Code에 함께 전달하는 과정은 나타나지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“어떤 도구를 쓸지는 auto 모드 판단에 전부 맡깁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“fork는 막혀 있어서 PR 작성자는 write 권한이 있는 내부 인원으로 한정됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“리뷰 결과” → “PR 코멘트 또는 Action 로그”"
+  },
+  {
+   "by": "score",
+   "claim": "“코멘트를 남기려면 보통 Claude GitHub App을 설치해서 그 토큰을 쓰고, 프롬프트에서 `gh pr comment`나 inline comment 도구를 쓰라고 지시합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“그게 안 되면 `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`로 바꿉니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“org에 이 라벨의 러너가 없으면 job은 실패하지 않고 러너를 기다리며 queued 상태로 멈춥니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`claude-opus-4-6`은 지금 기준으로 이전 세대입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`fetch-depth: 1`이라 로컬에서 base와 `git diff`는 안 됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“지금 위치(`materials/`)에서는 GitHub이 인식하지 않습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`concurrency: { group: claude-review-${{ github.event.pull_request.number }}, cancel-in-progress: true }` 를 켜서 비용을 줄입니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "여러분 org에 이 라벨의 러너가 없으면 job은 실패하지 않고 러너를 기다리며 queued 상태로 멈춥니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "(확인함: 파일에서 직접 본 것) 이 레포에는 `.github/` 디렉터리 자체가 없습니다 / 레포에는 이 파일 하나뿐"
+  },
+  {
+   "by": "score-claude",
+   "claim": "어떤 도구를 쓸지는 auto 모드 판단에 전부 맡깁니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "다이어그램: claude-code-action → Claude Code 에 `prompt + PR 컨텍스트` 전달"
+  }
+ ]
+}

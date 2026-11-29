@@ -1,0 +1,17 @@
+{
+ "secs": 26.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives the clearer Korean summary of the motivation by introducing the Python shim, hand-written state machine, and binding generator before comparing the five rejected alternatives. Its claim that each project builds its own coroutine type overstates the evidence in lines 55–79, where the pydantic-core example describes a contributor asking how to await from Rust. Y explains how the queue replaces a user-written state machine, including how a callback can use one result to enqueue a dependent await and how its return code controls exception routing. Y also draws a concrete tradeoff from the C++ trampoline example: if an await fails and an error handler continues, a wrapper that pops closures only on success can dispatch the wrong closure next. Those details give Y the edge for this reader, although its repeated flow diagram and typo report dilute the focus."
+ },
+ "x": "B",
+ "y": "D"
+}

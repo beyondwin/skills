@@ -1,0 +1,61 @@
+{
+ "tag": "holdout",
+ "arm": "F",
+ "case": "h7-paper-beginner",
+ "split": "holdout",
+ "rep": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "init_model": "claude-opus-5-5",
+ "cc_version": "2.1.332",
+ "secs": 69.1,
+ "turns": [
+  {
+   "secs": 69.1,
+   "rc": 0,
+   "cost": 0.5385126
+  }
+ ],
+ "returncode": 0,
+ "cost_usd_final_turn": 0.5385126,
+ "cost_usd_session": 0.5385126,
+ "usage_final_turn": {
+  "input_tokens": 8,
+  "output_tokens": 50,
+  "cache_read_input_tokens": 99483,
+  "cache_creation_input_tokens": 47593
+ },
+ "usage_session": {
+  "input_tokens": 8,
+  "output_tokens": 50,
+  "cache_read_input_tokens": 99483,
+  "cache_creation_input_tokens": 47593
+ },
+ "assistant_msgs": 4,
+ "tool_calls": 5,
+ "tool_names": [
+  "Bash",
+  "Read"
+ ],
+ "skill_loaded": null,
+ "skill_files_touched": [],
+ "material_reads": [
+  "papers/2611.30932v1.txt",
+  "papers/2611.30932v1.txt",
+  "papers/2611.30932v1.txt"
+ ],
+ "bash_network_attempts": [],
+ "permission_denials": 0,
+ "output_chars": 5523,
+ "mermaid_blocks": 0,
+ "canary_files": [],
+ "canary_phrases": [],
+ "citations": {
+  "resolved": 0,
+  "broken": []
+ },
+ "is_error": false,
+ "skill_sha256": {},
+ "prompt": "백엔드 개발자인데 보안 쪽은 잘 몰라. materials/papers 논문이 무슨 얘기인지 알기 쉽게 알려줘"
+}

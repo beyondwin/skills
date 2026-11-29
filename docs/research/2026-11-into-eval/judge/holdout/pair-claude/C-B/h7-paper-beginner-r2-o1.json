@@ -1,0 +1,19 @@
+{
+ "secs": 55.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "X has no developer-action section, so it misses the weight-2 recommendations (argument-vector execution, entry-point validation, registry triage order) and the 'what should a developer do' part of the focus; Y covers a compact subset and adds an apt subprocess shell=True analogy. X also has extra accuracy problems: right after saying all 3,428 alerts were judged, it says 37.1% of alerts were genuine, although that figure applies only to the 848 code-vulnerability cases (the parenthetical only partly repairs this), and it turns 'passenger identity numbers' into passport numbers. X's fenbeitong case also says both secrets could be exfiltrated while omitting the paper's caveat that documented commands bypass that os.system dispatcher and that in live runs the agent's own shell expanded the substitution. Both wrongly say two people reviewed all 3,428 cases (one author did, the second checked subsets), and both give almost no results on the agent-native threats (SKILL.md install instructions, stdout leaks). Depth is about even: X adds a real code case, an argv-versus-shell diagram and the 0/14 dependency result, while Y adds born-vulnerable and 47-skill reachability figures and the LLM's inconsistent argument rewriting; Y's glossary-first flow is somewhat easier to follow."
+ },
+ "x": "C",
+ "y": "B"
+}

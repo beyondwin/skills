@@ -1,0 +1,130 @@
+{
+ "secs": 95.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "이런 과제 3개의 평균 lift가 +74.6pp … 전체 칸의 4%(63/1,421)지만 누적 lift의 18% … 18.7pp에서 16.1pp로 … 2건은 통제된 채점기 실행으로, 1건은 코드 검토로 확인 … 누설 때문인 몫이 얼마인지는 모릅니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "유의한 과제: 이득 26개 / 손해 0개 (FDR 10%) … '유의한 손해 없음'이 '해롭지 않음'을 뜻하지는 않습니다. 조건당 3회로는 검정력이 낮습니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "r0=0인 칸(전체의 58%)은 손해가 산술적으로 불가능합니다. r0=1인 칸은 3회 중 1번만 실패해도 33pp 하락으로 보입니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "스킬 효과가 0이어도 잡음만으로 음수 칸이 약 327.7개 나와야 합니다. 실제로는 169개였습니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "r0≥0.8로 골라 낸 칸은 판단 시행에서 −16.1pp였지만, 따로 떼어 둔 시행에서는 −0.5pp로 돌아왔습니다. 평균으로의 회귀입니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "로그 재현 +2~3pp → 라벨 섞어도 +4.5~6.5pp → held-out에서는 유의하지 않음 … 순전히 잡음만으로 이 칸에서 약 +10pp의 \"개선\""
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "held-out으로 채점 … 라벨을 섞은 데이터로 같은 분석 … fold는 과제 단위 … AUC는 r0>0인 칸에서만 … 대조군의 스킬 세트를 고정 … 24pp 넘는 손실이어야 80% 확률로 잡힙니다"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "분석 단위 = (설정, 과제) 칸 1,421개, 조건당 최대 3회 … 고정된 스냅샷이라 SkillsBench의 최종 데이터와 다릅니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "스킬을 켠 시행 184건 중 155건에 내장 스킬 48개를 더 넣었습니다. 스킬을 끈 6건 중 4건에도 같은 48개가 들어 있었습니다"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "에이전트를 다시 돌리지는 않았습니다 … 고정된 스냅샷 … 장애가 한 조건의 여러 시행에 몰리면 순열검정의 가정이 깨집니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "논문 VI장의 권고와 근거 숫자를 우리 실험에 맞게 옮겼습니다.",
+    "why": "Much of the table does not come from Section VI: floor/ceiling and the noise-null counts are from Section IV, and trial dependence is from Section VII. Actions such as fixing the trial count in advance, logging failure causes and counting infrastructure failures separately are not paper recommendations at all."
+   },
+   {
+    "claim": "조건당 3회면 과제 lift의 표준오차가 약 10pp입니다. 그래서 24pp 넘는 손실이어야 80% 확률로 잡힙니다. 10회로 늘리면 약 13pp까지 잡힙니다",
+    "why": "Lines 428-436 make this conditional on a task pooled over 18 configurations, a moderate pass rate, independent binary trials and an uncorrected one-sided 5% test, for planning only. Stated unconditionally, it badly understates the uncertainty of a smaller in-house experiment."
+   },
+   {
+    "claim": "칸 하나가 거치는 과정 … 2. 칸 안에서 조건 라벨을 10만 번 섞어 p값을 구합니다.",
+    "why": "Labels are shuffled within cells, but the statistic and p-values are task-level lift across 83 tasks (lines 213-220). No per-cell p-value is computed."
+   },
+   {
+    "claim": "손해가 있어 보이던 칸이 진짜인지 다시 봤습니다. r0≥0.8로 골라 낸 칸은 … −0.5pp로 돌아왔습니다. 평균으로의 회귀입니다.",
+    "why": "The r0≥0.8 group is a high-baseline selection, not the apparent-loss selection. Cells selected for apparent loss stayed at −9.9 pp on held-out trials (95% interval −16.8 to −2.7), and the authors say they are not pure noise (lines 295-300). The answer omits this, so the reader would conclude the losses vanished."
+   },
+   {
+    "claim": "그런데 그 숫자가 무엇을 재는지, 손해가 실제로 있는지는 아무도 확인하지 않았습니다.",
+    "why": "The paper makes no such claim. Its related work says Wang et al. had already shown that raw gain scores are confounded with baseline capability (lines 464-468)."
+   },
+   {
+    "claim": "게이팅 … 방식도 따로 떼어 둔 시행에서는 이득이 없었습니다.",
+    "why": "The paper reports no statistically significant improvement and says intervals crossing zero do not prove zero gain (lines 316-318, 427-429)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 3,
+   "traceability": 2
+  },
+  "reasons": "The answer addresses both parts concisely and gets the main figures right (+74.6 pp gap tasks, 327.7 vs 169 loss cells, replay vs shuffled-label vs held-out gating), with useful caveats that the 18% share is not causally quantified and that non-significance is not harmlessness. Its biggest flaw is presenting the r0≥0.8 rebound as the check on whether apparent losses were real while omitting that apparent-loss cells remained at −9.9 pp on held-out trials. The power numbers drop their 18-configuration and test assumptions, which would directly mislead the user's own experiment design, and a mixed set of paper findings and the writer's own advice is attributed to Section VI. Mechanism coverage is thin or wrong: p-values are described as per-cell, the three-way role of r0 is missing, and the +10 pp example never shows the 0.34 × 30 pp step. The cautions table comes before the paper summary and uses terms before explaining them, the heading \"손해를 볼 수 없다\" reads as \"cannot suffer a loss\", and few claims carry locations."
+ }
+}

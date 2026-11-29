@@ -1,0 +1,19 @@
+{
+ "secs": 104.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "X is somewhat more accurate with cleaner `_internal/` citations, though it wrongly implies the background-wait ceiling caps how long query() can hold the process (running turns and tracked agents are not cut off), garbles the stdin-close condition, and overstates the atexit reaper as firing whenever the parent dies. Y has more slips: it says all tool execution happens inside the CLI although in-process SDK MCP tools run in Python, files `_errors.py` under a compatibility layer, draws end_input() after the result even for the no-callback case (contradicting its own step ⑪), promises no zombie child despite close()'s raw-asyncio-cancel caveat, and cites bare `client.py`/`query.py` for `_internal` files that share names with public ones. Y covers the request more fully, including the AsyncIterable/stream_input path (absent from X), instance-stripped --mcp-config with SdkMcpBridge routing, and how control_response replies are written, and its staged walkthrough, table and JSON examples are easier to follow. X offers more design reasoning (cleanup order, write lock, #625 grace period, atexit reaper) and critical observations such as the divergent session_id values, while Y explains the reverse-request round trip better, so neither is clearly better overall."
+ },
+ "x": "D2",
+ "y": "F"
+}

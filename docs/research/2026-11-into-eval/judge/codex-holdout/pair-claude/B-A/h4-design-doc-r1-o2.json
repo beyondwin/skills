@@ -1,0 +1,19 @@
+{
+ "secs": 35.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "tie",
+  "reasons": "Neither answer has a serious fabrication, though Y narrows the per-callback-data argument to 'the two callbacks' sharing local state, while the PEP says all callbacks of a PyAsync object are pieces of one coroutine function. X covers materially more of the design rationale: one object slot plus one C pointer slot replacing PyAwaitable's variadic arrays (bugs, binding-generator access), and why GetValue returns a strong reference, both of which Y essentially omits apart from mentioning a single C data pointer. X's rejected-alternatives table is also more complete, giving the static-variable/thread-safety objection to the switch-style callback, the closure-queue workaround for per-callback data, and the internal CPython helpers argument against staying third-party, all missing from Y. Y's explicit trade-off paragraph (control flow split across callbacks) and walk-through of the packet example are useful but do not offset these gaps, and its phrase '그 배포 방식' leaves the vendoring problem vague. Both omit the 2024 'implementable with the public C API' objection with its precedent rebuttal, and the callback return-code remapping."
+ },
+ "x": "A",
+ "y": "B"
+}

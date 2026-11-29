@@ -1,0 +1,19 @@
+{
+ "secs": 69.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "tie",
+  "reasons": "Both are largely faithful on listing versus body loading, the invocation paths and flags, persistence, the 5,000/25,000-token compaction rule and the 1%/1,536-character listing limits, and both omit the budget-tuning knobs and the fact that allowed-tools does not restrict tools. X states flatly that argument substitution comes first in rendering, although line 534 only orders arguments before ${CLAUDE_*} and says nothing about `!` commands; Y labels that ordering as its own inference, and it is also more precise that Explore/Plan start without CLAUDE.md and that -p/Agent SDK runs wait for forked results. Y adds useful mechanism and critical points (PreToolUse not firing for injected commands, project allowed-tools applying in untrusted folders under -p), while X is somewhat better on lifecycle details (disallowed-tools, effort, hooks persisting) and on the advice to put key instructions near the top for compaction. Y is weakened by an unverifiable, confusing aside about its own `kws-explain` invocation and by a Mermaid diagram that may show as raw text in a terminal, so its edge is narrow."
+ },
+ "x": "D2",
+ "y": "D"
+}

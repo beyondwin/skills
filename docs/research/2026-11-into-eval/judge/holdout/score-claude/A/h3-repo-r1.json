@@ -1,0 +1,126 @@
+{
+ "secs": 114.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`query()`와 `ClaudeSDKClient`는 결국 같은 부품(`SubprocessCLITransport`와 `Query`)을 조립합니다 (plus the layer diagram: 공개 API → _internal/client.py → Query → Transport(ABC)/SubprocessCLITransport, and the list of helper modules)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`InternalClient().process_query()`가 내놓는 메시지를 그대로 yield합니다 … `SubprocessCLITransport(prompt, options)`를 만들고 `connect()`를 호출합니다 (`_process_query_inner` and custom transport are also named)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, stderr=PIPE 또는 None)`로 실행합니다 … 입력과 출력은 **항상 `stream-json`**입니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "문자열 프롬프트도 argv로 넘기지 않고 stdin으로 씁니다 … **AsyncIterable 프롬프트**는 `stream_input()`이 하나씩 쓴 다음, 같은 대기 로직으로 넘어갑니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`control_response` | 대기 중인 `_send_control_request`의 Event를 깨워 응답을 넘김 … `control_request` | `_handle_control_request`를 별도 태스크로 실행 … 각 메시지는 `parse_message()`로 … 바뀝니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`is_streaming_mode=True`로 고정 … `query.start()`는 백그라운드 태스크 `_read_messages()`를 띄웁니다 … `hook_N`이라는 ID만 보내고 … 타임아웃은 기본 60초이고 `CLAUDE_CODE_STREAM_CLOSE_TIMEOUT`으로 조정 (the 60 s floor is not stated)"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "패키지 안의 `_bundled/claude`를 먼저 봅니다. 없으면 `shutil.which(\"claude\")` … 상속받은 `CLAUDECODE`는 지우고 … stderr는 `options.stderr` 콜백이 있을 때만 파이프로 (no `options.cli_path` override, `CLINotFoundError`, or `options.env` precedence)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "`permission_prompt_tool_name=\"stdio\"`로 바꿉니다. 그러면 CLI가 권한 요청을 stdout의 제어 메시지로 보냅니다 … SDK MCP 서버는 `instance` 필드를 뺀 설정만 `--mcp-config`로 … `mcp_message`: `SdkMcpBridge`가 JSON-RPC를 인프로세스 MCP 서버에 넘깁니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "hooks, `can_use_tool`, SDK MCP가 **하나도 없으면** 첫 `result`에서 바로 stdin을 닫습니다 (wrong branch; the code closes stdin at once without waiting for a result) … `session_state_changed`가 `idle`이 되는지, `_inflight_tasks`, 상한 타이머(`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "`query.close()`가 shield된 스코프 안에서 … `transport.close()`는 stdin을 닫고 5초 동안 정상 종료를 기다립니다 … SIGTERM … SIGKILL … 의미 없는 `ProcessError` 대신 `ResultError`로 바꿔서 올립니다 … atexit reaper"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "hooks, `can_use_tool`, SDK MCP가 하나도 없으면 첫 `result`에서 바로 stdin을 닫습니다.",
+    "why": "Contradicted by _internal/query.py:1135-1146: when _has_bidirectional_needs() is false, wait_for_result_and_end_input skips the wait and calls transport.end_input() immediately, so stdin closes right after the string prompt is written (or the input stream is exhausted), without waiting for any result."
+   },
+   {
+    "claim": "`_task_compat.py`: asyncio와 trio 양쪽에서 동작하는 `spawn_detached`입니다. anyio 기반입니다.",
+    "why": "_task_compat.py uses sniffio to dispatch to asyncio loop.create_task or a trio system task. Its module docstring says anyio TaskGroup cannot be used because of cancel-scope task affinity; anyio only appears as an Event inside the asyncio handle's wait()."
+   },
+   {
+    "claim": "모델 호출, 도구 실행, 세션 관리는 모두 CLI가 맡습니다. Python 쪽은 세 가지 일만 합니다.",
+    "why": "SDK MCP tools execute inside the Python process (the answer says so later), and the SDK has its own session management (sessions.py, session_mutations.py, session_resume.py, transcript mirroring), plus subprocess discovery, lifecycle and run-end logic. The answer's own module list contradicts this."
+   },
+   {
+    "claim": "대부분의 설계 결정에 \"TypeScript SDK와 동일하게\"라는 주석이 붙어 있습니다.",
+    "why": "Such mentions are occasional (about 33 occurrences of 'TypeScript' across 9 source files). Many major decisions, such as shielded transport close, Windows batch refusal, line framing, CLAUDECODE filtering and detached task spawning, carry no such comment, so 'most' is unsupported."
+   },
+   {
+    "claim": "initialize 요청으로 보내는 hooks, agents, skills는 그대로 동작합니다 (for a custom transport).",
+    "why": "Overstated for skills: besides the initialize field (sent only for a list), skills adds Skill rules to --allowedTools and defaults --setting-sources (subprocess_cli.py:476-517, 678-679). These are CLI flags that a custom transport does not receive."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer covers both the layered architecture and the full query() path (spawn, read loop, initialize, prompt write, control callbacks, teardown) with real identifiers and mostly accurate line references, in a well-ordered Korean structure with the summary first. Its most serious error is in stdin closing: it says that without hooks, can_use_tool or SDK MCP servers stdin closes at the first result, whereas the code calls end_input() immediately without waiting; the more complex run-end branch is then only listed as conditions, not explained. It also wrongly calls _task_compat anyio-based, overstates that the CLI handles all tool execution and session management, and omits the options.cli_path override, CLINotFoundError and options.env precedence. Design rationale and the custom-transport caveat are useful, but limits and unknowables (CLI-side behaviour, whether a CLI is bundled, the AsyncIterable known limitation) are not separated out. Citations such as `client.py:81-98` and `client.py:140-175` actually refer to _internal/client.py, which is ambiguous because the public client.py is cited under the same name."
+ }
+}

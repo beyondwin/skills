@@ -1,0 +1,138 @@
+{
+ "secs": 45.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:200-204, 269-271, 461-462, 487-489 — 도입부는 ‘별도 명시가 없는 경우’에만 미정의 동작이라고 한다. 세 함수의 TypeError 규정은 이 단서에 들어맞는다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:315-342 — 제시한 규칙은 결과 콜백에만 적용된다. 에러 콜백의 0은 원래 예외를 전파하고, 지연 콜백은 1과 0만 반환한다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:155-159, 188-194 — 참조 구현은 내부 헬퍼를 쓰고 PyAwaitable은 이를 복사하거나 우회했다. 저자는 이를 코어 편입의 근거로 들지만 공개 API만으로 구현할 수 없다고 결론짓지는 않는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:256-258, 391-395 — 경고 조건은 await, 취소, close 중 어느 것도 하지 않은 채 파괴되는 경우다. PyAsync_Cancel은 await하지 않은 객체의 경고를 명시적으로 억제한다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:82-86 — 성능 개선은 C 확장을 쓰는 흔한 목적이며, await를 순수 Python 함수로 옮기는 방식은 후퇴가 될 수 있다고만 한다. 실제 성능 손해를 단정할 근거는 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:64-69, 74-77, 82-92 — PyO3는 자체 코루틴 타입을 구현했다. pybind11 사례에서 C++ awaitable을 직접 작성한 주체는 기능 요청 작성자이므로, pybind11 자체의 구현 방식까지는 알 수 없다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:499-503, 551-561 — Limited API와 Stable ABI에 포함한다는 명세는 있다. 바인딩 생성기와 FFI의 편의성은 가변 인자 배열 대신 객체 슬롯 하나와 데이터 포인터 하나를 택한 이유로 제시된다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:1051-1054 — Open Issues에는 ‘TBD’만 적혀 있다. 이 표기만으로 특정 사안이 논란이 될지, 이전에 논의된 적이 있는지 판단할 수 없다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:200-204, 269-271, 461-462, 487-489 — ‘Unless otherwise specified’라는 단서가 있다. SetResult, SetValue, SetData는 잘못된 asyncobj에 대해 TypeError를 명시하므로 일반 규칙과 양립한다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:499-503, 554-561 — Limited API 절은 포함 범위와 적용 버전만 명시한다. 바인딩 생성기와 FFI에 관한 설명은 콜백 사이에 상태를 저장하는 방식을 선택한 근거다."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:315-342 — 결과 콜백에서는 제시한 의미가 맞다. 에러 콜백에서 0과 -1은 각각 원래 예외와 새 예외를 전파하며, 지연 콜백에는 -1 반환값이 없다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:64-69, 74-77 — PyO3의 자체 구현과 pybind11의 2020년 기능 요청은 확인된다. 후자의 수작업 구현은 요청 작성자의 사례여서 pybind11 프로젝트도 1번이나 2번을 택했다는 결론은 뒷받침되지 않는다."
+   },
+   {
+    "n": 13,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:155-159, 173-175, 188-194 — 내부 헬퍼를 쓰는 참조 구현과 편의 API의 선례는 코어 편입을 지지한다. 공개 C API로도 구현 가능하다는 전제 자체가 틀렸다고 밝히지는 않는다."
+   },
+   {
+    "n": 14,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:165-171, 1045-1048 — Petr Viktorin이 2024년 코어에 넣을 필요가 없다는 의견을 낸 것은 확인된다. ‘서드파티 라이브러리로 유지’ 항목은 관련 논의를 참조할 뿐 그를 대안의 제안자로 지목하지 않는다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“명세가 서로 맞지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“콜백은 `1`(성공), `0`(에러 콜백으로 넘김), `-1`(에러 콜백을 건너뛰고 바로 전파) 중 하나를 반환합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“‘공개 C API만으로 구현할 수 있다’는 반론이 이제는 맞지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“await되지 않은 채 파괴되면 `RuntimeWarning`을 내는 것도 같습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“성능 때문에 C로 짜는 건데 오히려 손해입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“PyO3 …, pybind11 … 도 결국 각자 1번이나 2번을 하고 있고”"
+  },
+  {
+   "by": "score",
+   "claim": "“Limited API / Stable ABI에 포함 … 바인딩 생성기나 FFI에서 쓰기 쉽게 하려는 것입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“논란이 될 만한데 아직 다뤄지지 않았습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "명세가 서로 맞지 않습니다. 도입부(200–204행)는 PyAsync가 아닌 객체를 넘기면 정의되지 않은 동작이라 하는데, SetResult/SetValue/SetData는 TypeError를 낸다고 명시합니다. 둘 중 하나로 맞춰야 합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "(Limited API / Stable ABI 포함은) 바인딩 생성기나 FFI에서 쓰기 쉽게 하려는 것입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "콜백은 1(성공), 0(에러 콜백으로 넘김), -1(에러 콜백을 건너뛰고 바로 전파) 중 하나를 반환합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "PyO3(...), pybind11(2020년부터 요청만 있음)도 결국 각자 1번이나 2번을 하고 있고"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"공개 C API만으로 구현할 수 있다\"는 반론이 이제는 맞지 않습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "버린 대안 '서드파티 라이브러리로 유지'의 제안자: Petr Viktorin (2024)"
+  }
+ ]
+}

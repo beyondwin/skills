@@ -1,0 +1,19 @@
+{
+ "secs": 75.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y covers much more of the key: the 4% of cells versus 18% of lift and 18.7→16.1 pp, both held-out results (−16.1→−0.5 and the residual −9.9 pp for apparent-loss cells), the r0>0 AUC decomposition, and the limits that non-significance is not harmlessness and that gating is not ruled out. X omits the −9.9 pp finding and any non-harm caveat, so its '0 tasks with significant loss' headline can easily be over-read, which is a serious gap in critical judgment for someone designing experiments. Accuracy is mixed: X invents that nobody had checked whether the per-task gains and losses were real (the paper credits Wang et al. with showing raw gains are confounded with baseline), implies per-cell p-values although the test is task-level, and presents all 1,421 cells as the basis of a table whose held-out column uses 1,202. Y attaches the three-component decomposition to SkillsBench's 16.6 pp instead of this snapshot's 18.7 pp, overstates in its opening that negative results are mostly explained by noise (qualified later), and says all held-out results are non-significant although Best-of-two's −1.61 pp loss is significant. Y also gives deeper, labeled application advice (a three-arm control, logging whether the skill was actually loaded, selection-biased timeout ratios), while X is shorter and cleaner to read but uses r0, cells and AUC in its first table before defining them."
+ },
+ "x": "B",
+ "y": "D"
+}

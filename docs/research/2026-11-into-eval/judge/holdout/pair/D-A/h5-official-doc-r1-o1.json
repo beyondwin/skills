@@ -1,0 +1,17 @@
+{
+ "secs": 22.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y’s `/deploy` examples make the invocation rule precise: a leading command runs directly, while a standalone, punctuation-free mention later in the message grants permission for that message and leaves the decision to Claude (lines 618–625). Both answers explain the listing, body persistence, and compaction limits, but Y connects those mechanics to concrete choices about on-demand reference files and where to put essential instructions (lines 553–575, 633, 1257). X gives a deeper account of why losing descriptions weakens automatic matching, but its claim to have observed a `kws-explain` invocation has no support in the supplied material. Y has a minor overgeneralization of its own: its `|| true` advice omits the documented exception for exit code 1 from search and comparison commands (lines 797–806)."
+ },
+ "x": "D",
+ "y": "A"
+}

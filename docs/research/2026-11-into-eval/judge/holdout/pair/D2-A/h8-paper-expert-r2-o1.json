@@ -1,0 +1,17 @@
+{
+ "secs": 29.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X explains why the execution boundary matters: 95 of 97 initial successes involved shell expansion before the skill ran, and the paired rerun reproduced 92 with a shell versus 10 with execve, yielding a demonstrated skill-sink rate of 10 in 200 flagged skills. X also distinguishes a credential reaching stdout from an attacker obtaining it, and explicitly places write access to the shared symlink target outside the paper’s attacker model. Y’s Korean taxonomy table is easier to scan, but its claim that the paper examined benign instructions only through install patterns overlooks Finding 4, which identified 81 flagged skills whose documentation directs external or user input to a vulnerable script. Both answers claim to have inspected local skill files absent from the supplied materials, and Y relies on more such specifics, including an update script and a Playwright wrapper. X also overstates the experimental limitations by calling the shell tool unsandboxed when the paper says all dynamic execution ran in an isolated sandbox with blocked egress."
+ },
+ "x": "D2",
+ "y": "A"
+}

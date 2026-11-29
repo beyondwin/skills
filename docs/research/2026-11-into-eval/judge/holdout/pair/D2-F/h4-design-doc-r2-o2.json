@@ -1,0 +1,17 @@
+{
+ "secs": 33.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X reports a contradiction between undefined behavior and the setters’ `TypeError`, but lines 200–204 explicitly qualify the general rule with “Unless otherwise specified.” Y correctly distinguishes the result and error callbacks, for which returning `0` means different things (lines 315–334). Both cover all five rejected alternatives, and Y goes further by explaining who bears the cost of shared storage: developers must bundle multiple values, and wrappers that need per-callback closures must manage a queue and trampoline. Y does make one small error in describing `PyAsync_DeferAwait` as inserting a callback in the middle of the queue, since lines 381–386 specify that it appends. X is easier to scan in Korean and more clearly explains PyAwaitable’s original role as a testing ground before the API was fixed in CPython."
+ },
+ "x": "F",
+ "y": "D2"
+}

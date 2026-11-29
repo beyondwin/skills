@@ -1,0 +1,39 @@
+{
+ "secs": 30.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:53,87-94 — SDK 기본 설정에서는 해당 변수 지원이 필요하다. 하지만 변수를 모르는 CLI 2.1.282에서도 호출자가 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS=1`을 설정하면 후속 턴의 훅 테스트가 통과했다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:37-41 — 기본 10분은 턴 사이의 대기 한도다. `running`을 다시 받으면 타이머가 재시작하고, 추적 중인 에이전트가 살아 있으면 한도가 지나도 stdin을 열어 둔다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:21-23,49-51 — CLI는 후속 턴을 깨울 수 있는 백그라운드 작업을 `running`에 반영한다. 백그라운드 셸, 상시 모니터, 장기 실행 원격 에이전트는 살아 있어도 제외한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“#1190이 실제로 고쳐지는지는 `CLAUDE_CODE_SDK_READS_SESSION_STATE`를 아는 CLI를 쓰는지에 달려 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“마지막 result 이후 최대 ceiling(기본 10분)까지 stdin이 열려 있습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"CLI는 background 작업이 살아 있는 동안 `running`을 보냅니다.\""
+  }
+ ]
+}

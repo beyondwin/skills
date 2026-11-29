@@ -1,0 +1,126 @@
+{
+ "secs": 84.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"본문: `SKILL.md` 내용은 호출될 때 처음으로 컨텍스트에 들어옵니다\" / \"매 턴 컨텍스트에 이름과 `description`(+ `when_to_use`) 목록이 들어갑니다\" / \"서브에이전트의 `skills` 필드로 미리 로드한 경우 … 시작할 때 본문 전체가 주입됩니다\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"메시지 맨 앞에 `/deploy staging`처럼 쓰면 바로 실행\" / \"'이번 메시지에서 Claude가 실행해도 된다'는 허락으로만 쓰입니다\" / \"대화가 목록의 설명과 맞으면 Claude가 Skill 도구로 호출합니다\""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"`disable-model-invocation: true` | O | 직접 판단으로는 X | 설명 없음\" / \"`/deploy`가 단어로 들어 있지 않은 한 차단\" / \"`user-invocable: false` … `/` 메뉴에서 숨겨지고 사용자는 호출할 수 없으며, Claude만 호출\" (서브에이전트 preload 차단은 누락)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"렌더링된 결과가 메시지 하나로 대화에 들어갑니다\" / \"파일을 다시 읽지 않습니다. 그래서 … '작업 내내 지킬 지침'으로\" / \"렌더링 결과가 이전과 같으면 '이미 로드됨'이라는 짧은 메모만\" (반복 토큰 비용은 언급 없음)"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"가장 최근 호출본이 앞부분 5,000토큰까지만 다시 붙습니다\" / \"전체 합산 예산은 25,000토큰이고, 최근에 호출한 스킬부터 채웁니다. 오래된 스킬은 통째로 빠질 수 있습니다\" / \"중요한 지침은 `SKILL.md`의 위쪽에\""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"항목 하나당 1,536자 … 목록 전체 예산은 모델 컨텍스트 윈도우의 1% … 가장 적게 호출된 스킬부터 설명이 빠집니다\" (`skillListingBudgetFraction`, `SLASH_COMMAND_TOOL_CHAR_BUDGET`, `skillListingMaxDescChars`, `/context`·`/doctor` 등 진단 수단은 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"받는 자리표시자가 없으면 본문 끝에 `ARGUMENTS: <입력>`\" / \"명령이 하나라도 실패하면 호출 전체가 취소되고 Claude는 본문을 보지 못합니다\" / \"권한 프롬프트는 띄우지 않습니다. 권한 규칙에서 allow가 아니면 취소\""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"권한은 남지 않습니다. `allowed-tools`와 `disallowed-tools`는 다음 사용자 메시지를 보내면 해제\" (`allowed-tools`가 사용 가능한 도구를 제한하지 않는다는 점은 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "\"새 서브에이전트가 만들어지고 렌더링된 본문이 그 에이전트의 프롬프트가 됩니다. 대화 기록을 보지 못합니다. 기본적으로 백그라운드에서 실행 … `-p` 실행이나 SDK에서는 결과를 기다립니다\" (`agent` 기본값 general-purpose, `background: false`는 누락)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "\"시작한 디렉터리부터 레포 루트까지의 상위 디렉터리\" / \"파일을 처음 읽거나 수정할 때 로드\" / \"스킬 디렉터리를 감시 … `/reload-skills`\" / \"`paths` 필드: '스킬을 활성화하는 파일 glob'\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"목록: 스킬 이름과 설명(description)은 세션 내내 항상 컨텍스트에 있습니다.\"",
+    "why": "Contradicted: `disable-model-invocation: true` descriptions are not in context (line 609), and descriptions are dropped when the listing overflows its budget (line 1261). Only names are said to be always listed. Section 2 of the answer later states these exceptions, contradicting its own headline summary."
+   },
+   {
+    "claim": "YAML이 깨지면 \"Claude는 설명으로 매칭하지 못해 자동 호출이 되지 않습니다\"",
+    "why": "The material says only that Claude can't match against your `description` (line 1238). An omitted description falls back to the first non-empty line of the body (line 420), and the page never says automatic invocation is disabled."
+   },
+   {
+    "claim": "Numbered \"처리 순서\": 1 argument substitution, 2 `${CLAUDE_*}` variable substitution, 3 `!command` execution, stated as the order Claude Code follows.",
+    "why": "The page states that `${CLAUDE_*}` replacement happens after argument insertion (line 534), but does not state that argument substitution precedes shell injection. The full pipeline order is presented as fact without being marked as inference."
+   },
+   {
+    "claim": "`paths`는 \"'스킬을 활성화하는 파일 glob'이라고만 되어 있습니다\"",
+    "why": "The page says more: patterns are relative to the working directory and match only files inside it (line 434), and activation concerns files Claude reads, edits, or writes (line 1236). The narrower point that listing and auto-invocation effects are unspecified holds, but 'only says' is inaccurate."
+   },
+   {
+    "claim": "`model` 필드는 \"사용자가 `/name`으로 실행할 때만 적용\"",
+    "why": "Line 428 also says that with `context: fork` the value is the forked subagent's per-invocation model, so 'only' is too strong. Exceptions on the `/name` path (organization block, plan-mode upgrade, auto mode) are also omitted."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer directly covers both halves of the question (listing vs. body loading, user vs. Claude invocation), plus lifecycle, compaction limits and fork or preload exceptions, with accurate line citations throughout and an upfront note that nothing was executed. Its headline summary says names and descriptions are always in context, which is wrong for `disable-model-invocation` skills and budget overflow, although section 2 later gives both exceptions. It omits the budget knobs and diagnostics, the fact that `allowed-tools` does not restrict tools, and the recurring token cost of a loaded body. Design intent and trade-offs, which this reader values, are mostly limited to short 'so do X' remarks. The closing 'ambiguities' section is weak: it understates what the page says about `paths`, and lists `model` behavior, which the page states explicitly, while overstating it with 'only'."
+ }
+}

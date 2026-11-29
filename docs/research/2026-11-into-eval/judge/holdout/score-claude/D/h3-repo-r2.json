@@ -1,0 +1,130 @@
+{
+ "secs": 114.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "레이어 표(공개 API `query.py`, `client.py`, `types.py` / `InternalClient` / `Query` / `Transport` ABC, `SubprocessCLITransport` / `parse_message` / `sdk_mcp_bridge.py` 등). \"`query()`와 `ClaudeSDKClient`는 아래 세 레이어(Query, Transport, parser)를 그대로 공유합니다\", 다이어그램 \"같은 두 객체 생성\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"`InternalClient().process_query()`가 yield하는 것을 그대로 다시 yield합니다\", \"④ Transport 생성과 `connect()`\", \"custom `transport=`를 넘기면 ... 적용되지 않습니다\" (`_process_query_inner`라는 이름은 없음)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"`anyio.open_process`로 띄우며 stdin과 stdout은 PIPE\", \"항상 `claude --output-format stream-json --verbose ... --input-format stream-json`\", \"stdin/stdout으로 한 줄에 JSON 하나(NDJSON)\""
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"`{\"type\":\"user\",...,\"content\":prompt},...}` 한 줄을 stdin에 씁니다\", \"AsyncIterable 프롬프트라면 `stream_input()`을 백그라운드로 띄웁니다\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"`control_response`: 대기 중인 Event를 깨웁니다\", \"`control_request`: ... 결과는 `control_response` 한 줄로 stdin에 씁니다\", \"그 밖의 메시지: 크기 100짜리 memory stream\", \"`parse_message()`가 타입 있는 Message로 바꿉니다\""
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "\"`Query(is_streaming_mode=True, ...)`\", \"`spawn_detached(self._read_messages())`\", \"`hook_0`, `hook_1`, ... 형태의 ID\", \"initialize 타임아웃은 `max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT/1000, 60)`초\", \"`fail_after(timeout)` 안에서 Event를 기다립니다\""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "\"번들 `_bundled/claude` → `shutil.which(\"claude\")` → `~/.npm-global/bin` 등 고정 경로\", \"`CLAUDECODE`는 뺍니다\", \"stderr는 `options.stderr` 콜백이 있을 때만 PIPE\" (`options.cli_path` 우선순위와 `CLINotFoundError`는 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"`permission_prompt_tool_name=\"stdio\"`를 넣습니다 ... `--permission-prompt-tool stdio`\", \"Python 객체(`instance`)만 빼고 `--mcp-config` JSON으로\", \"`mcp_message`(SdkMcpBridge로 전달)\""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"`result` 뒤에 CLI가 `idle` 상태를 보고하고 ... / ceiling(...)이 지났을 때\", \"셋 다 없으면 프롬프트를 쓰자마자 곧바로 `end_input()`\" (세션 상태를 보내지 않는 CLI에서 첫 result로 끝나는 경로는 ⑪에 없고, 약점 절의 AsyncIterable 한계에서만 간접 언급)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "\"이 구간은 shield되어 있어\", \"자식 태스크와 MCP bridge, 읽기 태스크를 정리한 뒤 `transport.close()`\", \"5초 기다리고, 안 되면 SIGTERM 후 5초, ... SIGKILL\", \"`atexit`에서 SIGTERM\", \"`ProcessError`를 ... `ResultError`로 바꿉니다\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`query()`와 `ClaudeSDKClient`는 ... 차이는 stdin을 언제 닫느냐뿐입니다",
+    "why": "ClaudeSDKClient also offers interrupt, set_permission_mode, set_model, follow-up query() calls and other control methods (client.py:272-417), does not go through InternalClient, and uses a different session_id. The answer's own later section lists the session_id difference."
+   },
+   {
+    "claim": "stdin 닫기(⑪): `idle` 보고(+추적 중인 agent 없음) 또는 ceiling 경과, 이 '다음 조건 중 하나가 될 때까지' 기다립니다",
+    "why": "This omits a primary path: when the CLI reports no session state, the first result with no tracked task in flight ends the run (_internal/query.py:525-529, 1109-1114; e2e-tests/test_run_end.py:8-9). In that case the ceiling is never armed. The reader exiting also ends the run."
+   },
+   {
+    "claim": "프롬프트는 항상 Query 쪽에서 `write()`로 보냅니다",
+    "why": "String prompts are written by InternalClient through chosen_transport.write (_internal/client.py:190-197), and by ClaudeSDKClient through self._transport.write (client.py:254-256). Only AsyncIterable prompts go through Query.stream_input."
+   },
+   {
+    "claim": "stderr는 기본적으로 파이프하지 않습니다. 그래서 `ProcessError.stderr`에는 \"Check stderr output for details\"라는 고정 문구만 들어갑니다",
+    "why": "The causal link is wrong: subprocess_cli.py:1113-1117 sets that fixed string unconditionally, including when an options.stderr callback is set and stderr is piped."
+   },
+   {
+    "claim": "CLI는 stdin EOF를 받고도 그 턴은 끝까지 처리한 뒤 종료합니다",
+    "why": "This is CLI-internal behaviour (listed as unknowable) that the SDK code does not establish for this case. It is stated as fact under the section header '아래 내용은 모두 코드에서 확인했습니다'."
+   },
+   {
+    "claim": "주석 설명은 \"Always streaming internally, matching TypeScript SDK\"입니다",
+    "why": "No such comment exists. The quotation splices two separate comments: 'Always use streaming mode internally (matching TypeScript SDK)' and '# Always streaming internally' (_internal/client.py:138, 142). Minor."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer covers both the layer architecture and the full query() path (validation, argv/env, spawn, initialize, prompt write, routing, parsing, run end, teardown) with real identifiers, and the line citations I spot-checked are accurate. It usefully marks inferences with (추정), lists what was read and not read, and adds practical caveats such as the empty system prompt default, the 1MB line limit and custom-transport semantics. The most material error is in step ⑪, which omits that a CLI sending no session state has the run ended by the first result with no tracked task. It also wrongly says query() and ClaudeSDKClient differ only in when stdin closes, says prompts are always written from the Query side, and ties the fixed ProcessError.stderr string to stderr not being piped. k7 is incomplete because the cli_path override and CLINotFoundError are missing, and a CLI-side EOF behaviour is presented under a blanket 'all verified in code' header. The routing list also reads as if result frames are not forwarded to the message stream, although the diagram shows ResultMessage reaching the user."
+ }
+}

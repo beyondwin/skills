@@ -1,0 +1,126 @@
+{
+ "secs": 117.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "층은 세 개입니다 … `Query` 제어 프로토콜 층, `Transport`/`SubprocessCLITransport` … `ClaudeSDKClient._connect_inner`도 같은 `SubprocessCLITransport`와 `Query`를 똑같이 조립합니다 (모듈 표 포함)"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "`InternalClient().process_query()`를 그대로 yield합니다 … transport와 `Query`를 조립하고 정리 순서를 보장합니다 (`_process_query_inner` 위임과, transport가 없을 때 `SubprocessCLITransport`를 만들어 `connect()`를 await하는 단계는 명시하지 않음)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "끝에는 항상 `--input-format stream-json`을 붙입니다 … `anyio.open_process`로 stdin과 stdout을 PIPE로 엽니다 … stdin/stdout 위에서 NDJSON을 주고받는"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "initialize가 끝난 뒤에야 문자열 프롬프트를 `{\"type\": \"user\", ...}` 한 줄로 stdin에 씁니다 (AsyncIterable 프롬프트와 `Query.stream_input` 경로는 없음)"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`_read_messages`는 `type`을 보고 메시지를 나눕니다 … `control_response` … `control_request` … 나머지: memory stream … `receive_messages`에서 나온 dict는 `parse_message`를 거칩니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`is_streaming_mode=True`가 고정값 … timeout은 `max(CLAUDE_CODE_STREAM_CLOSE_TIMEOUT/1000, 60)`초 … `query.start()`가 `_read_messages`를 백그라운드 task로 … `{\"subtype\": \"initialize\", ...}`를 보냅니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "`_bundled/claude`, `shutil.which(\"claude\")`, 고정 경로 목록 … 부모 env에서 `CLAUDECODE`를 뺍니다 … stderr는 `options.stderr` 콜백이 있을 때만 PIPE (`options.cli_path` 우선순위와 `CLINotFoundError`는 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "`permission_prompt_tool_name=\"stdio\"` … `--permission-prompt-tool stdio` … `instance` 필드를 빼고 `--mcp-config` JSON에 … 사용자 콜백이나 `SdkMcpBridge`를 호출"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "`_has_bidirectional_needs()`가 False면 바로 닫습니다 … `result`가 왔고 idle … 구버전 CLI라면 background task가 없는 상태에서 `result` … `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "shield된 `query.close()`가 `transport.close()`를 부릅니다 … stdin 닫기 → 5초 대기 → `terminate()` → 5초 대기 → `kill()` … `atexit`이 SIGTERM … `ProcessError` … `ResultError`로 바꿉니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "hooks나 `can_use_tool`을 붙이면 CLI가 `running`을 유지하는 동안 `query()`가 최대 ceiling(기본 10분)까지 열려 있을 수 있습니다.",
+    "why": "The ceiling is not a maximum. _internal/query.py:1033-1054, 1066-1088 and 1120-1126 show it counts only the wait between turns, is re-armed, is stopped by a turn in progress or requires_action, does not cut off a run while a tracked background agent is in flight, and 0 disables it. The run can therefore stay open far longer than 10 minutes."
+   },
+   {
+    "claim": "`session_*.py`, `_task_compat.py`, `_query.py`의 MCP 핸들러 본문 … 는 읽지 않았습니다.",
+    "why": "No `_query.py` file exists in the package. The MCP handler is in _internal/query.py (_handle_sdk_mcp_request, lines 808-837)."
+   },
+   {
+    "claim": "종료 판단(11단계)이 이 코드에서 가장 복잡한 부분입니다.",
+    "why": "Stated as fact, but the material establishes no such ranking, and the answer says it did not read large parts of the code such as the session modules."
+   },
+   {
+    "claim": "`_internal/session_*.py` | `session_store` 기반 resume과 transcript mirroring을 처리합니다.",
+    "why": "Asserted about files the answer says it did not read, and incomplete or inaccurate: session_mutations.py, session_summary.py and session_import.py do other work, and the mirroring batcher lives in transcript_mirror_batcher.py."
+   },
+   {
+    "claim": "`_find_cli`는 세 곳을 차례로 봅니다: `_bundled/claude`, `shutil.which(\"claude\")`, 고정 경로 목록",
+    "why": "Stated for all platforms, but on Windows (subprocess_cli.py:280-290) shutil.which is not used: only absolute PATH entries are searched for claude.exe, and the sole fixed location is ~/.local/bin/claude.exe."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer covers both the layer architecture and the string-prompt path from query() through spawn, handshake, routing, stdin closing and teardown, using real names and line citations that matched the source wherever checked. It omits the AsyncIterable/stream_input path, the options.cli_path override and CLINotFoundError, and never names _process_query_inner, the function that actually builds and connects the transport. Its main trade-off claim, that query() stays open at most for the 10-minute ceiling, is contradicted by the ceiling's documented exceptions (tracked agent in flight, turn in progress, requires_action, 0 meaning no limit), and step 11 also presents the ceiling as a bound without them. Smaller slips include a pointer to step 10 for the end-of-run logic that is in step 11, a nonexistent `_query.py`, and an unsupported 'most complex part' judgment. Structure is conclusion-first and easy to scan, with a useful read-scope disclosure, though some terms such as framing, escalation and sentinel are left unexplained."
+ }
+}

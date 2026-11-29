@@ -1,0 +1,17 @@
+{
+ "secs": 18.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gets the ordinary one-shot lifecycle right: after writing the prompt, `wait_for_result_and_end_input()` closes stdin without waiting for a result when no hooks, permission callback, or SDK MCP servers need replies. X places closure after the result, which gives the reader the wrong event order. Y also explains why agent definitions travel in `initialize`, how hook IDs cross the process boundary, and what follow-up messages and interrupts add in `ClaudeSDKClient`. Y overstates two cleanup guarantees: `Query.close()` has no overall deadline, and `SubprocessCLITransport.close()` can close stdin after its lock acquisition times out. X makes the main path easier to follow in Korean, though both answers omit the background `Query.stream_input()` path for an `AsyncIterable` prompt."
+ },
+ "x": "B",
+ "y": "C"
+}

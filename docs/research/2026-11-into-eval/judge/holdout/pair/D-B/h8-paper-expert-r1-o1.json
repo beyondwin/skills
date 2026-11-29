@@ -1,0 +1,17 @@
+{
+ "secs": 46.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y correctly identifies the 3,128 skills with resolved dependency versions as 6.4% of the registry. X assigns them 3.2%, which applies to the 1,555 affected skills, and also treats the 1.7% repair rate as skill-level even though the paper counts skill–advisory pairs. Y presents the paired control clearly in Korean and connects its 92/97 shell versus 10/97 argument-vector result directly to what developers should check on each host. X gives the deeper taxonomy critique by distinguishing a credential reaching stdout from a later injection actually exfiltrating it. Both answers make unsupported claims about the local symlink inventory and scan results, and both overlook the paper’s statement that all dynamic execution ran in an isolated sandbox with blocked egress."
+ },
+ "x": "D",
+ "y": "B"
+}

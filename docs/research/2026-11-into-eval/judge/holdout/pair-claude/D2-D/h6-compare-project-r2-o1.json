@@ -1,0 +1,19 @@
+{
+ "secs": 58.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both reach essentially the same correct split (keep Always, Code style and the design checklist; move release with disable-model-invocation, migration and runbooks; keep the production-approval ban always-on), and both raise the portability risk and the src/lib/api.ts, package.json and missing-file mismatches. X calls the payment-only '5분 내 #incident 공유' step a common rule for the whole runbook skill, says AGENTS.md is read by 'all agents', overstates that splitting files avoids the compaction limit, and puts a '# path' line above '---' in its SKILL.md example, which per line 415 would silently disable disable-model-invocation if copied verbatim. Y has comparable flaws: its mermaid chart mixes the current and post-move states (full AGENTS.md with runbooks loaded alongside the new skill list), it names rollback among runbook side effects although rollback belongs to release, it omits that allowed-tools grants last only one turn, and it also elevates the 5-minute step to a top-level rule. Y goes further on mechanisms and trade-offs useful to this reader (allowed-tools pre-approval risk, why context: fork suits release poorly, /doctor audit, an application order), while X is tighter and easier to follow, so Y's edge is narrow."
+ },
+ "x": "D2",
+ "y": "D"
+}

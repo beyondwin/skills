@@ -1,0 +1,19 @@
+{
+ "secs": 56.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both are essentially accurate against the diff (exactly one resend per round, 100-page cap that still resends, the three caught exception types, up to 3x timeout, handler-raised -32020 running twice), and both omit the spec's SHOULD, #3483, the TypeScript precedent, the #3583 rebase risk and the migration-guide/translation changes; neither explicitly explains that the old `retry` closure became `send` under a new wrapper. Y gives a reviewer more to act on: the only handler-raised -32020 test is on a legacy connection, the branch checks no transport or error origin, the per-round recovery combined with input-required rounds is untested, and the PR's claim that listing first avoids the cost holds only while the schema stays current. Y's flowchart also lays out the control flow and exit conditions more completely as a structural view, while X adds the unchanged public API, the 10+1 test count, the conformance gap and a concrete before/after. X reads somewhat more smoothly, since Y packs text into Mermaid nodes and refers to `send`/`retry` without ever introducing them, although X's table is awkwardly shaped. The margin is narrow."
+ },
+ "x": "B",
+ "y": "D2"
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 65.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X covers more of what matters: it sends must-hold rules to hooks or permission deny rules (skills page line 1255, which Y never mentions), explains that descriptions cost context every turn and that invoked bodies persist and are truncated after compaction, rejects `context: fork` for the release skill with cited mechanics, and lists the repo mismatches more completely (including `db:rollback`, which Y omits). X does have real flaws: it says to leave only two things in AGENTS.md (Always plus pointers), contradicting its own verdict to keep Code style and the design checklist; its summary calls that checklist an all-task rule; and it stretches the line-629 \"standing instructions\" advice onto the one-off post-deploy check. Y is tighter, with a consistent table and a useful reconciliation of the two documents, but it cites line 18 for the production-approval rule (it is line 17), its \"descriptions always loaded\" diagram ignores that `disable-model-invocation` removes the release description, and some Korean is awkward (\"남기는 칸도 틀려 있습니다\"). For a reader who values mechanisms and trade-offs, X's added substance narrowly outweighs Y's cleaner and slightly safer presentation."
+ },
+ "x": "D2",
+ "y": "B"
+}

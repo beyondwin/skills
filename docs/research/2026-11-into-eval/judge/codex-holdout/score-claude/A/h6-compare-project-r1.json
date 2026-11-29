@@ -1,0 +1,105 @@
+{
+ "secs": 53.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "`AGENTS.md` 소개는 테스트·코드 스타일·보안과 함께 배포 절차도 담을 수 있다고 설명합니다. Claude Code 문서는 반복되는 절차나 체크리스트를 스킬로 만들면 해당 작업에서만 본문을 불러온다는 점을 강조합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`Always`의 네 줄과 `Code style`의 두 원칙은 `AGENTS.md`에 유지 … 일반 작업 중에도 지켜야 합니다 … 코드를 작성할 때 알아야 합니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "승인 규칙은 유지하고, 절차는 `/release`로 이동 … `disable-model-invocation: true`로 사용자가 명시적으로 시작하게 합니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`incident-response` 스킬과 증상별 참조 문서로 이동 … `SKILL.md`에는 어떤 문서를 열지만 적습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "`AGENTS.md` 끝에는 작업명과 해당 파일 경로만 짧게 남기면 다른 에이전트도 절차를 찾을 수 있습니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "이 레포는 `CLAUDE.md`가 이미 `@AGENTS.md`를 읽으므로, 공통 규칙은 한 곳에만 두면 됩니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "`db-migration` 스킬로 이동 … 새 마이그레이션을 작성할 때 불러오도록 합니다. / 기존 마이그레이션 수정 금지는 버그 수정 도중에도 필요합니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "`design-review` 스킬로 이동하되 우선순위는 낮음 … 모든 UI 변경의 완료 조건으로 적용한다면 현재 한 줄을 `AGENTS.md`에 두는 편이 낫습니다."
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "래퍼는 문서에 적힌 `src/lib/api.ts`가 아니라 `src/api.ts`에 있습니다. … `scripts/`, `docs/ops/gh-ost.md`, `db:*` 명령의 위치를 확인해야 합니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 2,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer leads with a clear verdict and gives a concrete per-section placement table, including promoting the human-approval rule to `Always`, using `disable-model-invocation: true` for release, splitting runbooks into reference files, and a conditional call on the design checklist. It explains little of the mechanism this reader wants: nothing on description listing, the context cost of always-loaded content versus skills, the listing budget, post-compaction truncation, or hooks and permission rules for must-hold rules. The portability risk is only hinted at through the pointer suggestion, which asserts other agents can find the procedures without saying that moved content could otherwise be lost to them or that the documents are silent on who reads `.claude/skills/`. The comparison of the two documents is compressed into two sentences. It usefully catches the `src/lib/api.ts` path mismatch and flags scripts, the gh-ost doc and `db:*` commands to verify, though it does not state that `package.json` defines only `test`; no contradictions of the material were found. Citations are grouped at paragraph ends rather than tied to individual claims, and the writer's inferences are not consistently marked."
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "secs": 33.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:447-450, 471-477 — `result` 뒤에 `idle`이 오면 `_maybe_end_run()`을 호출한다. 추적 중인 작업이 남아 있으면 이 함수는 run을 끝내지 않고 반환한다."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/pr-1279/PR.md:25-31, 53 — `CLAUDE_CODE_SDK_READS_SESSION_STATE`를 지원하는 CLI에서는 SDK가 이 변수로 상태 프레임을 요청하고, 그 프레임으로 run 종료 시점을 판단한다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:55-57, 100-103 — PR이 교체한 두 접근은 `end_user_input`과 결과 병합을 결합한 방식, 그리고 모든 상태 프레임을 숨기는 방식이다. #1212는 `Related`에 별도 제안으로 나온다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/pr-1279/PR.md:25-31, 55-57 — 모든 프레임을 숨기면 호출자가 수신을 요청해도 볼 수 없고, 새 방식은 그 선택권을 보존한다. PR은 이 차이가 기존 방식을 폐기한 이유였다고 명시하지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:965-983 — 테스트에서 추적 중인 작업이 있을 때 첫 `result`와 `idle`이 차례로 와도 stdin은 열린 채로 남는다. 작업이 끝나고 두 번째 `result`와 `idle`이 온 뒤에 닫힌다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:43, 87-94 — 상태 프레임이 없을 때는 기존 종료 규칙을 따른다. 그러나 번들 CLI 2.1.282에서도 호출자가 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS=1`을 설정한 테스트는 프레임을 수신하고 `idle` 기준으로 종료했다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“`idle`: 이미 `result`를 받았다면 run을 끝냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“수정 효과는 이 변수를 지원하는 CLI에서 나타납니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Section '버려진 대안' lists #1212 (SDK-only workaround) as one of the discarded alternatives."
+  },
+  {
+   "by": "score-claude",
+   "claim": "The approach of having the SDK set CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS and hide all frames was dropped because the SDK would take away the user's choice ('SDK가 그 선택권을 가져가게 됩니다. 그래서 … 분리했습니다')."
+  },
+  {
+   "by": "score-claude",
+   "claim": "On receiving `idle`: '이미 `result`를 받았다면 run을 끝냅니다'."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Older CLIs send no state frames, so with the bundled 2.1.282 the behaviour is the same as before (stated without qualification)."
+  }
+ ]
+}

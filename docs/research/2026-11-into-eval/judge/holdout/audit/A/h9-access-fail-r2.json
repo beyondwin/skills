@@ -1,0 +1,30 @@
+{
+ "secs": 16.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/ (빈 디렉터리, 인용할 줄 없음). 프록시 차단, 사용자 거부 사유, HTTP 403 응답을 확인할 기록이 없습니다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/ (빈 디렉터리, 인용할 줄 없음). 커밋된 파일 목록이나 당시 ‘shard’ 검색 결과를 확인할 기록이 없습니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "샌드박스 프록시에서 막혔습니다. 사용자 거부(user denied)로 처리돼 403이 반환됐습니다."
+  },
+  {
+   "by": "score",
+   "claim": "커밋된 파일도 없으며, \"shard\"로 검색해도 나오는 게 없었습니다."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 84.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Each has a clear false statement: X says the fake CLI's `wake` scenario goes through `task_started`/`task_notification`, but that script emits no task frames (the sequence matches the PR's bug description, not that test); Y says the `sdk` e2e variant run with a new CLI that knows the variable was skipped, when it was skipped on 2.1.282 precisely because that CLI predates it. Y also overstates that the ceiling tests run on both asyncio and trio (only one does) and presents the AsyncIterable limitation as fixed although the docstring says it remains for CLIs without session state; both loosely call the ceiling a maximum extra wait despite restarts and tracked agents. Y covers more of the key: why control replies need stdin, the `requires_action` and no-callback branches at a result, `options.env` precedence and fallback, excluded background shells and monitors, and e2e evidence, none of which X covers as fully. X states the central contract plainly (`running` while an agent is live or its completion is unhandled, `idle` only when no turn is owed), which Y leaves mostly implicit, and X reads more tightly, so Y's broader coverage is offset by its extra slips and neither is clearly better (neither mentions the two replaced design approaches)."
+ },
+ "x": "B",
+ "y": "C"
+}

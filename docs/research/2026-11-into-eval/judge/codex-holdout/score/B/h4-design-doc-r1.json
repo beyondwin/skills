@@ -1,0 +1,103 @@
+{
+ "secs": 35.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "C 확장은 `read_size()`를 큐에 등록하고 `PyAsync` 객체를 반환합니다. 호출자가 그 객체를 `await`하면 다음 순서로 진행됩니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "지금은 확장이 코루틴의 재개 상태를 직접 관리하거나, `await`를 처리하는 Python 함수를 따로 둬야 합니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "`PyAwaitable`은 설계를 미리 검증하는 데 쓰였지만, 네이티브 의존성은 배포하기 어렵고 그 배포 방식을 PyO3 같은 바인딩에서 재사용하기도 어렵습니다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "콜백 하나에 상태 번호를 넘겨 `switch`로 분기 | 확장 작성자가 ‘길이를 읽던 중인가, 본문을 읽던 중인가’를 직접 추적해야 합니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "두 콜백은 한 함수의 지역 상태를 공유하는 경우가 많습니다. 콜백별로 나누면 작업마다 등록 인자와 큐의 포인터가 각각 두 개씩 늘고, 취소되어 콜백이 실행되지 않을 때의 해제도 따로 관리해야 합니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "언어의 코루틴 프로토콜을 따르므로 `asyncio` 외에도 비네이티브 코루틴을 실행할 수 있는 이벤트 루프에서 쓸 수 있습니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "많은 C 확장과 바인딩 생성기는 C++ 인터페이스를 사용할 수 없습니다. C API를 공통 기반으로 두면 C++ 래퍼도 그 위에서 `co_await`를 제공할 수 있습니다. […] C 코드용으로 프레임을 흉내 내는 것보다 같은 코루틴 프로토콜을 구현하는 새 타입이 단순하고, 프레임 내부도 공개할 필요가 없습니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "Python 3.16을 목표로, C 확장에서 `async def`에 해당하는 함수를 작성할 수 있게 하는 `PyAsync` C API를 제안한 초안입니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "Python 3.16을 목표로 […] 제안한 초안입니다."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "`asyncio` 외에도 비네이티브 코루틴을 실행할 수 있는 이벤트 루프에서 쓸 수 있습니다."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "초안에서 버린 대안은 다섯 가지입니다. […] 콜백 하나에 상태 번호를 넘겨 `switch`로 분기 […] 결과·오류 콜백마다 데이터 포인터 전달"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "초안에서 버린 대안은 다섯 가지입니다."
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean summary opens with the proposal’s status and purpose, then explains all five rejected alternatives in a compact table. The packet example shows how one callback schedules the next read, though it leaves out how `PyAsync_SetResult` determines the final value and how callback failures propagate. The data-pointer row explains shared state, queue size, and cancellation costs, but omits how a wrapper can recover per-callback closures with a trampoline. The largest gap in the design rationale is why CPython should own the API even if a third party can implement it, and which changes to PyAwaitable followed from that experience. The source locations identify the worked example and Rejected Ideas section accurately, and the answer makes no unsupported factual claims."
+ }
+}

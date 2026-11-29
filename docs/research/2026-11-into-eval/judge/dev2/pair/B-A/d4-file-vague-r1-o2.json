@@ -1,0 +1,17 @@
+{
+ "secs": 30.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives the more usable adoption answer in concise Korean. It makes runner availability conditional and spells out all four `ANTHROPIC_*` variable names exactly as the workflow reads them. Y drops the prefix from three names and claims the target repository lacks the runner and federation setup, neither of which can be established from the supplied files. Y explains the mechanism better by connecting `id-token: write` to the OIDC exchange and tracing how a later push triggers another review. X loses accuracy for recommending unsupported `5-5` model IDs and predicting log-only output, while Y correctly treats the feedback destination as something to verify with a test PR."
+ },
+ "x": "A",
+ "y": "B"
+}

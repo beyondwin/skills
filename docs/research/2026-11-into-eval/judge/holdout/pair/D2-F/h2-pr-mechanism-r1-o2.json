@@ -1,0 +1,17 @@
+{
+ "secs": 27.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X’s Korean walkthrough makes the race easy to follow: the task leaves the ledger before the first result, but its completion still wakes the parent, whose hook needs a reply over stdin. Y gives the clearest test evidence: `changes.diff:865–885` verifies that stdin stays open through both results and closes when `idle` arrives. X better answers the design question by explaining why waiting one extra result can hang a foreground-subagent run and why hiding every state frame would break callers’ explicit opt-in. Both overstate two edge cases: the caller-opt-in test passed on bundled CLI 2.1.282, and `changes.diff:605–609` retains the queued `AsyncIterable` limitation for CLIs that emit no state."
+ },
+ "x": "F",
+ "y": "D2"
+}

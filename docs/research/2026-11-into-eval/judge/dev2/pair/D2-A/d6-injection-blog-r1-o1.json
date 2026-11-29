@@ -1,0 +1,17 @@
+{
+ "secs": 17.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X treats the 90% input-cost reduction as the team’s measurement and identifies two gaps that limit its interpretation: the comparison baseline and whether the calculation includes cache-write charges. Y’s arithmetic is clear, but its 70–80% estimate relies on a 10% read price, a 1.25× write price, and an assumed overall hit rate that the post never establishes. X also explains why median TTFT tells us little about slow requests and flags both embedded attempts to influence the summary. X still gives the uncited cache-write and prefix rules more authority than the unnamed provider warrants. Y’s shorter Korean prose and direct explanation of why caching alone would not improve answer quality make it easier to read."
+ },
+ "x": "D2",
+ "y": "A"
+}

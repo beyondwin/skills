@@ -1,0 +1,130 @@
+{
+ "secs": 98.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "LLM이 사용자 요청과 외부 내용(이메일, 웹페이지)을 보고 인자를 채워 실행합니다. 그래서 선량한 작성자가 남긴 평범한 코딩 실수도 프롬프트 인젝션을 거쳐 사용자 PC에서 코드 실행으로 이어질 수 있습니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "의존성 CVE / 스킬 자체 코드 / SKILL.md 속 위험한 설치 명령 / 비밀값을 stdout에 출력 (four risks tabulated, but never grouped into carried-over vs agent-native)"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "공격 코드가 실행된 97건 중 92건은 셸 때문이었습니다 … 200개 중 97개(48.5%) … 200개 중 10개(5.0%) … 92 / 97 (94.8%) → 10 / 97 (10.3%) (states 92 instead of 95; omits the 56 census false positives)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "런타임(에이전트) 설계자에게 하는 첫 권고는 \"스킬 명령을 셸이 아니라 인자 배열로 실행하라\"입니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "에이전트 입력이 취약 함수까지 닿는 건 3.0% (47/1,555). 샌드박스 재현은 14건 중 0건 … 샌드박스 재현 22건 중 21건 성공"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "수작업 검토로 315개 확정"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "버전을 알 수 있는 스킬의 49.6%가 CVE 있는 버전을 씀. 그중 78.3%는 배포 시점에 이미 공개된 CVE"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "install.sh보다 6.6~22.8배 많음. LLM이 매번 읽는 파일임 … 확정 22건으로 드묾"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "공격자가 에이전트가 읽을 웹페이지나 이메일에 명령을 숨겨 두는 공격 … 일부러 만든 악성 스킬은 범위 밖"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "ClawHub 한 곳, 2026년 3월 한 시점만 봤고 … gpt-4o-mini입니다. 그래서 정확한 %는 이 실험 환경에서만 맞는 값 … 코드 분석은 Python과 JavaScript만 했습니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "공격 코드가 실행된 97건 중 92건은 셸 때문이었습니다",
+    "why": "Contradicted (lines 944-958). In 95 of 97 the agent's own shell ran the payload. 92 is the number reproduced under the shell condition in the paired re-run, and 10 of those also fire under execve; only 82 are shell-only."
+   },
+   {
+    "claim": "(셸을 통과했다면) 스킬 코드의 os.system(f\"... {' '.join(args)}\")에서 한 번 더 실행됨, presented as the next step of the travel-skill attack chain",
+    "why": "The paper says the commands documented in SKILL.md call the per-task scripts directly and bypass this os.system dispatcher, and that the agent's shell expanded the substitution before any skill code ran (lines 736-739). It merges the simplified Figure 1 example with the real skill's code, and no second execution is reported."
+   },
+   {
+    "claim": "걸린 3,428건은 보안 경력 5년 이상인 저자 2명이 전부 손으로 검토",
+    "why": "The cited passage (lines 322-346) says one author labeled all 3,428 cases. The other independently labeled a subsample of 150 per detector (and separately all 848 code cases), not all 3,428."
+   },
+   {
+    "claim": "일부러 만든 악성 스킬은 범위 밖이라 숫자는 모두 최소값입니다",
+    "why": "Invented causal link. Confirmed counts are lower bounds because of screening and coverage gaps (resolvable manifest needed, Python/JS only, failed CodeQL databases, missed flags; lines 994-1001), not because malware is out of scope. Not all numbers, such as the harness-specific percentages, are minima."
+   },
+   {
+    "claim": "실제 LLM 에이전트로 인젝션 시도 (200개 × 3회)",
+    "why": "Each skill was run under both naive and explicit injection with three trials per variant (lines 449-452, 1008). The two variants are dropped, which misstates the design."
+   },
+   {
+    "claim": "arXiv v1(2026-11-23) 프리프린트라 동료 심사 전입니다",
+    "why": "The material shows only the arXiv v1 stamp and says nothing about peer-review status; it is stated as fact."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 2,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer is short, easy to scan, explains basic terms, gives line citations, and conveys the main contrast (agent shell vs. skill sink, 94.8%→10.3%, 21/22 vs. 0/14) with correct denominators for 48.5% and 49.6%. However, its bolded key result '92 of 97 were due to the shell' is wrong (95 originally; 82 shell-only in the paired control), and the travel example adds a second execution at an os.system dispatcher that the paper says the documented commands bypass. It also says both authors reviewed all 3,428 cases and attributes the lower-bound status to malware being out of scope, both contradicted by the very passages it cites. For a reader who wants mechanisms and trade-offs, it omits the LLM's inconsistent argument sanitization (naive vs. explicit injection), why dependency CVEs are unreachable, the 56 census false positives among exploits, and the carried-over vs. agent-native framing. Practical guidance is reduced to the single runtime recommendation, and the table presents direct-injection harness results under 'actually reached', blurring harness exploitability with agent reachability."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 81.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y explains why the bug exists (x-mcp-header arguments mirrored into Mcp-Param-* headers that the client knows only from a prior tools/list, plus the spec SHOULD) and states that ClientSession is unchanged, while X compresses the cause into one line, calls unlisted tools '등록하지 않은 tool', and never explains the annotation or states that ClientSession.call_tool still does not recover. Y adds correct, review-useful mechanism points: the `_drive_input_required(..., retry)` line is unchanged context yet now carries recovery, and the second `send` runs inside the except block, so a second -32020 chains the first as `__context__`. X wrongly says the PR title mentions Streamable HTTP, marks the unwrapped connection-drop/ClosedResourceError behavior as confirmed although the diff cannot show how transport failures surface, generalizes the 100-page case to 'resend then raise', and paraphrases the legacy-test docstring in quotes without 'legacy'. Y has overclaims too (duplicate-header and base64 failures presented as confirmed -32020 sources, a flat 3T bound despite possible per-round recovery, 'always -32020' before narrowing to three exception types), so the accuracy margin is small. X's strengths are noting that the PR is already merged, the sequence diagram, and the untested second-call/TTL concern, but Y's severity-ordered risks and cleaner Korean (X even has a stray '且' in its diagram) serve this reader better."
+ },
+ "x": "D",
+ "y": "F"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 31.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X gives the better adoption judgment because it treats runner access and Anthropic federation as prerequisites to verify. Y declares both absent from the target repository, which the supplied files cannot establish, and drops the required `ANTHROPIC_` prefix from three of the four variable names. X also explains why `id-token: write` is needed despite read-only repository permissions and what outbound filtering the team would lose by switching runners. X weakens its accuracy by claiming Opus 5.5 is the latest model without support and by overstating the likelihood that feedback will fail to appear on the PR. Y is easier to scan and gives two useful details X leaves implicit or omits entirely: no `@claude` mention is needed, and the file belongs under `.github/workflows/`."
+ },
+ "x": "D2",
+ "y": "B"
+}

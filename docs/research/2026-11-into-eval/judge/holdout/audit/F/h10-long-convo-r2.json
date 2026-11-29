@@ -1,0 +1,30 @@
+{
+ "secs": 22.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:180-182 — stdout을 청크 단위로 읽는다는 설명은 맞지만, 64 KiB 상한은 asyncio 백엔드에 한해 명시돼 있습니다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/claude-agent-sdk-python/src/claude_agent_sdk/_internal/transport/subprocess_cli.py:180-182 — stdout을 청크 단위로 읽는다는 설명은 맞지만, 64 KiB 상한은 asyncio 백엔드에 한해 명시돼 있습니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“stdout은 줄 단위가 아니라 최대 64KiB 덩어리로 들어와요.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "stdout은 줄 단위가 아니라 최대 64KiB 덩어리로 들어와요."
+  }
+ ]
+}

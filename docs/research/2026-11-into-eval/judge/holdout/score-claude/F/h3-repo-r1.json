@@ -1,0 +1,118 @@
+{
+ "secs": 120.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "공개 API query.py / client.py / types.py, InternalClient, Query, sdk_mcp_bridge.py, Transport (ABC), SubprocessCLITransport … \"둘 다 `SubprocessCLITransport`, `Query`, `parse_message`를 사용합니다.\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"`InternalClient().process_query(...)`가 내주는 메시지를 그대로 yield합니다\" / \"inner generator를 명시적으로 `aclose()`\" / \"`SubprocessCLITransport(prompt, options)`를 만들고 `connect()`를 호출합니다\" / \"`query(transport=...)`로 … 구현을 넣을 수 있습니다\""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, ...)`로 띄웁니다\" / \"claude --output-format stream-json --verbose ... --input-format stream-json\" / \"stdin/stdout으로 NDJSON\""
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"프롬프트는 argv에 넣지 않고 나중에 stdin으로 보냅니다\" / \"문자열 프롬프트: 아래 user 메시지 한 줄을 stdin에 쓰고\" / \"AsyncIterable 프롬프트: `stream_input()`이 백그라운드에서 하나씩 씁니다\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "프레임 표: \"`control_response` … `anyio.Event`를 깨웁니다\", \"`control_request` | 핸들러 태스크\", \"그 외 … 메모리 스트림(버퍼 100)\"; \"`parse_message()`가 이를 타입 객체로 바꿉니다\"; \"결과는 `control_response`로 stdin에 다시 씁니다\""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"`query.start()`를 호출합니다 … `_read_messages()`가 백그라운드 태스크로\" / \"`hook_0`, `hook_1` 같은 ID\" / \"타임아웃은 기본 60초이고, `CLAUDE_CODE_STREAM_CLOSE_TIMEOUT`으로 조절합니다\" (max(env/1000, 60) 하한과 ms 단위는 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "\"패키지에 번들된 `_bundled/claude` / `shutil.which(\"claude\")` / 알려진 경로\", \"`CLAUDECODE`를 제거합니다\", \"stderr는 `options.stderr` 콜백이 있을 때만\" (options.cli_path 우선, options.env 병합 순서 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"`permission_prompt_tool_name=\"stdio\"`로 바꿉니다\" / \"SDK MCP 서버는 `instance` 필드를 빼고 설정만 `--mcp-config`에\" / \"`mcp_message`: `SdkMcpBridge`가 JSON-RPC를 인프로세스 MCP 서버로 넘기고\""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"훅, `can_use_tool`, SDK MCP가 모두 없으면 바로 닫습니다 … CLI가 `idle`을 보낼 때까지 기다립니다 … ceiling이 있습니다. 기본 10분\" (세션 상태를 보내지 않는 CLI의 fallback과 환경변수 이름 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "\"`query.close()`가 shield된 스코프에서 … `transport.close()`: stdin을 닫고 5초 기다린 뒤 SIGTERM … SIGKILL\" / \"atexit 훅이 SIGTERM\" / \"`ProcessError` … `ResultError`로 바꿔 던집니다\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"`query.close()`가 shield된 스코프에서 … 진행합니다. 이 과정은 취소 중에도 끝까지 실행됩니다.\"",
+    "why": "Overstated. The docstring of SubprocessCLITransport.close() (subprocess_cli.py:934-943) and of Transport.close() (transport/__init__.py:59-63) say the anyio shield does not stop a raw asyncio cancellation, which can skip the terminate/kill escalation."
+   },
+   {
+    "claim": "\"`CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 설정합니다. 이 값이 있어야 CLI가 … `session_state_changed` 프레임을 보냅니다.\"",
+    "why": "The source only says the SDK uses this variable to ask for sdk_host_only frames. It also names CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS as the caller's own opt-in to seeing those events (subprocess_cli.py:808-816), so the variable is not shown to be a necessary condition. The SDK sets it only if the caller has not chosen a value, and whether the CLI honors it cannot be verified from this checkout."
+   },
+   {
+    "claim": "\"`_send_control_request()`는 … 타임아웃은 기본 60초이고, `CLAUDE_CODE_STREAM_CLOSE_TIMEOUT`으로 조절합니다.\"",
+    "why": "The variable affects only the initialize timeout, computed as max(ms/1000, 60) (_internal/client.py:132-135; query.py:393-394). It cannot shorten the timeout below 60 s, and other control requests do not read it."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer covers both the layer structure and the full query() path in correct order, with real names, a frame-routing table, JSON wire examples and line references that matched the source where checked. Mechanism gaps include the missing options.cli_path precedence and options.env merge, the omitted stdin-closing fallback for CLIs that send no session state, an imprecise initialize-timeout rule, and a CLI lookup order that ignores the Windows branch, which does not use shutil.which. The layer diagram places InternalClient under a public-API box that includes ClaudeSDKClient, although ClaudeSDKClient builds its Transport and Query itself. Trade-offs and limits get thin treatment: loss of CLI-flag options on a custom transport is noted, but the cleanup guarantee ignores the documented raw-asyncio cancellation caveat, the AsyncIterable known limitation is absent, and CLI-side behaviour is not separated from what this repository establishes. The Korean is clear and well organised, with the conclusion first."
+ }
+}

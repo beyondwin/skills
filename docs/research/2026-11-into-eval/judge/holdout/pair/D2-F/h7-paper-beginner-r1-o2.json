@@ -1,0 +1,17 @@
+{
+ "secs": 33.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y’s step-by-step travel example makes the central distinction easier to follow in Korean: the agent’s shell can execute an injected value before the skill starts, while execution inside the skill requires the value to reach a vulnerable function. Y correctly identifies the 97 original successes as the group retested, whereas X presents 97 to 10 as the paired result. Figure 13 reports 92 of 97 successes with the shell and 10 of 97 with argument-vector execution. Y also correctly limits the lower-bound claim to confirmed counts, while X applies it to all numbers. X offers more depth for a backend developer by explaining why LLM input rewriting is unreliable and connecting that finding to entry-point validation and least privilege. Both omit that the 200 live-agent skills had already been flagged, a qualification needed to interpret the 48.5% rate."
+ },
+ "x": "F",
+ "y": "D2"
+}

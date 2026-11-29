@@ -1,0 +1,122 @@
+{
+ "secs": 55.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“PR을 자동 리뷰하는 GitHub Actions 워크플로”, “`pull_request`의 `opened`, `synchronize`에서 실행됩니다”, “코드 품질, 버그, 성능, 보안, 테스트 커버리지를 리뷰해 달라는 고정 프롬프트입니다.” 체크아웃과 `anthropics/claude-code-action@v1`도 설명한다. 워크플로 이름 `Claude Code Review`와 `@claude` 멘션이 필요 없다는 점은 명시하지 않는다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“org에 `ubuntu-24.04-firewall` 러너가 있는지와 `.github/egress-firewall.yaml`을 확인합니다. 없으면 `ubuntu-latest`로 바꾸되”, “job이 밖으로 보내는 네트워크 트래픽을 허용 목록으로 거르는 장치입니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“워크플로의 OIDC 토큰을 단기 access token으로 바꾸는 방식이고, 값 4개를 `vars.ANTHROPIC_*`[…]에서 읽습니다.” `id-token: write`와 Anthropic 측 federation 설정도 설명하지만 네 변수의 전체 이름을 제시하지 않고, 뒤에서 “`secrets.ANTHROPIC_API_KEY`를 읽어 인증”한다고 정반대로 단언한다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“PR head 레포가 이 레포와 같을 때만 실행합니다 (`:16`). 외부 기여자의 fork PR은 리뷰하지 않습니다.” 또한 “fork 제외 주석은 ‘secrets 접근이 없어서’라고” 설명한다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`GITHUB_TOKEN` 권한은 `contents`, `pull-requests`, `issues` 모두 `read`입니다. 추가로 `id-token: write`가 있습니다 (`:20-24`). `id-token: write`는 OIDC 토큰을 발급받는 데 필요합니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“`--model claude-opus-4-6 --permission-mode auto`로 실행합니다”, “권한이 필요한 도구 호출은 Claude Code의 안전 검토를 통과해야만 실행되고, `--allowedTools` 목록은 주지 않습니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`paths` 필터는 주석 처리돼 있어 모든 파일 변경에 반응합니다”, “`fetch-depth: 1`이라 최신 커밋 하나만 받습니다.” 59–65행의 파일 유형별 대체 프롬프트는 빠졌다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`pull_request`의 `opened`, `synchronize`에서 실행됩니다 (`:4-5`). `synchronize`는 PR 브랜치에 push할 때마다 발생하는 이벤트라서 커밋을 올릴 때마다 리뷰가 다시 돕니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“그대로 복사하면 안 돌거나”라고 경고하고 러너와 인증 조건을 확인하라고 한다."
+   },
+   {
+    "id": "x2",
+    "asserted": true,
+    "evidence": "“이 워크플로는 `secrets.ANTHROPIC_API_KEY`를 읽어 인증하므로 저장소 시크릿에 API 키를 넣어야 합니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“외부 기여자의 fork PR은 리뷰하지 않습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`pull_request`의 `opened`, `synchronize`에서 실행됩니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“PR 내용 자체가 프롬프트 인젝션 입력이 될 수 있습니다.” 위험을 낮게 평가하지만 완전한 안전을 보장하지는 않는다."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“`contents`, `pull-requests`, `issues` 모두 `read`입니다.” `pull-requests: write`는 적용 시 변경안으로만 제시한다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“지금 최신은 Opus 5.5(`claude-opus-5-5`)입니다.”",
+    "why": "Line 46 identifies the configured model as `claude-opus-4-6`. The material contains no model catalog or release information."
+   },
+   {
+    "claim": "“공식 예제는 `gh pr comment`나 inline comment 도구를 `--allowedTools`로 열어 둡니다.”",
+    "why": "No official example is supplied. Lines 44–45 describe the permission settings for this workflow alone."
+   },
+   {
+    "claim": "“WIF 설정이 없으면 `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`로 바꾸는 게 간단합니다.”",
+    "why": "This is framed as an adaptation, but it presents a specific replacement input as usable. Lines 36–42 show only federation inputs, and the action’s alternative inputs are explicitly unknowable from the supplied file."
+   },
+   {
+    "claim": "“매칭되는 러너가 없으면 job은 에러 없이 대기 상태로 남습니다.”",
+    "why": "Lines 17–19 specify the required runner label and its outbound filtering. They do not document queue, timeout, or error behavior when no runner matches."
+   },
+   {
+    "claim": "“Bash 같은 도구도 안전 검토만 통과하면 실행됩니다.”",
+    "why": "Lines 44–45 make passing safety review a necessary condition for a permission-requiring call. They neither establish that Bash is available nor say that passing review is sufficient for execution."
+   },
+   {
+    "claim": "“레포 Variables에 ID 4개를 등록해야 합니다.”",
+    "why": "Lines 39–42 establish that four values must resolve through `vars`. They do not require those values to be registered specifically at repository scope."
+   },
+   {
+    "claim": "“레포에 다른 파일은 없고”",
+    "why": "Only the workflow was supplied for inspection. That establishes the limits of the provided material, not the full contents of the source repository."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 4,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The Korean answer leads with the workflow’s purpose and explains the event sequence, fork check, runner, and tool permissions with precise line references. Its most consequential error is telling the reader to provision an API-key secret after correctly explaining that lines 36–42 use OIDC federation, leaving the adoption instructions internally inconsistent. It reasonably identifies feedback delivery as uncertain, but the opening overstates the likelihood of a posting failure, and the claims about official examples and the latest Opus model lack support. The numbered walkthrough is easy to scan, while the missing variable names and file-type-specific prompt reduce its practical completeness."
+ }
+}

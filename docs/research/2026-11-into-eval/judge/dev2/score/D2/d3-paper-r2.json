@@ -1,0 +1,124 @@
+{
+ "secs": 57.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“이 세 과제의 lift는 +74.6pp입니다. 셀은 전체의 4%(63/1,421)인데, 누적 lift의 18%를 차지합니다. 빼면 평균 lift가 18.7pp에서 16.1pp로 내려갑니다. 저자들은 이것이 인과 효과의 분해가 아니라고 밝힙니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“83개 과제에 permutation test를 하고 BH 방식으로 FDR 10%를 통제했습니다. 유의한 26개 과제는 모두 양의 lift였습니다. 음의 lift 17개 과제 중 가장 작은 p값은 보정 전에도 0.15였습니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“r0 = 0인 셀이 823개(58%)입니다. 이 셀에서는 손실이 산술적으로 불가능합니다.” “r0 = 1인 셀에서는 이득이 불가능합니다. 실행 3회 중 1회만 실패해도 −33pp로 보입니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 효과가 0이라고 가정하고 라벨을 섞으면 손실 셀이 327.7개(95% 범위 302–353) 나와야 합니다. 실제로는 169개였습니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“결정용 실행에서 r0 ≥ 0.8로 뽑힌 셀은 Δ가 −16.1pp였습니다. 평가용 실행에서는 −0.5pp [−4.0, +3.1]로 돌아왔습니다.” “반면 Δ < 0으로 뽑힌 셀은 −56.2pp에서 −9.9pp [−16.8, −2.7]이 되었습니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“라벨을 섞어 스킬 효과를 없앤 데이터에서는 +4.5pp로 오히려 더 높았습니다.” “평가용 실행에서는 +0.12pp (−0.67, +0.93)로 유의하지 않았습니다.” “r0는 게이트의 입력 특징이고, 학습 목표 Δ의 한 항이며, 스킬을 끌 때 기록되는 점수입니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“결정에 안 쓴 실행(held-out)으로 채점하는 것이고, 다른 하나는 셀 안에서 조건 라벨을 섞은 null 분포와 비교하는 것입니다. 일반화를 주장하려면 같은 과제의 셀을 같은 fold에 넣으세요.” “80% 검정력으로 잡으려면 진짜 손실이 약 24pp를 넘어야 합니다”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“셀은 1,421개, 실행(trial)은 7,554개이고, 조건당 실행은 최대 3회입니다(Table I, §II-B).” “분석 대상도 SkillsBench 공개 스냅샷 하나이고, 논문이 낸 최종 부분집합과는 다릅니다”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“논문에서는 OpenHands가 내장 스킬 48개를 넣었고, 스킬 없는 실행 6회 중 4회에도 그 스킬이 들어갔습니다(§III-D).”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“패치한 프롬프트로 에이전트를 다시 돌려 보지도 않았습니다.” “게이트의 임계값과 하이퍼파라미터는 모든 실행을 본 뒤에 정했습니다. 그래서 held-out 결과도 사후 강건성 검사일 뿐, 전향적 실험은 아닙니다”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“저자들도 \"유의한 손실 없음\"이 \"스킬이 무해하다\"는 뜻이 아니라고 명시합니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“누적 lift의 18%를 차지합니다. 빼면 평균 lift가 18.7pp에서 16.1pp로 내려갑니다. 저자들은 이것이 인과 효과의 분해가 아니라고 밝힙니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“평가용 실행에서는 +0.12pp (−0.67, +0.93)로 유의하지 않았습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“평균 lift가 18.7pp에서 16.1pp로 내려갑니다.” “음의 lift 17개 과제 중 가장 작은 p값은 보정 전에도 0.15였습니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`kws-explain`은 \"읽은 범위\" 줄을 요구합니다.”",
+    "why": "The material contains no specification for a skill named `kws-explain`. The following sentence makes the judge’s behavior hypothetical, but this sentence states the skill requirement as a fact."
+   },
+   {
+    "claim": "“셀마다 실행을 \"결정용\"과 \"평가용(held-out)\"으로 나눴습니다.”",
+    "why": "This implies that every cell contributed to the held-out analysis. Section IV-D used only the 1,202 cells with at least two trials per condition. The other 219 could not supply both a decision trial and an evaluation trial for each condition."
+   },
+   {
+    "claim": "“측정되는 건 스킬의 능력이 아니라 \"채점 기준을 알려준 효과\"입니다.”",
+    "why": "Section III-A says the measured lift can include both procedural help and disclosure of a grading rule. The controlled tests establish that the grader responds to the rule, but cannot isolate its contribution to agent performance."
+   },
+   {
+    "claim": "“작은 손실은 이 설계로 보이지 않습니다.”",
+    "why": "Section VI gives 24 pp as an approximate loss detectable with 80% power under stated assumptions. Smaller losses have a lower chance of detection, and the figure is not a hard detection limit."
+   },
+   {
+    "claim": "“같은 지진을 세 투영법으로 계산했더니 EPSG:4087만 통과했습니다.”",
+    "why": "The pass result is correct, but §III-A compares three distance methods. One is spherical great-circle distance, which does not use a map projection."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both parts directly in Korean and turns the findings into concrete experimental choices, including within-cell label shuffling and grouping folds by task. Its clearest explanation traces the same noisy baseline through the gate input, training target, and fallback score, showing why replay rewards lucky passes. The section and table references make most numerical claims easy to verify, although the concrete `kws-explain` requirement has no source in the material. The main weaknesses are the categorical wording about grading-rule disclosure and statistical power, plus the omission of the held-out eligibility restriction and the permutation test’s exchangeability assumption."
+ }
+}

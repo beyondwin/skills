@@ -1,0 +1,19 @@
+{
+ "secs": 58.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y explains the core of how the SDK and CLI talk over these pipes: control_request/control_response matched by request_id, CLI-initiated hook, permission and MCP requests, control_cancel_request, and why end_input() must wait for the run to end (gold k5 and k6, verified in query.py). It also adds design limits such as the raw-asyncio cancellation gap in close(). X only says Query handles this and admits it did not read the control protocol, a major gap for a reader who wants mechanism and design intent. X is more accurate and gives better detail on write() failure checks, stderr framing and the placeholder ProcessError.stderr, with only a slight overstatement that a stderr callback is needed to learn why the CLI failed. Y has real slips: its diagram shows Query calling connect() when InternalClient and ClaudeSDKClient do, it says user prompts are sent by stream_input although string prompts are written directly via transport.write in both clients, and it implies every option becomes a CLI flag. These errors are peripheral enough that Y's coverage and depth still outweigh them, while X's linear list is somewhat easier to read than Y's partly repetitive sections."
+ },
+ "x": "D2",
+ "y": "D"
+}

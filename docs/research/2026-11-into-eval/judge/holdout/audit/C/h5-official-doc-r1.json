@@ -1,0 +1,75 @@
+{
+ "secs": 34.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:425 — `user-invocable: false`는 `/` 메뉴에서 스킬을 숨기고, 사용자가 `/name`을 직접 입력해도 실행을 막습니다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:1238 — YAML 구문이 깨지면 메타데이터 전체가 비고 `/skill-name`은 계속 작동합니다. `--debug`로 파싱 오류를 확인할 수 있습니다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:338 — bare 모드를 제외하면 Claude Code는 개인 스킬 디렉터리에 추가한 스킬을 현재 세션에서 감지합니다. ‘다음 세션부터’라는 시점이 틀립니다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:120, 338, 1261 — 저장 경로는 맞지만 일반 모드에서는 현재 세션에 반영됩니다. 목록에는 이름과 설명이 실리며, 목록 예산이 부족하면 일부 설명은 빠집니다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:425, 610 — `user-invocable: false`이면 메뉴에서 사라지고 사용자의 직접 호출도 막힙니다. Claude는 여전히 호출할 수 있습니다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:413–415, 420, 1238 — 잘못된 YAML은 모든 필드를 무효화하고 디버그 로그에 파싱 오류를 남깁니다. 필드명 오타는 해당 필드만 조용히 무시하며, `description`이 빠지면 본문의 첫 비어 있지 않은 줄을 설명으로 사용합니다."
+   },
+   {
+    "n": 7,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:812–816 — 스킬을 불러올 때 삽입된 셸 명령에 적용되는 규칙입니다. 권한 확인 결과가 `allow` 이외이고 auto mode가 아니면, Claude Code는 사용자에게 묻지 않고 스킬 호출을 중단합니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“이 필드는 사용자 쪽 `/` 메뉴만 숨깁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“오류 없이 자동 호출만 멈춥니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“다음 세션부터 목록에는 이름과 … 만 올라갑니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`~/.claude/skills/summarize-changes/SKILL.md`에 파일을 둡니다. 다음 세션부터 목록에는 이름과 description이 올라갑니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "`user-invocable: false` … 이 필드는 사용자 쪽 `/` 메뉴만 숨깁니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "오류 없이 자동 호출만 멈춥니다 (broken frontmatter YAML, and also misspelled field names)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "권한 규칙이 allow가 아니면 auto mode가 아닌 한 묻지 않고 취소합니다."
+  }
+ ]
+}

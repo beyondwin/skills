@@ -1,0 +1,124 @@
+{
+ "secs": 61.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“send(r, s) = session.call_tool(...) ← 예전 retry를 이름만 바꾼 것”, “except MCPError(-32020) and protocol ∈ MODERN”, “return send() ← 한 번만 재전송”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“스펙의 SHOULD를 구현한 것이고”, “`session.call_tool`이 `Mcp-Param-*`를 만들 수 있게 되기 때문입니다.” The answer connects listing to header generation but omits the previously listed tool gaining an annotation, TypeScript SDK parity, and #3483."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“해당 tool이 나오거나 cursor가 끝나면 멈춥니다. 최대 `_RELIST_PAGE_CAP = 100` 페이지입니다.” It also says “tool을 끝내 찾지 못해도 예외 없이 리턴하고, 재전송은 그대로 진행합니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“MCPError / TimeoutError / ValidationError → raise mismatch from err”, “한 번만 재전송, 두 번째 거절은 그대로 raise”. The diagram shows that raising the original error skips the resend."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“`Client.call_tool`이 `-32020`(`HeaderMismatch`)을 받으면”, “public API는 바뀌지 않습니다”, “legacy 연결은 바로 이 이유로 제외”. The answer locates recovery in the wrapper but never explicitly tells direct `ClientSession.call_tool` callers that their call still sends once."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“핸들러가 -32020을 던지면 두 번 실행된다”, “legacy 연결은 바로 이 이유로 제외”, “규격을 지키는 서버라면 pre-dispatch 거절”"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“`list_tools(cursor=..., cache_mode=\"refresh\")`로 페이지를 넘기다가, 해당 tool이 나오거나 cursor가 끝나면 멈춥니다”, “타임아웃의 3배까지 걸릴 수 있습니다: 거절된 호출 + re-list + 재전송”, “시간 제한이 없습니다(100페이지 cap만 적용)”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`list_tools`가 session 쪽 tool schema 캐시를 갱신해서 `session.call_tool`이 `Mcp-Param-*`를 만들 수 있게 되기 때문입니다.” This covers the resend but misses the observable result tested for callers: a subsequent cached `list_tools()` returns the updated schema without a request."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“`test_hosting_http_modern.py`에 테스트 10개가 들어갔습니다. 기존의 ‘한 번 보내고 raise’ 테스트는 새 테스트로 교체됐습니다.” It identifies the suite and the replaced expectation but does not explain that the tests assert the HTTP request sequence on the wire."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“`migration.md`의 SEP-2243 섹션이 통째로 삭제됐고, `whats-new.md`의 링크도 빠졌습니다. `header-parameters.md`에는 한 줄만 추가됐습니다”, “번역본 whats-new에는 이제 존재하지 않는 앵커로 가는 링크가 남아 있습니다.” It omits the #3583 rebase dependency and the two out-of-scope features."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“send(r, s) = session.call_tool(...)” places the session call inside the high-level recovery wrapper."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“except MCPError(-32020) and protocol ∈ MODERN”, “한 번만 재전송, 두 번째 거절은 그대로 raise”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“페이지별이 아니라 전체 합산입니다”, “거절된 호출 + re-list + 재전송”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“tool을 끝내 찾지 못해도 예외 없이 리턴하고, 재전송은 그대로 진행합니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "The exception-contract summary is overbroad in isolation, but the answer explicitly qualifies it: “`MCPError`, `TimeoutError`, `ValidationError` 외의 실패는 `-32020`으로 감싸지지 않고 그대로 나갑니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“복구 로직은 첫 호출에만 붙는 게 아니라 input-required 루프의 매 라운드마다 붙습니다.”",
+    "why": "changes.diff:129 shows the first invocation and the callback passed to `_drive_input_required`. Its implementation is absent, so recovery on every round is a plausible inference stated as a fact."
+   },
+   {
+    "claim": "“따라서 이 경로의 `-32020`은 tool 핸들러가 직접 던진 것뿐” on modern stdio or in-memory connections.",
+    "why": "changes.diff:8-10 and 118-119 support the transport concern: non-HTTP connections ignore the annotation, and the recovery guard does not inspect transport. The source makes the handler-only provenance claim specifically for legacy connections at changes.diff:658-663. It does not establish every possible origin on modern non-HTTP connections."
+   },
+   {
+    "claim": "“single-flight나 coalescing이 없습니다. 목록을 받지 않은 상태에서 `call_tool` N개를 동시에 부르면 re-list도 N번 일어납니다.”",
+    "why": "changes.diff:114-143 shows that each qualifying rejection invokes `_relist_tool`. An unlisted tool need not produce a mismatch, and the diff does not show whether the underlying `list_tools` path coalesces concurrent requests. The exact count is unsupported."
+   },
+   {
+    "claim": "“캐시를 `refresh`로 동시에 쓰면 마지막에 쓴 쪽이 이깁니다.”",
+    "why": "PR.md:46 and changes.diff:328-337 establish the cache result for one sequential recovery. Neither shows concurrent cache writes or their ordering."
+   },
+   {
+    "claim": "“PR이 말하는 ‘re-list가 실패하면 -32020’이라는 원칙과 맞지 않습니다.”",
+    "why": "PR.md:28-31 explicitly enumerates the three covered failure types, and PR.md:44-45 distinguishes those failures from cancellation. Asking about transport exceptions is reasonable, but the answer attributes a broader exception guarantee to the PR than its text establishes."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The Korean before-and-after diagram makes the wrapper, version guard, and single resend easy to follow, and the timeout discussion explains why recovery can take three timeout periods. The answer gives less attention to two practical review questions: what changes for direct session callers and how the schema-drift test verifies both the outgoing header and the subsequent cached listing. Its duplicate-execution warning is grounded in the dispatch boundary, but its claims about every input-required round, concurrent request counts, and cache write ordering exceed the available code. File and symbol names help the reader locate the implementation, while the omitted #3583 rebase dependency is more concrete than several of the speculative risks that receive prominent treatment."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 35.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X makes the central mechanism easier to follow by tracing one city argument through two places where a shell can interpret it, first in the agent and then inside the skill. It keeps the denominators clear: 97 of 200 flagged skills saw a payload execute, 10 of those 97 remained exploitable with argument-vector execution, and those 10 represent 5% of the original sample. Y gives backend developers more practical guidance, particularly on entry-point validation and secret handling, and adds the useful 94.8% shell-control result. However, Y presents frozen environments as the main cause of vulnerable dependencies overall, while §4.1 establishes that finding only for exact Python pins. Y also calls all reported numbers lower bounds, while §5.2 limits that caveat to confirmed counts and treats live-agent rates as harness-specific."
+ },
+ "x": "D2",
+ "y": "F"
+}

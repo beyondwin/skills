@@ -1,0 +1,19 @@
+{
+ "secs": 83.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y gathers the risks into one table that leads with double execution of a handler-raised -32020, covers the 3x timeout and the no-timeout/100-page-only bound, notes the server's internal tools/list invocations, and explains that the resend gets its headers because the re-list refreshes the cached schema; X leaves double execution out of its \"three big risks\", mentions it only as a late trade-off bullet and indirectly in a review question, and omits the no-timeout case. Both have real slips: Y wrongly lists \"non-MCPError exceptions during re-list\" as untested although the ValidationError and TimeoutError tests cover exactly that, while X states per-round retry as fact in its summary (the driver is not in the diff), garbles the caller's `except MCPError` into one \"inside call_tool\", cites diff-file lines 229–232 as test-file lines, and says the new tests verify by snapshot when several use plain asserts. X's review-question table is useful and catches the cursor-exhausted resend case and the strict-build question for stale translated links, which narrows the gap. Y is less repetitive and easier to follow than X, whose risks are scattered over the summary, a caution section, trade-offs and review points."
+ },
+ "x": "B",
+ "y": "C"
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 71.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "X states the control-protocol direction correctly (the CLI sends requests on stdout and the SDK replies on stdin), while Y says the CLI asks the SDK questions through stdin, which is wrong on the central reason stdin must stay open; X's own slips are smaller (an opening claim to have read all the tests that its footer contradicts, and a slightly off PR line citation), and both loosely say an `idle` before a result is ignored although its state is still recorded. X goes further into mechanism: unmarked frames passing through for `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS` callers (absent from Y), the `requires_action` branch at a result, the last `AsyncIterable` prompt waiting for its own run, and a correct observation that the diff removes no env-var setting despite the PR's \"no longer sets\". Y is stronger on the question's premise (stdin was already held open and only the close timing changed) and on the behaviour trade-off (runs may end later; background shells, persistent monitors and remote agents are excluded), which X omits, and Y states more plainly that the ceiling ends the run. Y's before/after trace and table also read more easily than X's dense, citation-heavy steps with awkward phrasing such as \"더 줄 turn이 없음\", so the overall margin for X is narrow."
+ },
+ "x": "D2",
+ "y": "B"
+}

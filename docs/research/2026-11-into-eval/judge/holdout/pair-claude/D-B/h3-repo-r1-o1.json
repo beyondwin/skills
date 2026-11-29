@@ -1,0 +1,19 @@
+{
+ "secs": 80.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y gets a core step wrong for its own traced example: it says stdin is closed when `result` arrives, but with no hooks, can_use_tool or SDK MCP servers, `wait_for_result_and_end_input` calls `end_input()` right after the prompt is written (_internal/query.py:1135-1146); Y also calls stdout alone a bidirectional channel and places session_store validation before the hand-off to `process_query`, although it happens inside it. X has smaller slips (its NDJSON example with `hooks:null` also shows EOF after `result`, contradicting its correct step 15; the diagrams skip InternalClient's role in parsing; the dependency list omits conditional typing_extensions), but its prose states the stdin rule correctly. X covers much more of the key mechanisms that Y omits or barely touches: AsyncIterable streaming, `--permission-prompt-tool stdio`, stripping `instance` from `--mcp-config`, hook callback IDs, CLAUDECODE removal and the session-state env var, the run-end logic with its ceiling, and ProcessError-to-ResultError conversion. X also gives labeled design-intent and trade-off analysis (per-call process cost, why streaming is always on, the old-CLI limitation, risky defaults), which this reader explicitly wants and Y largely lacks. Y is shorter and easier to scan, although its ASCII flow diagram is muddled."
+ },
+ "x": "D",
+ "y": "B"
+}

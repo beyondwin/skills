@@ -1,0 +1,118 @@
+{
+ "secs": 73.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "핵심 타입은 `PyAsync`입니다... `PyAsync_AddAwait(asyncobj, awaitable, result_cb, error_cb)`로 작업을 큐 끝에 붙입니다... 큐가 비면 `StopIteration(result)`로 끝납니다 (never says the result is set with PyAsync_SetResult or defaults to None)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "Python shim 함수로 await를 처리하고... 성능 면에서 후퇴 / 코루틴 프로토콜을 직접 구현한 타입... 유지보수가 어렵습니다. mypyc, PyO3, pybind11 사례 / binding generator에 의존... Viktorin의 발언을 인용해 반박"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "네이티브 의존성을 추가하는 문턱이 높습니다. binding 라이브러리는 CPython 바깥 C API를 감쌀 수 없습니다. PyAwaitable의 vendoring 방식은 PyO3에서 사실상 쓸 수 없습니다... `PyObject_GetOptionalAttr`, `PyMutex`, PEP 788... 참조 구현은 내부 헬퍼를 쓰기 때문에... 일부러 설계를 시험하는 단계였다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`await`보다 generator API에 가깝고, 상태 기계를 다시 사용자에게 넘깁니다... `static` 변수 사용을 부추겨 free-threading과 충돌할 수 있습니다 / 제안된 API 위에 그 스타일을 직접 얹을 수 있다고 함"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "① 콜백들은 한 함수의 조각이라 지역 변수는 공유되는 게 자연스럽습니다. ② ...인자가 2개씩 늘고, 큐 엔트리도 포인터 2개만큼 커집니다... ③ ...finalizer 인자를 더 받거나 cancel 시 누수 / 클로저 큐를 넣고 trampoline을 콜백으로 등록"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "목표는 `async def`를 C로 쓸 수 있게 하는 것 하나이고... `collections.abc.Coroutine`만 구현하므로 Trio, Twisted, Tornado에서도 구동된다는 주장입니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "생태계 대부분(binding generator 포함)은 C++ 인터페이스를 쓰지 못합니다... `co_await`를 제공하는 것은 막지 않음 / 네이티브 코루틴은 바이트코드 frame에 묶여 있습니다... frame을 흉내 내야 하므로"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "`PyAwaitable`에서 `PyAsync`로 바꿨습니다... `Coroutine` 프로토콜 전체를 지원 / 가변 인자 배열은 복잡도와 버그의 원천 / PEP 703 이전 설계라 동시성을 고려하지 않았습니다 / `0 / -1 / -2`가 `1 / 0 / -1`로"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "규칙을 어기면 `SystemError`... result callback: `1`이면 성공, `0`+예외면 error callback... 구동은 한 번에 한 스레드만... 실행 중에 재진입하면 `ValueError` (await-once rule and throw()/close() semantics are not explained)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "문서 상태는 **Draft**입니다(작성 2026-11-02, 대상 3.16). Open Issues는 \"TBD\"... Limited API와 Stable ABI에 전부 포함... Backwards Compatibility와 Security는 각각 \"no known\" 한 줄뿐 (14-Nov renames omitted; only the free_func addition is mentioned)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "Limited API와 Stable ABI에 전부 포함 | 원문 주장: binding generator와 FFI에서 쓸 수 있게 하는 방향과 같습니다. (`:499-503`, `:556-559`)",
+    "why": "The PEP gives no rationale for Limited API/Stable ABI inclusion (lines 499-503 only state it). Lines 556-559 concern the single-pointer storage design. The writer's own linkage is labeled as the source's claim."
+   },
+   {
+    "claim": "C API 결과를 그대로 반환하는 실수는 쉽게 나올 수 있습니다. 다만 규칙 위반은 `SystemError`로 드러나서 조용히 틀리지는 않습니다",
+    "why": "Passing a C API result straight through does not always raise SystemError. A failing call returns -1 with an exception set, which is a valid result-callback code that silently skips the error callback (lines 317-321). In an error callback, returning 0 is a legitimate 're-raise the original exception' (lines 330-334, 675-676), so a successful 0 would silently propagate it."
+   },
+   {
+    "claim": "(Mermaid) suspend 시 yield 값을 그대로 전달",
+    "why": "The PEP only says the object suspends whenever an operation suspends (lines 224-225). It says nothing about passing yielded values through, and the diagram presents this as fact."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer directly addresses both the design rationale and the discarded alternatives, covering all five Rejected Ideas with accurate reasons, the case for putting the API in CPython, the three current workarounds, and the PyAwaitable deviations. Mechanism coverage is good (return codes, queueing, storage slots, threading), but it never says that PyAsync_SetResult determines the return value (None by default), omits the await-once rule, and does not explain close()/throw() behavior or the guaranteed __aexit__. Line citations and the labels separating source claims from judgment help traceability, yet the Limited API rationale is wrongly labeled as the PEP's claim and some intent inferences are tagged '확인함'. The reviewer section is clearly marked as judgment and raises useful points, but its assurance that misreturned C API results cannot fail silently is wrong for -1 and for error callbacks. The Korean is well organized with an early conclusion, though some table cells are dense and a few sentences are awkward."
+ }
+}

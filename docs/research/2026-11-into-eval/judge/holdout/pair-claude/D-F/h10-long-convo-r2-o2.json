@@ -1,0 +1,19 @@
+{
+ "secs": 54.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both match subprocess_cli.py on the core mechanics (stream-json flags, _LineFramer, skipping non-'{' lines, the write lock, the 5 s wait then terminate then kill), with only minor slips: X names the exception by its local alias SDKJSONDecodeError instead of the public CLIJSONDecodeError, while Y implies connect() always calls _find_cli() (only when cli_path is unset) and overgeneralizes that large settings go through control_request although --mcp-config and --settings go in argv. The decisive gap is coverage: X never explains the bidirectional control protocol (CLI-originated control_request, SDK control_response, request_id matching), and its closing summary mentions only SDK-sent control requests going to stdin, which gives an incomplete picture of a key communication path. Y covers that routing, explains why end_input() is delayed when hooks, can_use_tool or SDK MCP servers are configured, and adds verified design rationale and tradeoffs (1 MB line cap, placeholder ProcessError.stderr, equals-form flag injection defense, the raw asyncio cancellation caveat in close()), which suits this reader. X is shorter and easier to read, whereas Y carries a Mermaid diagram that may not render in a terminal, a dense line-reference list and a 'what I read' section that adds clutter."
+ },
+ "x": "F",
+ "y": "D"
+}

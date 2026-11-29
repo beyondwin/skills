@@ -1,0 +1,17 @@
+{
+ "secs": 22.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both answers correctly explain why matching sizes and CRC32 can hide different extracted bytes, and X is especially clear that the streaming reader detects the mismatch only when it reaches the central directory. Y gives the fuller mechanism by connecting the `astral_async_zip` upgrade from 0.0.22 to 0.0.24 with access to the central-directory compression method. Its opening scopes the change to streaming extraction, and its DEFLATE versus uncompressed example makes the mismatch concrete. Y also distinguishes the hidden comment’s claims from the actual test plan, which says only that a test was added. Both omit one useful review detail: the seekable path returns the library’s `AsyncZip(LocalFileHeaderCompressionMismatch)`, while the streaming path returns uv’s new `ConflictingCompressionMethods`."
+ },
+ "x": "B",
+ "y": "A"
+}

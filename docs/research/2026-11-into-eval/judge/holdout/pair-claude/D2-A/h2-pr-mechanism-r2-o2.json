@@ -1,0 +1,19 @@
+{
+ "secs": 85.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X explains the contract that makes the fix work (running while a background agent is live or its completion is unhandled, idle only when no turn is owed, requires_action while the SDK is answering), shows why the old ledger could not tell the two states apart at the same result, and covers ceiling arm/clear/re-arm, env precedence and excluded task types. Y never defines what running or idle mean on the CLI side, a central gap in a why-and-mechanism answer. Y also opens with a stray progress preamble claiming it read the whole diff, which its closing note on reading scope contradicts, and says the change is not toward holding stdin open longer, although PR.md's behaviour-change section and Y's own later remark say runs can now stay open longer. Y does better on critical judgment: it flags that CLI-side behaviour cannot be verified and that the multi-prompt AsyncIterable limitation persists on no-state CLIs, which X omits while implying that limitation was resolved. Both repeat the loose 'up to the ceiling' wording even though tracked agents are exempt from the ceiling, and neither covers the replaced earlier designs."
+ },
+ "x": "A",
+ "y": "D2"
+}

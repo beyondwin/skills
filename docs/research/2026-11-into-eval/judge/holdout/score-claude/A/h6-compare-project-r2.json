@@ -1,0 +1,126 @@
+{
+ "secs": 70.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"CLAUDE.md의 한 섹션이 사실(fact)이 아니라 절차(procedure)로 자랐을 때\" 스킬로 만들라. 스킬 본문은 호출될 때만 로드되므로… (no mention of description listing, or of the AGENTS.md page saying deployment steps belong in AGENTS.md)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "Always … **그대로 둠** … 모든 작업에 적용되는 불변 규칙 / Code style **그대로 둠** … 짧고 늘 적용됩니다."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "스킬로 뺌 → `release`, `disable-model-invocation: true` … 4번 \"에이전트는 승인 버튼을 누르지 않는다\" **AGENTS.md에도 남김**; 그런 규칙은 hook으로 옮기라고 합니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "장애 대응 런북 … **가장 먼저 스킬로 뺌** … SKILL.md는 500줄 이하로 두라는 권고 … 세부 항목은 `payments.md`, `search.md` 같은 파일로 나눕니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "`.claude/skills/`는 Claude Code 전용 위치입니다. 다른 에이전트도 쓰는 팀이라면, 스킬로 뺀 내용은 그 도구들에서 사라집니다. (omits the Agent Skills open standard and that the documents do not say which agents read the path)"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "우리 `CLAUDE.md`가 `@AGENTS.md` 한 줄이라서 이 내용은 매 세션 전부 컨텍스트에 올라갑니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "**스킬로 뺌** → `db-migration`, `paths: src/db/migrations/**` … \"마이그레이션 수정 금지\"는 Always에 그대로 둠"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "**지금은 둠 (경계선)** … 한 줄이라 비용이 거의 없습니다. 항목이 늘어나면 `design-review` 스킬로 옮깁니다."
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "`src/lib/api.ts`를 거치라고 하지만, 실제 파일은 `src/api.ts` … `package.json`에 없습니다. `test`만 있습니다 … `scripts/`, `docs/ops/gh-ost.md`가 레포에 없습니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "AGENTS.md는 … 빌드·테스트 명령, 코드 스타일, 보안 주의사항처럼 **모든 작업에 늘 적용되는 맥락**을 두는 곳 (presented as a criterion drawn from the two documents)",
+    "why": "The AGENTS.md page sets no always-applicable restriction. It says commit/PR guidelines, security gotchas, deployment steps and 'anything you'd tell a new teammate' belong there too (agents-md.txt:189-190). This hides the tension that bears directly on whether to move the release procedure."
+   },
+   {
+    "claim": "스킬은 호출되기 전까지 안 보입니다.",
+    "why": "Contradicted by the skills page: by default the skill description is in context before invocation and only the full body waits (claude-code-skills.md:608, 614, 1261). Only disable-model-invocation removes the description."
+   },
+   {
+    "claim": "`.claude/skills/`는 Claude Code 전용 위치입니다 … 스킬로 뺀 내용은 그 도구들에서 사라집니다.",
+    "why": "Neither document says whether other agents read `.claude/skills/` (listed as unknowable). The skills page says skills follow the Agent Skills open standard that works across multiple AI tools (claude-code-skills.md:22)."
+   },
+   {
+    "claim": "런북은 매 세션 비용이 가장 큰데 쓰는 빈도는 가장 낮습니다.",
+    "why": "The material gives no frequency for incident runbook use, so ranking it as the least used (below the monthly release or UI design review) is unsupported."
+   },
+   {
+    "claim": "런북은 \"(이하 생략, 총 약 400줄)\"로 되어 있어 (minor)",
+    "why": "Altered quotation: the file reads \"(이하 런북 12개 항목 생략, 총 약 400줄)\" (AGENTS.md:29), and the dropped words carry the count of omitted entries."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 2,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer gives a clear, defensible keep/move decision for every AGENTS.md section, keeps the production-approval prohibition always-on, and catches the repo inconsistencies (src/api.ts, missing pnpm scripts and files). It misstates a central mechanism by saying skills are invisible until invoked, and it omits description-listing cost, the 1% budget and compaction limits, which matters for a reader who values internals and weakens its reliance on auto-invoking the runbook skill. It portrays the AGENTS.md page as a place for always-applicable context, missing that the page explicitly includes deployment steps, so the real conflict between the two documents is never surfaced. Portability loss is flagged but stated more firmly than the sources allow, with no mention of the Agent Skills standard. The table and Korean are easy to scan, but only one claim carries a file-line citation."
+ }
+}

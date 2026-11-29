@@ -1,0 +1,120 @@
+{
+ "secs": 54.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“원래 `retry`였던 함수 이름을 `send`로 바꿨고, 복구 로직을 넣은 새 `retry`가 그것을 감쌉니다.” “코드가 `HEADER_MISMATCH`가 아니거나 `protocol_version`이 MODERN이 아니면 에러를 그대로 다시 던집니다”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“툴 목록을 먼저 받지 않은 클라이언트는 `Mcp-Param-*` 헤더를 보낼 수 없습니다.” “툴 스키마에 `x-mcp-header`가 나중에 추가된 경우에도 같은 일이 생겼습니다.” “스펙(Client Behavior)은 이때 클라이언트가 \"re-list 후 재시도\"를 SHOULD로 권하고 있고, TypeScript SDK는 이미 이렇게 동작합니다. 관련 이슈는 #3483입니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`_relist_tool`은 `list_tools(cursor, cache_mode=\"refresh\")`를 페이지마다 부릅니다. 해당 툴이 나오거나, cursor가 없거나, 100페이지에 닿으면 멈춥니다”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“재조회 중 `MCPError`, `TimeoutError`, `ValidationError`가 나면 원래의 `-32020`을 그 에러를 원인으로 붙여 던집니다(`raise mismatch from relist_error`). 이 경우 재전송은 하지 않습니다” “여기서 또 `-32020`이 나면 그대로 던집니다”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`ClientSession.call_tool`:** 지금도 한 번만 보내고 복구는 하지 않습니다. 복구는 상위의 `Client` 계층에만 들어갔습니다.” “public API는 바뀌지 않았습니다.” “`-32020`이 아닌 에러 | raise | 같음”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“툴 핸들러가 직접 `-32020`을 던지면 그 툴이 두 번 실행됩니다.” “legacy 테스트가 재시도하지 않는 근거로 든 \"그러면 툴이 두 번 실행된다\"는 이유”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“페이지가 하나뿐이면 매번 전체 목록을 받습니다.” “지연 시간은 최대 3배까지 늘 수 있습니다. 타임아웃이 첫 호출, 재조회 전체, 재전송에 각각 따로 걸리기 때문입니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“목록을 받은 뒤 스키마에 헤더 annotation이 생김 | `-32020` raise | list 후 재전송, 성공. 캐시도 새 스키마로 교체”"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "“`tests/interaction/transports/test_hosting_http_modern.py` | \"한 번 보내고 raise\"를 고정하던 테스트를 복구 테스트 10개로 교체.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“같은 코드를 옮기는 #3583과 충돌합니다. 나중에 들어가는 쪽이 rebase해야 합니다.” “다음 번역 실행 전까지 번역 페이지에는 삭제된 anchor로 가는 링크가 남습니다.” “툴 목록 없이 호출할 때 경고를 띄우는 것도 넣지 않았습니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“`ClientSession.call_tool`:** 지금도 한 번만 보내고 복구는 하지 않습니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“코드가 `HEADER_MISMATCH`가 아니거나 `protocol_version`이 MODERN이 아니면 에러를 그대로 다시 던집니다” “여기서 또 `-32020`이 나면 그대로 던집니다”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“타임아웃이 첫 호출, 재조회 전체, 재전송에 각각 따로 걸리기 때문입니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“list 100번 + 재전송 한 번 뒤 raise”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“잡는 예외가 `MCPError`, `TimeoutError`, `ValidationError` 세 가지뿐입니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“공식 conformance suite에는 이 상황의 시나리오가 아직 없다고 PR 본문에 적혀 있습니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“한 번만 재시도”는 `call_tool` 한 번이 아니라 라운드마다 적용됩니다.",
+    "why": "changes.diff:129 shows that `retry` is passed to `_drive_input_required`. The driver's implementation is absent, so the opening claim about every round is stronger than the evidence. The later review question appropriately treats it as an inference."
+   },
+   {
+    "claim": "2026 프로토콜의 stdio 연결에서는 서버가 헤더를 검증하지 않으므로, `-32020`은 툴 핸들러가 던진 것뿐입니다.",
+    "why": "changes.diff:8–10 supports the HTTP-specific annotation behavior, and line 118 shows the client checks only the version and error code. Neither establishes that a tool handler is the only possible source of this code over modern stdio. The explicit handler-only rationale at lines 659–662 concerns legacy connections."
+   },
+   {
+    "claim": "확인한 것: 위 표의 상황들입니다. 2026 연결 9개와 legacy 1개 테스트가 실제로 오가는 요청 순서를 snapshot으로 검증합니다.",
+    "why": "All ten tests assert wire behavior, but several use direct list equality, including changes.diff:460, 503 and 654. Also, the table includes an initial `tools/call` failing with a different error code. The ten cases in PR.md:68–78 do not test that branch."
+   },
+   {
+    "claim": "`call_tool` 안의 `except MCPError`가 보는 에러는 여전히 `-32020`입니다.",
+    "why": "PR.md:44 describes what a caller catching `MCPError` around `call_tool` observes after a covered re-list failure. The internal `except MCPError` at changes.diff:117–119 catches other MCP codes too, then checks the code and re-raises them."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The opening summary, wire example and failure table give a reviewer a clear account of the new control flow and the boundary between `Client` and `ClientSession`. The answer identifies duplicate execution but omits the reason a conforming server can safely accept a resend: the original rejection happens before dispatch. It explains the three timeout windows but misses that, without a configured timeout, the page cap cannot bound time spent waiting for one response. File and line references make most claims easy to check, although the headline presents per-round recovery as settled, and the stdio and test-coverage claims exceed the supplied evidence."
+ }
+}

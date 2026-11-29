@@ -1,0 +1,19 @@
+{
+ "secs": 53.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X, under criteria it says come from the two documents, describes the AGENTS.md page as a home for context that applies to every task; the page actually says deployment steps and anything you'd tell a new teammate belong there (agents-md.txt:189-190), so X misses the central tension. X also says a skill is invisible until invoked, although descriptions are listed by default (claude-code-skills.md:608), and states flatly that moved content disappears for other tools, which neither document establishes. Y states the conflict and its deciding basis, covers description loading, manual invocation, no re-reading and the 5,000-token compaction limit, flags that `paths` may match late for a not-yet-created migration (labeled as a guess), and marks the portability question as unstated in the material. Y has its own flaws: it calls the payment-only step '5분 내 #incident 공유' a common runbook rule, overstates that file splitting avoids the compaction limit, leaves runbook invocation mode implicit in its table, and puts a path comment above the frontmatter in its sample, which if copied literally would disable `disable-model-invocation` (line 415). X is noticeably shorter and easier to scan than Y's dense table cells, line citations and reading-scope note, but that does not offset Y's advantage in fidelity and mechanism for this reader."
+ },
+ "x": "A",
+ "y": "D2"
+}

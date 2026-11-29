@@ -1,0 +1,128 @@
+{
+ "secs": 86.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“이런 과제 3개의 lift가 74.6pp입니다. 전체 셀의 4%인데 누적 lift의 18%를 차지합니다.” “전체 lift 18.7pp → 16.1pp” “과제 2개는 공식 채점기에 후보 출력을 넣어 대조 실행했습니다.” Only the earthquake case is identified, and the answer does not distinguish the flood case as source-review-only."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“83개 과제 중 유의하게 나빠진 과제는 0개입니다.” “셀 안에서 조건 라벨을 100,000번 섞어 p값을 구하고, Benjamini–Hochberg 방법으로 FDR을 10%에 맞춥니다.” The answer explains low power but omits the 26 significant gains and the minimum unadjusted p-value of 0.15 among 17 negative tasks."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“스킬 없이 전부 실패한(r0=0) 셀 823개(58%)는 하락이 산술적으로 불가능합니다. 전부 성공한(r0=1) 셀은 한 번만 실패해도 −33pp가 됩니다.” It omits the 259 ceiling cells and the observed loss rate of 169/598 among positive-baseline cells."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“음수 셀은 169개로, 효과가 0일 때 잡음만으로 기대되는 327.7개보다 적습니다.” “스킬이 해롭지 않다는 증명도 아닙니다.” The null range and the observed-versus-expected gain counts are missing."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“고르는 실행 → 떼어 둔 실행 (r0≥0.8 셀) | −16.1pp → −0.5pp” and “고르는 실행 → 떼어 둔 실행 (Δ<0 셀) | −56.2pp → −9.9pp.” The answer also gives the latter interval, “−9.9pp [−16.8, −2.7]로 여전히 음수입니다.” It captures both selection results, though it omits the 1,202-cell denominator, 2,000 splits, and warning about interpreting their ratio."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“r0가 게이트 입력, 학습 목표(Δ=r1−r0), 스킬을 껐을 때의 점수, 이 세 곳에 동시에 들어갑니다.” “라벨을 섞어 효과를 없애도 +4.5~6.5pp가 나오고” and “+0.12 (−0.67, +0.93)” capture the replay trap. The significant held-out loss for Best of two is missing."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“셀 안에서 라벨을 섞은 null 분포와 비교합니다. 스킬을 고르거나 끄는 결정은 떼어 둔 실행으로 채점합니다.” “같은 과제의 셀을 같은 fold에 넣습니다.” It also covers grader disclosure, control skills, placeholders, positive-baseline AUC, and the 24/13 pp power estimates. It omits the recommendation to report task-level uncertainty and the assumptions behind those planning estimates."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“대상은 공개 실행 7,554회, (구성, 과제) 셀 1,421개, 과제 83개입니다(표 I).” “공개 export 두 개에서 가져옵니다.” The answer distinguishes the original benchmark figures but omits the 28 configurations, 219 low-trial cells, condition means, and full gain/tie/loss breakdown."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“OpenHands는 스킬 있음 184회 중 155회에 내장 스킬 48개를 함께 보여줬습니다. ‘스킬 없음’ 6회 중 4회에도 보였습니다.” The control contamination is clear, but the native-CLI versus OpenHands comparison and the limits of the three-model comparison are missing."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“채점 규칙을 프롬프트에 넣으면 lift가 얼마나 남는지 모릅니다.” “사후 견고성 검사입니다.” “두 export의 필터 규칙도 다릅니다.” It omits within-cell exchangeability, the single held-out trial pair and excluded cells, and the possibility of an effective gate trained on independent probes."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“스킬이 해롭지 않다는 증명도 아닙니다. 떼어 둔 실행에서도 Δ<0 셀은 −9.9pp [−16.8, −2.7]로 여전히 음수입니다.” The opening overstates the task-level result, but the answer explicitly recognizes a residual loss."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“그 18%가 전부 채점 규칙 때문은 아니고, 스킬이 절차 도움도 함께 주기 때문입니다.” The answer does not attribute the full 18% or 74.6 pp to disclosure."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“스킬만 EPSG:4087을 알려줍니다.” This describes what the skill reveals without attributing intent to its authors."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“하락을 보고 스킬을 끄는 게이트(gating)는 착시입니다.” This headline is too broad, but the ensuing comparison concerns gates based on noisy observed declines. The answer does not explicitly rule out all selective loading."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“대조군이 같지 않음” and “과제와 무관한 스킬은 고정합니다.” The answer identifies different control contents without claiming that dilution caused a lower lift."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“SkillsBench는 87개 과제, 18개 구성에서 스킬 있음과 없음을 비교했습니다. 평균 +16.6pp였고 13개 과제는 오히려 내려갔다고 보고했습니다.” These figures are attributed to the original benchmark."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“‘스킬 때문에 나빠졌다’는 과제별 하락은 잡음으로 설명됩니다.”",
+    "why": "The test found no significant task-level loss. It did not establish noise as the explanation for each task’s decline. Lines 221–230 explicitly leave genuine harm unresolved because power is low."
+   },
+   {
+    "claim": "“+0.12 (−0.67, +0.93): 차이가 없습니다”",
+    "why": "The held-out interval bounds the effect and includes small gains and losses. Lines 427–429 explicitly say that no equivalence margin was specified, so an absence of difference was not established."
+   },
+   {
+    "claim": "“그래야 lift가 ‘절차 도움’만 잽니다.”",
+    "why": "Disclosing the grading contract addresses one confound. Lines 372–376 and 410–415 also identify differences in what harnesses expose in the control condition. Prompt disclosure alone does not isolate procedural help."
+   },
+   {
+    "claim": "“그 차이가 무엇의 차이인지, 하락이 진짜인지는 따지지 않았습니다.”",
+    "why": "This blanket description of prior work conflicts with lines 462–469, which credit Wang et al. with identifying baseline-capability confounding and proposing dedicated bare-model probes."
+   },
+   {
+    "claim": "“음수 과제 13개 중 8개가 배치 사이에 부호가 바뀌었습니다.”",
+    "why": "The denominator needs its eligibility condition. There were 17 net-negative tasks in the snapshot. Of the 13 represented in both exports, eight changed sign (lines 231–241)."
+   },
+   {
+    "claim": "“지금 저장소에는 실험 설정이 없고 `into` 스킬만 있습니다.”",
+    "why": "The supplied material contains only the paper text. It provides no inventory of the user's repository, no `into` skill, and no evidence about that skill’s rules or the user's experiment setup."
+   }
+  ],
+  "claims_unread_material": true,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 5,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both parts of the request and translates the findings into concrete controls for grader disclosure, skill visibility, trial splitting, and task-grouped evaluation. Its strongest explanation follows the same noisy baseline through the gate input, training target, and replay score, making the apparent gain under shuffled labels intelligible. The opening claim about noise and the table’s claim of no difference are stronger than the statistical evidence, despite more careful caveats later. The Korean is generally clear and the line and table references are specific, though repeated summaries add length and the claim about the user’s `into` repository has no source in the supplied material."
+ }
+}

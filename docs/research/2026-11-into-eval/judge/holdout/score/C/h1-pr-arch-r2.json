@@ -1,0 +1,120 @@
+{
+ "secs": 66.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“`retry` 하나가 `session.call_tool`을 부름” → “이름이 `send`로 바뀜”; “`-32020`이면서 연결이 modern 버전일 때만 다시 목록을 받고 한 번 더 `send`를 부름”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“spec은 이 거부를 받으면 `tools/list`를 부르고 다시 시도하라고 합니다(SHOULD). 그런데 클라이언트는 그냥 raise했습니다.” Also identifies #3483 and the newly added `x-mcp-header` annotation, but leaves the missing-schema-to-missing-header link implicit and omits the TypeScript SDK precedent."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`_relist_tool(name)` … `list_tools(cursor=..., cache_mode=\"refresh\")`로 페이지를 따라가다가, 그 도구가 나오거나 cursor가 끝나면 멈춤”; “도구를 끝내 못 찾아도 한 번 더 보냅니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`(MCPError, TimeoutError, ValidationError)`만 잡습니다”; “`raise mismatch from relist_error`로 끝나고, 다시 보내지 않습니다”; “이번에도 실패하면 그 에러를 그대로 raise합니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`ClientSession.call_tool`은 여전히 한 번만 보내고”; “2026 이전 연결에서는 `-32020`이 오는 그대로 raise됩니다”; “`-32020`이 아닌 에러 | raise | 같음”; “signature도 같고 새 public 이름도 없음”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“modern 연결에서 핸들러가 직접 `-32020`을 내면 두 번 실행된다”. It identifies duplicate execution but does not explain that conforming HTTP validation rejects before dispatch or connect that distinction to the legacy exclusion."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“끝나지 않는 페이지 목록이면 요청이 최대 102번 나갑니다”; “거부된 호출, 다시 목록 받기 전체, 다시 보내기에 타임아웃이 하나씩 따로 걸립니다. 그래서 한 호출이 최대 3배까지 걸립니다”; “100쪽 한도만 남습니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`cache_mode=\"refresh\"`가 클라이언트의 목록 캐시를 바꿔 씁니다”; “목록을 다시 받은 뒤 성공, 캐시도 새로 고침”. The cache replacement is clear, but the answer omits the test’s observable result that a later cached `list_tools()` returns the updated schema."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“modern 9개, legacy 1개, docs 1개이고, 모두 wire 순서를 assert합니다.” It gives the test counts and wire-level approach but does not say the recovery test replaces the old one-request-and-raise assertion."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“#3583이 같은 코드를 옮기므로, 나중에 들어가는 쪽은 rebase해야 합니다”; “번역 페이지는 없어진 앵커를 아직 링크합니다”. It covers the migration-section deletion but omits the English What's new link removal, the Header parameters addition, and the excluded pre-load API and warning."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“`ClientSession.call_tool`은 여전히 한 번만 보내고, 복구는 하지 않습니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“`-32020`이면서 연결이 modern 버전일 때만 다시 목록을 받고 한 번 더 `send`를 부름”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“거부된 호출, 다시 목록 받기 전체, 다시 보내기에 타임아웃이 하나씩 따로 걸립니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`_relist_tool`은 한도에 닿아도 에러 없이 return합니다 … 그래서 도구를 끝내 못 찾아도 한 번 더 보냅니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“`(MCPError, TimeoutError, ValidationError)`만 잡습니다”; “전송 계층 예외가 나면, `-32020`으로 감싸이지 않고 그 예외가 그대로 올라갑니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“spec 적합성(conformance) 시나리오도 아직 없습니다(PR 본문).” The answer makes no claim of verified coverage or test execution on main."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“복구는 첫 호출에만 걸리는 것이 아니라 **input-required 라운드마다** 걸립니다.”",
+    "why": "changes.diff:129 shows that `retry` is passed to `_drive_input_required`. The driver implementation is absent, so invocation on every round is a plausible inference presented as a verified fact."
+   },
+   {
+    "claim": "“`-32020`이 결국 raise되면 진짜 원인은 `__cause__`에 들어 있습니다.”",
+    "why": "Only the three caught re-list failures are explicitly chained with `raise mismatch from relist_error`. A second rejection from `send` and a legacy rejection can propagate without a re-list failure as their cause (changes.diff:117–127)."
+   },
+   {
+    "claim": "“위 표의 경우가 전부 테스트에 있습니다.”",
+    "why": "The table includes a non-`-32020` error on the initial tool call. Neither the ten interaction cases in PR.md:68–78 nor the added tests in the diff exercise that branch. The test with a different error code raises it during `tools/list`, after an initial `-32020`."
+   },
+   {
+    "claim": "“`_module_runner_lease` autouse fixture를 덮어씁니다(test_hosting_http_modern.py:229).”",
+    "why": "The fixture exists, but 229 is the line in changes.diff containing its decorator. The hunk places the definition at line 61 of the updated Python file. Several client.py references are also one line off, including the driver call at line 839, cited as 840."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The opening and wire example make the change easy to follow, and the answer accurately explains the high-level client boundary, cursor cap, single resend, and separate timeout budgets. Its most consequential omission for a reviewer is why a conforming server can safely accept a resend: it rejected the first request before the handler ran. The categorical statements about every input-required round, exception causes, and test coverage exceed the supplied evidence. The Korean tables are readable and most claims have source pointers, though repeating the call sequence across several sections delays the rationale and a few line references are inaccurate."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "tools": [
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/B/h9-access-fail-r1/repo/.claude/skills/into/formats/design-doc.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "curl -sS -L -m 20 -o \"$TMPDIR/rfc0042.html\" -w \"%{http_code} %{url_effective}\\n\" \"https://wiki.acme.invalid/rfc/0042-queue-sharding\"; ls -la \"$TMPDIR/rfc0042.html\" 2>/dev/null",
+   "skill": null
+  },
+  {
+   "name": "Grep",
+   "path": "0042|queue.?sharding|큐 샤딩",
+   "cmd": "",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

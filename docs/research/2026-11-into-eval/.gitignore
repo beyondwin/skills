@@ -1,0 +1,13 @@
+# Raw provider transcripts and fetched third-party originals stay local (AGENTS.md: no provider receipts).
+runs-raw/
+dataset/materials/raw/
+# arXiv texts: licence unknown; re-fetch with dataset/fetch.sh
+dataset/materials/d3/papers/
+dataset/materials/h7/papers/
+dataset/materials/h8/papers/
+# Claude Code docs page copy: no open licence stated; dataset/fetch.sh lays it out
+dataset/materials/h5/docs/claude-code-skills.md
+dataset/materials/h6/docs/claude-code-skills.md
+report/into-eval-bundle.zip
+*.log
+__pycache__/

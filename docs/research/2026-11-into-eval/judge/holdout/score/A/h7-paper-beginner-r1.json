@@ -1,0 +1,116 @@
+{
+ "secs": 61.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“LLM이 알아서 고름”, “사용자 요청과 외부 콘텐츠(웹페이지, 이메일 등)”, “ClawHub의 스킬 48,682개 전부”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“기존에도 있던 위험”에 “의존성에 알려진 CVE”와 “직접 짠 코드”를, “에이전트라서 새로 생긴 위험”에 “설치 명령”과 “스크립트가 API 키를 stdout에 출력”을 배치했다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“48.5%에서 페이로드가 실행”, “성공한 97건 중 95건은 … 스킬 코드가 돌기도 전에 셸이 실행해 버린 경우”, “94.8%에서 10.3%로 떨어졌어요.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“의존성 검사는 업로드 시점에 하세요”, “직접 쓰는 의존성만 선언하세요. 스크립트 진입점에서 입력을 검증하세요. 비밀값은 출력하기 전에 가리세요”, “스킬 명령을 셸을 거쳐 실행하지 마세요.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“3.0%(1,555개 중 47개)”, “14건 중 0건”, “22건 중 21건이 실제로 공격에 성공”, “저자들도 정확한 비율이 아니라 경향으로만 봐달라고 했어요.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“에이전트 입력이 `os.system`이나 `eval`까지 그대로 흘러가는 스킬이 **315개** 였어요. 대부분 커맨드 인젝션이었어요.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“의존성 버전을 확인할 수 있었던 스킬의 **49.6%**”, “그중 **78.3%는 …**”, “중앙값으로 676일 전이었어요”, “npm에서는 보통 쓰던 중에 나중에 취약점이 발견되는데, 그 반대 패턴이에요.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“LLM이 호출할 때마다 읽어요”, “위험한 설치 명령이 SKILL.md에 install.sh보다 **6.6~22.8배** 많았어요”, “실제로 확인된 건 22건이에요.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“공격자의 코드가 사용자 권한으로 돌아갑니다”, “에이전트가 읽을 콘텐츠에 명령을 심어 두기만 하면 됩니다”, “악의 없는 작성자가 실수로 만든 취약점만 다뤄요.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“레지스트리 하나(ClawHub)를 한 시점에 조사한 결과예요”, “실험에 쓴 모델이 gpt-4o-mini라서, Claude Code 같은 실제 제품의 수치와는 다를 수 있어요.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“샘플을 샌드박스에서 실제로 실행하고, 실제 LLM 에이전트(gpt-4o-mini)로 공격해 봄”, “실제 에이전트로 공격하자 **48.5%에서 페이로드가 실행**됐어요.” 표본의 분모가 빠졌지만 전체 ClawHub 스킬의 비율이라고 단언하지는 않는다."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“의존성 버전을 확인할 수 있었던 스킬의 **49.6%** 가 CVE 있는 버전을 쓰고 있었어요.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“의존성 CVE 알림보다 직접 짠 코드의 취약점을 먼저 처리하세요.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“일부러 심은 악성코드(멀웨어)는 범위 밖이에요.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“LLM이 입력을 알아서 걸러줄 거라고 기대하면 안 돼요.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“실행 도구를 `bash -c` 대신 **인자 배열(argv)로 실행하는 방식**으로 바꿨더니 성공률이 **94.8%에서 10.3%로** 떨어졌어요.” 실험 결과를 제시한 대상은 이 변경뿐이다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“실제로 공격 가능한 건 3.0%(1,555개 중 47개)뿐이에요.”",
+    "why": "Section 4.5 and Figure 12 report 47 skills with a confirmed reachable dependency path. Reachability alone does not establish successful exploitation. One sandbox case reached the affected component but still needed a remote client to trigger the denial of service."
+   },
+   {
+    "claim": "“원인은 대부분 `pip freeze` 덤프였어요.”",
+    "why": "In the discussion of skills vulnerable at publication, this attributes the majority to one cause. Section 4.1 establishes the 85.8% figure only for vulnerable exact Python pins, a narrower unit that the answer correctly identifies in its next sentence. The paper reports a different pattern for npm."
+   },
+   {
+    "claim": "“argv 방식으로 바꾸기만 해도 효과가 가장 커요.”",
+    "why": "Figure 13 measures shell execution against argument-vector execution on the 97 previously exploited skills. Section 5.1 also recommends entry-point validation, output redaction, and least privilege, but provides no comparative test that ranks argv as the most effective intervention."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 3
+  },
+  "reasons": "The Korean explanation answers the developer’s question directly, and the travel-email example makes it clear why a shell can execute attacker-controlled input before the skill starts. Its main omission is the comparison in Table 7: the agent executed a payload in 97 of 200 flagged skills, but only 10 of 200 were exploited at the skill’s own sink, and 56 of the 97 were false positives in the code review. The answer acknowledges the single-registry and test-model limits, but overstates the dependency reachability result and the comparative evidence for argv. It identifies the source file, though references to Figure 12, Figure 13, and Table 7 would let the reader check which denominator and execution path each percentage describes."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 18.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y traces the fix from input to selection: `requirements.in` still requests `a`, but `Ok(None)` discards the impossible output-file pin, so the resolver can select the non-yanked `a==0.1.0`. X captures that mechanism but claims the test passed and attributes the result to specific `MarkerTree` normalization behavior. The diff supplies an expected snapshot and the `is_false()` call, with no test run or normalization implementation shown. Y also identifies the `test-universal` gate on the regression test, though its suggestion that only universal mode exhibited the bug remains an inference. X reads more smoothly in Korean because it defines the terms once and avoids Y’s repeated evidence labels."
+ },
+ "x": "D2",
+ "y": "D"
+}

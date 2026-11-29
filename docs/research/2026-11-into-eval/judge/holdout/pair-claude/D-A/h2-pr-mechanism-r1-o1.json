@@ -1,0 +1,19 @@
+{
+ "secs": 76.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both get the core mechanism right against the diff (old close at the first result with an empty ledger, SDK_READS_SESSION_STATE and sdk_host_only filtering, the result/idle decision paths, the ceiling's arm, clear and generation logic, event reopening, and the bundled 2.1.282 fallback). Their slips are minor and comparable: Y's idle branch says the run simply ends and omits that _maybe_end_run still defers for tracked tasks at that point, and it files #1212 among discarded alternatives; X's state diagram drops transitions (re-arming on 'running' after requires_action, ending on idle from its 'Open' state) and says stdin stays open at most the ceiling although the ceiling restarts. X adds useful depth and judgment (why the ledger still guards idle, the lowercase-key silent opt-out, the remaining AsyncIterable limitation, a hedged double-wait risk), while Y gives clearer causal reasoning for requires_action, the generation counter and the event swap. Y serves the 'why plus internals' request more directly in a clean premise, race, fix, ceiling progression, whereas X is cluttered by a process preamble, evidence-status labels, a reading-scope section, dense line citations and calques such as 'follow-up turn을 빚지지 않았다'."
+ },
+ "x": "D",
+ "y": "A"
+}

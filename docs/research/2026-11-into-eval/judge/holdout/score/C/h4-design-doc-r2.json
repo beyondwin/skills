@@ -1,0 +1,124 @@
+{
+ "secs": 53.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“작업을 순서대로 await → 끝나면 콜백(result) → SetResult” and “큐가 비면 StopIteration(result)” explain execution and result delivery. The answer omits the opaque representation and the default result of `None`."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“코루틴 프로토콜을 구현하는 타입을 상태 기계째로 직접 만든다” and “위 둘 중 하나를 이미 해 둔 바인딩 생성기를 쓴다.” It covers all three workarounds and names all four projects, but omits why requiring a binding generator undermines a usable C API for all stakeholders."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“PyAwaitable의 vendoring 방식은 PyO3 같은 곳에서 사실상 쓸 수 없습니다” and “구현할 때 CPython 내부 헬퍼도 필요합니다.” The answer also gives convenience-API precedents. It misses PyAwaitable’s intended role in testing designs before standardization and the argument about coupling to core syntax."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“await보다 제너레이터 API에 가깝고 상태 기계를 다시 사용자에게 넘깁니다. `static` 변수를 쓰게 만들기 쉬워서 free-threading에 해롭습니다.” It omits that users can still implement this style atop `PyAsync`."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“콜백은 한 함수의 조각이고 data는 그 함수의 지역 변수”, “큐에 넣는 함수마다 인자 2개 추가”, “포인터 2개만큼 커짐”, and “콜백이 돌기 전에 취소될 때 새어 나감.” The answer also explains the closure queue and trampoline."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“코루틴 프로토콜만 구현한다. asyncio에 묶이지 않으니 Trio, Twisted, Tornado에서도 돌아갑니다.” The answer identifies futures as outside scope but omits why the PEP uses asyncio in its examples."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“바인딩 생성기를 포함한 생태계 대부분이 C++ 인터페이스를 쓰지 못합니다” and “프레임을 흉내 내지 않고는 만들 수 없습니다. 새 타입이 더 단순하고 프레임 내부도 드러내지 않습니다.” It also mentions the `co_await` wrapper."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“Coroutine 프로토콜 전체를 구현하므로 옛 이름은 오해를 부릅니다”, “`PyObject *` 하나 + `void *` 하나”, “strong 참조 반환”, and “콜백 반환값 `0 / -1 / -2` | `1 / 0 / -1`”. The comparison gives the rationale for each change."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“에러 콜백을 건너뛰고 바로 전파”, “완료된 객체를 다시 await | `RuntimeError`”, and “객체를 구동하는 스레드는 한 번에 하나만”. The answer covers callback outcomes and re-entry but does not explain `throw()` forwarding or `close()` delivering `GeneratorExit`."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“지금은 Draft 상태이고 Python 3.16이 목표입니다”, “처음부터 Limited API와 Stable ABI에 포함됩니다”, and “Open Issues 칸이 \"TBD\"로 비어 있습니다”. The track, creation date, compatibility and security statements, and dated change history are omitted."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“지금은 Draft 상태이고 Python 3.16이 목표입니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“비목표: asyncio의 기능 전체(future 등)를 C API로 드러내는 것”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“❌ 버림 | **상태 번호 + `switch`를 쓰는 콜백 하나** (Serhiy Storchaka, 2023)” and “❌ 버림 | **콜백마다 따로 data 인자** (Antoine Pitrou)”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“2024년에 Petr Viktorin은 \"공개 C API만으로 구현할 수 있으니 코어에 둘 필요가 없다\"고 했습니다” presents him as an objector."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“strong 참조 반환” and “완료된 객체를 다시 await | `RuntimeError`”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“Open Issues 칸이 \"TBD\"로 비어 있습니다.” The five rejected proposals are listed together. The PyAwaitable changes are identified separately as deviations."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“아래 다섯 가지 결정이 모두 여기서 나옵니다.”",
+    "why": "The answer attributes all five decisions to avoiding a user-written state machine. The PEP gives independent reasons for core inclusion, including distribution and binding constraints (120–159), and derives event-loop independence from the scope of the coroutine protocol (510–522)."
+   },
+   {
+    "claim": "“상태 저장 칸은 객체당 하나.”",
+    "why": "As written, this counts all state storage. Each object has two distinct slots, one for a Python object and one for a C data pointer (452–454). The later comparison gives the correct layout."
+   },
+   {
+    "claim": "“2024년에 Petr Viktorin은 ‘공개 C API만으로 구현할 수 있으니 코어에 둘 필요가 없다’고 했습니다.”",
+    "why": "Lines 165–171 distinguish the PEP author’s summary of the public-API objection from Viktorin’s quoted words. Viktorin says Python is extensible and interesting projects can live outside the core. The Korean quotation merges the two attributions."
+   },
+   {
+    "claim": "“한 번도 await하지 않고 파괴 | `RuntimeWarning` (`Cancel`을 부르면 경고하지 않음)”",
+    "why": "This rule misses a second exception. An object closed before its first await can also be destroyed without that warning (256–258)."
+   },
+   {
+    "claim": "“정할 곳은 Discussions-To에 적힌 discuss.python.org 스레드(110003)입니다.”",
+    "why": "Line 4 identifies the thread as a discussion venue. The PEP leaves Open Issues at “TBD” (1054) and does not designate where decisions will be made."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses all five rejected alternatives, and the comparison of shared state with per-callback data explains the costs in arguments, queue size, and cancellation cleanup. The `factor` example makes suspension and result delivery concrete, though the one-slot headline conflicts with the later, accurate storage table. The most consequential omission for this reader is why PyAwaitable started outside CPython: it let the author revise the design before committing to a public API. The Korean is easy to scan, but several tables repeat the same decisions. Line references support most claims, with a notable attribution error where a summary of the public-API objection becomes a quotation from Viktorin."
+ }
+}

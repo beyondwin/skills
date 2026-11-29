@@ -1,0 +1,134 @@
+{
+ "secs": 126.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`_internal/query.py`: `Query`. 제어 프로토콜 라우터이자 실행 종료 판정 / `_internal/transport/`: `Transport` 추상과 `subprocess_cli.py` 구현 / `ClaudeSDKClient`도 같은 `Query`와 `SubprocessCLITransport`를 써요"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "`query()`가 옵션을 정리해서 `InternalClient.process_query()`로 넘겨요 … IC->>T: H2: connect() … `transport=`를 직접 넘기면 H2가 통째로 바뀌어요 (`_process_query_inner` 위임은 이름 없이 '안쪽 제너레이터'로만 언급)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "항상 `--input-format stream-json`으로 끝나요(742) … `anyio.open_process(stdin=PIPE, stdout=PIPE)`(828)로 띄워요 … 한 줄에 JSON 하나씩(NDJSON) 주고받고"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "프롬프트를 `{\"type\":\"user\",...}` JSON 한 줄로 만들어 stdin에 써요 … `AsyncIterable`이면 `stream_input()` 태스크가 하나씩 꺼내 써요"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`control_response`: 기다리던 쪽을 깨워요 … `control_request`: … 답을 stdin에 써요 … 그 밖의 메시지: 메모리 스트림을 거쳐 `parse_message()`가 … 타입으로 바꿔요"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`start()`가 `_read_messages`를 먼저 띄워요. 그다음 `initialize()`가 요청을 써요 … `hook_0`, `hook_1` 같은 ID만 보내고 … 타임아웃은 `CLAUDE_CODE_STREAM_CLOSE_TIMEOUT`이고 … 60초 밑으로는 안 내려가요"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "휠에 들어 있는 CLI → `which claude` → … 알려진 경로 … 부모의 `CLAUDECODE`는 지워요 … stderr는 `stderr` 콜백을 등록했을 때만 파이프로 받아요 (`options.cli_path` 우선순위와 `options.env` 덮어쓰기 누락)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "`permission_prompt_tool_name=\"stdio\"`로 바꾼 사본을 만들어요 … 그래야 CLI가 권한 질문을 제어 프로토콜로 보내요 (`--mcp-config`의 instance 제거와 `SdkMcpBridge.handle` 라우팅은 설명하지 않음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "`_has_bidirectional_needs()`(1096)가 거짓이면 프롬프트를 쓴 직후 stdin을 닫아요 … result 뒤 idle이 올 때까지 stdin 유지 … 턴 사이 상한 시계 (기본 10분) (추적 중인 백그라운드 태스크 조건과 환경 변수명 누락)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "이 단계는 취소에서 보호(shield)돼요 … 자식 태스크, MCP 브리지, 읽기 태스크를 정리하고 `transport.close()`로 프로세스를 끝내요 … `ResultError`로 바꿔 올려요 (5초 대기→terminate→kill, atexit reaper 누락)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`_build_command()` … 옵션 대부분(model, cwd, 권한 모드, 도구 목록)은 여기서 CLI 플래그가 돼요.",
+    "why": "cwd is never turned into a CLI flag. `_build_command` has no cwd argument; cwd is passed as `cwd=self._cwd` to `anyio.open_process` and set as the PWD env var (subprocess_cli.py:822-833)."
+   },
+   {
+    "claim": "`break`해도 안전해요. `process_query`의 `finally`(`_internal/client.py:58`)가 순서대로 정리해요. (diagram: 반복 종료 시 close())",
+    "why": "Breaking out of `async for` does not by itself close the async generator or run this finally. The cited code comments that async for does not close its iterator (about the raising case), the test calls `agen.aclose()` after break, and test_query.py:1833-1835 says finalization happens later in a different task. `query()` also does not explicitly aclose `process_query`. The answer never says an aclose or finalization is needed, so it implies prompt, deterministic cleanup."
+   },
+   {
+    "claim": "Flowchart: after a result, '세션 상태가 idle, 또는 상태 보고 없음?' → 예 → 즉시 stdin 닫기; for 'running' the only exits are a new turn or the ceiling.",
+    "why": "With no session state (or idle), `_maybe_end_run` keeps stdin open while tracked background tasks are in flight (query.py:525-529, 995-1012). The main exit, a later 'idle' ending the run (query.py:982-985), is missing from the flowchart, and the ceiling also does not end the run while tracked tasks remain (1072-1083)."
+   },
+   {
+    "claim": "CLI는 입력이 끝난 걸 알아도 그 턴은 끝까지 처리해요.",
+    "why": "CLI-side handling of stream-json input after stdin EOF is not in the material (gold lists it as unknowable), yet it is stated as fact without being marked as inference."
+   },
+   {
+    "claim": "실패 내용은 대부분 `result`의 `is_error`로 와서 `ResultError`에 실려요.",
+    "why": "Nothing in the material establishes that most failures arrive this way. Startup, spawn, decode and crash errors take other paths."
+   },
+   {
+    "claim": "보통 이런 데서 막혀요 … `break`하면 프로세스가 남는 건 아닌지 걱정되고, 훅을 하나 붙였더니 `ResultMessage`가 왔는데도 반복이 바로 안 끝나요. 둘 다 원인은 … 양방향 스트리밍 세션",
+    "why": "The 'users commonly get stuck here' framing and the single shared cause are unsupported. With hooks alone, a result with idle or no state and no tracked tasks ends the run at once; delay depends on session state or background tasks."
+   },
+   {
+    "claim": "`_LineFramer`가 64KiB 단위 청크를 줄로 잘라요.",
+    "why": "The docstring says chunks are arbitrary, up to 64KiB on the asyncio backend, not fixed 64KiB units (subprocess_cli.py:178-185)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 4,
+   "critical": 2,
+   "structure_korean": 3,
+   "traceability": 4
+  },
+  "reasons": "The query()-to-CLI path is covered with real names, correct order and mostly accurate line references (spawn flags, start() before initialize(), hook callback IDs, stdin prompt line, control-frame routing, ResultError substitution). The architecture half of the request is demoted to a bare file list at the end, introduced as unrelated to the flow, with little on layering or design intent. There are material errors: cwd is said to become a CLI flag, `break` is declared safe through a finally that break alone does not trigger, and the stdin-close flowchart drops the tracked-task condition and the later-'idle' exit. Teardown omits the 5 s wait, terminate/kill escalation and atexit reaper, and cli_path precedence is missing. Trade-offs are thin, some claims about CLI behavior or typical failures are asserted without support, and the H1–H6 scaffolding with phrases like '흐린 홉' and '재료화' makes the Korean harder to read."
+ }
+}

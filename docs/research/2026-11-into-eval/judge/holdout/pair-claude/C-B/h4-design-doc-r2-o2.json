@@ -1,0 +1,19 @@
+{
+ "secs": 55.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both get the five rejected ideas and the PyAwaitable deviations essentially right, and each has small distortions: X says C extensions have no official way to await and that every project builds its own coroutine type, and hardens the PEP's 'would likely encourage' static variables into a certainty; Y claims all five design decisions follow from the single 'no hand-written state machine' principle, repeatedly calls storage 'one slot' (there is an object slot and a data pointer, though its deviation table says so correctly), and adds that open issues are to be settled in the Discussions-To thread. Y goes further on mechanism, covering callback return codes, SystemError, single-await, __aexit__ guarantees, free-threading limits and Limited API/Stable ABI, whereas X lists '1/0/-1' without saying what the values mean and omits the Stable ABI entirely; this matters for a reader who values internals. X is tighter and better focused on the why and the rejected alternatives, and includes two points Y drops (PyAwaitable as a deliberate proving ground, and that the switch style can be built on top). Y is more repetitive, with several overlapping tables, a spec-like behavior list and inline line references, so its edge from coverage and depth is modest."
+ },
+ "x": "B",
+ "y": "C"
+}

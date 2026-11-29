@@ -1,0 +1,19 @@
+{
+ "secs": 50.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both correct the retry count to 3 attempts with the right tries=0→1→2→park trace, flag the docstring mismatch, keep the unverified thread-safety mark, and omit the spec's non-blocking `run_once` requirement; neither says the intended retry count is unknown. Y goes deeper on mechanism, with step-by-step `allow()` including the `min(capacity, …)` cap that X drops, a branch table and line citations, while X alone states the spec's `base_delay * 2**tries` / `max_delay` formula. Accuracy slips are minor on both sides: Y overstates that the wait between attempts is 0 and that the same job re-fires '연달아', and drops the previous answer's hedge on `npm test`, while X's '틀린 채로 있습니다' is muddled and leans toward judging which behavior is wrong. X serves the 'unreadable, reorganize it' request better because it is linear and compact and keeps the concurrency uncertainty visible in the main body, whereas Y repeats the 3-vs-4 correction, splits content across two 'Insight' blocks, and buries concurrency in a long table cell inside a collapsed `<details>` with a confusing aside about deque atomicity."
+ },
+ "x": "B",
+ "y": "C"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 28.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y makes the race easier to understand by tracing one subagent through completion, the first result, and the follow-up `Write` hook whose reply still needs stdin. It explains why `running` matters even when the task ledger is empty, and why the SDK restarts its ceiling between turns but clears it during a turn or a permission request. X is more precise on two details confirmed by the diff: setting `CLAUDE_CODE_SDK_READS_SESSION_STATE` to `0` opts out, and a query without bidirectional needs takes a separate result branch. Y also goes beyond the evidence when it locates the pending completion in a specific CLI queue. These narrow issues give X the accuracy edge, while Y’s event sequence and state table better answer the reader’s central question about the difference between a finished turn and a finished run."
+ },
+ "x": "D2",
+ "y": "F"
+}

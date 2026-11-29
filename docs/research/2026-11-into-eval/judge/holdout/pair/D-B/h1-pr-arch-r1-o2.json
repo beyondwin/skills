@@ -1,0 +1,17 @@
+{
+ "secs": 28.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives the reviewer a clearer Korean walkthrough of why a missing or stale annotation causes the rejection, what changes on the wire, and why recovery belongs to `Client.call_tool` while `ClientSession.call_tool` still sends once (PR.md lines 15–26 and 46–51). X also explains the decision to leave a public header-map preload API out of scope, a design trade-off Y omits. Y goes deeper on duplicate execution for non-idempotent tools and correctly treats per-round recovery as an inference, where X states it as settled even though the diff shows only the callback being passed to `_drive_input_required` (changes.diff line 129). Both overstate a detail: X implies the new tests cover an initial error other than `-32020`, and Y initially describes the failing tool as unregistered when the relevant condition is that the client has never listed it. X's before-and-after trace and scenario table make the verified behavior easier to find, while Y gives a speculative TTL risk more attention than the cache replacement actually demonstrated by the schema-drift test (changes.diff lines 328–336)."
+ },
+ "x": "B",
+ "y": "D"
+}

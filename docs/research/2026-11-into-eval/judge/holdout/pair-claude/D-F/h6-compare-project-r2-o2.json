@@ -1,0 +1,19 @@
+{
+ "secs": 76.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both reach essentially the same split (keep Always and Code style; move release, migration and runbooks; keep the approval ban always-on) and both catch the `src/lib/api.ts` path error and the missing package.json scripts. Y actually compares the two documents: it surfaces that the AGENTS.md intro says deployment steps belong in AGENTS.md (agents-md.txt:190) while the skills page says procedures should move, whereas X summarizes AGENTS.md without mentioning this conflict. Y also explains more mechanism (no description in context under `disable-model-invocation`, the 5,000-token re-attach after compaction, the effects of `allowed-tools` and `context: fork`) and flags that `.claude/skills/` support in other agents is unverified, while X asserts flatly that those tools can no longer see moved content. Accuracy is roughly even because Y has its own slips: it reports reading 5 project files when I found 4, drags rollback into the runbook-invocation caveat, omits the 25,000-token shared budget, and its Mermaid diagram mixes the current and post-migration loading states. X is clearly easier to read, since Y is dense with line references, includes an awkward sentence about what to block for release and a reading-scope appendix, but that does not outweigh Y's advantage in depth and coverage for this reader."
+ },
+ "x": "F",
+ "y": "D"
+}

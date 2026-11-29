@@ -1,0 +1,118 @@
+{
+ "secs": 64.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "세션 내내 스킬의 **이름과 설명만** 컨텍스트에 둡니다… 서브에이전트가 시작할 때 본문 전체가 주입됩니다… 쓰지 않아도 매 턴 그 한 줄 값이 들고"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "메시지 맨 앞에 `/deploy staging` → 바로 실행 / 문장 중간 → 그 메시지 동안 Claude가 실행해도 된다는 허락 / 목록의 설명과 요청을 비교해 보고 Skill 도구로 부릅니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "설명이 목록에서 빠지고 Claude는 스스로 부를 수 없습니다… `user-invocable: false`: `/` 메뉴에서 숨겨지고 사람은 부를 수 없습니다. Claude만 부릅니다. (user-invocable: false일 때 설명이 컨텍스트에 남는다는 점과 disable-model-invocation의 서브에이전트 preload 차단은 없음)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "파일을 다시 읽지 않습니다. 렌더 결과가 같은 채로 다시 호출하면 \"이미 로드됨\" 메모만 붙고, 달라졌으면 본문 전체가 한 번 더 붙습니다 (standing instructions 작성 권고와 본문의 반복 토큰 비용은 없음)"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "가장 최근 호출본의 앞 5,000토큰만 다시 붙입니다. 전체 합계는 25,000토큰이고 최근에 쓴 스킬부터 채우므로, 오래된 스킬은 통째로 빠질 수 있습니다 (재호출·상단 배치 대응책 없음)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "1,536자에서 자릅니다. 목록 전체의 예산은 컨텍스트 창의 1%… 덜 쓴 스킬부터 설명을 빼고, 이름은 항상 남깁니다 (조정 설정과 진단 명령 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "인자를 치환하고 !`명령`을 실행한 결과… 0이 아닌 코드로 끝나면 호출 전체가 취소… `ARGUMENTS: materials/docs/...`를 붙여 넣었습니다 (권한 검사 실패 중단, 프롬프트 없음, exit 1 예외 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "`allowed-tools`로 받은 사전 승인은 사용자가 다음 메시지를 보내는 순간 풀립니다. `disallowed-tools` 제한도 같은 때 풀립니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "본문이 새 서브에이전트의 프롬프트가 됩니다. 서브에이전트는 내 대화 기록을 보지 못하고, 기본적으로 백그라운드에서 돌다가 (agent 타입/기본값, background: false, -p 대기 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "Claude가 그 하위 폴더의 파일을 처음 읽거나 고칠 때 목록에 추가됩니다. 그 전에는 `/이름`으로도 부를 수 없습니다 (상위 디렉터리 로드, paths, 실시간 변경 감지 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "(`git diff HEAD` 예시에서) 이 명령이 0이 아닌 코드로 끝나면 호출 전체가 취소되고, Claude는 본문을 보지 못합니다.",
+    "why": "Material lines 797-804 carve out exit code 1 from search and comparison commands: it is treated as a normal result and the output is injected. `git diff` is a comparison command (named explicitly in the PowerShell set), so the unqualified 'any non-zero aborts' statement about this command is wrong; only the general rule with its exception is supported."
+   },
+   {
+    "claim": "이 대화에서도 같은 일이 있었습니다. `/into` 스킬 본문에는 `$ARGUMENTS` 자리가 없어서, Claude Code가 본문 끝에 `ARGUMENTS: materials/docs/...`를 붙여 넣었습니다.",
+    "why": "Neither the material nor the user request contains any `/into` skill or this event. It is presented as observed fact the reader cannot verify, and `/into` is never explained."
+   },
+   {
+    "claim": "목록이 예산을 넘으면 설명이 잘려서 Claude가 스킬을 찾지 못하게 됩니다.",
+    "why": "Overstated. Lines 1261 say some descriptions (least-invoked first) are dropped, removing keywords Claude needs to match requests, while every name stays listed. The material does not say Claude becomes unable to find the skill."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer leads with a correct conclusion and uses compact tables and a flow diagram to cover both loading and invocation, including accurate compaction limits (5,000/25,000), the 1% listing budget, re-invocation dedup, mid-sentence `/name` permission, and the expiry of `allowed-tools`. It leaves out points that matter to this reader: that `user-invocable: false` keeps the description in context, the standing-instructions and recurring-cost implications, remedies after compaction, budget knobs and diagnostics, and permission-check aborts for injected commands. The worked example wrongly implies any non-zero exit from `git diff HEAD` aborts the invocation, ignoring the documented exit-1 carve-out for comparison commands. The aside about an unexplained `/into` skill in 'this conversation' is confusing, unverifiable padding. Design intent and trade-offs get only a short paragraph, and apart from one line number (693) and a note that the whole file was read, claims cannot be traced to sections of the document."
+ }
+}

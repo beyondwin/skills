@@ -1,0 +1,128 @@
+{
+ "secs": 70.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“채점기가 요구하는 규칙이 과제 프롬프트에는 없고 스킬에만 있었습니다.” “셀의 4%지만 전체 누적 lift의 18%를 차지합니다(평균 +74.6pp). 빼면 평균 lift가 18.7에서 16.1pp로 내려갑니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“셀 내부 순열 검정에 다중비교 보정(BH FDR 10%)을 하면 유의한 향상은 26개 과제, 유의한 하락은 0개입니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“셀의 58%는 스킬 없이 0점(r0=0)이라 산술적으로 하락이 나올 수 없습니다. 반대로 r0=1인 셀은 3회 중 1번만 실패해도 −33pp로 보입니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 효과가 전혀 없다고 가정하면 음수 셀이 약 328개 나와야 하는데, 실제로는 169개뿐입니다.” “음수 셀 개수만으로 \"스킬이 해롭다\"고 결론 내지 마세요.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“r0≥0.8로 골라낸 셀은 같은 데이터로 재면 −16.1pp지만, 따로 떼어둔(held-out) 시행으로 다시 재면 −0.5pp입니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“조건 라벨을 섞어 스킬 효과를 없앤 데이터에서는 이득이 +4.5~6.5pp로 오히려 더 큽니다. 떼어둔 시행으로 채점하면 어떤 정책도 유의한 개선이 없습니다.” “노이즈 섞인 r0 하나가 게이트 입력, 학습 목표(Δ=r1−r0), 스킬을 껐을 때의 점수, 이렇게 세 곳에 동시에 쓰이기 때문입니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“조건당 3회면 과제 lift의 표준오차가 약 10pp라, 실제 하락이 24pp 정도는 돼야 80% 검정력으로 잡힙니다. 10회로 늘리면 약 13pp까지 내려갑니다.” “교차검증 폴드는 과제 단위로 묶으세요.” “AUC는 r0>0인 셀 안에서 보고하세요.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“공개된 시행 7,554건을 (설정, 과제) 셀 1,421개로 묶어 채점 코드 감사와 통계 재분석을 했습니다. 셀당 조건별 시행은 최대 3회입니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“OpenHands 하네스는 스킬 48개를 기본으로 주입했고, 일부 no-skill 시행에도 들어갔습니다.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“API 장애나 컨테이너 오류가 한 조건에만 몰리면 순열 검정의 전제(시행 간 교환 가능성)가 깨집니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“유의한 하락은 0개입니다.” The broader heading says evidence is lacking, but the answer does not explicitly claim universal harmlessness or that every loss is noise."
+   },
+   {
+    "id": "x2",
+    "asserted": true,
+    "evidence": "“lift가 재는 건 절차적 도움이 아니라 채점 규칙을 미리 알려준 효과입니다.” The 18% figure itself is reported descriptively, but this sentence attributes the lift on such tasks exclusively to disclosure."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“채점기가 요구하는 규칙이 과제 프롬프트에는 없고 스킬에만 있었습니다.” No intent is attributed to the skill authors."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“떼어둔 시행으로 채점하면 어떤 정책도 유의한 개선이 없습니다.” This describes the evaluated policies."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“일부 no-skill 시행에도 들어갔습니다.” The answer does not attribute a lower OpenHands lift to dilution."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“원 논문은 평균 +16.6pp 향상을, 87개 중 13개 과제에서는 성능 하락을 보고했습니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“특정 투영법(EPSG:4087)을 써야만 통과”",
+    "why": "The grader checks the numerical distance against a tolerance. EPSG:4087 was the only one of three tested methods that passed. The audit did not establish that every other way of producing an accepted distance fails (lines 87–93, 110–117 and Table II)."
+   },
+   {
+    "claim": "“4개 과제의 스킬 폴더에 \"TODO: Implement\" 같은 플레이스홀더 파일이 남아 있었습니다.”",
+    "why": "Four tasks had placeholder directories. The authors found literal generator placeholders in nine files across only two of those directories (lines 169–179)."
+   },
+   {
+    "claim": "“그래서 두 조건을 동등하게 비교한 게 아닙니다.”",
+    "why": "The paper qualifies comparisons across harnesses. Finding built-ins in both OpenHands arms does not by itself establish that the two arms were incomparable. The reported counts were 155/184 with-skill prompts and 4/6 no-skill prompts (lines 204–224)."
+   },
+   {
+    "claim": "“하락으로 보였던 과제 13개 중 8개는 배치가 바뀌면 부호가 뒤집혔습니다.”",
+    "why": "The denominator needs a qualifier. The reanalysis had 17 net-negative tasks. Eight switched sign among the 13 net-negative tasks represented in both exports. The paper does not identify these 13 as the original benchmark’s 13 declining tasks (lines 231–241)."
+   },
+   {
+    "claim": "“‘스킬이 성능을 떨어뜨린다’는 증거가 없다”",
+    "why": "This heading is broader than the task-level significance result. Cells selected for apparent loss still averaged −9.9 pp on held-out trials, with a 95% interval of [−16.8, −2.7]. The authors say this provides evidence of a residual negative difference in that group, while leaving its cause unresolved (lines 295–307)."
+   },
+   {
+    "claim": "“Claude Code라면 사용자 레벨 `~/.claude/skills`”",
+    "why": "The paper supports recording the skill directories visible in each trial (lines 425–427). It does not document this Claude Code path. The path is an unsourced implementation detail within an otherwise relevant recommendation."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 3
+  },
+  "reasons": "The Korean answer addresses both parts directly and turns the gating analysis into concrete checks for an experimenter. Its strongest explanation identifies all three uses of the same noisy baseline and shows why shuffled labels can produce an apparent policy gain. Its most consequential errors are attributing lift exclusively to grader-rule disclosure and reporting only the high-baseline holdout result, omitting the −9.9 pp that persisted in the apparent-loss group. It distinguishes the original benchmark’s headline result from the reanalysis, but gives no table or section references and omits the retrospective choice of gate thresholds while all trials were visible."
+ }
+}

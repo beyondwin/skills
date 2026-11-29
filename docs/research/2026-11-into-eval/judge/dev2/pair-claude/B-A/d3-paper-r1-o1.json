@@ -1,0 +1,19 @@
+{
+ "secs": 97.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Both have real errors: X's one-line summary says the apparent per-task losses are explained by noise, contradicting the held-out −9.9 pp [−16.8, −2.7] result that X itself reports later, and it glosses 1,421 cells as '28 configurations × 83 tasks'; Y heads a section 'no evidence skills lower performance', omits that −9.9 pp result entirely, says gap-task lift measures rule disclosure 'not procedural help' (the paper says the share is unquantified), and recasts the cross-harness OpenHands caveat as the two conditions not being compared equally (both also overstate which placeholder directories held literal TODO files). X goes deeper on mechanism, with the label-permutation and held-out procedures and the 0.7³≈0.34, about +10 pp worked example, and it states key limits (no patched-prompt reruns, low power, retrospective thresholds), while Y has no limitations at all. Y answers the two questions in a cleaner order, with a clear three-point core, the 26 significant positive tasks (which X omits), the AUC 0.878→0.52 decomposition and a more actionable 14-item checklist, whereas X places its pitfall table before the background and results. The edge to X is narrow and rests on mechanism and critical caveats, offset largely by its flawed headline."
+ },
+ "x": "B",
+ "y": "A"
+}

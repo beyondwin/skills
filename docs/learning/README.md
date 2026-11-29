@@ -16,6 +16,7 @@
 
 | 질문 | 관련 작업 | 결정일 | 결과와 근거의 한계 |
 | --- | --- | --- | --- |
+| [외부 into 스킬을 내 설명 스킬로 들여올까, 바꿔 만들까?](cases/2026-11-28-into-skill-evaluation.md) | 외부 스킬 검토(into), kws-explain 프로토타입, how-it-works | 2026-11-28 | into 미채택. 홀드아웃 결정 지표에서 스킬 없음과 동률이라 기본값은 스킬 없음, kws-explain은 비판·추적 2차 근거로 선택형 프로토타입. 사람 평가 미실행 |
 | [API 연동 안내 문서를 만드는 일을 스킬로 만들까?](cases/2026-11-20-kws-api-guide.md) | kws-api-guide | 2026-11-20 | 소유자 결정으로 추가, 오프라인 검증과 화면 없는 실행 3회(글쓰기 규칙, 보고 언어 시험). 게시와 읽는 사람 평가 미측정 |
 | [책 쓰기 스킬을 만든다면 어떻게 설계할까?](cases/2026-11-20-book-writing-skill-design.md) | kws-book-writer | 2026-11-20 | 0.1.0 구현. 스모크 통과, 결함 심기 평가로 게이트 지침 단순화, 파일럿 6장 ACCEPT, 사용자 채택 미측정 |
 | [남은 두 스킬에서 어떤 규칙을 줄이고 무엇을 남길까?](cases/2026-10-28-simplify-active-skill-rules.md) | korean-writing-editor, how-it-works | 2026-10-28 | 중복·모순 정리와 전체 검증 완료. 호출 평가·릴리스 fixture 불일치 수정. 새 모델 품질 미측정 |

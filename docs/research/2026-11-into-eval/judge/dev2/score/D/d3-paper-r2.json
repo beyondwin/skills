@@ -1,0 +1,128 @@
+{
+ "secs": 61.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“63 cells(전체 4%), lift +74.6pp, 누적 lift의 18%. 빼면 18.7 → 16.1pp” identifies the concentration of lift. The three task rows distinguish the two controlled runs from “소스 리뷰만, 실행 검증 없음,” and the answer adds “채점 규칙 누설이 lift의 몇 %를 설명하는지는 재실행해야 알 수 있습니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“cell 안에서 조건 라벨을 섞는 permutation test를 10만 회 돌리고, Benjamini–Hochberg로 FDR 10%를 통제했습니다.” It reports “26개 모두 양의 lift. 음수 lift 17개 중 최소 p = 0.15” and explains the low power."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“r0=0인 823 cells(58%)에서는 손실 불가능. r0=1인 259 cells에서는 이득 불가능이고, 실패 1회만으로 −33pp가 됨.” It omits the observed loss rate of 169/598, or 28%, among positive-baseline cells."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“기대 327.7개(95% 302–353), 관측 169개” gives the null and observed loss counts. The corresponding gain counts of 332.5 expected and 547 observed are missing."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“decision trial에서 −16.1pp, held-out에서 −0.5pp [−4.0, +3.1]” and “−56.2 → held-out −9.9pp [−16.8, −2.7]” capture both selection results. The answer omits the 1,202 eligible cells, 2,000 splits, and warning against interpreting the ratio as the fraction of real harm."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“replay +2~3pp, 라벨 셔플 +4.5~6.5pp” and “Best-of-two는 −1.61pp [−3.01, −0.16]” capture the main comparisons. The diagram identifies the three uses of r0, and “0.34 × 0.3 ≈ +10pp” explains the inflation. The wording about held-out significance is inaccurate as detailed below."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“결정은 decision 쪽으로 하고 점수는 held-out 쪽으로 냅니다,” “같은 분석을 조건 라벨을 셔플한 데이터에서도 돌려 보세요,” and “태스크 단위로 fold를 나눕니다” cover policy evaluation. The checklist also covers positive-baseline loss detection, grader rules, package hygiene, fixed control skills, task-level intervals, and “약 24pp 이상 손실이어야 80% power로 탐지. 10회면 약 13pp.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“공개된 시도 7,554개로 cell 1,421개를 만들었습니다. 조건당 실행은 최대 3회이고, 219개 cell은 적어도 한 조건에서 1회뿐입니다.” It gives both mean scores and distinguishes the snapshot from the final subset, but omits the 28 configurations, coverage of 83/87 tasks, and full gain/tie/loss breakdown."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“OpenHands with-skill 184회 중 155회에 내장 스킬 48개가 함께 노출됨. no-skill 6회 중 4회에도 노출.” It omits the task-specific share of the directory and the 20.9 versus 15.3 pp harness comparison, for which three model pairs could not establish dilution as the cause."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“두 export의 필터 규칙도 다릅니다,” “에이전트를 다시 돌리지 않았습니다,” and “gate 하이퍼파라미터를 전체 데이터를 본 뒤에 정했습니다” identify important limits. The answer also discusses trial dependence, but does not explain the single held-out pair per cell, exclusion of 219 cells from that analysis, 11% of raw rows without finite scores, or partial audit coverage."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“손실 셀이 전부 노이즈는 아님” and “결과가 유의하지 않다고 해서 해가 없다는 증거는 아닙니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“채점 규칙 누설이 lift의 몇 %를 설명하는지는 재실행해야 알 수 있습니다.” The 18% is reported as the three tasks’ share of cumulative lift."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“grader가 요구하는 규칙이 task prompt에는 없고 스킬에만 적혀 있었습니다.” This identifies a mismatch without attributing intent."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“독립된 probe set이 있으면 될 수도 있다고 저자들이 직접 남겨 두었습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“no-skill 6회 중 4회에도 노출” reports exposure without making a causal claim about the harness difference."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“SkillsBench가 보고한” qualifies the 16.6 pp figure. The reanalysis is reported as “30.06% → 48.75%, 18.7pp” with “음수 lift 17개.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“held-out에서는 전부 유의하지 않음.”",
+    "why": "Table V shows a significant held-out loss for Best of two, with its entire 95% interval below zero. What all strategies lacked was a significant improvement. The answer quotes the correct negative interval in the same row."
+   },
+   {
+    "claim": "“②와 ③의 차이가 순수한 절차 지식의 효과입니다.”",
+    "why": "The proposed arms explicitly patch the no-skill prompt in ② but do not specify the identical patched prompt for ③. The contrast as written cannot isolate procedural guidance from differences in how the grading contract is presented. Section III-A calls for an explicit base prompt and reports no agent reruns establishing such an effect."
+   },
+   {
+    "claim": "“baseline이 늘 실패하는 태스크(r0=0)에서는 스킬이 해로울 수가 없고”",
+    "why": "Section IV-A bounds the observed difference in a sampled configuration–task cell. An r0 of zero from at most three attempts does not establish that the underlying task always fails or that the skill cannot reduce its true success probability."
+   },
+   {
+    "claim": "“이 레포에는 평가 하네스가 없고 `kws-explain` 스킬만 있습니다.”",
+    "why": "The supplied paper contains no inventory of the user's repository or evidence for either assertion."
+   },
+   {
+    "claim": "“동료 심사 전”",
+    "why": "The header establishes an arXiv v1 posting and date. It does not establish the manuscript's peer-review status."
+   },
+   {
+    "claim": "“세 투영 방식 중 EPSG:4087만”",
+    "why": "Section III-A compares three distance calculations. One uses spherical great-circle distance, which is not a map projection. The reported grader outcome itself is accurate."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both the audit and the experiment-design question, although the comments about translation quality and agent-directed instructions add little for this reader. Its strongest explanation traces the same noisy baseline through the gate input, training target, and replay score, then demonstrates the bias numerically. The Korean summary and table make the main findings easy to locate, and section references distinguish controlled grader tests from source inspection. The most consequential practical errors are calling the proposed three-arm contrast a pure procedural effect and treating an observed zero baseline as a bound on true harm. The held-out significance wording also obscures a result that matters for deployment decisions: choosing the apparent winner significantly reduced performance."
+ }
+}

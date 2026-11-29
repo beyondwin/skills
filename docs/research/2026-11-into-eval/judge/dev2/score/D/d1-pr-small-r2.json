@@ -1,0 +1,97 @@
+{
+ "secs": 46.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“`if requirement.marker.is_false() { return Ok(None); }`가 들어갔습니다. marker가 항상 거짓인 pin은 preference가 되지 않습니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“uv는 기존 출력 파일이 pin해 둔 yanked 버전을 계속 쓸 수 있게 해 주는데, 어떤 플랫폼에도 적용되지 않는 pin까지 이 허용을 켜 버리고 있었습니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`--universal`은 모든 플랫폼을 대상으로 하므로”와 “no platform is both Linux and Windows, so the pin to the yanked 1.0.0 never applies.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“패키지 `a`에는 yanked인 `1.0.0`과 yanked가 아닌 `0.1.0`이 있습니다. … 기존 출력에는 `a==1.0.0 ; sys_platform == 'linux' and sys_platform == 'win32'`가 있습니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“기대 출력은 `a==0.1.0`이고 exit code 0입니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“범위는 `is_false()`, 즉 항상 거짓인 marker뿐입니다. `sys_platform == 'win32'`처럼 특정 플랫폼에서는 참이 될 수 있는 marker의 pin은 지금처럼 preference로 남습니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`#[cfg(feature = \"test-universal\")]`로 게이트되어 있습니다. … packse 시나리오 `yanked/requires-package-yanked-and-unyanked-any.toml`을 씁니다.” Python 3.12는 빠졌습니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`crates/uv-resolver/src/preferences.rs`에 5줄이 추가됐습니다”, “테스트 `universal_inactive_yanked_preference`가 추가됐습니다(`crates/uv/tests/pip_compile/pip_compile.rs`, diff 25–58행)”, “5줄 수정과 35줄 테스트”."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“uv는 기존 출력 파일이 pin해 둔 yanked 버전을 계속 쓸 수 있게 해 주는데”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“범위는 `is_false()`, 즉 항상 거짓인 marker뿐입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“`if requirement.marker.is_false() { return Ok(None); }`”를 새 검사로 제시하고, `test-universal` 게이트는 테스트 설명에만 둡니다."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“변경 전에는 `a==1.0.0`이 나왔을 것으로 **추정**합니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“기존 필터가 이 앞에 있을 것으로 보입니다”라고 추측하면서 “59행 위의 코드를 읽지 않았으므로 확인되지 않은 추정입니다”라고 명시합니다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“기존 `requirements.txt`의 각 줄을 requirement로 읽습니다.”",
+    "why": "PR.md line 11 establishes that uv reuses pins. It does not describe line parsing. The snapshot at changes.diff lines 48–51 contains both a requirement and comments, so ‘each line’ is too broad."
+   },
+   {
+    "claim": "“해당 플랫폼에서 yanked 버전을 허용하는 동작도 그대로라고 봅니다. 이건 diff에서 확인했습니다.”",
+    "why": "The guard at changes.diff lines 9–16 shows that a satisfiable marker passes this particular check. The platform-specific allowance is a plausible inference, but the claim that the diff verifies it is unsupported. The diff does not show how the resolver consumes the preference."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The Korean opening answers both what changed and why an impossible pin could affect version selection. The Linux-and-Windows example explains the distinction between a marker that fails on one platform and one that can never apply, and the expected exit code and selected version are accurate. The answer identifies the test feature and fixture but omits Python 3.12, and the diagram repeats much of the numbered walkthrough. Source references are precise, and the proposed earlier filter is labeled as conjecture, but the line-parsing claim and the assertion of verified platform-specific behavior exceed what the diff shows."
+ }
+}

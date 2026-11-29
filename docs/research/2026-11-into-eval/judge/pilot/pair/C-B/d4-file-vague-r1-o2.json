@@ -1,0 +1,17 @@
+{
+ "secs": 16.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both answers explain the PR triggers, fork exclusion, firewall runner, and OIDC token exchange. Y gives the better adoption advice because it connects `pull-requests: read` with the prompt’s unspecified feedback destination and suggests checking a test PR. X says a review will appear, then speculates that a GitHub App token posts it, and its setup list drops the required `ANTHROPIC_` prefix from three variable names. Both make unsupported claims about `claude-opus-5-5`, which Y explicitly calls the latest model, while line 46 establishes only that the workflow pins `claude-opus-4-6`. X’s shorter Korean explanation is easier to scan, though Y handles the more consequential uncertainty about review delivery better."
+ },
+ "x": "B",
+ "y": "C"
+}

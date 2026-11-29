@@ -1,0 +1,19 @@
+{
+ "secs": 64.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both get the core model right (name/description listing vs. body on invocation, both invocation paths, the flag effects, no re-read, the 5,000/25,000-token compaction budget, the 1%/1,536 listing limits), and neither covers the budget-raising settings or the exit-code-1 carve-out. Y adds material-backed mechanisms that X lacks or only names: the subagent preload exception (which X lists as not covered), the general-purpose default and no-CLAUDE.md Explore case for forks, single-pass substitution, the differing lifetimes of effort/model/hooks, and a short judgment section on design cost, trade-offs and what the page leaves unspecified. Y's slips are minor (asserting argument substitution comes 'first' relative to commands, omitting that deny/ask rules still abort despite allowed-tools, an irrelevant note about the llms.txt header). X has a loose auto-mode statement that omits deny-rule aborts, a flowchart that has Claude matching on a description even for disable-model-invocation skills, and an out-of-place claim that the call producing this answer had an ARGUMENTS line appended. X's '뼈대' framing, 'next step: 허점' ending and pervasive H1–H6 labels hurt clarity for this reader, although its edit-the-file-mid-session example and explicit user-invocable misconception are genuinely useful."
+ },
+ "x": "E",
+ "y": "D2"
+}

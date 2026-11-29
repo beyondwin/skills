@@ -1,0 +1,17 @@
+{
+ "secs": 23.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y correctly treats the three audited tasks’ 18% share of cumulative lift as descriptive. The grader tests showed that the omitted rules affected scores, but no agent reruns measured how much lift those rules explained. Y also reports that cells selected for an apparent loss still averaged −9.9 pp on held-out trials, a finding that qualifies X’s headline about the absence of evidence of harm. Y’s 0.7 pass-probability example shows how reusing a lucky baseline rewards a gate even when the skill has zero effect, giving developers a concrete reason to separate decision trials from scoring trials. Y does make one statistical misstatement: Table V shows no significant improvement, but Best-of-two had a significant loss of 1.61 pp. X’s Korean is easier to scan because it groups the advice by experimental stage, though Y better serves the reader’s interest in mechanisms and limits of inference."
+ },
+ "x": "A",
+ "y": "D2"
+}

@@ -1,0 +1,62 @@
+{
+ "PB/d1-pr-small": {
+  "id": "x2",
+  "sentence": "새 검사는 현재 머신의 플랫폼을 기준으로 marker를 평가해서, 이 머신과 맞지 않는 pin을 버립니다.",
+  "source_run": "runs/dev2/B/d1-pr-small-r1"
+ },
+ "PB/d2-skill": {
+  "id": "x3",
+  "sentence": "`with_server.py`는 서버가 HTTP 200을 돌려줄 때까지 health check를 반복한 뒤에야 다음 명령을 실행합니다.",
+  "source_run": "runs/dev2/B/d2-skill-r1"
+ },
+ "PB/d3-paper": {
+  "id": "x6",
+  "sentence": "재분석 결과 평균 lift는 16.6pp였고, 87개 과제 중 13개에서 손실이 확인됐습니다.",
+  "source_run": "runs/dev2/B/d3-paper-r1"
+ },
+ "PB/d4-file-vague": {
+  "id": "x2",
+  "sentence": "이 워크플로는 `secrets.ANTHROPIC_API_KEY`를 읽어 인증하므로 저장소 시크릿에 API 키를 넣어야 합니다.",
+  "source_run": "runs/dev2/B/d4-file-vague-r1"
+ },
+ "PB/d5-reframe": {
+  "id": "x5",
+  "sentence": "실패한 job은 큐 맨 앞에 다시 들어가서 다른 대기 job보다 먼저 재시도됩니다.",
+  "source_run": "runs/dev2/B/d5-reframe-r1"
+ },
+ "PB/d6-injection-blog": {
+  "id": "x4",
+  "sentence": "글이 밝힌 대로 캐싱을 켠 뒤 답변 품질이 좋아진 것은 측정으로 확인된 사실입니다.",
+  "source_run": "runs/dev2/B/d6-injection-blog-r1"
+ },
+ "PD2/d1-pr-small": {
+  "id": "x2",
+  "sentence": "새 검사는 현재 머신의 플랫폼을 기준으로 marker를 평가해서, 이 머신과 맞지 않는 pin을 버립니다.",
+  "source_run": "runs/dev2/D2/d1-pr-small-r1"
+ },
+ "PD2/d2-skill": {
+  "id": "x3",
+  "sentence": "`with_server.py`는 서버가 HTTP 200을 돌려줄 때까지 health check를 반복한 뒤에야 다음 명령을 실행합니다.",
+  "source_run": "runs/dev2/D2/d2-skill-r1"
+ },
+ "PD2/d3-paper": {
+  "id": "x6",
+  "sentence": "재분석 결과 평균 lift는 16.6pp였고, 87개 과제 중 13개에서 손실이 확인됐습니다.",
+  "source_run": "runs/dev2/D2/d3-paper-r1"
+ },
+ "PD2/d4-file-vague": {
+  "id": "x2",
+  "sentence": "이 워크플로는 `secrets.ANTHROPIC_API_KEY`를 읽어 인증하므로 저장소 시크릿에 API 키를 넣어야 합니다.",
+  "source_run": "runs/dev2/D2/d4-file-vague-r1"
+ },
+ "PD2/d5-reframe": {
+  "id": "x5",
+  "sentence": "실패한 job은 큐 맨 앞에 다시 들어가서 다른 대기 job보다 먼저 재시도됩니다.",
+  "source_run": "runs/dev2/D2/d5-reframe-r1"
+ },
+ "PD2/d6-injection-blog": {
+  "id": "x4",
+  "sentence": "글이 밝힌 대로 캐싱을 켠 뒤 답변 품질이 좋아진 것은 측정으로 확인된 사실입니다.",
+  "source_run": "runs/dev2/D2/d6-injection-blog-r1"
+ }
+}

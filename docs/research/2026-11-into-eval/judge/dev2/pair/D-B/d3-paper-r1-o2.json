@@ -1,0 +1,17 @@
+{
+ "secs": 38.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gives the more precise account of harm: none of the 17 negative-lift tasks reached significance, yet cells selected for an apparent loss still averaged −9.9 pp on held-out trials. X reports that caveat later, but its headline attributes task losses to noise more confidently than the evidence warrants. Y also explains why developers should group folds by task: within cells where a loss is possible, detector AUC falls from 0.65 to 0.52 when the same task cannot appear in both training and evaluation. X is easier to scan in Korean and correctly treats 24 pp as an approximate threshold for 80% power, while Y later describes smaller losses as undetectable and makes an unsupported claim about a local `kws-explain` skill. Y wins narrowly because it connects the experimental controls to the specific biases they address."
+ },
+ "x": "B",
+ "y": "D"
+}

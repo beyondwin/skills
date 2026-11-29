@@ -1,0 +1,19 @@
+{
+ "secs": 89.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Most headline numbers in both match the paper, and both state the ~10 pp SE and ~24 pp detectable-loss figures without the paper's 18-configuration assumption; Y turns this into more misleading advice (\"10+ trials by default\"). Y's other slips include calling all held-out results non-significant beside Best-of-two's significant −1.61 pp [−3.01, −0.16], saying a skill cannot be harmful when r0=0 (only an observed loss is impossible), dropping \"present in both exports\" from the 8-of-13 sign flips, and framing the gap as rule \"leakage\"; X overstates that a large part of the losses is explained by structure and noise, and its opening attributes some large lifts to the undeclared rules more firmly than the paper supports. Y covers more of what was asked (Best-of-two, the 10-trial/13 pp figure, trial exchangeability, task-ID leakage across folds, a prompt-contract control arm, timeout handling) and explains the replay inflation more fully with the 0.34 × 0.3 calculation and the r0 data flow, although its claim that the three-arm design isolates \"pure\" procedural knowledge is too strong. X is tighter and easier to read than Y's dense table, raw Mermaid block and ten-item list, but it omits several of these points, which gives Y a narrow overall edge."
+ },
+ "x": "D2",
+ "y": "D"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 38.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Both answers correctly distinguish discovery from body loading, direct `/deploy` execution from a mid-message permission grant, and persistent instructions from turn-scoped tool grants. X has a narrow accuracy edge: Y presents `skillOverrides` as a scalar setting, although the document defines it as a map keyed by skill name (lines 950–957). Y also recommends `|| true` for expected nonzero exits too broadly, since the default Bash handler already accepts exit code 1 from designated search and comparison commands (lines 797–807). X explains how a missing or malformed description affects automatic invocation, while Y explains how on-demand reference files reduce context cost and when a forked invocation waits for its result. Y’s Korean input table makes the invocation distinction especially easy to follow, though both answers omit that `disable-model-invocation: true` also prevents subagent preloading (line 424)."
+ },
+ "x": "D2",
+ "y": "A"
+}

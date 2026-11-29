@@ -1,0 +1,124 @@
+{
+ "secs": 62.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“누군가 이 객체를 await하면 큐를 순서대로 실행합니다.” The answer names `PyAsync_AddAwait` and both callbacks, but omits `PyAsync_New`, the opaque type, and how `PyAsync_SetResult` determines the final value, which defaults to `None`."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“코루틴 프로토콜과 상태 머신을 직접 구현 | 어렵고 유지보수가 힘듦.” It covers all three workarounds, but gives gaps in binding generators as the third objection and misses the PEP’s argument that the C API should be usable directly by all stakeholders."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“PyAwaitable의 vendoring 방식은 PyO3에서 사실상 쓸 수 없습니다.” The answer also covers internal helpers, convenience-API precedents, the connection to `async`/`await`, and PyAwaitable’s role as a design trial."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“이건 `await`보다 제너레이터 API에 가깝고, 상태 머신을 사용자에게 떠넘깁니다.” It also identifies the `static` variable risk and explains that users can implement this style on top."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“데이터는 그 함수의 지역 변수이므로 공유하는 게 자연스럽습니다.” The answer quantifies the two arguments and two pointers, explains the cancellation leak, and describes the closure queue and trampoline."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“`PyAsync`는 `collections.abc.Coroutine`만 구현합니다. `types.CoroutineType`은 아닙니다.” It connects that choice to the `async def` goal and names Trio, Twisted, and Tornado as compatible loops."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“대부분의 생태계(바인딩 생성기 포함)는 C++ 인터페이스를 쓸 수 없습니다.” For native coroutine reuse, it explains that “C 코드를 감싸려면 프레임을 흉내 내야 합니다.” It also covers the possible `co_await` wrapper."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“Awaitable 수준이 아니라 Coroutine 프로토콜 전체를 지원하므로 기존 이름이 오해를 부름.” The comparison table also covers the two storage slots, strong references under free threading, and the historical return-code mapping."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“`0`은 에러 콜백으로 넘김, `-1`은 에러 콜백을 건너뛰고 바로 전파.” It covers `SystemError`, serialized mutations, and the single driving thread, but omits `throw()`, `close()`, single-use awaiting, and the prohibition on reentrant resumption."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“대상 버전은 Python 3.16, 상태는 Draft입니다.” It also covers the Limited API, Stable ABI, `TBD`, and the November 14 changes, but omits Standards Track, the creation date, and the statements about known compatibility and security concerns."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“대상 버전은 Python 3.16, 상태는 Draft입니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“목표는 C에서 `async def`를 쓸 수 있게 하는 것이지 asyncio C API를 만드는 것이 아닙니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "Under “버린 대안,” the answer attributes “상태 번호를 받는 단일 콜백” to Serhiy Storchaka and “콜백마다 별도 데이터 포인터” to Antoine Pitrou."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“2024년 Petr Viktorin이 \"꼭 CPython에 있어야 하나?\"라고 물었습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“`GetValue`는 strong reference를 반환.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“Open Issues가 비어 있음: ‘TBD’ 상태입니다.” The answer lists the five alternatives from Rejected Ideas and labels its own review question separately."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“현재 C API에는 코루틴 함수를 정의하는 방법이 없습니다.”",
+    "why": "Lines 55–59 say there is no simple interface. Lines 87–91 explicitly describe a possible implementation using a hand-written coroutine type and state machine."
+   },
+   {
+    "claim": "“바인딩 생성기(PyO3, pybind11 등)에 맡김 | 그쪽도 각자 구현했고 빈틈이 많음”",
+    "why": "Lines 64–69 attribute an experimental implementation to PyO3. Lines 74–77 attribute the hand-written C++ awaitable to the person requesting a pybind11 feature. They do not establish that pybind11 implemented it."
+   },
+   {
+    "claim": "“PyO3, pydantic-core, pybind11에도 같은 요청이 수년째 열려 있습니다.”",
+    "why": "Lines 64–77 document long-open issues for PyO3 and pybind11. For pydantic-core they report a contributor’s question and a maintainer’s reply, with no claim about how long the issue had been open or whether it remained open."
+   },
+   {
+    "claim": "“한 번도 await되지 않고 소멸되면 `RuntimeWarning`을 냅니다.”",
+    "why": "Lines 256–258 qualify the warning. An object can be destroyed without ever being awaited and still produce no warning if it was cancelled or closed. Lines 393–395 explicitly confirm suppression by `PyAsync_Cancel`."
+   },
+   {
+    "claim": "“C API의 일반 관례(성공 `0`, 실패 `-1`)”",
+    "why": "The PEP specifies this convention for several individual functions, including `PyAsync_AddAwait` at line 366. It does not establish a general C API convention as the baseline for callback design in lines 569–576."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean summary answers the design question directly and explains all five rejected alternatives, including what a C++ wrapper or a trampoline can recover. Its strongest explanation connects shared coroutine locals to queue-entry size, finalizer arguments, and the risk of leaking data when a callback never runs. The execution model is less complete because it stops at ordered callbacks without explaining how an await produces its final value or why a completed object cannot be reused. Named PEP sections and examples make most claims easy to locate, but the account of the pydantic-core and pybind11 issues and the unconditional warning claim lose precision against the source."
+ }
+}

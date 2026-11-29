@@ -1,0 +1,19 @@
+{
+ "secs": 65.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y reports that the AGENTS.md intro recommends putting deployment steps in AGENTS.md and that this conflicts with the skills page, although it does not develop the conflict further; X describes that page only as a home for always-applicable context, which misrepresents one of the two documents being compared and misses the central tension. Both overstate portability by treating `.claude/skills/` as Claude Code-only, and Y is worse here because it cites line 164, which says nothing of the kind, and adds an unsupported 'no error occurs'; Y's opening claim that Claude Code and others read AGENTS.md whole every session is also unsupported by the docs. X has its own slip, saying skills are invisible until invoked although descriptions are listed by default, while Y explains the loading mechanics better (description absent under `disable-model-invocation`, body persisting after invocation, before/after load diagram). X is cleaner and more natural Korean, lists the repo inconsistencies more fully, and gives more concrete setup advice (hooks or deny rules, auto-invoked runbook with split files, `paths`), so Y's edge is narrow. Neither covers the description-listing budget or compaction limits."
+ },
+ "x": "A",
+ "y": "B"
+}

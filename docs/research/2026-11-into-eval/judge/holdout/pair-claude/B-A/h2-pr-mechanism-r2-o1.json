@@ -1,0 +1,19 @@
+{
+ "secs": 55.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "X says the PR's fake-CLI `wake` scenario follows a `task_started` → `task_notification` → result sequence, but that stand-in (tests/test_run_end_subprocess.py) emits neither task frame, only running, assistant, result and then a hook control_request; this is a clear misattribution, even though the underlying #1190 sequence it describes is right. X also says a newer CLI may hold a run open between turns for 'at most 10 minutes' (tracked agents are not cut off, as X itself notes earlier) and that bundled 2.1.282 gets no effect, missing the caller opt-in case that Y reports from the e2e table. Y has smaller imprecisions (a pre-result idle is called 'ignored' although the state is stored, and the old multi-prompt limitation is overstated without noting that it persists on CLIs that send no state), none as serious. Y goes further on mechanism, covering the control-protocol direction, requires_action, when the ceiling is armed and cleared, _reopen_run and _run_final semantics, and which background work does or does not extend a run (absent from X); neither mentions the rejected design alternatives. X is more compact with natural prose but has a cramped one-line before/after diagram and an ambiguous '서 있습니다' for the stopped timer, while Y is well organized but denser."
+ },
+ "x": "B",
+ "y": "A"
+}

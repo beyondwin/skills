@@ -1,0 +1,95 @@
+{
+ "secs": 37.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`crates/uv-resolver/src/preferences.rs` (+5) … `if requirement.marker.is_false() { return Ok(None); }` … \"`Preference`를 만드는 단계에서 marker가 `false`이면 preference를 만들지 않습니다.\""
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"기존 출력 파일이 이미 그 버전을 pin하고 있으면 예외로 허용\" … \"실제로는 어디에도 적용되지 않는 pin인데도, 이 pin이 있다는 이유만으로 yanked `1.0.0`이 허용돼 선택될 수 있었습니다.\""
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "\"`--universal`은 모든 플랫폼을 대상으로 한 번에 resolve하는 모드입니다.\" … \"Linux이면서 동시에 Windows인 플랫폼은 없으니 이 marker는 항상 거짓입니다.\""
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"테스트 `universal_inactive_yanked_preference` … 기존 `requirements.txt`에 위의 모순 marker가 붙은 `a==1.0.0` pin을 넣어 둡니다.\""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "\"`--universal`로 compile하면 yanked가 아닌 `a==0.1.0`이 선택되는지 snapshot으로 확인합니다.\""
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "\"예외가 실제로 적용될 수 있는 pin에만 동작하도록 범위를 좁혔습니다\" … \"일부 플랫폼에서만 참인 marker의 pin은 지금처럼 preference로 남습니다.\""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "\"packse 시나리오 `yanked/requires-package-yanked-and-unyanked-any`를 씁니다.\" (Python 3.12와 `test-universal` feature gate는 언급 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "\"`crates/uv-resolver/src/preferences.rs` (+5)\" … \"테스트 `universal_inactive_yanked_preference` (+35)\""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "\"`--universal`은 모든 플랫폼을 대상으로 한 번에 resolve하는 모드입니다. 그래서 pin의 marker를 현재 환경 기준으로 평가해서 걸러내지 않습니다.\"",
+    "why": "The material never says how existing preference filtering treats markers in universal mode; the preceding filter condition is outside the diff context. The diff comment only says a false marker cannot select the pin 'even during universal resolution'. This causal mechanism is stated as fact, and the closing caveat is attached to the later `is_false()` scope remark rather than to this claim."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer covers both what changed and why: preference reuse of output-file pins, the yanked allowance, the contradictory marker, the `is_false()` early return, and the test expecting `a==0.1.0`. It omits the test's Python 3.12 setup and `test-universal` feature gate, and gives no test file path or line references. It usefully notes that only fully false markers are dropped, that the preceding filter's condition is not visible, and that surrounding code was not checked. However, it states as fact that universal mode does not filter pins by evaluating markers against the current environment, which the material does not show. The structure is concise, summary-first and readable in Korean, with technical terms kept, though trade-offs and the loose phrase about the \"lock\" result could be handled more carefully."
+ }
+}

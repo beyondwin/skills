@@ -1,0 +1,19 @@
+{
+ "secs": 64.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y covers materially more of what this reader wants: the 1/0/-1 result and error callback semantics and the SystemError rule, await-once and re-entry behavior, free-threaded serialization, AsyncWith/DeferAwait, the narrow 'not an asyncio API' goal, Stable ABI status, the 'tightly coupled to async/await' argument, and the Viktorin objection to relying on binding generators. X omits most of these, gives the new return codes without saying what they mean, and gives no reason why the binding-generator workaround is bad. X is somewhat cleaner on accuracy, because Y states rationales the PEP never gives (why SystemError is raised, why Cancel cannot fail, why the API joins the Limited API/Stable ABI), says arrays were hard to handle from FFIs, and says __aexit__ is guaranteed without the 'once __aenter__ has completed' condition. X has its own overstatements ('C extensions have no official way to await a coroutine', although the PEP concedes it is possible with the public API; 'one callback per await', ignoring the error callback; dropping the 'likely' hedge on static variables). X's explicit trade-off section and tighter prose are real strengths, and Y's notes on what the PEP leaves unjustified partly match them, so Y's edge comes mainly from mechanism and coverage and is modest."
+ },
+ "x": "B",
+ "y": "A"
+}

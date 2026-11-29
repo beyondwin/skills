@@ -1,0 +1,19 @@
+{
+ "secs": 59.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "tie",
+  "reasons": "Y is essentially faithful to the PEP, while X says binding generators 'including pybind11' each implemented support with many gaps (the PEP reports only an open pybind11 feature request with a hand-written awaitable), says pydantic-core has had the same request open for years (unsupported), recasts Petr Viktorin's stated opinion as a quoted question, and presents its own rationales for Cancel and early argument checking as the design's reasons. X is clearly stronger on the motivating 'why': it lays out the three current workarounds and ecosystem pain, which Y almost entirely omits, although X also drops Petr Viktorin's 'usable C API for all stakeholders' argument against relying on binding generators. Y gives a better end-to-end mechanism (PyAsync_New, queuing, send/throw/close, callbacks, PyAsync_SetResult with a None default), whereas X never mentions PyAsync_New or PyAsync_SetResult. Both cover all five rejected alternatives and the PyAwaitable deviations correctly, and X adds a useful critique that the 1/0/-1 return convention is not justified against usual C API practice. Because accuracy ranks first, Y edges ahead, but its missing motivation makes the margin narrow."
+ },
+ "x": "F",
+ "y": "D2"
+}

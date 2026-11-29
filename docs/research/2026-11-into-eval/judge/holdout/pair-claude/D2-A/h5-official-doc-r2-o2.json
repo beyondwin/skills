@@ -1,0 +1,19 @@
+{
+ "secs": 70.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "X says any non-zero exit from an injected command aborts the invocation, dropping the documented exit-1 carveout for search and comparison commands (L799), and draws an explicit order (argument substitution, then ${CLAUDE_*}, then !`cmd`) although the page only states that ${CLAUDE_*} follows argument insertion. Y keeps the carveout and covers invocation control and fork behavior more fully: typing /name does not run a `user-invocable: false` skill (X's table omits this), the fork defaults to general-purpose, it is not a conversation fork, and -p/SDK runs always wait. X is stronger elsewhere: it explains `paths` activation, why dropped descriptions hurt auto-triggering, that allowed-tools can pre-approve injected commands, and re-invocation after compaction, so depth and coverage roughly balance. X reads more cleanly, while Y inserts an irrelevant, unverifiable anecdote about its own `/kws-explain` session and crams the skillOverrides states into one table row. The overall edge to Y is narrow and rests mainly on accuracy and the invocation-control details."
+ },
+ "x": "A",
+ "y": "D2"
+}

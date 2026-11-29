@@ -1,0 +1,122 @@
+{
+ "secs": 77.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"transport는 바이트를 줄 단위로 나르는 일만 해요. 메시지의 의미(제어 요청, 응답 라우팅)는 그 위의 `Query`가 처리해요(`__init__.py`의 docstring).\" (Transport ABC의 여섯 메서드와 SubprocessCLITransport 이름은 없음)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "\"`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, stderr=...)`로 프로세스를 띄워요\" / \"마지막에 항상 `--input-format stream-json`을 붙여요… 양방향이 모두 스트리밍 JSON\""
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "\"`json.dumps(msg) + \"\\n\"`을 만들어서 `write()`에 넘겨요\" / \"`_write_lock` 안에서 `_ready`, 종료 코드, `_exit_error`를 확인해요… 이후 쓰기는 모두 `CLIConnectionError`\" (user 메시지·control_request·control_response를 누가 쓰는지는 설명 없음)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "\"stdout은 줄이 아니라 청크 단위로 들어와요… `_LineFramer`가… 완전한 줄로 이어 붙여요\" / \"`{`로 시작했는데 파싱에 실패하면 `CLIJSONDecodeError`\" / \"`max_buffer_size`(기본 1MB)\""
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "\"메시지의 의미(제어 요청, 응답 라우팅)는 그 위의 `Query`가 처리해요\" / \"`Query`의 제어 프로토콜(initialize, control_request의 내용)은 읽지 않았어요\""
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"`end_input()`은 stdin만 닫아서 CLI에 EOF를 보내요\" (Query가 언제 호출하는지는 없음)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "\"`close()`는 shield된 cancel scope 안에서… 5초 동안 자연 종료를 기다려요… `terminate()`를 보내고 5초… `kill()`\" / \"세션 파일을 flush하기 전에 SIGTERM을 받으면… 유실(#625)\""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"stdout이 끝나면 `process.wait()`를 호출해요. 종료 코드가 0이 아니면 `ProcessError`를 던져요\" (Query의 ResultError 변환, 대기 중 제어 요청 실패 처리, error 항목은 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "\"stderr는 `options.stderr` 콜백이 있을 때만 PIPE\" / \"`_handle_stderr()`가 같은 `_LineFramer`로 줄을 나눠요… 콜백이 예외를 던져도 루프는 계속\""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"`_bundled/claude`를 먼저… `shutil.which(\"claude\")`, 그다음 고정 후보 경로\" / \"부모 환경에서 `CLAUDECODE`를 빼요\" / \"첫 `system`/`init` 메시지에서 CLI 버전을 확인\" (options.cli_path, options.env, '호출자가 설정하지 않은 경우' 조건 누락)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "CLI가 비정상 종료된 원인을 코드에서 잡으려면 `ClaudeAgentOptions(stderr=...)`를 꼭 달아야 해요.",
+    "why": "Overstated and contradicted by query.py:566-592 and _errors.py:56-95: when the CLI reported an is_error result before exiting non-zero, Query replaces ProcessError with ResultError carrying the error text, subtype, errors and terminal_reason, so the cause is available in code without a stderr callback."
+   },
+   {
+    "claim": "CLI 찾기: `connect()`가 `_find_cli()`를 호출해요.",
+    "why": "Stated unconditionally, but subprocess_cli.py:751-752 calls _find_cli only when _cli_path is None; an explicit options.cli_path (lines 251-253) bypasses discovery, and the answer never mentions it."
+   },
+   {
+    "claim": "없으면 `shutil.which(\"claude\")`, 그다음 고정 후보 경로(`~/.npm-global/bin/claude` 등) 순서로 찾아요.",
+    "why": "Presented as platform-independent, but on Windows (subprocess_cli.py:280-290) shutil.which is deliberately not used: only claude.exe in absolute PATH entries and ~/.local/bin/claude.exe are searched."
+   },
+   {
+    "claim": "아래 경로는 `src/claude_agent_sdk/_internal/transport/` 기준이에요 … (`query.py:788`, `client.py:254`)",
+    "why": "Neither file is in that folder. query.py:788 is _internal/query.py, and client.py:254 is the public claude_agent_sdk/client.py (the _internal/client.py write is at line 190), so the stated path base sends the reader to nonexistent or wrong files."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The core pipe mechanics are correct and well sequenced: spawn with stdin/stdout pipes, stream-json in both directions, chunk reassembly by _LineFramer, the locked write, and the close escalation with the #625 rationale, mostly with accurate line numbers. The bidirectional control protocol over the same pipes is only named as Query's job, with no CLI-initiated control_request, request_id matching, or end_input timing; the answer openly says it did not read that part, but this is a central mechanism for this reader. The one practical judgement (a stderr callback is required to learn why the CLI failed) misses Query's ResultError conversion, and CLI discovery omits options.cli_path and the Windows-specific search path. Space goes to peripheral detail (CLI search order, --resume injection, OTEL) while the Transport ABC and SubprocessCLITransport are never named. The Korean is clear and conclusion-first, though the declared path base is wrong for the query.py and client.py citations."
+ }
+}

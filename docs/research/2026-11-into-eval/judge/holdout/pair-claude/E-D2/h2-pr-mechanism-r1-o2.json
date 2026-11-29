@@ -1,0 +1,19 @@
+{
+ "secs": 73.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Y has a clear factual error: it names the PR's two discarded alternatives as `end_user_input` and #1212 and says both failed because the SDK still had to guess, whereas PR.md says the replaced approaches were `end_user_input`/`turn_results` (needed an unreleased CLI change and added public API) and enabling EMIT while hiding all frames, with #1212 only a related separate attempt. Y also never says the stdin hold applies only when `_has_bidirectional_needs()` is true and defers the control protocol as out of scope, although that is the core reason stdin matters; its sequence diagram also lets the old-CLI/idle branch flow into a successful follow-up `control_response`, and its table implies the ceiling stops a never-ending background agent even though tracked agents are spared. X explains the control-protocol premise, traces the `running → task_started → task_notification → r1 → r2 → idle` ordering through the old and new logic, and correctly notes that the diff against main removes no EMIT setting, though it omits the excluded background-shell/monitor scope and rejected alternatives and its opening claim of having read the test parts conflicts with its closing disclosure. Y offers more design rationale (the separate env var, why subagent frames and mid-turn periods do not affect the ceiling, a counterfactual table), so it leads on depth, but its H1–H5 labels, template phrases like '뼈대' and the garbled closing '다음: 다음 칸' line make it harder to read than X."
+ },
+ "x": "D2",
+ "y": "E"
+}

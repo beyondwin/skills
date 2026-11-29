@@ -1,0 +1,114 @@
+{
+ "secs": 63.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“CLAUDE.md의 어떤 섹션이 사실이 아니라 절차로 커졌을 때” 스킬로 만들라… / AGENTS.md 소개: 배포 단계까지 “새 팀원에게 말해 줄 것은 다 여기 둔다” / 스킬 본문은 쓸 때만 로드됩니다. (The listing of skill descriptions, the disable-model-invocation exception to it, and the absence of a size limit are not mentioned.)"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "매 작업마다 지켜야 하는 규칙인 Always와 Code style은 그대로 둡니다 … 짧고 항상 적용됩니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "**스킬** `release` | `disable-model-invocation: true` … “에이전트는 승인 버튼을 누르지 않는다”는 Always로 올립니다 … 편집 전 훅으로도 막을 만합니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "**스킬** `incident-runbook`, 가장 효과 큼 | 기본값. 항목별로 보조 파일을 나눔 … SKILL.md는 500줄 아래로 유지합니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "다른 에이전트가 절차를 못 봅니다 … 다른 도구가 `.claude/skills/` 경로를 읽는다는 말은 없습니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`CLAUDE.md`는 `@AGENTS.md` 한 줄뿐입니다 … 400줄이 매 세션 로드되고 있습니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "**스킬** `db-migration` | 기본값(Claude도 부름), `paths: src/db/migrations/**` … “migrations 수정 금지”…는 AGENTS.md에 남기고"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "디자인 리뷰 체크리스트 | 둬도 됩니다 | (옮긴다면) `paths`를 UI 파일로 | 한 줄이라 비용이 거의 없습니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "스킬마다 앞 5,000토큰만 다시 붙습니다 … 중요한 단계는 SKILL.md 위쪽에 둡니다 (No per-turn description listing cost, 1% budget, body persistence, or 25,000 shared limit.)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "실제 파일은 `src/api.ts`입니다 … `package.json`에는 `test` 스크립트 하나뿐 … `scripts/*.sh`, `docs/ops/gh-ost.md`가 없습니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "세션 시작 → AGENTS.md(Always + Code style + 스킬 위치 3줄)만 로드",
+    "why": "Contradicted by claude-code-skills.md:608, 614 and 982: descriptions of model-invocable skills (here the proposed db-migration and incident-runbook) are loaded into context in a regular session, so AGENTS.md is not the only thing loaded."
+   },
+   {
+    "claim": "스킬 문서는 \"절차가 아니라 사실\"인 것은 CLAUDE.md에 두라고 합니다 (claude-code-skills.md:11)",
+    "why": "Line 11 only says to create a skill when a CLAUDE.md section has grown into a procedure rather than a fact. It gives no instruction to keep facts in CLAUDE.md; the converse is the writer's inference, presented with quotation marks as the document's directive."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer gives an early conclusion and a section-by-section table with correct keep/move decisions, including disable-model-invocation for release, supporting files for the runbooks, keeping the approval prohibition always-on, and flagging the wrong api.ts path and missing scripts. It covers portability well and mostly cites accurate line numbers with inferences marked (판단). The loading mechanism is incomplete and partly wrong: the flow diagram says only AGENTS.md loads at session start, and skill-description listing cost and its budget never appear. The `paths: src/db/migrations/**` choice is not examined, although it ties activation to files that may not exist before `pnpm db:new` runs, and the flow triggers on 'editing migration files' that the Always rule forbids editing. The comparison of the two documents is thin (one line each plus rejected options), and the important move of the approval rule into Always is buried near the end as an unclear '4번' rather than shown in the conclusion or table."
+ }
+}

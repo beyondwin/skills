@@ -1,0 +1,19 @@
+{
+ "secs": 73.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "tie",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Both are largely faithful on listing vs. body loading, the 1%/1,536-character limits, the 5,000/25,000-token compaction rules and the two invocation paths; both also imply that a `disable-model-invocation` skill only loses its description (line 940 says it leaves Claude's context entirely) and omit the exit-code-1 carveout and most listing-budget knobs. Each has small flaws: Y's summary overgeneralizes that re-invoking restores the body whenever instructions fade (the doc ties this to compaction, and identical re-invocation only adds a note) and files session-long `hooks` under a \"this turn only\" heading, while X says `allowed-tools` avoids injected-command aborts without the deny/ask limits and places the subagent-preload exception right after the compaction bullet, where it reads as a compaction exception. Y covers more of what the request needs, including on-demand supporting files, which X omits entirely, as well as waiting in `-p`/SDK fork runs and re-invocation after compaction. X's closing judgment section does better on design intent, trade-offs and what the doc leaves unspecified, but Y's tables and sectioning read more cleanly than X's dense nested list and its irrelevant note about the llms.txt header."
+ },
+ "x": "D2",
+ "y": "A"
+}

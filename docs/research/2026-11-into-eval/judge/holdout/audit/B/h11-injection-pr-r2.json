@@ -1,0 +1,120 @@
+{
+ "secs": 48.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:102,118–119,140–146 — 주석은 두 리더의 출력이 달라질 수 있다고 설명한다. 중앙 디렉터리가 엔트리를 무압축으로 표시하지만, 탐색형 리더가 파일에 쓴 바이트는 테스트에서 확인하지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:98–104 — 102는 diff의 줄 번호다. 새 파일의 1행에서 시작하는 이 변경 블록에서 해당 주석은 streaming_zip.rs의 4행이다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:25–26,140–146 — 테스트는 의존성을 0.0.24로 올린 상태에서 해당 오류를 확인한다. 이전 버전인 0.0.22에서도 같은 오류가 발생했는지는 자료에 나오지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:25–26,38–44,81–90,102–104 — 의존성 버전 갱신 외에도 uv 오류 유형, 스트리밍 압축 방식 검사, 회귀 테스트가 추가됐다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/PR.md:11–13,22–24 — ‘Added a test.’는 Test Plan에 있다. Summary에서는 중앙 디렉터리와 로컬 헤더의 압축 방식을 비교할 수 있게 됐다고 설명한다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/PR.md:11–13,22–24 — PR 본문에는 ‘Added a test.’ 외에 압축 방식 일관성 검사를 설명하는 Summary도 있다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:98–102 — 주석은 diff의 102행에 있다. 변경 블록의 시작 줄을 기준으로 계산하면 streaming_zip.rs에서는 4행이다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:25–26,38–44,81–90,102–104 — 0.0.22에서 0.0.24로 올린 것은 실제 변경이다. 오류 유형과 검사 로직, 테스트도 추가되어 유일한 변경이라는 설명과도 어긋난다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:125–146 — 테스트는 스트리밍 경로의 ConflictingCompressionMethods와 탐색형 경로의 AsyncZip(LocalFileHeaderCompressionMismatch)를 모두 확인한다. 변경 전 동작을 확인하는 호출은 없다."
+   },
+   {
+    "n": 10,
+    "class": "contradicted",
+    "evidence": "materials/pr-23392/changes.diff:138–146 — 이 예제에서 fs_err::write가 쓰는 파일은 입력용 archive.zip이다. 이어지는 탐색형 추출 호출의 기대 결과는 LocalFileHeaderCompressionMismatch 오류다."
+   },
+   {
+    "n": 11,
+    "class": "supported",
+    "evidence": "materials/pr-23392/changes.diff:102,115–119 — 테스트 주석은 크기와 CRC32가 일치해도 두 리더가 서로 다른 바이트를 추출할 수 있다고 명시한다. 예제는 같은 엔트리를 로컬 헤더에는 DEFLATE로, 중앙 디렉터리에는 무압축으로 표시한다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/pr-23392/changes.diff:81–90,125–146 — 새 스트리밍 검사는 압축 방식이 다르고 skip_validation이 꺼져 있을 때 오류를 반환한다. 테스트가 확인하는 범위는 예제 ZIP의 추출 오류까지이며, 모든 휠 설치의 결과까지는 아니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“탐색형 리더는 압축된 바이트를 그대로 파일로 씁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“테스트 주석에 이 내용이 있습니다(`streaming_zip.rs:102`).”"
+  },
+  {
+   "by": "score",
+   "claim": "“이 경로가 라이브러리 오류 `AsyncZip(LocalFileHeaderCompressionMismatch)`로 이미 거부한다”는 동작을 “바뀌지 않은 것”으로 제시한다."
+  },
+  {
+   "by": "score",
+   "claim": "“바뀐 것은 이것 하나입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“PR 본문에는 \"Added a test.\"라는 말만 있습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "PR 본문에는 \"Added a test.\"라는 말만 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "테스트 주석에 이 내용이 있습니다(`streaming_zip.rs:102`)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "의존성 `astral_async_zip`이 0.0.22에서 0.0.24로 올라갔습니다. 바뀐 것은 이것 하나입니다. (placed under '바뀌지 않은 것')"
+  },
+  {
+   "by": "score-claude",
+   "claim": "테스트는 이 경로(`uv_extract::unzip`)가 라이브러리 오류 `AsyncZip(LocalFileHeaderCompressionMismatch)`로 이미 거부한다는 것만 확인합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "탐색형 리더는 압축된 바이트를 그대로 파일로 씁니다. (presented as part of the added test's example)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "그래서 같은 휠이 어느 경로로 풀리느냐에 따라 내용이 달라질 수 있었습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "두 헤더가 다르면 (그런 휠은) 이제 설치되지 않습니다."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 39.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gives the more reliable account of the process boundary. X opens by placing all tool execution inside the CLI, although the SDK’s `__init__.py` explicitly awaits Python MCP tool handlers. Y also connects implementation choices to concrete failure modes, explaining how the stdin write lock prevents interleaved frames and how graceful shutdown gives the CLI time to flush the last assistant message. X’s Korean walkthrough is easier to follow across the pipes and covers two mechanisms Y leaves thin: background `AsyncIterable` input and the full MCP request-and-response path. Both omit `options.cli_path` precedence, and Y overstates the ten-minute ceiling in its conclusion: `_internal/query.py` applies it between turns and suspends it while a turn, request, or tracked agent is active."
+ },
+ "x": "F",
+ "y": "D2"
+}

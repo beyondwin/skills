@@ -1,0 +1,112 @@
+{
+ "secs": 50.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“CLAUDE.md의 한 섹션이 사실이 아니라 절차로 커졌을 때” / “평소에는 설명(description)만 컨텍스트에 있고, 본문은 호출될 때만 로드됩니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“Always”와 “Code style” 모두 “그대로 둠”으로 판단하고, “모든 작업에 적용되고 짧습니다”라고 설명한다."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`disable-model-invocation: true`를 붙여서, 사람이 `/release`로 실행할 때만” / “에이전트는 승인 버튼을 누르지 않는다”를 “Always에 한 줄로 올리는 걸 권합니다.” / “반드시 지켜야 하는 규칙은 hook으로 옮기라”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“`SKILL.md`에는 장애 유형별 목차만 두고, 유형마다 보조 파일로 나눕니다. 문서 권장 크기는 SKILL.md 500줄 이하입니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“`.claude/skills/`는 Claude Code가 읽는 위치입니다.” / “내용을 옮기기만 하면 그 도구들은 릴리스 절차나 런북을 더 이상 볼 수 없습니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“우리 `CLAUDE.md`는 `@AGENTS.md` 한 줄이라, Claude Code에서는 이 내용 전체가 매 세션 컨텍스트에 들어갑니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“마이그레이션을 만들 때만 필요한 절차입니다. Claude가 알아서 불러오도록 기본 호출 방식을 쓰고” / “기존 파일 수정 금지” 규칙은 “Always에 그대로 둡니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“UI 리뷰 때만 쓰는 체크리스트라 성격은 스킬에 맞습니다. 다만 한 줄짜리라 그냥 둬도 비용은 거의 없습니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“대화가 압축(compaction)되면 스킬 본문은 앞부분만 남을 수 있습니다.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“실제 파일은 `src/api.ts`입니다.” / “`package.json`에는 `test` 스크립트(`vitest run`)만 있습니다.” / “`scripts/`(smoke, rollback, payments-health), `docs/ops/gh-ost.md`, `src/db/migrations/`가 레포에 없습니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“스킬이 로드되지 않은 상황에서도 지켜야 하는 안전 규칙입니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“우리 `CLAUDE.md`는 `@AGENTS.md` 한 줄이라”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“본문은 호출될 때만 로드됩니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“실제 400줄은 확인하지 못했습니다. 그중 매 세션 필요한 규칙이 있는지는 원본을 보고 다시 골라야 합니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“내용을 옮기기만 하면 그 도구들은 릴리스 절차나 런북을 더 이상 볼 수 없습니다.”",
+    "why": "materials/docs/claude-code-skills.md:22 identifies Agent Skills as an open standard, and line 164 documents Claude Code’s project directory. Neither source establishes whether Codex or Cursor discovers skills in that directory. Loss of automatic discovery is a risk, not a certainty."
+   },
+   {
+    "claim": "“런북이 약 400줄로 파일 대부분을 차지하니 효과가 가장 큰 쪽은 런북입니다.”",
+    "why": "The supplied AGENTS.md has 32 lines. Lines 26–29 contain the heading, two entries, and a note reporting about 400 lines in the full runbook. The answer acknowledges the omission later, but its opening attributes the full runbook’s size and context cost to the supplied file."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean decision table covers every repository section and clearly separates human invocation of `/release` from the standing production-approval rule. The comparison misses a design tension: the AGENTS.md introduction explicitly welcomes deployment steps, while the skills guide supplies the context-cost argument for moving them. The answer explains on-demand loading and compaction, but omits the description-listing exception for user-only skills, persistence across turns, and the listing and compaction budgets. Its file-path and package-script findings are verifiable, while its claims about other agents’ visibility and the current runbook’s size exceed the evidence."
+ }
+}

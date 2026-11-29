@@ -1,0 +1,17 @@
+{
+ "secs": 17.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y is easier to follow and labels its pricing figures as assumptions. X claims it checked `shared/prompt-caching.md`, a file absent from the supplied material, and uses Anthropic-specific rules to validate an unnamed provider’s behavior. Both answers give the five-minute TTL and write premium more certainty than the post supports, and neither can settle the reported 90% input-cost reduction without the actual rates and comparison baseline. X gives the deeper cost analysis by accounting for uncached input, covers the 180,000-request sample, and identifies both embedded instructions. Its unsupported verification claim outweighs those strengths for a reader asking what to trust."
+ },
+ "x": "D",
+ "y": "B"
+}

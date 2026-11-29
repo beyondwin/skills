@@ -1,0 +1,75 @@
+{
+ "secs": 27.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/project/CLAUDE.md:1, materials/project/AGENTS.md:26-32 — 루트 CLAUDE.md가 참조하는 파일에는 런북 예시 두 개와 생략 안내가 있다. ‘약 400줄’은 생략분을 포함한 런북의 분량이다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/project/AGENTS.md:31-32 — 디자인 리뷰 체크리스트는 한 줄이지만, 색 대비·터치 영역·다크 모드·빈 화면은 UI를 검토할 때 적용하는 기준이다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:1261 — 기본 스킬 목록에는 이름과 설명이 함께 들어간다. 컨텍스트 예산을 넘으면 일부 설명이 빠져도 이름은 남는다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/project/CLAUDE.md:1에는 루트의 `@AGENTS.md` 참조가 있다. materials/docs/agents-md.txt:193-194는 중첩 AGENTS.md의 우선순위를 설명하지만, Claude Code에 `src/db/CLAUDE.md`와 같은 참조가 필수라는 근거는 제공하지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/project/AGENTS.md:9-11,31-32 — 세 섹션을 유지하자는 판단의 근거인 ‘모든 작업에 해당한다’는 주장이 원문과 충돌한다. fetch 규칙은 서버 컴포넌트에, 색 대비와 터치 영역 점검은 디자인 리뷰에 해당한다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:954,1261 — 기본 설정에서 Claude가 보는 스킬 목록에는 `description`과 함께 스킬 이름도 포함된다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:22 — 같은 줄에서 Agent Skills 오픈 표준 준수와 함께 Claude Code의 추가 기능인 호출 제어, 서브에이전트 실행, 동적 컨텍스트 주입까지 설명한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“이 400줄이 지금 매 세션 상주합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“모두 짧고, 모든 작업에 해당하는 규칙입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“평소에 컨텍스트에 올라가는 것은 description뿐입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“Claude Code가 중첩 AGENTS.md를 직접 읽지 않는다면 `src/db/CLAUDE.md`에 `@AGENTS.md`를 함께 둬야 합니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"그대로 둘 것: `Always`, `Code style`, `디자인 리뷰 체크리스트`입니다. 모두 짧고, 모든 작업에 해당하는 규칙입니다.\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"평소에 컨텍스트에 올라가는 것은 description뿐입니다.\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"스킬 문서는 Agent Skills 오픈 표준을 따른다고만 합니다 (`:22`)\""
+  }
+ ]
+}

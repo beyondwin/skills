@@ -1,0 +1,47 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd materials && ls -la; find pr-3627 -maxdepth 3 | head -100",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd pr-3627 && wc -l PR.md changes.diff && cat PR.md && grep -E '^diff --git' changes.diff && git apply --stat changes.diff 2>/dev/null || grep -cE '^(\\+|-)' changes.diff",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "awk '/^diff --git a\\/tests\\/interaction\\/transports/{exit} {print}' changes.diff",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "awk '/^diff --git a\\/tests\\/interaction\\/transports/{p=1} p' changes.diff",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "ls -la ../..; git -C ../.. log --stat --oneline | head -20",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/F/h1-pr-arch-r1/repo/CLAUDE.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "grep -nE 'async def (send|retry)|_drive_input_required|anyio.fail_after\\(timeout|raise mismatch|return await send|_RELIST_PAGE_CAP|cache_mode=\"refresh\"|MODERN_PROTOCOL_VERSIONS:|_module_runner_lease|MockClock\\(|^-### Servers validate|migration.md#servers' changes.diff",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

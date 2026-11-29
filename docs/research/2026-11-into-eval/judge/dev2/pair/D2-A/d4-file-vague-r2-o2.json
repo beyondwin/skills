@@ -1,0 +1,17 @@
+{
+ "secs": 18.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X answers the adoption question directly in natural Korean, identifying the same-repository PR trigger, the firewall runner and its allow list, and all four variables needed for federated authentication. Y explains the mechanics better, especially how `id-token: write` differs from repository write access and what egress protection is lost when switching runners. However, Y says each commit gets a review even though a single `synchronize` event can cover a push with several commits, and `fetch-depth: 1` establishes checkout depth without selecting the PR head. Y also names Opus 5.5 as the latest model and instructs the reader to install a GitHub App, neither of which the material establishes. X overreaches in calling the pinned model outdated and predicting log-only feedback, while Y correctly leaves the feedback destination open."
+ },
+ "x": "A",
+ "y": "D2"
+}

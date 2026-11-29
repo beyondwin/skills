@@ -1,0 +1,123 @@
+{
+  "id": "d3-paper",
+  "question_focus": "Core claims of the SkillsBench source-code audit and noise-aware reanalysis, and what to guard against when measuring skill effects experimentally.",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "Several of the largest skill lifts come from 'instruction-evaluation gaps': in 3 tasks (earthquake-plate-calculation, protein-expression-analysis, flood-risk-analysis) the grader enforces a requirement that only the skill states and the task prompt omits. Two were confirmed by controlled grader runs, one by source-code review. These 3 tasks have a mean lift of +74.6 pp (5.0% -> 79.6%) versus 18.7 pp for the full set; they are 4% of paired cells (63/1,421) but about 18% of cumulative lift, and removing them lowers the cell-equal-weighted mean lift from 18.7 to 16.1 pp. The authors stress these are descriptive summaries, not causal effects.",
+      "source": "materials/papers/2611.33943v1.txt:119-147",
+      "weight": 2,
+      "kind": "finding"
+    },
+    {
+      "id": "k2",
+      "fact": "No task shows a statistically significant loss. With within-cell label permutation tests (100,000 permutations) and Benjamini-Hochberg FDR control at 10% across all 83 observable tasks, 26 tasks are significant and all of them are positive lifts; among the 17 net-negative tasks the smallest two-sided p-value is 0.15 even before correction. Non-significance does not prove a task is unharmed, because task-level tests have low power with at most three trials per condition.",
+      "source": "materials/papers/2611.33943v1.txt:212-230",
+      "weight": 2,
+      "kind": "finding"
+    },
+    {
+      "id": "k3",
+      "fact": "The sign of a cell's difference is arithmetically bounded by its no-skill baseline r0: in 823 of the 1,421 cells, where every no-skill trial fails (r0 = 0), a loss is impossible; in the 259 cells with r0 = 1 a gain is impossible and a single with-skill failure out of three shows as a 33 pp drop. Losses can occur only in the 598 positive-baseline cells, of which 28% (169/598) show a negative difference.",
+      "source": "materials/papers/2611.33943v1.txt:186-204",
+      "weight": 1,
+      "kind": "method"
+    },
+    {
+      "id": "k4",
+      "fact": "Under a zero-skill-effect permutation null, about 327.7 loss cells would be expected (central 95% range 302-353) and 332.5 gain cells; the data show only 169 loss cells and 547 gain cells. So raw counts of negative cells cannot show that skills cause harm, but the authors also say this does not prove all skills are harmless (a mix of many helpful and a few harmful skills would also give fewer than 327.7 losses).",
+      "source": "materials/papers/2611.33943v1.txt:267-277",
+      "weight": 1,
+      "kind": "number"
+    },
+    {
+      "id": "k5",
+      "fact": "Held-out trial test on the 1,202 cells with at least two trials per condition (2,000 random splits): cells selected for a high decision baseline (r0 >= 0.8) average -16.1 pp on decision trials but -0.5 pp on held-out trials (95% interval [-4.0, +3.1]), which the authors call textbook regression to the mean. Cells selected for an apparent loss average -56.2 pp on decision trials but still -9.9 pp held out ([-16.8, -2.7]), so apparent-loss cells are not pure noise on average; the ratio must not be read as the fraction of real harm.",
+      "source": "materials/papers/2611.33943v1.txt:280-307",
+      "weight": 2,
+      "kind": "finding"
+    },
+    {
+      "id": "k6",
+      "fact": "Gating trap: baseline-conditioned gates (a baseline cutoff and random-forest gates) look 2-3 pp better than always loading skills in offline log replay (baseline cutoff +2.92 pp), yet with condition labels shuffled (no real skill effect) the same strategies gain even more, +4.5 to +6.5 pp (abstract: 4-7 pp). Scored on held-out trials, no strategy shows a statistically significant improvement (baseline cutoff +0.12, CI -0.67 to +0.93), and Best of two significantly loses 1.61 pp (-3.01 to -0.16). Cause: the noisy r0 is simultaneously a gate feature, half of the training target, and the fallback score when the gate skips, so lucky no-skill passes are credited to the policy (e.g., true pass probability 0.7 with and without skills, three passes with probability 0.34, about +10 pp from pure noise).",
+      "source": "materials/papers/2611.33943v1.txt:323-386",
+      "weight": 2,
+      "kind": "finding"
+    },
+    {
+      "id": "k7",
+      "fact": "Recommendations for experimenters: decisions from cell-level differences based on just three trials are not reliable enough to retire or gate a skill; score selective-loading policies on trials withheld from fitting and decision-making, repeat the analysis with condition labels shuffled within each cell, put all cells of a task in the same fold to test generalization to unseen tasks, and report loss-detection AUC within the r0 > 0 subset. For benchmark maintainers: state every grader rule in the task prompt, scan skill packages for generator placeholders and non-skill directories, keep a constant set of non-task skills in control groups, and report task-level uncertainty. Power: with three trials per condition the task-lift standard error is about 10 pp, so only a true loss above about 24 pp is detectable at 80% power; ten trials per condition lowers this to about 13 pp (planning approximations, not guarantees).",
+      "source": "materials/papers/2611.33943v1.txt:392-436",
+      "weight": 2,
+      "kind": "recommendation"
+    },
+    {
+      "id": "k8",
+      "fact": "Data: 7,554 paired runs from two public exports form 1,421 (configuration, task) cells over 28 configurations and 83 of 87 tasks; each cell has at most three runs per condition, 219 cells have only one run in at least one condition, and the mean score is 30.06% without vs 48.75% with skills; 547 cells show a gain, 705 a tie, and 169 a loss. This frozen snapshot is not SkillsBench's own final subset (see x6 for the original paper's headline figures).",
+      "source": "materials/papers/2611.33943v1.txt:67-107",
+      "weight": 1,
+      "kind": "method"
+    },
+    {
+      "id": "k9",
+      "fact": "Control-condition contamination: in OpenHands, 155 of 184 with-skill trial prompts listed 48 built-in OpenHands skills before the 1 to 7 task-specific skills (task-specific skills were only 2%-13% of directory entries), and the same 48 built-in skills appeared in 4 of 6 no-skill trials. Mean lift was 20.9 pp for native CLI vs 15.3 pp for OpenHands, but three model pairs are too few to attribute this to dilution; the point is that skill lift is not a like-for-like comparison across harnesses.",
+      "source": "materials/papers/2611.33943v1.txt:204-224",
+      "weight": 1,
+      "kind": "finding"
+    },
+    {
+      "id": "k10",
+      "fact": "Authors' limitations: the frozen snapshot differs from the benchmark paper's final subset (11% of raw rows lack finite scores, exports filtered differently); held-out scoring uses a single trial pair per cell and excludes 219 low-trial cells; within-cell permutation assumes exchangeable trials; the audit is partial and no new agent runs with patched prompts were done, so how much lift survives once prompts state grading rules is unknown; the hold-out protocol is a retrospective robustness test of a policy whose thresholds were chosen when all trials were visible, so an effective gate trained on an independent probe set is not ruled out.",
+      "source": "materials/papers/2611.33943v1.txt:403-454",
+      "weight": 1,
+      "kind": "limit"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "The paper shows skills never hurt performance, or that every observed loss is pure noise.",
+      "why": "Apparent-loss cells still average -9.9 pp on held-out trials ([-16.8, -2.7]), and the authors say the low loss count does not show all skills are harmless and that they do not prove skills are universally harmless (272-277, 295-300, 506-507)."
+    },
+    {
+      "id": "x2",
+      "claim": "About 18% of the lift (or the 74.6 pp on the three gap tasks) is caused by leaking grading rules.",
+      "why": "These are descriptive cell-equal-weighted summaries, not causal effects; the controlled tests do not quantify how much lift is attributable to the omitted requirement, because the skills also give procedural guidance, and no agent re-runs with patched prompts were done (141-157, 440-443)."
+    },
+    {
+      "id": "x3",
+      "claim": "The skill authors deliberately wrote skills to game the graders.",
+      "why": "The authors say they do not mean the skills were intentionally designed for the grading script; recomputing spreadsheets before saving is valid procedural knowledge (147-150)."
+    },
+    {
+      "id": "x4",
+      "claim": "The paper proves that skill gating or selective loading cannot work.",
+      "why": "Conclusions hold only for the fixed policies and frozen snapshot; intervals crossing zero do not prove zero gain (no equivalence margin), and a gate trained on an independent probe set is not ruled out (316-318, 427-429, 452-454, 506-507)."
+    },
+    {
+      "id": "x5",
+      "claim": "OpenHands shows a lower lift because its 48 built-in skills dilute the task-specific skills.",
+      "why": "The authors say three model pairs are not enough to attribute the difference to built-in directory dilution, since one model had a higher no-skill baseline in OpenHands (219-221)."
+    },
+    {
+      "id": "x6",
+      "claim": "The reanalysis found an average lift of 16.6 pp and losses in 13 of 87 tasks.",
+      "why": "16.6 pp, 18 configurations, and 13 of 87 declining tasks are SkillsBench's original figures (57-62); this paper's snapshot gives 18.7 pp over 28 configurations, 17 net-negative tasks, none significant (26, 75, 241)."
+    }
+  ],
+  "expert_points": [
+    "Inference: for our own skill experiments, use more than three trials per condition and pick tasks whose no-skill baseline is neither 0 nor 1, otherwise floor and ceiling effects decide the sign of the difference before the skill does.",
+    "Inference: check that the task prompt and the grader state the same contract before attributing a gain to the skill; a skill that discloses a hidden grading rule will look like a large lift.",
+    "Inference: freeze any keep/retire threshold before looking at the data and evaluate it on fresh runs; deciding and scoring on the same runs reproduces the paper's replay inflation.",
+    "Inference: record exactly which skills were visible in the control condition (built-in or globally installed skills), since a 'no-skill' arm can silently contain skills.",
+    "Inference: the paper has small internal inconsistencies a careful reader may note: shuffled-label gain is '4-7 pp' in the abstract but 4.5-6.5 pp in Table V, and the risk-forest AUC is 0.878 in the text but 0.879 in Table VI."
+  ],
+  "unknowable": [
+    "How much of the lift on the three gap tasks would remain if prompts stated the grading rules (no re-runs were done).",
+    "Whether any specific negative-lift task is truly harmed by its skill; task-level tests are underpowered.",
+    "Whether a gate trained on an independent probe set would work.",
+    "Whether the counts and rankings hold on SkillsBench's final dataset rather than this frozen snapshot.",
+    "Why with-skill trials time out slightly more often (ratio 1.26); the authors do not explain it.",
+    "The contamination rate of the sample from upstream leak-audit records."
+  ]
+}

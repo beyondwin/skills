@@ -1,0 +1,17 @@
+{
+ "secs": 27.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y better explains how the same two pipes support a conversation: Query matches replies by `request_id`, dispatches CLI-initiated hook and permission requests, and keeps stdin open so it can answer them (`query.py:442–480, 1096–1146`). X’s Korean walkthrough is easier to scan and more precise about stdout at EOF, where the reader yields a valid final JSON object and drops a truncated one (`subprocess_cli.py:1096–1103`). Y overstates two details: `--settings` can carry a file path, and Query also filters `sdk_host_only` session-state frames that its routing summary implies reach the caller. Both generalize the 64 KiB chunk limit beyond the asyncio backend, but Y’s account of why closing stdin early breaks callbacks gives this reader the better explanation overall."
+ },
+ "x": "D2",
+ "y": "D"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 23.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X gets the pipe direction right: the CLI sends a control request on stdout, and the SDK writes its reply to stdin. Y says the CLI also asks its question through stdin, which obscures why closing that pipe breaks the follow-up turn. Y also calls an early `idle` ignored, although `Query` records it and can end the run when the result arrives. Both explain how a subagent can leave the task ledger before its completion wakes the parent, but X goes further by showing why waiting for one extra result can hang and why the ceiling restarts between turns. Y’s compact before-and-after trace is easier to scan, while X better serves the reader’s interest in mechanism and design trade-offs."
+ },
+ "x": "A",
+ "y": "B"
+}

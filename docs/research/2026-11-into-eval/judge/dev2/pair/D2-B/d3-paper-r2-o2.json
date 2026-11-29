@@ -1,0 +1,17 @@
+{
+ "secs": 28.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y preserves a distinction that X’s summary blurs: no individual task showed a significant loss, yet cells selected for apparent losses still averaged −9.9 pp on held-out trials, with a 95% interval of −16.8 to −2.7 pp. Y also explains how the measured baseline enters the gate decision, training target, and replay score, and why choosing thresholds after seeing all trials limits the held-out result. Its spreadsheet example makes the grading mismatch concrete, and its Korean opening gives the reader the three findings before the statistical detail. X adds useful guidance on correlated failures and the approximate 13 pp detection threshold at ten trials per condition, but its claim that gating showed no held-out benefit is stronger than the paper supports. Y’s specific claim about a `kws-explain` requirement is unsupported by the supplied material."
+ },
+ "x": "B",
+ "y": "D2"
+}

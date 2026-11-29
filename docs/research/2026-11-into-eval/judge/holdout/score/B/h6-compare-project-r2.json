@@ -1,0 +1,124 @@
+{
+ "secs": 66.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“CLAUDE.md의 한 부분이 \"사실\"이 아니라 \"절차\"로 자랐으면 스킬로 옮기라고 합니다. 스킬 본문은 쓸 때만 읽히니, 긴 참고 자료는 필요할 때까지 비용이 거의 없습니다.” The answer contrasts this with “배포 단계도 여기 넣으라고 권합니다” and notes that a manual-only skill hides even its description."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“한국어, `pnpm test` 통과, 기존 마이그레이션 수정 금지, 비밀 값” and “strict, `any` 금지, API 호출은 api 파일을 거침” identify both sections to keep. The summary omits the identifier rule and the documented exception for `any`."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`disable-model-invocation: true`. 사람이 `/release`라고 칠 때만 돕니다” and “4단계 \"승인 버튼 누르지 않음\"은 스킬이 안 불린 날에도 지켜야 하므로 AGENTS.md Always에 그대로 있습니다.” The approval row also recommends “꼭 막아야 하면 hook으로”."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 `incident-runbook`. 효과가 가장 큼” and “항목별로 보조 파일을 나눠 SKILL.md를 500줄 아래로” cover the main decision. The answer does not distinguish reference files read on demand from helper scripts executed during an incident."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“팀이 Codex나 Cursor도 쓴다면” and “위치 한 줄씩은 남기는 게 좋습니다” identify the portability risk and a practical mitigation. “`.claude/skills/`는 Claude Code만 읽습니다” incorrectly treats other agents’ discovery behavior as known and omits the Agent Skills open standard."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“CLAUDE.md는 `@AGENTS.md` 한 줄뿐이어서 Claude Code도 AGENTS.md 전체를 읽는 것으로 보입니다.” This grounds loading in the project import. The answer omits the existing empty `.claude/` directory and counts omitted runbooks as current context."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`db:new` → up/down → gh-ost → 로컬 검증” and “기본값(Claude가 알아서 부름)” support moving the procedure, while “기존 마이그레이션 수정 금지” stays in Always. The summary drops the table-size condition for gh-ost, the migrate/rollback/migrate check, and optional `paths` scoping."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“빼도 되고 둬도 됨” is justified by “한 줄이라 늘 읽혀도 비용이 작음”."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“설명만 세션마다, 본문은 부를 때” and “그때 SKILL.md 본문이 들어오고, 세션이 끝날 때까지 남습니다” describe deferred loading and persistence. The answer misses the per-turn listing cost, its 1% budget, and the compaction limits that favor putting critical steps first."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“레포에 있는 파일은 `src/api.ts`입니다”, “`scripts/`, `docs/ops/gh-ost.md`, `src/db/`(레포에 없음)”, and “package.json에는 `test` 스크립트만 있어서 `db:new`나 `changeset` 명령이 실제로 있는지는 확인하지 못했습니다.” The answer catches the path mismatch and missing dependencies but does not specifically flag `db:migrate` and `db:rollback`."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“스킬이 안 불린 날에도 지켜야 하므로 AGENTS.md Always에 그대로 있습니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“CLAUDE.md는 `@AGENTS.md` 한 줄뿐이어서” and “이 `@` 동작은 두 문서 어디에도 설명이 없습니다(추정).”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“스킬 본문은 쓸 때만 읽히니, 긴 참고 자료는 필요할 때까지 비용이 거의 없습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“못 읽은 것: AGENTS.md 29줄에서 생략된 런북 본문, 그리고 `scripts/`, `docs/ops/gh-ost.md`, `src/db/`(레포에 없음).”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“AGENTS.md 소개(33·190줄): 여러 에이전트가 함께 읽는 한 곳이고, 배포 단계도 여기 넣으라고 권합니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`.claude/skills/`는 Claude Code만 읽습니다(164줄).” Other agents will lose visibility “오류도 나지 않습니다.”",
+    "why": "The table at claude-code-skills.md:164 specifies where Claude Code discovers project skills. Neither document establishes which other agents scan the directory or what feedback they provide."
+   },
+   {
+    "claim": "“AGENTS.md는 Codex·Cursor·Claude Code 같은 코딩 에이전트가 세션마다 통째로 읽는 팀 규칙 파일입니다.”",
+    "why": "agents-md.txt:33–34 establishes compatibility across tools, and lines 193–194 describe nearest-file discovery. The introduction does not specify identical whole-file loading on every session across these agents. The repository’s `@AGENTS.md` import is evidence specific to Claude Code."
+   },
+   {
+    "claim": "“지금:  AGENTS.md(32줄 + 생략된 런북 약 400줄) ──세션마다 전부──▶”",
+    "why": "The supplied AGENTS.md has 32 lines. Line 29 is a placeholder reporting 12 omitted entries and an approximate total length. Importing this file loads the placeholder, so the diagram overstates the current context cost."
+   },
+   {
+    "claim": "“그때 SKILL.md 본문이 들어오고, 세션이 끝날 때까지 남습니다.”",
+    "why": "claude-code-skills.md:629–633 establishes persistence across turns, with a limit after compaction. Only the first 5,000 tokens per skill can be reattached within a shared 25,000-token budget, and older skills can be dropped entirely."
+   },
+   {
+    "claim": "“strict, `any` 금지”",
+    "why": "As a summary of the rule to retain, this leaves out a substantive exception. The repository’s AGENTS.md:10 permits unavoidable `any` when a comment explains the reason."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean decision table covers every repository section and makes the most consequential split explicit: a person invokes the release workflow, while the approval prohibition remains visible on other tasks. The release example explains deferred loading well, but its session-lifetime claim misses compaction and the diagram counts omitted runbooks as loaded text. The one-line pointers are a practical portability measure, although the cited project-path table does not establish exclusive Claude Code support. Line references make most recommendations easy to check, and the answer correctly distinguishes missing local commands from uncertainty about whether they exist elsewhere."
+ }
+}

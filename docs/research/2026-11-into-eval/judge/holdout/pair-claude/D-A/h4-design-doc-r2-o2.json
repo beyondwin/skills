@@ -1,0 +1,19 @@
+{
+ "secs": 84.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Y is somewhat more disciplined about provenance: it says the PEP gives no reason for Limited API/Stable ABI inclusion, while X asserts an FFI/binding intent there and also states unsupported motives for the SystemError rule and for Cancel never failing, although Y itself mislabels an inferred reason for the three-way result-callback return as the document's own claim. Y is also deeper, with a correct step-by-step execution flow and sharp, labeled critiques (the 0/-1 meanings differ between callback types, and the C++ trampoline's closure queue would misalign if an error callback handled an exception and continued). Y, however, omits the Motivation almost entirely (the three poor workarounds and the mypyc/PyO3/pybind11 struggles), a central part of 'why', and also drops the exception-iff-failure/SystemError rule, single-await and re-entrancy limits, and the tight-coupling-to-async/await argument. X covers all of these and is a leaner, easier Korean read organized around the request, with all five rejected ideas accurately explained (as in Y). The gains in rigor and analysis on one side roughly offset the gains in coverage and fit on the other, so neither is clearly better."
+ },
+ "x": "A",
+ "y": "D"
+}

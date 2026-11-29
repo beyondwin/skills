@@ -1,0 +1,111 @@
+{
+ "secs": 51.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1108-1127 — 양방향 통신이 필요해도 CLI가 상태를 보고하지 않으면 추적 중인 작업이 없는 첫 result에서 stdin을 닫는다. 10분은 턴 사이 대기의 기본값이며, 진행 중인 턴·요청·추적 작업은 이 제한으로 끊지 않는다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:957-972 — close()는 5초 안에 _write_lock을 얻지 못해도 stdin이 열려 있으면 aclose()를 호출한다. lock_held는 잠금 해제 여부만 결정한다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:525-528,571-575,596-604 — resume와 session_id는 등호로 결합하지만, 호출자가 지정한 system_prompt와 model은 플래그와 값을 별도 argv 항목으로 전달한다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1211-1237 — Query.close()는 외부 취소를 차단하지만 자체 시간 제한이 없다. 사용자 정의 transport.close()가 반환하지 않으면 disconnect()도 끝나지 않는다고 명시한다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:42,262-266,1065-1083 — 1024×1024는 max_buffer_size의 기본값이며 호출자가 더 크게 설정할 수 있다. 실제 검사는 디코딩된 stdout 한 줄 또는 미완성 줄의 문자 수를 설정값과 비교한다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:258-261,474-480,500-506,559-560 — 스트림 용량은 100이다. 하지만 control_cancel_request와 sdk_host_only가 참인 session_state_changed도 내부에서 처리하고 continue하므로 스트림에 들어가지 않는다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1222-1237,1262 — 모든 await에 상한이 있다는 설명은 SDK 내장 SubprocessCLITransport.close()에 한정된다. Query는 shield 안에서 사용자 정의 transport.close()도 시간 제한 없이 기다린다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:957-972,1020-1036,1045-1050 — write()와 end_input()은 잠금 안에서 동작한다. 별도의 close() 경로는 잠금 획득 시간이 만료된 뒤에도 stdin을 닫는다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1030-1053,1072-1088,1120-1125 — 10분은 기본값이고 0은 무제한이다. 턴이나 요청이 진행되면 타이머를 해제하며, 만료 시점에도 추적 중인 작업이 있으면 stdin을 열어 둔다."
+   },
+   {
+    "n": 10,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:596-604,689-704 — resume와 session_id에는 등호 형식을 쓰지만, extra_args의 값은 하이픈으로 시작할 때만 등호로 결합한다. 그 밖의 문자열 값은 별도 argv 항목으로 전달한다."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:88-98,137-142,173-178 및 src/claude_agent_sdk/_internal/transport/subprocess_cli.py:828-836 — InternalClient가 transport.connect()를 직접 호출하고 기본 transport가 CLI 프로세스를 실행한다. 그 뒤에 InternalClient가 연결된 transport로 Query를 생성하고 시작한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“하나라도 있으면 CLI가 `idle`을 알릴 때까지 열어 둡니다” and, without `idle`, “result 뒤 10분 … 이 지나면 실행을 끝냅니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“stdin 쓰기와 닫기는 `_write_lock` 안에서만 합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“외부 입력이 들어올 수 있는 값(`resume`, `session_id` 등)은 `--flag=value` 형태로만 붙입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“정리 작업은 취소 중에도 끝까지 돕니다. `close()`는 shield된 취소 범위 안에서 돌고, 그 안의 await에는 모두 시간 제한이 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“메시지 하나가 1MB를 넘을 때 | 오류.”"
+  },
+  {
+   "by": "score",
+   "claim": "After listing `control_response`, `control_request` and `transcript_mirror`, the routing walkthrough says “나머지: 버퍼 100짜리 메모리 스트림에 넣습니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "정리 작업은 취소 중에도 끝까지 돕니다. `close()`는 shield된 취소 범위 안에서 돌고, 그 안의 await에는 모두 시간 제한이 있습니다 (`_internal/query.py:1204-1237`, …)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "stdin 쓰기와 닫기는 `_write_lock` 안에서만 합니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`idle`이 안 올 때 | result 뒤 10분(`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`)이 지나면 실행을 끝냅니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "외부 입력이 들어올 수 있는 값(`resume`, `session_id` 등)은 `--flag=value` 형태로만 붙입니다 (stated as an invariant)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Diagram: `query() / InternalClient ─2→ Query ─3,4→ SubprocessCLITransport`, with step 2 being CLI 실행(`transport.connect()`)"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 23.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both answers correctly explain the race in #1190: the subagent leaves the task ledger before the parent’s result arrives, even though its completion still triggers a turn whose control replies need stdin. X follows the fix through `_run_ended_event` to `end_input()` and accurately describes what the regression test checks: stdin stays open after both results and closes at `idle`. X also makes the timeout trade-off clearer by explaining that a tracked agent can outlast the ten-minute ceiling, and it uses #1212’s foreground-subagent hang to show why waiting for one extra result is unreliable. Both answers call an early `idle` “ignored,” although `_on_session_state` records it so the next result can end the run. Y’s shorter Korean explanation is easier to scan, while X better serves the reader’s interest in the mechanism and design choice."
+ },
+ "x": "D",
+ "y": "D2"
+}

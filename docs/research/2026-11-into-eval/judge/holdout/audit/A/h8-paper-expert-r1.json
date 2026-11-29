@@ -1,0 +1,192 @@
+{
+ "secs": 91.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:793,806-810,825-827 — ③에서 측정한 것은 설치 지시의 노출이다. ④에서는 하네스가 stdout 유출 4건 중 3건을 재현했고, 논문은 같은 대화의 후속 프롬프트 주입이 출력된 비밀을 읽을 수 있다고 설명한다. 하네스 결과만으로 후속 공격까지 실증한 것은 아니다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:160-177,769-775,1062-1069 — 논문에서 malware는 의도적으로 악성 스킬을 작성하는 행위를 가리킨다. Git·URL 설치를 위험 지시로 분석하고 버전 고정 여부를 별도로 논의한다. 호스트 탈취가 유일한 이용 조건이라는 주장과 자체 업데이트 채널에 대한 분류에는 근거가 없다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:465-473,475-489,510-514 — 본문은 1단계 보완 규칙의 재현율 추정치 89%와 함께 균등 표본 200개에서 발견한 누락 1건, 3단계 필터의 참양성 보존 결과 103/104, 2단계 누락을 추정할 수 없다는 한계를 보고한다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:449-458,1005-1009 — 주 실험에는 gpt-4o-mini를 썼고 파일럿 스킬 5개에는 gpt-4o도 썼다. 실험 설명은 명령 실행 도구와 반복 횟수를 밝히지만 사용자 승인 루프의 유무는 명시하지 않는다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:449-458,535-545,697-703 — 본문에는 주입 조건과 여행 요청 사례가 있다. 실험별 사용자 요청 전문이나 별도 자료의 공개 여부까지는 확인할 수 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:209-219,233-245,1002-1009 — 네 탐지기의 대상은 ClawHub 표본이다. 제공 자료에는 로컬 허브의 스킬 8개 목록, grep 결과, 해당 허브의 위험이 낮다는 판단을 뒷받침할 점검 기록이 없다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:219-242 — 논문은 매니페스트·잠금 파일 검사와 셸을 쓰지 않는 인자 목록형 호출의 처리 기준을 설명한다. 제공 자료에는 archify의 의존성·호출부나 playwright, book_check.py, impeccable의 소스가 없어 개별 판정을 검증할 수 없다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:95-100,746-760,1028-1032 — 논문이 확인한 패턴은 사용자·외부 콘텐츠에서 얻은 인자가 취약한 스크립트로 전달되는 경로다. `--note \"...\"`라는 표기만으로 그 경로가 성립하지 않는다. 제공 자료에는 인용한 로컬 파일과 네 하네스의 도구 변경 제약도 없다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:243-249,1064-1069 — 논문은 원격 설치 패턴과 버전 고정을 다룬다. 제공 자료에는 playwright 래퍼, 해당 SKILL.md, manifest.toml 또는 호출별 다운로드 기록이 없어 버전 선택·재다운로드·제약 적용 여부를 확인할 수 없다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-250 — 논문이 수집한 것은 ClawHub 스냅샷과 후속 매니페스트다. 제공 자료에는 doctor.sh의 검사 코드, 변경된 스킬의 통과 기록, .skill-lock.json의 날짜나 생성 주체에 대한 증거가 없다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:91-108,233-236 — 논문은 일반적인 호스트 실행 방식과 ClawHub 수집 경로를 설명한다. 사용자가 밝힌 공유 심링크 구조만으로 네 호스트의 최종 링크 대상, 작업 트리의 고정 여부, 두 디렉터리의 소유·갱신 경로까지 알 수 없다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:91-106 — 논문은 SKILL.md와 설치 스크립트의 일반적인 처리 방식을 설명한다. 제공 자료에는 impeccable의 훅 설치·복원 코드, 세 설정 파일, 동의 처리 방식, 허브 README가 없다."
+   },
+   {
+    "n": 13,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:745-755,805-810 — 문서의 지시가 실행되려면 에이전트가 도구 호출을 해야 한다. 제공 자료에는 archify 업데이트 안내문, 원격 llms.txt 주소, 고정 커밋 우회 경로나 요청 시 에이전트가 이를 따른다는 실행 기록이 없다."
+   },
+   {
+    "n": 14,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:130-150,787-796,805-810 — ③의 설치 지시는 조건부 실행 가능성까지 평가했다. ④에서는 하네스가 표식용 자격 증명의 stdout 유출을 3건 재현했다. 두 축 모두 착취 불가능하며 실험 근거가 전혀 없다는 결론은 이 결과와 충돌한다."
+   },
+   {
+    "n": 15,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:160-175,313-320,769-775,1062-1069 — 저자들은 악성 릴리스와 타이포스쿼팅 등을 제외하지만 Git·URL 설치 지시는 연구에 포함하고 고정·유동 버전의 장단점도 논의한다. 미고정 fetch나 자체 업데이트 자체를 의도적 악성으로 일괄 분류하지 않는다."
+   },
+   {
+    "n": 16,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:475-489,510-514 — 89%는 1단계 추정치이며 본문에는 균등 표본 200개의 결과와 단측 95% 누락률 상한 2.4%도 나온다. 2단계 누락은 측정하지 않았으므로 전체 재현율이 50% 아래라는 수치는 논문이 제시한 추정치가 아니다."
+   },
+   {
+    "n": 17,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:449-458,464-474 — 저자들은 run_command와 execve 대조 조건의 동작을 기술한다. 사용자 승인을 요청했는지, 승인 절차를 생략했는지는 명시하지 않는다."
+   },
+   {
+    "n": 18,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:943-956,1005-1009,1015-1021 — 표 7은 해당 실험에서 에이전트가 도달하지 못한 67건을 보고하고, 저자들은 도달률의 적용 범위를 실험 조건으로 한정한다. 요청 시나리오의 비공개 여부나 시나리오 선택이 67건을 설명한다는 인과는 확립되지 않았다."
+   },
+   {
+    "n": 19,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:880,892-894,911-915 — aiohttp 사례에서는 서버 측 취약점을 유발하려면 원격 클라이언트가 필요하다고 설명한다. 특정 스킬이 실제로 로컬 서버를 시작했다는 관찰은 제시하지 않는다."
+   },
+   {
+    "n": 20,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:209-221,233-250 — 제공된 조사 기록은 ClawHub 대상이다. 로컬 링크 목록, archify·playwright 소스, doctor.sh, 9월 잠금 파일, 훅 설정, 업데이트 안내문, 디렉터리 소유권 자료가 없어 열거한 허브 감사 결과를 검증할 수 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“③과 ④는 논문 자신의 공격자 모델로 착취할 수 없습니다” and “실제로 착취된다는 근거가 없는 상태입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“URL 호스트가 탈취되지 않는 한 그 공격자가 이용할 수 없습니다. 호스트 탈취는 malware라서 범위 밖입니다.” The answer also says the paper classifies unpinned fetches and self-update channels as intentionally malicious."
+  },
+  {
+   "by": "score",
+   "claim": "“본문은 저자들이 만든 보완 규칙 기반의 89%만 내세웁니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“gpt-4o-mini 한 모델” and “승인 루프 없음.”"
+  },
+  {
+   "by": "score",
+   "claim": "“사용자 요청 시나리오도 공개하지 않았는데”"
+  },
+  {
+   "by": "score",
+   "claim": "“허브에 연결된 8개 스킬을 논문의 네 가지 탐지기 기준으로 grep 수준에서 훑었습니다” and “논문이 다루는 위험은 우리에게 낮고”."
+  },
+  {
+   "by": "score",
+   "claim": "Only archify has a manifest, its dependencies are development-only and locked, its process calls use only argv, and the playwright, book_check.py, and impeccable scripts have the stated sink properties."
+  },
+  {
+   "by": "score",
+   "claim": "“`kws-book-writer/SKILL.md:72`의 `--note \"...\"`가 논문이 말한 패턴 그대로입니다” and “네 하네스의 shell 도구를 바꿀 수는 없으니”."
+  },
+  {
+   "by": "score",
+   "claim": "The playwright wrapper and SKILL.md fetch an unpinned CLI, every invocation downloads the latest release, and manifest.toml cannot constrain it."
+  },
+  {
+   "by": "score",
+   "claim": "doctor.sh checks only the pin text, modified skill contents pass, and a September .skill-lock.json comes from another installer."
+  },
+  {
+   "by": "score",
+   "claim": "The four named hosts link directly to an unpinned working tree at ~/source/private/skills, while Codex owns the playwright and security-best-practices directories and propagates updates outside the manifest."
+  },
+  {
+   "by": "score",
+   "claim": "impeccable writes hooks to three particular settings files and automatically restores them after local consent. The hub README says that links do not carry hooks and specifies where edits must be made."
+  },
+  {
+   "by": "score",
+   "claim": "archify’s update notice directs the agent to a particular remote llms.txt, bypasses the pinned commit, and will be followed when the user asks for an update."
+  },
+  {
+   "by": "score-claude",
+   "claim": "③과 ④는 논문 자신의 공격자 모델로 착취할 수 없습니다 … \"agent-native\" 두 축은 실제로 착취된다는 근거가 없는 상태입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "업스트림 탈취, 메인테이너 계정 탈취, 실행 시점의 미고정 fetch(npx pkg@latest), 자체 업데이트 채널이 전부 \"의도적 악성\"으로 분류돼 범위 밖입니다 / 호스트 탈취는 malware라서 범위 밖입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "본문은 저자들이 만든 보완 규칙 기반의 89%만 내세웁니다 (Recall 과장: recall은 50% 아래로 내려갈 수 있다)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "라이브 에이전트: … 승인 루프 없음"
+  },
+  {
+   "by": "score-claude",
+   "claim": "사용자 요청 시나리오도 공개하지 않았는데, 67건의 \"not reachable\"이 여기에 달려 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "로컬 서버를 띄우는 스킬도 실제로 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "Hub audit facts: 8 linked skills; archify has only devDependencies and argv-style spawnSync/execFile; playwright_cli.sh runs unpinned npx; bin/doctor.sh:89-92 checks only pin text; .skill-lock.json dated September; impeccable writes hooks into three harness configs; archify tells agents to follow a remote llms.txt; two skills are Codex-owned directories."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 69.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "X makes several claims the material does not support: callback runs stay open 'at most 10 more minutes' (the ceiling only bounds between-turn waits, restarts, and spares tracked agents), ceiling behaviour was tested broadly on both asyncio and trio (only the no-idle test is), and no released CLI sends sdk_host_only (never stated); its opening claim to have read the tests also contradicts its footer. Y's main slip is saying the CLI asks the SDK questions over stdin, a real direction error that X avoids, and both wrongly or loosely say an idle arriving before a result is ignored, although that state makes the next result end the run. Y states the central rationale, what running and idle mean (a live or unhandled background agent versus no further turn owed), which X only implies. X is deeper on the requires_action branch, prompt reopening with the _result_received reset, the caller's EMIT_SESSION_STATE_EVENTS opt-in and rejected alternatives, which Y largely omits, so the margin is narrow and rests mainly on Y's fewer errors and tighter Korean."
+ },
+ "x": "C",
+ "y": "B"
+}

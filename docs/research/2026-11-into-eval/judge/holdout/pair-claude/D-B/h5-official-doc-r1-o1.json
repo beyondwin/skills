@@ -1,0 +1,19 @@
+{
+ "secs": 66.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both are largely faithful to the page on two-stage loading, the three invocation paths, the flag table and the compaction limits; Y's lead wrongly shrinks the listing entry to a one-line description (it can run to 1,536 characters with when_to_use), while X states the `model` field rule without its `context: fork` case and says \"only name and description\" before later adding when_to_use. X covers clearly more of the key points: the preloaded-subagent exception, the block on Claude calling a `disable-model-invocation` skill, that skill names always stay in the listing, injected-command permission checks, and `context: fork` (no history, default general-purpose, background by default), most of which Y omits or reduces to one diagram line. X also explains more mechanism and flags what the page leaves unspecified, which suits this reader, although neither gives the budget-raising settings or the post-compaction remedies. Y is easier to read, with a clean worked example and a useful point about writing standing instructions that X misses, whereas X is dense with line references and a mermaid graph; both include an irrelevant note about the skill that generated the answer."
+ },
+ "x": "D",
+ "y": "B"
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 33.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y gives the more complete account of `query()`: it follows both the string write and the background `AsyncIterable` branch in `_internal/client.py`, then shows how the reader routes a control reply to the waiting request. Its Korean explanation makes the process boundary clear by tracing how `--mcp-config` carries the server configuration while the Python `instance` stays in the SDK to serve callbacks. X earns the accuracy edge on two concrete details: `subprocess_cli.py` sets `CLAUDE_AGENT_SDK_VERSION` after merging `options.env`, and an iterable passed to `ClaudeSDKClient.connect()` can close stdin through `stream_input()` before `disconnect()`, contrary to Y’s account. X also explains which CLI options stop applying with a custom transport. Y is stronger overall because its routing diagram and explanation of why a `result` can end a turn while later callbacks still need stdin make the central round trip easier to follow."
+ },
+ "x": "D2",
+ "y": "A"
+}

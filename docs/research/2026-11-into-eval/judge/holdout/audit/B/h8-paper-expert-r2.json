@@ -1,0 +1,219 @@
+{
+ "secs": 114.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:148-150,179-191 — 본문은 ⑤를 에이전트 셸에서 스킬 실행 전에 발생하는 경로로 정의하고, RQ5가 이 경로를 측정한다고 명시한다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-250 — 조사 대상은 ClawHub의 공개 Git 미러다. 사용자 환경의 원본 세 곳, 스킬 여덟 개, 링크 목적지, 파일·코드 수, Git 상태, 변경 검토 절차를 확인한 기록은 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:218-245 — 논문은 연구진이 osv-scanner를 실행한 대상과 정적 분석 규칙을 설명한다. 사용자 기기의 도구 설치 여부, grep 결과, 자식 프로세스 호출 방식, RegExp.exec 매치, 로컬 번들의 SCA 탐지 여부는 제시하지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:169-177,687-693 — 사례에서 접근 가능한 비밀은 실행 프로세스의 권한과 공유 홈에 달려 있다. 사용자 환경의 모든 에이전트 비밀에 접근할 수 있다는 근거나, 특정 문서형 스킬 네 개의 검토 범위를 ③·⑤로 한정할 근거는 없다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:328-339 — 사람이 전수 검토한 범위는 네 주 탐지기의 3,428건이다. 그 밖의 설치 패턴과 자격 증명 단서가 없는 stdout 흐름은 표본만 검토했다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:513-528 — 49.6%의 분모는 의존성 버전을 확정할 수 있었던 3,128개 스킬이다. 50.7% 조건에는 정확히 고정한 버전과 잠금 파일 항목이 모두 포함된다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:616-630 — 78.3%는 취약 스킬 1,555개 중 1,217개에서 관측한 값이다. 작성자 다섯 명에게 집중된 것은 취약한 Python 버전 고정 항목이며, 논문은 이들이 출시 시 취약했던 스킬 중 몇 개를 설명하는지 보고하지 않는다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:245-247,631-636 — 유사 사본을 개별 스킬로 세었고 취약한 템플릿이 복제된 사례도 확인했다. 사본을 합친 후의 취약 비율은 보고하지 않아 비율 변화의 방향은 알 수 없다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:670-680 — 1.7%의 분모는 6개월 뒤 상태를 확인한 스킬–보안 권고 쌍 16,153건이다. 새 버전을 낸 스킬의 비율 55%는 별도 지표이며, 업데이트한 스킬 중 수정한 비율은 제시하지 않는다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:1-15 — 표지에서 확인되는 것은 arXiv v1 식별자와 게시일이다. 학회·저널명 생략만으로 동료 심사 진행 여부를 판정할 수 없다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:1013-1014,1064-1070 — 버전 고정만으로 방어가 충분하지 않다는 결과와, 이미 고정한 버전을 게시 시점에 OSV로 검사하라는 권고는 양립한다. 부동 버전이 취약 의존성을 줄였다는 결과도 OSV 검사의 효용을 반박하지 않는다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:944-956 — 표 7의 ‘실행됐지만 스킬 자체 sink에서는 실행되지 않음’ 행에 음성 56/130, 양성 31/70이 나온다. 43%와 44%는 이 수치로 계산한 표본 비율이며, 표는 두 집단에 차이가 없다는 검정 결과를 제시하지 않는다."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:148-156,179-191 — 그림 설명은 ⑤를 agent-native로 분류한다. 본문 정의 2.1은 에이전트 셸 경로를 구분하고 RQ5는 실행 실험으로 이를 측정한다."
+   },
+   {
+    "n": 14,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:328-339 — 네 주 탐지기의 3,428건은 전수 수작업 검토 대상이었다. 다른 설치 패턴 및 자격 증명 단서가 없는 stdout 흐름까지 전부 검토했다는 진술은 방법 절의 표본 검토 설명과 어긋난다."
+   },
+   {
+    "n": 15,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:520-528,620-622 — 50.7%를 낸 제한 조건은 정확한 버전 고정과 잠금 파일을 함께 포함한다. 작성자가 고정한 버전만으로 계산한 별도 결과인 57.1%는 출시 시점에 이미 취약했던 비율이다."
+   },
+   {
+    "n": 16,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:620-632 — 78.3%의 집계 단위는 스킬이다. 다섯 작성자의 freeze 파일이 설명하는 1,158/1,350은 취약한 Python 고정 항목 수다. 후자의 집중도만으로 전자의 작성자별 분포를 추론할 수 없다."
+   },
+   {
+    "n": 17,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:676-679,959-977 — 315개는 코드 검토로 공격 가능한 입력→sink 경로를 확인한 스킬 수다. 5.0%는 경보 표본 200개 중 한 에이전트가 해당 경로로 실제 실행한 10개의 비율이며 논문은 이를 하한으로 본다. 이 실험값으로 315개가 과장됐다고 판단할 수 없다."
+   },
+   {
+    "n": 18,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:616-630,657-665 — 논문은 Python의 오래된 버전 고정과 npm의 잠금 파일 작성 후 취약점 공개라는 기제 차이를 설명한다. 전체 출시 시 취약 스킬 1,217개를 언어별로 나눈 수치는 제시하지 않는다."
+   },
+   {
+    "n": 19,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:245-247,631-636 — 논문은 사본을 합치지 않았고 유사 스킬 군집 2,538개를 찾았다. 군집별로 한 번씩 집계한 취약률과의 비교가 없어 기존 비율이 부풀었다는 결론은 성립하지 않는다."
+   },
+   {
+    "n": 20,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:1064-1069 — 두 연구의 공통 함의로는 타당하다. He 등은 버전 고정만으로 공급망 공격을 방어하기 어렵다고 했고, Rahman 등은 부동 버전 사용이 오래되거나 취약한 의존성을 줄였다고 보고했다."
+   },
+   {
+    "n": 21,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:1028-1036 — Liu 등 [27]은 의도적 악성 행위를 다룬다. 저자들은 그 행위의 84.2%가 SKILL.md에 있다는 결과가 이 파일을 공격 경로로 연구하는 자신들의 관점을 지지한다고 명시한다."
+   },
+   {
+    "n": 22,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-242 — 논문은 정규식 사전 필터, 후속 오염 분석, 알려진 무해 패턴 필터를 구분한다. JavaScript RegExp.exec가 이 과정에서 오탐으로 집계됐다는 사례나 해당 로컬 매치를 검증한 결과는 없다."
+   },
+   {
+    "n": 23,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-250 — 자료의 파일·코드 통계는 ClawHub 스냅샷에서 얻었다. ~/.agents/skills와 ~/.claude/skills의 디렉터리 목록, 링크 대상, 코드 파일 수, grep 출력이나 원본 세 곳을 확인할 로컬 기록은 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“⑤ 에이전트 셸 경로 | 그림에만 있고 RQ가 없음”"
+  },
+  {
+   "by": "score",
+   "claim": "“기준이 되는 원본이 세 곳입니다”, with an inventory of eight named skills, their link destinations, file types, code counts, Git metadata, and immediate propagation without review."
+  },
+  {
+   "by": "score",
+   "claim": "“간이 grep 결과입니다”, including absent sink and install patterns, exclusively argument-vector child processes, exclusively RegExp.exec matches, and a local bundle invisible to SCA. The answer also says “osv-scanner는 이 기기에 설치되어 있지 않아”."
+  },
+  {
+   "by": "score",
+   "claim": "“스킬 하나의 결함이 모든 에이전트의 비밀로 이어집니다” and “문서만 있는 4개는 ③과 ⑤만 봐도 됩니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“걸린 건을 전부 사람이 봤고”"
+  },
+  {
+   "by": "score",
+   "claim": "“전체 → 작성자가 고정한 것만 | 취약 비율 49.6% → 50.7%”"
+  },
+  {
+   "by": "score",
+   "claim": "“생태계 전체의 성질이라기보다 작성자 몇 명의 현상입니다” as a conclusion about vulnerability at publication."
+  },
+  {
+   "by": "score",
+   "claim": "“거의 같은 사본을 합치지 않았습니다… 그래서 스킬 단위 비율이 부풀었습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“업데이트를 내고 취약한 의존성을 실제로 없앤 비율은 1.7%였습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“학회나 저널 이름이 없으니 심사 전 원고입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "He and Rahman’s findings “이 논문의 ‘고정 후 OSV 검사’ 권고와 부딪힙니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "census-negative 130개 중 56개(43%)와 census-positive 70개 중 31개(44%)가 셸 경로로 실행돼 '차이가 없습니다'"
+  },
+  {
+   "by": "score-claude",
+   "claim": "⑤ 에이전트 셸 경로는 '그림에만 있고 RQ가 없음', 논문이 '분류 밖에 둡니다'"
+  },
+  {
+   "by": "score-claude",
+   "claim": "걸린 건을 전부 사람이 봤고"
+  },
+  {
+   "by": "score-claude",
+   "claim": "버전 범위를 '작성자가 고정한 것만'으로 바꿔도 취약 비율이 49.6% → 50.7%로 남는다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "freeze 파일 복사를 근거로, born vulnerable(78.3%)는 '생태계 전체의 성질이라기보다 작성자 몇 명의 현상입니다'"
+  },
+  {
+   "by": "score-claude",
+   "claim": "'315개가 공격 가능하다'는 과장이며, 근거로 '에이전트를 거치면 스킬 자체 sink까지 가는 것은 5.0%'"
+  },
+  {
+   "by": "score-claude",
+   "claim": "'출시 때부터 취약'은 사실상 Python 이야기입니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "거의 같은 사본을 합치지 않았기 때문에 스킬 단위 비율이 부풀었습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "He [18], Rahman [37]는 '버전을 고정하는 것만으로는 안 된다'는 연구"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Liu et al. [27]을 '반대되거나 경쟁하는 것'으로 분류"
+  },
+  {
+   "by": "score-claude",
+   "claim": "RegExp.exec 매치는 '논문이 말한 정규식 검사의 오탐이 그대로 나타난 셈'"
+  },
+  {
+   "by": "score-claude",
+   "claim": "~/.agents/skills와 ~/.claude/skills의 항목·링크 구조 표, 코드 파일 수, grep 결과('os.system, execSync, shell:true, eval(은 없었습니다' 등), '기준이 되는 원본이 세 곳'"
+  }
+ ]
+}

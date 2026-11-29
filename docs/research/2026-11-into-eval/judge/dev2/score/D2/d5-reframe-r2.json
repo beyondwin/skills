@@ -1,0 +1,101 @@
+{
+ "secs": 50.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "The table traces `tries` through 0, 1, and 2, ending at “`3 < 3` 거짓 | park”. The conclusion is “최초 1번과 재시도 2번으로 **총 3번**입니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“프로세스 안의 모든 요청이 bucket 하나를 같이 씁니다” and “토큰이 없으면 즉시 `429`를 반환하고, 큐에는 넣지 않습니다” establish sharing and rejection. The accepted path is described, but “`queue.submit(job)`이 … 넣고 `202`를 반환합니다” assigns the return to the wrong function."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“`run_once()`가 `popleft()`로 하나를 꺼내 `handler(job)`을 호출합니다”, “지연 없이 줄 맨 뒤로 재투입”, and “`parked` 리스트에 `job`만 넣습니다” cover processing and failure handling. The answer omits the `True` return after either success or handled failure."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“`base_delay * 2**tries`초를 기다린 뒤 재시도하고, 대기 시간은 `max_delay`로 상한을 둡니다” and “parked job은 마지막 에러 메시지를 보관해야 합니다” identify two implementation gaps. The answer also explains downstream load, but omits the non-blocking treatment of jobs that are not yet due and the constructor compatibility requirement."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“서버를 어떻게 띄우는지(스레드 수, 워커 구성)가 소스에 없기 때문입니다” and “lock이 없습니다. 여러 스레드가 동시에 호출하면 race가 생길 수 있습니다. **(추정)**”"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“docstring은 ‘retried up to `max_retries` times’라고 적고 있습니다” and “코드와 docstring 중 어느 쪽이 의도인지는 소스만으로 알 수 없습니다.” The answer also notes “큐 테스트는 없습니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“refill은 별도 타이머 없이 `allow()`가 호출될 때만 계산됩니다” and “`tokens = min(capacity, tokens + (now - updated) * rate)`” explain the mechanism. The answer gives the spending threshold, initial burst and sustained rate, but omits the injectable clock and its `time.monotonic` default."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“테스트는 `tests/test_ratelimit.py` 하나뿐입니다” and “burst 2건 통과, 3번째 거절, 1초 뒤 다시 통과” describe the coverage. The answer identifies the missing `tests/test_queue.py` and hedges the `npm test` discrepancy with “오기로 보입니다”, but omits that the test advances a fake clock."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“최초 1번과 재시도 2번으로 **총 3번**입니다.” Four attempts appear only as the docstring interpretation."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“클라이언트별 제한이 아니라 전역 제한입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“대기 시간(backoff)은 없습니다” and “`parked` 리스트에 `job`만 넣습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“여러 스레드가 동시에 호출하면 race가 생길 수 있습니다. **(추정)**”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“지연 없이 줄 맨 뒤로 재투입” and “별도 타이머 없이 `allow()`가 호출될 때만 계산됩니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`queue.submit(job)`이 `(job, 0)`을 `pending` deque 끝에 넣고 `202`를 반환합니다.”",
+    "why": "`submit` only appends the tuple and implicitly returns `None` (`src/queue.py:11-12`). Its caller `handle_request` returns 202 on the following line (`src/server.py:10-11`)."
+   },
+   {
+    "claim": "“초당 5건을 **넘는 몫**이 429”",
+    "why": "As an exact rejection rule, this is incorrect. `src/ratelimit.py:9-18` admits each request according to the available token balance. After two idle seconds, even a previously empty bucket can admit ten requests together. Five per second is the refill rate."
+   },
+   {
+    "claim": "“deque의 `append`/`popleft`가 GIL 아래에서 atomic하다는 것은 … CPython 문서에 근거한 `배경지식`입니다.”",
+    "why": "`materials/notes/prev-answer.md:3` makes the atomicity claim without citing CPython documentation. The supplied material supports reporting that the previous answer made the claim, but does not establish the stated documentary attribution."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean rewrite leads with the retry-count correction, and its three-row table lets the reader verify exactly when a failing job is parked. The request and worker paths are easy to follow, although one sentence assigns the 202 return to `submit` and another overstates the precision of the five-per-second limit. The answer preserves uncertainty about the intended retry count and ties the possible multi-worker race to the gap between the empty check and `popleft()`. Its spec comparison covers backoff and error retention but leaves out how `run_once()` must handle a job whose retry time has not arrived. Most implementation claims have precise file and line references, while the CPython documentation attribution cannot be traced to the supplied files."
+ }
+}

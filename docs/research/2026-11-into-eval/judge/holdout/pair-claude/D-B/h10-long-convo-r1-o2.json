@@ -1,0 +1,19 @@
+{
+ "secs": 51.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y covers the bidirectional control protocol that is central to how the pipes are used: request_id matching with a 60 s default timeout, routing of CLI-initiated control_request and control_cancel_request, and why stdin must stay open for hooks, can_use_tool and SDK MCP ('Stream closed'). X only says an initialize control_request is written and defers the rest to Query, never mentioning control_response, CLI-to-SDK requests or when end_input() is safe, which leaves a large gap for a reader who wants mechanisms and design intent. Y also adds sourced reasoning on shielded close(), the raw asyncio cancellation caveat, and the error raised on corrupt '{' lines. Y does have more errors: its diagram shows Query calling connect() (InternalClient and ClaudeSDKClient do), it says user prompts are sent by stream_input although string prompts are written directly in client.py:190-197, and it overstates that every option field becomes a CLI flag. X's narrower claims hold up better, though its emphasis on silently dropped tail data omits that corrupt complete lines raise, and its short, linear walkthrough is easier to read than Y's dense, citation-heavy layout."
+ },
+ "x": "B",
+ "y": "D"
+}

@@ -1,0 +1,39 @@
+{
+ "secs": 17.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/relay/src/queue.py:11-12에서 submit은 (job, 0)을 pending 끝에 추가하고 None을 반환합니다. 202를 반환하는 함수는 materials/relay/src/server.py:7-11의 handle_request입니다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/relay/src/server.py:4-9와 materials/relay/src/ratelimit.py:7-18에 따르면 초당 5는 토큰 보충률입니다. 버킷이 가득 차면 연속 10건도 통과하며, 요청 시점에 토큰이 1개 미만이면 429를 반환합니다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/notes/prev-answer.md:3은 GIL 아래에서 두 연산이 원자적이라고 주장하지만 CPython 문서를 인용하지 않습니다. materials/relay/src/queue.py:12와 materials/relay/src/queue.py:17에서 확인되는 것은 두 메서드의 호출뿐입니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“`queue.submit(job)`이 `(job, 0)`을 `pending` deque 끝에 넣고 `202`를 반환합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“초당 5건을 **넘는 몫**이 429”"
+  },
+  {
+   "by": "score",
+   "claim": "“deque의 `append`/`popleft`가 GIL 아래에서 atomic하다는 것은 … CPython 문서에 근거한 `배경지식`입니다.”"
+  }
+ ]
+}

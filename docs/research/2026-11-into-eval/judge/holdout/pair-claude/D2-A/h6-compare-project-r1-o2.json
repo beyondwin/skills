@@ -1,0 +1,19 @@
+{
+ "secs": 62.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y actually does the requested comparison: it shows that the AGENTS.md page puts deployment steps in AGENTS.md (agents-md.txt:190) while the skills page argues for moving procedures out on loading-cost grounds, a conflict X never mentions. Y also explains more mechanism, all checking out against the cited lines: description-only listing, body persistence without re-reading, the 5,000-token re-attach after compaction, listing cost as the reason to keep the one-line design checklist, and hooks for must-hold rules. On accuracy, X states as fact that `.claude/skills/` is Claude Code-only and that Claude Code does not read AGENTS.md directly, neither of which the materials support (Y marks the latter as background knowledge and says the former is unknown), and X's '런북 12개' miscounts the 12 omitted entries as the total. Y has its own notable flaws: 'AGENTS.md에는 아래 두 가지만 남깁니다' drops Code style and the design checklist that it had just said to keep, it calls that checklist applicable to all tasks, and its step-5 rewording advice is a weak application of the lifecycle guidance. X is clearly cleaner and easier to act on in Korean, whereas Y is cluttered with line citations and reading-scope notes, but for a reader who prioritizes mechanisms and trade-offs Y serves better."
+ },
+ "x": "A",
+ "y": "D2"
+}

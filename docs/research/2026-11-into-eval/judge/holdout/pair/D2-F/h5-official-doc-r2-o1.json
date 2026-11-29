@@ -1,0 +1,17 @@
+{
+ "secs": 37.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y’s invocation table makes it easy to see who can call a skill and what Claude sees, and its lifecycle section explains why persistent instructions should be written to apply across turns (lines 606–629). Y also preserves the bare-mode exception to live updates (line 338), while X claims a firsthand `/kws-explain` observation that the supplied material cannot verify. X gives the deeper account of `context: fork`, including when the caller waits for the result (lines 834–841). Y’s main factual error is saying every nonzero exit aborts rendering: eligible search and comparison commands can return 1 and still supply output, an exception X partly captures (lines 797–804). Both miss an important interaction between their own explanations of invocation and preloading: `disable-model-invocation: true` also prevents subagent preloading (line 424)."
+ },
+ "x": "D2",
+ "y": "F"
+}

@@ -1,0 +1,19 @@
+{
+ "secs": 80.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y says the PR's fake-CLI 'wake' test follows a task_started → task_notification → result → _first_result_event sequence, but FAKE_CLI in tests/test_run_end_subprocess.py emits no task frames at all (only running, assistant, result, then a hook control_request); the unit test that has that frame order is test_task_settled_before_result_keeps_stdin_open_until_idle, which X cites correctly. X also covers more of the mechanism and trade-offs: the no-bidirectional-needs and requires_action branches, all the reopen triggers, options.env precedence for the ceiling, the unbounded wait for tracked agents, the 1e6 parsing divergence, the old-CLI AsyncIterable limitation, excluded background shells, and the rejected alternatives. X's notable weakness is that it never states the contract that answers 'why idle' (running while an agent is live or its completion is unhandled, idle only when no turn is owed), and it wrongly suggests those semantics cannot be checked from the material; Y states this clearly. X's other slips are smaller, such as supplying a rationale for one rejected alternative under a 'source claim' label and overgeneralizing the deadlock fix before qualifying it later. Y reads noticeably better, with a clean causal narrative and before/after sketch, whereas X is cluttered with line references, verification labels, an unrendered Mermaid block and an irrelevant note about AI-directed instructions."
+ },
+ "x": "D",
+ "y": "B"
+}

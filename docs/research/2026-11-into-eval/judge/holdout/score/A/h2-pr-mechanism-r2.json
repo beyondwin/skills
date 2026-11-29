@@ -1,0 +1,124 @@
+{
+ "secs": 58.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“부모 턴의 result 도착 → 집합이 비어 있으므로 stdin 닫음” followed by “subagent 완료 알림이 부모를 깨움 → follow-up 턴 시작” and “stdin 닫혀 있음 → \"Stream closed\"”."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“CLI ◀──stdin── SDK   control_response” and “`_has_bidirectional_needs()`가 참이면 \"run이 끝났다\"는 이벤트가 올 때까지 `end_input()`을 미룹니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“그 완료를 아직 처리하지 않았으면 → `running`”, “더 이상 해야 할 턴이 없으면 → `idle`”, and “`CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 서브프로세스 env에 넣습니다.” The next two bullets specify the case-insensitive override and `sdk_host_only: true`."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“result 다음에 idle이 온 경우 → 종료”, “idle 다음에 result가 온 경우 … → 종료”, and “result 전에 온 idle → 종료하지 않음”. The answer also gives the no-state fallback, the `running` ceiling, the `_inflight_tasks` guard, and the event the waiter awaits."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“이 시계는 stdin이 닫힌 뒤에야 돌기 시작” and “그래서 SDK도 같은 값으로 자체 타이머를 둡니다”. It identifies `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`, the ten-minute default, and “`0`이면 무제한”."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“턴과 턴 사이의 대기 시간만 잽니다” and “마지막 task가 끝나는 순간 … 타이머를 처음부터 다시 켭니다.” It explains rearming and cancellation, but omits invalid and negative value handling and the explicit guards against arming after closure or without bidirectional needs."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“`self._on_session_state(message.get(\"state\"))   # 상태는 항상 반영” and “호출자가 직접 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`를 켰다면 표시 없는 프레임이 오고, 그대로 호출자에게 전달됩니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“번들 CLI 2.1.282는 이 env var를 모릅니다” and “기존 동작(첫 result 시점, ledger 기준)과 같습니다.” It names background shells and persistent monitors among the exclusions but omits long-running remote agents."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“메시지를 하나 쓸 때마다 `_reopen_run()`, `_result_received = False`, 타이머 해제를 합니다.” It covers reopening on `running` and `requires_action` and the `_run_final` guard, but describes main-thread frames only as stopping the timer."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“호출자가 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`를 직접 켜면 2.1.282에서도 idle 기반으로 종료되는 것이 e2e 테스트로 확인됐습니다.” It omits the superseded designs, public API and TypeScript contract, and the remaining test evidence."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“stdin을 열어두는 것 자체는 원래도 하던 일입니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“`_has_bidirectional_needs()`가 참이면” and “기본 10분”."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“호출자가 직접 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`를 켰다면 표시 없는 프레임이 오고, 그대로 호출자에게 전달됩니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“지금 번들 CLI로는 기존 동작(첫 result 시점, ledger 기준)과 같습니다.” The separately qualified caller opt-in is supported by PR.md:93."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“영향 없는 경우: … background shell, persistent monitor 등.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“그래서 마지막 프롬프트는 앞선 프롬프트의 run이 아니라 자기 run의 종료를 기다립니다.”",
+    "why": "The guarantee needs a qualification. changes.diff:605-609 explicitly says that without session state, an earlier prompt’s result can still close stdin while a later prompt is queued. The preceding description of the old behavior also omits that the first turn boundary had to have no tracked tasks."
+   },
+   {
+    "claim": "“`None`이면 상태를 안 보내는 구버전 CLI”",
+    "why": "The field starts as `None` before any frame arrives, and callers can opt out of state reporting. `None` indicates that no state has been observed and does not establish the CLI version (changes.diff:308-313, PR.md:30)."
+   },
+   {
+    "claim": "“`idle`인데 result가 아직 없으면 → 무시합니다.”",
+    "why": "Query stores `idle` in `_session_state` even before the first result. It skips the end-run action for that frame. The stored value is what lets the subsequent result end the run (changes.diff:378-382, 444-450). The answer gives the correct outcome elsewhere."
+   },
+   {
+    "claim": "“`run_end_ceiling_ms()`: … 최대 2³¹−1”",
+    "why": "The effective sleep is capped at that value, but the named parsing function returns any parsed nonnegative integer. `_end_run_at_ceiling` applies the cap when scheduling the sleep (changes.diff:253-262, 531-532)."
+   },
+   {
+    "claim": "The new-fields table names “`_run_end_ceiling_task` / `_generation`”.",
+    "why": "The actual counter field is `_run_end_ceiling_generation` (changes.diff:317-318). The explanation of its purpose is accurate."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The opening answers why the close condition changed, and the Korean timeline shows exactly how an empty task ledger can coexist with a pending parent turn. The control-response diagram and the result/idle orderings connect that race to the code that closes stdin. The answer explains the ceiling and the bundled CLI fallback well, although its unconditional statement about the last streamed prompt misses the documented no-state limitation. Function names, code excerpts, and the caller-opted-in E2E result make most claims traceable, with smaller inaccuracies about the timer cap and state fields."
+ }
+}

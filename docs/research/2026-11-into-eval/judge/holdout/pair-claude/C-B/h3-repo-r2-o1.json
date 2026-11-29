@@ -1,0 +1,19 @@
+{
+ "secs": 98.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X has more outright errors: it says stdin is closed when the `result` arrives, although for the traced plain query `wait_for_result_and_end_input` calls `end_input()` immediately when there are no hooks, `can_use_tool` or SDK MCP servers (query.py:1135-1146). It also claims every await in `Query.close()` is time-bounded, which the docstring at query.py:1211-1231 explicitly denies, and its CLI lookup order omits the `options.cli_path` override. Y is somewhat cleaner but its main diagram wrongly routes `ClaudeSDKClient` through `InternalClient` (only `query()` uses it; client.py:146-244 builds Transport and Query itself) and draws CLI launch as passing through Query, while its 'wait for result, then close stdin' wording blurs the same immediate-close case. X goes clearly further on mechanism and coverage, including `permission_prompt_tool_name=\"stdio\"`, env setup, line framing and non-JSON skipping, `ProcessError` to `ResultError`, the atexit reaper and the 'Stream closed' rationale. Y is shorter and easier to follow than X's dense tables, line references and irrelevant closing note about CLAUDE.md, so X's overall edge is narrow and rests on depth and coverage despite weaker accuracy."
+ },
+ "x": "C",
+ "y": "B"
+}

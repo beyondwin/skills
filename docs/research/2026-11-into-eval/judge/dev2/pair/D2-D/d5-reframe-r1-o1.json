@@ -1,0 +1,17 @@
+{
+ "secs": 20.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both answers correctly trace the default to three total attempts and explain that a failed job rejoins the back of the queue. Y is more precise about `queue.py`: `max_retries=0` still permits the initial attempt, an edge case X’s unqualified `max_retries - 1` formula misses. Y also makes clear that the intended count is unknown and connects a change in that count to the spec’s compatibility requirement. Its example of two workers racing between the empty check and `popleft()` explains a concrete risk while preserving uncertainty about the runtime. X’s Korean walkthrough is easier to follow because it presents the request path once, and it preserves the `max_delay` cap that Y omits. Both miss the spec’s requirement to leave jobs queued without blocking until they are due, and neither explains that `run_once()` returns `True` even when the handler fails."
+ },
+ "x": "D2",
+ "y": "D"
+}

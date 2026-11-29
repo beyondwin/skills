@@ -1,0 +1,128 @@
+{
+ "secs": 74.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“대상은 공개 마켓 ClawHub에 있는 스킬 48,682개입니다.” “호출하는 쪽이 개발자가 아니라 LLM이라는 점이 다릅니다.” “에이전트가 메일을 읽고 `<city>` 자리에 그 값을 그대로 넣어요.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“① 의존성 CVE (RQ1)”, “② 직접 짠 코드의 sink (RQ2)”, “③ 설치 명령 (RQ3)”, “④ stdout 자격증명 노출 (RQ4)”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“플래그된 스킬 200개 중 97개(48.5%)에서 심어 둔 payload가 실행됐어요.” “97개 중 95개는 … 스킬보다 셸이 먼저 실행한 경우였어요.” “97개 중 10개(10.3%)만 공격이 성공했습니다.” “스킬 자체의 결함으로 뚫리는 비율은 200개 중 10개(5.0%)예요.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“마켓 운영자는 의존성 알림보다 직접 짠 코드의 결함을 먼저 처리해야 합니다.” “에이전트 런타임은 스킬 인자를 셸 문자열이 아니라 인자 배열로 넘겨야 해요.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“취약 함수까지 입력이 닿는 건 47개(3.0%). 샌드박스 재현 14건 중 0건 성공” “샌드박스 재현 22건 중 21건 성공”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“직접 짠 코드의 sink (RQ2) | 848개 플래그, 검토 후 315개 확정(Table 3)”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“버전이 확인된 스킬의 49.6%(1,555개)가 CVE 있는 버전에 의존. 그중 78.3%는 게시 시점에 이미 공개된 CVE(‘born vulnerable’), CVE 공개 후 게시까지 중앙값 676일”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“위험한 설치 명령이 `install.sh`보다 `SKILL.md`에 6.6~22.8배 많음” “`install.sh`는 자동 실행되지 않지만, `SKILL.md`는 LLM이 매번 읽어서 그대로 실행할 수 있음” “진짜 비밀값 출력은 22개”"
+   },
+   {
+    "id": "k9",
+    "verdict": "present",
+    "evidence": "“악의 없는 작성자가 실수로 남긴 취약점” “외부 콘텐츠만 조작할 수 있다고 가정합니다” “실행된 명령은 사용자 권한으로 돌아요.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“마켓 하나(ClawHub)를 한 시점에 조사했고, 에이전트는 gpt-4o-mini를 썼으며, 조건마다 3번만 시도했어요.” “정확한 비율은 자기들 실험 환경에서만 유효하다고 밝힙니다”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“플래그된 스킬 200개 중 97개(48.5%)”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“버전이 확인된 스킬의 49.6%(1,555개)”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“의존성 알림보다 직접 짠 코드의 결함을 먼저 처리해야 합니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“악의 없는 작성자가 실수로 남긴 취약점”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“LLM이 입력을 정리해 주는 효과는 들쭉날쭉했어요.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“같은 스킬을 셸 대신 `run_program(program, args)` 형태(인자 배열로 프로그램을 직접 실행)로 바꿔 돌려 봤어요.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“스킬(skill) … `SKILL.md`(언제·어떻게 쓰라는 자연어 설명서), 스크립트, `requirements.txt`/`package.json`, `install.sh`로 구성됩니다.”",
+    "why": "This presents the files as standard contents of every skill. Section 3.1 says only 44.3% contain executable code and most have neither dependency manifest."
+   },
+   {
+    "claim": "The numbered travel example presents Listing 2’s dispatcher as the skill-side path of the documented invocation.",
+    "why": "Section 4.2 explicitly says the documented commands call the per-task scripts directly and bypass this dispatcher. The vulnerable dispatcher exists, but the live travel example demonstrated execution in the agent’s shell."
+   },
+   {
+    "claim": "“그 스킬이 디스크에 저장한 인증 토큰이나 여권번호까지 빼낼 수 있습니다.”",
+    "why": "Section 4.2 identifies authentication tokens and passenger identity numbers. It does not specify that those numbers are passport numbers."
+   },
+   {
+    "claim": "“나머지는 개발용 의존성이거나, 선언만 하고 import하지 않은 패키지예요.”",
+    "why": "Figure 12 lists a third category among the remaining skill–CVE pairs, namely 1,414 test fixtures."
+   },
+   {
+    "claim": "“2,511개 플래그, 진짜 비밀값 출력은 22개”",
+    "why": "Section 4.4 reports 22 confirmed leaks among 433 skills with credential evidence near the print statement. It calls 22 a lower bound and reports six actual leaks in a separate sample of 100 unclassified skills. The table presents 22 as the total among all 2,511 flags."
+   },
+   {
+    "claim": "“동료 심사를 아직 거치지 않았어요.”",
+    "why": "The header establishes the arXiv version and date. The supplied paper does not establish its peer-review status."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The conclusion-first Korean explanation gives a backend developer a concrete way to distinguish execution in the agent’s shell from execution inside a skill. It correctly separates the 97/200 overall result from the 10/200 skill-sink result, but omits the paired shell baseline of 92/97 and the 56 census false positives that help explain the difference. Its section, figure, and listing references make most claims easy to check, although the travel walkthrough misses the documented dispatcher bypass. The practical guidance covers argument vectors and alert priority but leaves out entry-point validation, output redaction, least privilege, and publication-time checks. The caveat about harness-specific rates is accurate, while the stdout table illustrates why the omitted limits of static detection also matter."
+ }
+}

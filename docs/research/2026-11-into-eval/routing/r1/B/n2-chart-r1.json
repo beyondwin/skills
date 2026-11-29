@@ -1,0 +1,16 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "n2-chart",
+ "kind": "neg",
+ "rep": 1,
+ "fired": [
+  "dataviz"
+ ],
+ "skill_reads": [],
+ "ended": "result",
+ "secs": 108.4,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": null
+}

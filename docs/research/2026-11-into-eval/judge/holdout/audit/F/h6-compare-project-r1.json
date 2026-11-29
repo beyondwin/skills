@@ -1,0 +1,39 @@
+{
+ "secs": 22.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:164,1297 — `.claude/skills/`에 커밋한 프로젝트 스킬은 해당 저장소를 사용하는 Claude Tag 채널에서도 로드된다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/project/CLAUDE.md:1, materials/project/AGENTS.md:26-31 — CLAUDE.md가 참조하는 AGENTS.md에는 런북 두 항목만 실려 있다. 29행은 나머지 12개 항목을 생략했고 전체 분량이 약 400줄이라고 명시한다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:164,1297 — 문서는 `.claude/skills/`를 프로젝트 스킬 경로로 지정하고, 그 스킬을 Claude Tag 채널에서도 로드한다고 명시한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“.claude/skills/는 Claude Code 전용입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“지금은 런북 400줄까지 매 세션 전부 컨텍스트에 들어갑니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`.claude/skills/`는 Claude Code 전용입니다."
+  }
+ ]
+}

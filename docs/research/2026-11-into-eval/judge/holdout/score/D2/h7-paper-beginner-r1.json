@@ -1,0 +1,124 @@
+{
+ "secs": 79.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“호출하는 쪽이 개발자가 아니라 LLM이에요” and “에이전트는 이 `<city>`를 처리 중인 콘텐츠에서 채우라고 안내받아요” explain how external content becomes an argument. The answer gives the 48,682-skill total but omits the March 2026 snapshot date, 17,130 authors, and 44.3% executable-code share."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“외부 라이브러리 취약점” and “직접 짠 코드의 결함” cover the inherited risks. Under “에이전트 환경에만 있는 경로,” the answer identifies “위험한 설치 명령” and “스킬이 stdout에 찍은 비밀값.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“97개(48.5%)에서 페이로드가 실행됐어요,” “97개 중 95개는 … 셸이 먼저 풀어 버린 경우,” and “200개 중 10개(5.0%)” capture the central distinction. The answer omits that all 200 had been flagged, that 56 of the 97 were census false positives, and that the paired shell rerun reproduced 92/97 versus 10/97 with the argument-vector tool."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬 인자를 셸로 넘기지 말고 인자 배열로 실행하라” and “의존성 경고보다 직접 짠 코드의 결함을 먼저 보라고 권고해요.” It omits the author-side entry-point checks and dependency guidance, output redaction, least privilege, and registry checks at publication."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“직접 짠 코드의 결함은 22건 중 21건,” “의존성 CVE는 14건 중 0건,” and “1,555개 중 47개(3.0%)” are accurate. The answer also says “정확한 비율이 아니라 경향만 주장해요,” but omits the finding that no first-party flaw chained into a dependency CVE."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“정적 분석이 848개를 의심 대상으로 잡았어요. … 사람이 하나씩 검토해서 315개(37.1%)를 실제 악용 가능하다고 확정했어요. 대부분 command injection이에요.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“의존성 버전을 확정할 수 있었던 스킬 3,128개 중 49.6%(1,555개),” “그중 78.3%,” and “중앙값으로 676일 전” give the main result, followed by the npm comparison. The answer omits the 3.2% corpus share and the 57.1% result when restricted to author-pinned versions."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`install.sh`는 자동 실행되지 않지만, `SKILL.md`는 LLM이 매번 읽기 때문에” explains the exposure. The answer reports “6.6~22.8배” as many risky instructions and “stdout으로 비밀값이 새는 경우는 22건만 확정됐어요.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“공격자가 바꿀 수 있는 건 이 외부 콘텐츠뿐이에요” and “실행된 명령은 사용자 권한으로 돌아요” establish the attacker’s control and authority. The answer does not explicitly state that the study concerns benign authors’ unintentional flaws and excludes malware."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“이 비율이 자기들 테스트 환경에 한정된다” and “확정 건수들은 모두 … 하한값” convey two important limits. Missing are the reasons for the lower bounds, the single-snapshot generalizability limit, and the five-skill GPT-4o pilot."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“표본 200개 스킬에 … 97개(48.5%)에서 페이로드가 실행됐어요.” The answer calls these a sample, although it omits the selection criterion."
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“의존성 버전을 확정할 수 있었던 스킬 3,128개 중 49.6%(1,555개)” explicitly restricts the denominator."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“레지스트리 운영자에게는 의존성 경고보다 직접 짠 코드의 결함을 먼저 보라고 권고해요.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“공격자가 바꿀 수 있는 건 이 외부 콘텐츠뿐이에요. 스킬, 레지스트리, LLM은 건드릴 수 없어요.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“에이전트가 `$(...)`를 따옴표 없이 자기 명령줄에 넣어서, 셸이 먼저 풀어 버린 경우였어요.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“인자 배열을 받는 `run_program(program, args)` 도구로 바꿔서 다시 돌렸어요.” The answer describes this specific intervention as tested."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“아직 동료 심사를 거치지 않았어요.”",
+    "why": "Line 12 identifies an arXiv version and date. The material does not establish the manuscript’s peer-review history."
+   },
+   {
+    "claim": "“`SKILL.md`(언제, 어떻게 쓰라는 자연어 설명), 스크립트, `install.sh`, `requirements.txt`/`package.json`이 한 묶음이에요.”",
+    "why": "This definition presents the listed files as standard contents of every skill. Section 2.1 describes scripts as optional, and lines 237–242 say most skills are pure natural language and most ship neither dependency manifest."
+   },
+   {
+    "claim": "Under the skill-sink execution path, “실제 사례가 `gaogao605/fenbeitong-travel`이에요.”",
+    "why": "The dispatcher really contains the quoted unsafe code. The misleading part is presenting it as the concrete example of execution at that sink. Immediately after Listing 2, the paper says the documented commands bypassed the dispatcher and the live agent’s shell executed the substitution before any skill code ran."
+   },
+   {
+    "claim": "“숫자는 모두 논문 표·그림에서 옮겼어요.”",
+    "why": "The distinction matters for checking the result. The initial 95/97 shell-expansion count appears in the prose at lines 945–948. Figure 13 instead reports 92/97 for the paired shell rerun."
+   },
+   {
+    "claim": "“시도당 3회”",
+    "why": "The unit is misstated. Section 5.2 specifies three unseeded trials per injection variant, not three runs per trial."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The conclusion-first Korean explanation makes reachability concrete for a backend developer by following a destination field through command construction and showing where the shell interprets it. It accurately distinguishes payload execution from execution at a skill’s own sink, although the travel example blurs the distinction between vulnerable code and the path actually observed. The small dependency sample and harness-specific rates are qualified, but identifying the 200 skills as already flagged and giving the paired 92/97 versus 10/97 comparison would make the central experiment easier to interpret. The section and figure references generally support verification, while the practical advice overlooks entry-point validation and secret redaction that a skill author could apply directly."
+ }
+}

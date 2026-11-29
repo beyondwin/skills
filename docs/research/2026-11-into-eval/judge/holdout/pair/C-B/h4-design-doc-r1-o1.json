@@ -1,0 +1,17 @@
+{
+ "secs": 26.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y covers all five rejected alternatives and makes the central design choice clear in Korean: the queue handles suspension and resumption, while per-await callbacks share state like parts of one function. Y also correctly attributes the handwritten C++ awaitable to a pybind11 feature requester, whereas X attributes a custom coroutine type to pybind11 itself (PEP lines 73–77). X offers more depth on PyAwaitable’s vendoring problem, the reference implementation’s internal helpers, and the distinct result and error callback contracts. Its runtime summary loses precision, though: an awaited operation can handle a thrown exception itself, and cancelling or closing an unawaited object suppresses the destruction warning (lines 253–258 and 282–287). Y’s opening loosely calls `PyAsync` a function family, but its explanation of the object and its design costs is easier to follow than X’s repeated comparison tables."
+ },
+ "x": "C",
+ "y": "B"
+}

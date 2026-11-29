@@ -1,0 +1,19 @@
+{
+ "secs": 68.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y is the more accurate answer: X labels a rationale for Limited API/Stable ABI inclusion as the PEP's own claim (원문 주장, binding generators/FFI), but lines 499-503 give no reason and lines 556-559 concern the storage slots, whereas Y correctly says no reason is stated. X also wrongly says that returning a raw C API result from a callback cannot fail silently because SystemError exposes it; a -1 with an exception set is a valid result-callback return that silently skips the error callback, and a raw 0 in an error callback just re-propagates the original exception. However, Y omits the whole Motivation (no C API for coroutine functions, the mypyc/PyO3/pybind11 struggles, and the three poor workarounds of Python shim, hand-written coroutine type and binding generator), which is central to the 'why' the reader asked for; X covers it, and also covers PyAsync_Cancel and PyAsync_DeferAwait and raises more substantive trade-offs such as single-slot composability and Cancel dropping the current await without closing it. Y reads better, with clean decision-versus-rejected-alternative pairs, while X is cluttered with dense tables, a diagram, provenance labels and an irrelevant note about AI-directed instructions, so X's edge is narrow and rests on coverage and depth outweighing its two localized errors."
+ },
+ "x": "D",
+ "y": "D2"
+}

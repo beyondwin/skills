@@ -1,0 +1,120 @@
+{
+ "secs": 42.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:381-386 — PyAsync_DeferAwait는 동기 콜백을 큐 끝에 추가한다. 이미 등록된 작업이 모두 끝난 뒤에 실행된다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:345-360 — awaitable 하나를 큐에 추가하지만 결과·오류 콜백은 모두 선택 사항이다. 결과 콜백이 0을 반환했을 때 오류 콜백이 없으면 예외가 호출자에게 전파된다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:256-258, 391-395 — 한 번도 await하지 않았더라도 PyAsync_Cancel을 호출하거나 객체를 닫았으면 소멸 시 RuntimeWarning이 발생하지 않는다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:622-631, 650-655 — call_async는 객체 생성 실패 시 곧바로 NULL을 반환하고, 작업 등록 실패 시에만 Cancel 후 DECREF를 호출한다. multiply_result도 곱셈 실패 시 0을 반환한다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:996-1002 — 해당 절은 네이티브 코루틴 객체 재사용을 기각한 이유만 설명한다. 제안자의 이름을 밝히지 않았으므로 제안자가 없었다고 단정할 수 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:1039-1042 — PEP은 공유 포인터에 클로저 큐를 저장하고 트램펄린을 등록하는 방법을 예로 든다. 모든 래퍼가 이 방식을 직접 구현해야 한다는 요건은 없다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:1080-1084 — 파일은 저작권 고지의 마지막 문장인 1084행에서 끝난다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "materials/pep-0852.rst:381-386 — 동기 콜백의 등록 위치는 큐 끝이다. 기존 작업 사이에 삽입하는 기능은 명세에 없다."
+   },
+   {
+    "n": 9,
+    "class": "supported",
+    "evidence": "materials/pep-0852.rst:1023-1024, 1031-1042 — 단일 포인터를 택한 근거 중 하나로, 대부분의 사용자가 매번 같은 포인터나 NULL을 넘길 텐데 콜백별 포인터는 모든 연산에 인자 두 개와 큐 항목당 포인터 두 개를 추가한다는 점을 든다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/pep-0852.rst:554-561, 973-983, 999-1002, 1026-1037 — 바인딩·FFI 접근성과 수동 상태 머신의 부담은 각각 명시된 고려 사항이다. 그러나 기각 사유에는 프레임 내부 노출, 메모리 비용, 포인터 수명 관리도 있어 두 기준이 대안 대부분의 기각을 설명한다는 일반화는 뒷받침되지 않는다."
+   },
+   {
+    "n": 11,
+    "class": "supported",
+    "evidence": "materials/pep-0852.rst:554-561 — 가변 인자를 배열로 저장하는 방식은 순수 C 작성에 맞춰 설계됐다. PEP은 바인딩 생성기와 FFI의 접근성을 위해 객체 참조와 데이터 포인터를 하나씩 두는 방식을 택했고, 기존 배열 방식에서 복잡성과 버그가 생겼다고 밝힌다."
+   },
+   {
+    "n": 12,
+    "class": "supported",
+    "evidence": "materials/pep-0852.rst:92-98 — 다른 제안에 대한 Petr Viktorin의 발언을 인용한다. 모든 이해관계자가 쓸 수 있는 안정적인 C API라는 목표에 소수의 사용자만 특별히 인정하는 방식이 어긋난다는 취지다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“`PyAsync_DeferAwait`: 큐 중간에 동기 콜백을 끼워 넣습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`await` 하나가 큐 항목 하나와 콜백 하나에 대응합니다.” “`0`: error callback을 호출합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“await되지 않은 채 소멸하면 `RuntimeWarning`이 납니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“모든 예제의 에러 경로가 `PyAsync_Cancel` 후 `Py_DECREF` 순서입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“기존 native coroutine 객체 재사용 | (제안자 없음)”"
+  },
+  {
+   "by": "score",
+   "claim": "“콜백마다 상태를 따로 두고 싶은 래퍼는 trampoline과 큐를 직접 구현해야 합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`materials/pep-0852.rst` 전체(1–1085행)”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`PyAsync_DeferAwait`: 큐 중간에 동기 콜백을 끼워 넣습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "PEP은 이 비용을 \"대부분 같은 포인터를 넘긴다\"는 주장으로 정당화합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "설계는 두 기준을 축으로 합니다 (no hand-written state machine; simple enough for binding generators and FFI such as PyO3, pybind11, mypyc). 버린 대안은 대부분 이 두 기준 중 하나에 걸려 탈락했습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "(PyAwaitable의 배열 저장 방식은) 바인딩 생성기나 FFI에서 쓰기 불편했고, 복잡도와 버그의 원인이었기 때문에 단순화했습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "Petr Viktorin 인용: \"선택된 소수 사용자에게만 기대는 것은 C API의 목표에 어긋난다\"는 취지"
+  }
+ ]
+}

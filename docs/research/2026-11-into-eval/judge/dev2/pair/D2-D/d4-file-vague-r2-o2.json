@@ -1,0 +1,17 @@
+{
+ "secs": 18.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X gives the more actionable adoption answer by naming all four federation variables, connecting `id-token: write` to the short-lived token exchange, and explaining what egress protection is lost when changing runners. Y’s Korean walkthrough is easier to follow and describes the `auto` safety check more precisely. Y nevertheless equates one push with one review per commit and says checkout fetches the PR head, although the YAML specifies `synchronize` and `fetch-depth: 1` without setting a checkout ref. Y’s claim that Opus 5.5 is the latest model and its proposed OIDC explanation for skipping forks also lack support in the material. X has a narrower overreach of its own: read-only PR permissions justify checking how feedback is posted, but the workflow does not establish that feedback will likely appear only in the logs."
+ },
+ "x": "D",
+ "y": "D2"
+}

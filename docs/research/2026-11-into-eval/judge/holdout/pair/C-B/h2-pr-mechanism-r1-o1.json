@@ -1,0 +1,17 @@
+{
+ "secs": 22.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both answers explain how a subagent can leave the SDK’s task ledger just before a result while its completion still wakes the parent. X gets the decisive protocol detail right: the CLI emits the control request on stdout, and the SDK writes its reply to stdin; Y places both directions on stdin. X also explains why waiting for one extra result can hang and why caller-requested state frames remain visible, connecting the design to concrete alternatives. Y’s Korean is more focused, and it describes the ceiling more precisely: ten minutes bounds an eligible wait between turns, while X’s summary suggests a cap on the whole run. X also overstates the release evidence: the PR establishes that bundled CLI 2.1.282 lacks the SDK-only flag, but gives no release-wide history."
+ },
+ "x": "C",
+ "y": "B"
+}

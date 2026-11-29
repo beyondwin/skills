@@ -1,0 +1,17 @@
+{
+ "secs": 30.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X makes the denominator of the headline 48.5% explicit: the researchers tested 200 skills already flagged by static analysis. It also distinguishes the 95 initial executions attributed to the agent’s shell from the paired rerun in Figure 13, where the shell reproduced 92 of 97 exploits and argument-vector execution reproduced 10. Its Korean travel example explains why the same city field can trigger execution before the skill starts or arrive as literal text, giving a backend developer a concrete reason to change the calling interface. Y adds a useful Python subprocess analogy, but its six-month figures leave the denominator unclear: 88.7% persisted and 1.7% were repaired among reassessed skill–advisory pairs. Both answers miss a practical implication of the 10 remaining cases: skill authors still need to validate agent-supplied input at the entry point."
+ },
+ "x": "B",
+ "y": "D2"
+}

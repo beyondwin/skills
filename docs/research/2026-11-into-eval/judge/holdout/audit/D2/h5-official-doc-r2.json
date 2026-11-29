@@ -1,0 +1,57 @@
+{
+ "secs": 29.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:693 — 문서는 인자를 본문 끝에 붙이는 규칙을 설명한다. 이번 `/kws-explain` 호출에서 실제로 받은 본문이나 해당 줄의 문구를 확인할 실행 기록은 없다."
+   },
+   {
+    "n": 2,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:799–804 — 기본 Bash에서는 0이 아닌 종료 코드를 실패로 처리하되, 지정된 검색·비교 명령의 종료 코드 1은 정상 결과로 처리한다. 예외 대상은 셸에 따라 다르다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/docs/claude-code-skills.md:1297 — 마지막 줄은 `Claude Tag skills` 항목이 있는 1297행이다. 파일 전체 범위는 1–1297행이다."
+   },
+   {
+    "n": 4,
+    "class": "supported",
+    "evidence": "materials/docs/claude-code-skills.md:693 — 인자를 전달했는데 그 인자를 받는 자리표시자가 없으면 본문 끝에 `ARGUMENTS: <your input>`을 붙인다. 자리표시자가 하나도 없는 경우도 이 조건에 해당한다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/docs/claude-code-skills.md:693–698 — 이번 `/kws-explain`의 본문과 실행 결과는 자료에 없다. 인덱스 자리표시자가 있어도 해당 위치의 인자를 받지 못하면 입력이 끝에 붙을 수 있으므로, 그 줄만으로 자리표시자가 없었다고 추론할 수도 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“이번 `/kws-explain` 호출에서 제가 받은 스킬 본문 끝에도 `ARGUMENTS: materials/docs/claude-code-skills.md 클로드 코드 공식 문서인데…` 줄이 붙어 있었습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“실패는 0이 아닌 종료 코드이고, 검색 명령의 exit 1은 예외입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`materials/docs/claude-code-skills.md` 전체(1–1298행)”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"자리표시자가 하나도 없으면 본문 끝에 `ARGUMENTS: <입력>`을 붙입니다\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"이번 `/kws-explain` 호출에서 제가 받은 스킬 본문 끝에도 `ARGUMENTS: …` 줄이 붙어 있었습니다. 본문에 자리표시자가 없어서…\""
+  }
+ ]
+}

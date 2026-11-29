@@ -1,0 +1,109 @@
+{
+ "secs": 56.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`if requirement.marker.is_false() {` … `return Ok(None);` 및 “preference를 만들지 않고 `None`을 돌려줍니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“기존 `requirements.txt`에 적힌 `==` 핀을 다시 읽어 resolver의 preference로 씁니다.” “아무 데도 적용되지 않는 핀 때문에 yanked된 `a==1.0.0`이 허용되고 선택됐습니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`uv pip compile --universal`에서” 문제가 발생하며, “어떤 플랫폼도 Linux이면서 동시에 Windows일 수는 없으니, 이 마커는 논리적으로 항상 거짓입니다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "`a==1.0.0 ; sys_platform == 'linux' and sys_platform == 'win32'`를 인용하고, “yanked 버전 `1.0.0`”을 기존 출력 파일에 핀하는 테스트라고 설명합니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“`--universal`로 컴파일하면 yanked가 아닌 `a==0.1.0`이 선택됩니다.” 기대 버전은 명시하지만 스냅샷의 종료 코드 0은 생략합니다."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“이미 출력 파일에 정확히 핀되어 있으면 허용합니다.” “항상 거짓인 마커가 붙은 핀만 preference에서 빠지고, 정상 마커나 부분적으로 참일 수 있는 마커가 붙은 핀의 동작은 그대로입니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`test-universal` feature가 켜졌을 때만 돕니다.” “packse 시나리오 `yanked/requires-package-yanked-and-unyanked-any.toml`을 씁니다.” Python 3.12는 생략합니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“코드 변경은 5줄짜리 early return 하나이고, 나머지는 회귀 테스트입니다.” 두 파일을 각각 “`crates/uv-resolver/src/preferences.rs` (+5)”와 “`crates/uv/tests/pip_compile/pip_compile.rs` (+35)”로 표시합니다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“항상 거짓인 마커가 붙은 핀만 preference에서 빠지고”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“요구사항의 마커가 항상 거짓으로 판정되면(`is_false()`)”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“`universal_inactive_yanked_preference` 테스트가 추가됐습니다. `test-universal` feature가 켜졌을 때만 돕니다.” 이 조건은 테스트에만 붙인 설명입니다."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“수정 전에는 이 테스트에서 `a==1.0.0`이 나왔을 것이고”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“바로 위에 이미 `return Ok(None)`으로 끝나는 조기 반환 조건이 하나 있습니다.” 앞선 조건의 내용이나 다른 명령에 미치는 영향은 단정하지 않습니다."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“`is_false()`는 uv가 마커를 정규화하고 단순화한 뒤 판단합니다.”",
+    "why": "changes.diff:9–12 shows the call, and lines 25–37 establish the Linux/Windows example. Neither file shows how or when normalization or simplification occurs."
+   },
+   {
+    "claim": "“다시 컴파일해도 버전이 불필요하게 바뀌지 않게 합니다(pip-tools와 같은 동작).”",
+    "why": "PR.md:11 gives allowing an already-pinned yanked version as the rationale. The answer presents version stability as a second established design goal and asserts equivalent pip-tools behavior without source support."
+   },
+   {
+    "claim": "“PEP 592의 ‘`==`로 명시적으로 고정된 경우 yanked 버전을 써도 된다’는 취지와 같습니다.”",
+    "why": "The test comment at changes.diff:25 describes uv’s existing-output policy. Neither supplied file contains or cites PEP 592, whose policy the answer paraphrases."
+   },
+   {
+    "claim": "“yanked는 보통 심각한 버그나 보안 문제 때문에 철회된 릴리스입니다.”",
+    "why": "The material identifies 1.0.0 as yanked but gives no reason for its withdrawal or evidence about the usual reasons for yanking releases."
+   },
+   {
+    "claim": "“사람이 직접 이런 마커를 쓸 일은 드뭅니다.”",
+    "why": "The diff constructs one contradictory marker in a test. It supplies no evidence about how frequently people write such markers."
+   }
+  ],
+  "claims_unread_material": true,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 5,
+   "traceability": 3
+  },
+  "reasons": "The Korean answer leads with the fix and uses the contradictory Linux/Windows pin to explain why even universal resolution should select 0.1.0. It correctly locates the early return before preference construction and preserves the allowance for applicable yanked pins, but it states an unverified normalization sequence as fact. The answer marks its single-platform explanation as an inference, yet presents the pip-tools comparison and the contents of the absent PEP 592 as established background. The file paths, code excerpt, and test name make the core explanation easy to verify, and the omitted Python version and exit code are minor for this request."
+ }
+}

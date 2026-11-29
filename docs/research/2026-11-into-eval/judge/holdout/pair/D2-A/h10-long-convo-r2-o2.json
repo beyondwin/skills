@@ -1,0 +1,17 @@
+{
+ "secs": 28.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X gives the clearer Korean explanation of the two-way exchange: `Query` sends initialization requests to the CLI and answers CLI permission checks, hooks, and MCP calls over the same pipes that carry ordinary messages. Y explains the write lock and shutdown shielding well, but its CLI discovery sequence overlooks an explicit `options.cli_path` and presents `shutil.which` as universal even though Windows uses a separate PATH scan. Both answers overgeneralize the 64 KiB chunk limit, which `_LineFramer` documents specifically for asyncio, and their different JSON exception names refer to the same class through an import alias. One important gap in both is why `Query` delays `end_input()` when callbacks are configured: the CLI may still need a reply on stdin after a result arrives."
+ },
+ "x": "A",
+ "y": "D2"
+}

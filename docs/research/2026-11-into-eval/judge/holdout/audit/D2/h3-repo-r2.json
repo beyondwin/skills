@@ -1,0 +1,93 @@
+{
+ "secs": 60.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:751-752, 272-292 — CLI 경로가 지정되지 않았을 때만 `_find_cli()`를 스레드에서 실행한다. 번들 탐색 후 Windows는 PATH의 절대 경로에서 `claude.exe`를 찾고, 다른 플랫폼에서만 `shutil.which(\"claude\")`를 호출한다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:259-261, 482-489, 500-506, 559-560 — 버퍼 용량은 메시지 100개다. 다만 ‘나머지’를 제어 메시지 외 전부로 보면 틀린다. `transcript_mirror`와 `sdk_host_only`로 표시된 상태 프레임은 스트림에 넣기 전에 따로 처리한다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1111-1127 — 상태를 보고하지 않는 CLI에서는 추적 작업이 없는 시점에 `result`를 받아야 한다. ceiling은 턴 사이의 대기에만 적용되며, 진행 중인 턴·응답 중인 요청·추적 중인 에이전트가 있으면 타이머가 멈춘다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:177-184, 195-204 — `_LineFramer`는 임의 크기의 청크를 받아 개행 기준으로 줄을 조립한다. 64 KiB는 asyncio 백엔드의 1회 수신 상한이다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:75-82 — 등록된 `atexit` 핸들러가 실행되면 추적 중인 자식마다 SIGTERM 전송을 시도한다. 부모가 어떤 방식으로 종료되든 핸들러가 실행된다는 보장은 자료에 없다."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1111-1125, 1135-1146 — hooks나 `can_use_tool`이 있으면 stdin을 열어 두고 기다릴 수 있다. ceiling은 프로세스 수명의 상한이 아니라 턴 사이 대기의 상한이며, 0으로 설정하면 그 제한도 없다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:515-533, 979-985, 1006-1012 — 추적 에이전트가 없다는 사실만으로 종료하지 않는다. 양방향 통신이 필요하고 CLI 상태가 `running`이면 `result`를 받아도 기다린다. 반대로 `idle`이 `result` 직전에 도착해도 종료 조건을 충족할 수 있다."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:88-98, 137-144 및 src/claude_agent_sdk/client.py:159-167, 207-215 — 두 진입점이 같은 `Query` 클래스와 기본 전송 구현을 쓰는 것은 맞다. src/claude_agent_sdk/query.py:20-28에는 stdin 종료 시점 외에도 세션 상태 유지, 후속 메시지 전송, 인터럽트 지원의 차이가 명시돼 있다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:75-82 및 tests/test_transport.py:2526-2535 — 구현은 `atexit` 핸들러를 등록하고, 테스트는 그 함수를 직접 호출해 자식 종료를 확인한다. 부모의 모든 종료 방식에서 SIGTERM이 전송된다는 근거는 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“`SubprocessCLITransport.connect()`가 `_find_cli()`를 스레드에서 실행합니다” followed by a single search order including `shutil.which(\"claude\")`."
+  },
+  {
+   "by": "score",
+   "claim": "“나머지: 크기 100짜리 메모리 스트림에 넣습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“끝났다는 판단은 `result` 이후의 `idle` 상태, 또는 추적 중인 background agent가 없을 때입니다” and “최대 ceiling까지”."
+  },
+  {
+   "by": "score",
+   "claim": "“`_LineFramer`가 64KiB 단위 chunk를 줄로 다시 조립합니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“부모가 죽으면 `atexit`이 SIGTERM을 보냅니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "hooks나 `can_use_tool`을 넣으면 `query()`도 프로세스를 오래 붙잡을 수 있습니다(최대 ceiling까지)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "끝났다는 판단은 `result` 이후의 `idle` 상태, 또는 추적 중인 background agent가 없을 때입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "두 진입점은 같은 `Query`와 `SubprocessCLITransport`를 공유하고, 차이는 stdin을 언제 닫느냐입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "부모가 죽으면 `atexit`이 SIGTERM을 보냅니다"
+  }
+ ]
+}

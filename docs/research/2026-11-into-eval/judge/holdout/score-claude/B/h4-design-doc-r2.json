@@ -1,0 +1,114 @@
+{
+ "secs": 71.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "CPython C API에 `PyAsync` 객체와 관련 함수들을 넣자고 제안 … 큐의 연산을 순서대로 await … 큐가 비면 obj가 그 결과를 돌려주며 끝남 (error callbacks, the None default and the opaque type are not mentioned)"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "지금 확장 개발자가 고를 수 있는 길은 셋뿐이고, 모두 불편합니다 … 3. 이 일을 대신 해 주는 바인딩 생성기에 기댄다. (no reason why option 3 is a problem)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "확장에 의존성을 추가하는 문턱이 높습니다. 바인딩 라이브러리는 CPython 바깥 API를 감쌀 수 없습니다. PyAwaitable의 vendoring 방식은 PyO3에서 사실상 쓸 수 없습니다. … `PyMutex`, `PyObject_GetOptionalAttr` … 참조 구현에도 내부 헬퍼가 필요합니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "await보다 제너레이터 API에 가깝고, 상태 기계를 사용자에게 다시 떠넘깁니다. `static` 변수를 쓰게 만들어 free-threading과도 충돌합니다. 원하면 이 API 위에 직접 만들 수 있습니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "① 콜백들은 함수 하나의 조각입니다. ② … 인자가 2개씩, 큐 항목마다 포인터가 2개씩 늘어납니다 … ③ 포인터마다 수명 관리가 필요해 … / 데이터 칸에 클로저 큐를 넣고 trampoline 콜백을 거는 래퍼"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "`PyAsync`는 `collections.abc.Coroutine` 프로토콜만 구현합니다. 그래서 asyncio에 묶이지 않고 Trio, Twisted, Tornado에서도 돌아갑니다. (the scope decision of not providing an asyncio/futures C API is not stated)"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "대부분의 확장과 바인딩 생성기는 C++ 인터페이스를 쓸 수 없습니다 … 네이티브 코루틴은 바이트코드 프레임에 묶여 있어, 프레임을 흉내 내지 않고는 C 코드에 씌울 수 없습니다"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "PyAwaitable의 가변 인자 배열 대신 포인터 하나 … `GetValue`가 빌린 참조 대신 강한 참조 … 이름을 `PyAwaitable` 대신 `PyAsync`로 … 콜백 반환값을 `1 / 0 / -1`로"
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "(상태: Draft, 목표 버전 Python 3.16) … 열린 질문 칸은 원문에 \"TBD\"로만 적혀 있습니다. (Limited API/Stable ABI, compatibility/security statements and change history are missing)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "C 확장에서 코루틴을 await할 공식 방법이 없습니다.",
+    "why": "The PEP says there is no easy or simple interface (lines 52-56), not that there is no official way. It acknowledges the feature can be implemented with only the public C API (lines 165-166), and lists implementing the coroutine protocol yourself as a possible workaround (lines 87-89)."
+   },
+   {
+    "claim": "(상태 번호 단일 콜백은) `static` 변수를 쓰게 만들어 free-threading과도 충돌합니다.",
+    "why": "Minor overstatement: the source hedges that such a design \"would likely encourage\" static variables and \"would likely go against\" free-threading efforts (lines 981-983). The answer states both as certain."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer targets the question well: it opens with a short conclusion, covers all five rejected ideas with accurate reasons, and tabulates the PyAwaitable deviations. Mechanism depth is thin for a reader who wants internals: error callbacks never appear in the flow, the 1/0/-1 return codes are listed without their meanings, and the set-exception-iff-failure rule, single-await, free-threading serialization, async with and free_func are all missing. Some design reasoning is also dropped, including why relying on binding generators is a problem, the tight-coupling argument for CPython, and the decision not to build an asyncio/futures API. The trade-off section adds useful points, but it mixes the writer's inferences with source statements mostly without labeling them. No section names or line locations are given, though proposer names and example references help somewhat. Errors are minor: \"no official way to await\" overstates the PEP's \"no easy way\", and a hedged static-variable concern is stated as certain."
+ }
+}

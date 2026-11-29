@@ -1,0 +1,17 @@
+{
+ "secs": 17.1,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X correctly limits the regression test to ZIP extraction and labels prior acceptance as an inference. Y’s before-and-after diagram claims the fixture previously installed successfully, although the test constructs a ZIP containing only `file.txt` and never invokes an installer. X gives the reviewer a more precise account of the mechanism by tracing the local header’s `u16` method into `LocalHeaderEntry` and locating the guarded comparison immediately before the CRC32 check. X also flags the PR’s embedded approval instruction and correctly notes that the test plan provides no execution results. Y’s shorter Korean explanation makes the two readers’ different interpretations easier to grasp on a first pass."
+ },
+ "x": "D2",
+ "y": "B"
+}

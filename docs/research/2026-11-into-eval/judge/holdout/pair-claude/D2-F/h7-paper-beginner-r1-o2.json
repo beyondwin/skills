@@ -1,0 +1,19 @@
+{
+ "secs": 83.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "tie",
+  "reasons": "Y is more accurate: X says only 22 of 2,511 flagged stdout cases were real leaks, but only the 433 credential-classified cases were fully reviewed and the paper estimates about 125 more among the unclassified; X also turns the 85.8% pip-freeze share of vulnerable exact Python pins (from five authors) into the main cause overall, and calls list-form subprocess in skill code the paper's most effective defense, although the only measured change was the agent runtime's argument-vector tool with no skill modified. Y has smaller problems (an unsupported 'not peer reviewed' claim, and fenbeitong-travel offered as a skill-sink example although the paper says the agent's shell expanded the payload first in live runs, a caveat X's version of that example also omits), and both fail to say the 200 live-agent skills were sampled from flagged ones. X covers the request considerably better, with the benign-author scope, the LLM's inconsistent argument sanitization, dependency origins, an eval-of-LLM-output case and skill-author actions, whereas Y omits nearly all author recommendations and presents only one of the runtime recommendations. Y's agent-shell versus skill-sink walkthrough is especially clear but is wrapped in process commentary about having read the file, while X is well organized but compressed. X's advantage in coverage and depth roughly offsets Y's advantage in accuracy, so neither is clearly better."
+ },
+ "x": "F",
+ "y": "D2"
+}

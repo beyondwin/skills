@@ -1,0 +1,19 @@
+{
+ "secs": 58.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Both reach essentially the same split, both promote the 'agent never presses approve' rule to Always, and both catch the `src/lib/api.ts` vs `src/api.ts` mismatch, the missing commands and the portability risk for non-Claude agents. Y serves this reader better because it adds mechanism and trade-offs that X lacks: moving must-hold rules into hooks (line 1255, absent from X), auto-trigger failure and description keywords for the runbook skill, and explicit rejected alternatives including nested AGENTS.md and its unverified support in Claude Code. Y has more slips: its flow says session start loads only AGENTS.md (omitting the skill description listing, and dropping the design checklist its own table keeps), it presents `paths` as auto-loading the skill body, and it recasts line 11 as a directive to keep facts in CLAUDE.md. X is slightly cleaner but not error-free, since its diagram says every skill's description is always loaded even though the `disable-model-invocation` release skill's is not (line 609), and its 'end-to-end' release walkthrough stops before step 5. X is shorter and easier to scan, with its explicit treatment of the conflict between the two documents a strength, although '남기는 칸도 틀려 있습니다' is muddled Korean."
+ },
+ "x": "B",
+ "y": "C"
+}

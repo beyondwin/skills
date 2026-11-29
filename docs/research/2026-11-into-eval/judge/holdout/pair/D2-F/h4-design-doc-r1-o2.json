@@ -1,0 +1,17 @@
+{
+ "secs": 21.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both answers explain all five rejected alternatives, including why per-callback data would add two pointers to each queue entry and complicate cleanup on cancellation. X gives a clearer Korean overview of the three existing workarounds, but it describes pydantic-core as having a years-old open request, while the PEP records only a contributor’s question and a maintainer’s reply (lines 64–77). Y gives the better account of execution: the result of `read_size()` determines which `readexactly(size)` operation the callback appends, and draining the queue returns the value set by `PyAsync_SetResult`, defaulting to `None` (lines 223–226, 697–715). Y also distinguishes the PEP’s performance motivation from a demonstrated speedup and labels its explanation of Stable ABI inclusion as an inference."
+ },
+ "x": "F",
+ "y": "D2"
+}

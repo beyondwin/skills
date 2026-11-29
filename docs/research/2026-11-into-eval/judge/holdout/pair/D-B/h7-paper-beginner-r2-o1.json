@@ -1,0 +1,17 @@
+{
+ "secs": 30.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X better explains why the same input can execute in two places: the agent’s shell can interpret it before the skill starts, and a skill that receives it as literal text can still pass it to an unsafe internal call. X also explains two risks Y only mentions as scan targets: install instructions in SKILL.md enter the model’s context on every invocation, and credentials printed to stdout return to that context. Y’s shorter Korean walkthrough is easier to follow, and its table clearly distinguishes the original 95 shell expansions from the paired rerun’s 92 shell successes versus 10 with argv. Y also correctly mentions the GPT-4o pilot, while X says only one model was tested and misleadingly groups Java’s Runtime.exec(String) with shell=True even though the Java call does not implicitly invoke a shell. Y’s accuracy edge is narrow because it says earlier work covered only malicious skills, while the paper also identifies studies of individual attack vectors."
+ },
+ "x": "D",
+ "y": "B"
+}

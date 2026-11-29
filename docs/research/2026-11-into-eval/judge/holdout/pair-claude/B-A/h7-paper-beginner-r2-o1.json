@@ -1,0 +1,19 @@
+{
+ "secs": 65.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "tie",
+  "reasons": "Y covers far more of what the paper is about: it reports results for both agent-native vectors (SKILL.md install commands at 6.6–22.8x install.sh, 22 confirmed stdout leaks), the 315 confirmed first-party flaws, the 0/14 dependency reproductions and why dependency CVEs are unreachable, the exec-of-LLM-output case, and a shell-string vs argument-list explanation; X gives no install-instruction or stdout results, omits 315, and never explains the carried-over vs agent-native split. X is somewhat more accurate and labels the 200 skills as a flagged sample, although it wrongly says prior work covered only malicious skills (the paper says malicious skills or a single attack vector), says two authors reviewed all 3,428 cases (one did), and loosely describes the paired shell/execve control. Y's errors are more consequential: it says the execve result shows static analysis agreed with execution (the paper says the manual census agreed), presents pip freeze as the main culprit although that figure covers only vulnerable exact Python pins from five authors, states 78.3% and 98.6% without clear denominators, drops 'flagged' from the 200-skill sample, and overstates that first-party flaws are nearly all exploitable. For a reader who wants mechanisms and trade-offs, Y's much greater coverage and depth outweigh its accuracy deficit, though not by a wide margin."
+ },
+ "x": "B",
+ "y": "A"
+}

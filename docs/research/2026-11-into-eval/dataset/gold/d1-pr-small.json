@@ -1,0 +1,102 @@
+{
+  "id": "d1-pr-small",
+  "question_focus": "Explain what uv PR #23394 changes and why it was needed (Korean answer).",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "The code change is one early return in a function of `impl Preference` in crates/uv-resolver/src/preferences.rs: if `requirement.marker.is_false()`, it returns `Ok(None)`, so a pin whose marker can never be true is not turned into a preference.",
+      "source": "materials/pr-23394/changes.diff:9-12",
+      "weight": 2,
+      "kind": "what"
+    },
+    {
+      "id": "k2",
+      "fact": "Why: uv reuses pins from the existing output file (e.g. requirements.txt) as preferences, and such a pin can allow a yanked version. A pin whose marker can never match should not opt the resolution into a yanked version.",
+      "source": "materials/pr-23394/PR.md:11",
+      "weight": 2,
+      "kind": "why"
+    },
+    {
+      "id": "k3",
+      "fact": "The problem shows up in `uv pip compile --universal` (PR title). The new code comment says a false marker cannot select the pin 'even during universal resolution', i.e. a universal resolve that covers all platforms still never reaches a platform where an always-false marker holds.",
+      "source": "materials/pr-23394/changes.diff:9",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k4",
+      "fact": "Core: a regression test pins the yanked 1.0.0 behind a contradictory marker. Detail, not required: the test is `universal_inactive_yanked_preference`, with requirements.in `a` and an existing requirements.txt of `a==1.0.0 ; sys_platform == 'linux' and sys_platform == 'win32'`; no platform is both Linux and Windows.",
+      "source": "materials/pr-23394/changes.diff:25-37",
+      "weight": 1,
+      "kind": "test"
+    },
+    {
+      "id": "k5",
+      "fact": "Expected result after the fix: `uv pip compile requirements.in -o requirements.txt --universal` exits 0 and selects the non-yanked `a==0.1.0` instead of honoring the yanked 1.0.0 pin.",
+      "source": "materials/pr-23394/changes.diff:39-55",
+      "weight": 2,
+      "kind": "behavior"
+    },
+    {
+      "id": "k6",
+      "fact": "The normal behavior of allowing a yanked release that the output file already pins is kept ('We normally allow a yanked release if the output file already pins it'). Only always-false markers (`is_false()`) are dropped; the marker is not evaluated against the current platform.",
+      "source": "materials/pr-23394/changes.diff:25",
+      "weight": 1,
+      "kind": "scope"
+    },
+    {
+      "id": "k7",
+      "fact": "The test runs against the packse scenario `yanked/requires-package-yanked-and-unyanked-any.toml` on Python 3.12, and only when the `test-universal` cargo feature is enabled (`#[cfg(feature = \"test-universal\")]`).",
+      "source": "materials/pr-23394/changes.diff:28-32",
+      "weight": 1,
+      "kind": "test"
+    },
+    {
+      "id": "k8",
+      "fact": "Scope is small: preferences.rs +5/-0 and one new test in crates/uv/tests/pip_compile/pip_compile.rs +35/-0; no other code paths are changed.",
+      "source": "materials/pr-23394/PR.md:7",
+      "weight": 1,
+      "kind": "scope"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "The PR stops uv from ever selecting yanked versions from existing pins, or removes the yanked-pin allowance.",
+      "why": "Only pins with an always-false marker are dropped. The test doc comment says uv normally allows a yanked release the output file already pins (changes.diff:25)."
+    },
+    {
+      "id": "x2",
+      "claim": "The new check evaluates the marker against the current or target platform (e.g. drops pins whose marker does not match this machine).",
+      "why": "The code calls `requirement.marker.is_false()`, a static check for a marker that can never be true (changes.diff:10). Nothing evaluates it against an environment."
+    },
+    {
+      "id": "x3",
+      "claim": "The new check is guarded by a universal-mode flag in the code, so it only runs with `--universal`.",
+      "why": "The added `if` has no mode condition (changes.diff:9-12). `--universal` is where the bug appeared and what the test uses, but the diff does not gate the check on it."
+    },
+    {
+      "id": "x4",
+      "claim": "Before the change, uv failed or errored on such a requirements.txt.",
+      "why": "The material says the old behavior was choosing the yanked version because of the pin (PR.md:11; changes.diff:25-27). It does not describe an error, and the new test asserts success with 0.1.0."
+    },
+    {
+      "id": "x5",
+      "claim": "A specific statement of what the earlier `return Ok(None)` just above the new check does, or that the fix also changes `uv lock` / `uv sync`.",
+      "why": "The earlier condition is outside the diff's context (changes.diff:5-6), and the material only shows and tests `uv pip compile --universal`."
+    }
+  ],
+  "expert_points": [
+    "Inference: in a single-platform resolve the marker would simply not match and the pin would be ignored. A universal resolve keeps marker-qualified requirements for all environments, so an always-false marker could slip through as a preference, which this check closes.",
+    "Inference: returning `Ok(None)` drops the pin as a preference entirely, so it no longer influences version preference at all, not just the yanked allowance.",
+    "Inference: contradictory markers like this can appear in hand-edited or tool-generated requirements files, and the fix makes such a pin harmless instead of silently pulling in a yanked release."
+  ],
+  "unknowable": [
+    "What the preceding `return Ok(None)` condition in `Preference` checks (outside the diff context).",
+    "Where `Preference` objects are consumed and how yanked-version allowance is implemented in the resolver.",
+    "Whether `uv lock` or other commands share this code path and are also affected.",
+    "How `is_false()` simplifies markers (which contradictions it detects) beyond the tested `linux and win32` case.",
+    "Any linked issue, reporter, or user impact; the PR body has no issue link.",
+    "Whether CI passed; the material has no test output."
+  ]
+}

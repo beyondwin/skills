@@ -1,0 +1,90 @@
+{
+ "secs": 61.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`max_retries=3`이면 총 4번이 아니라 **3번 시도한 뒤 park**됩니다 … | 3 | 2 | 3 < 3 거짓 | **parked** |"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "bucket은 하나이고 모든 요청이 같이 씁니다. 클라이언트별로 나뉘지 않습니다 … `(job, 0)`이 `pending`에 들어가고 202를 반환합니다 … 바로 429를 반환하고, job은 큐에 들어가지 않습니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "참이면 `(job, tries+1)`을 큐 **맨 뒤**에 넣고, 대기 시간은 없습니다. 거짓이면 `parked`로 보냅니다. 예외 내용은 저장하지 않고 로그도 남기지 않습니다 (run_once의 True 반환값만 빠짐)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "spec이 backoff를 요구하는데 미구현 … parked에 job만 남고 에러는 저장 안 됨, spec과 불일치 … spec 공식은 `base_delay * 2**tries` … 호출자가 그대로 동작해야 한다 (max_delay 상한과 non-blocking `run_once` 요구는 없음)"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "락이 없는 read-modify-write인 것은 확인했습니다 … repo에 실제 서버 실행 코드가 없어서, 멀티스레드로 도는지는 알 수 없습니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "docstring(`queue.py:5`)은 \"retried up to `max_retries` times\"라고 하는데, 그러면 4번 시도가 맞아야 합니다 … 문서와 코드 중 어느 쪽이 의도인지는 코드만으로 판단할 수 없습니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "`경과 시간 × rate`만큼 토큰을 채우고, `capacity`를 넘지 않게 자릅니다. 별도 timer thread는 없습니다(lazy refill) … 시작할 때 토큰 10개로 시작하고 … 초당 5개씩 채워집니다 (clock 주입 가능성은 언급 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "README와 Task 2는 `python3 -m unittest`를 씁니다 … `test_ratelimit.py`는 burst 소진과 1초 뒤 refill만 검증합니다 … plan Task 1이 `tests/test_queue.py`를 만들 예정이지만 아직 파일은 없습니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The answer leads with the key correction (3 attempts, not 4), backs it with an accurate per-attempt trace table, and correctly identifies the docstring/code mismatch, including the max_retries=0/1 edge case. It keeps the concurrency uncertainty clearly marked and adds a correct, hedged check-then-popleft race, and its line references check out against the material. The spec gap is only partly conveyed: the max_delay cap and the non-blocking run_once requirement, central to the unimplemented design, are never stated. For a reader who complained of unreadability, the Mermaid diagram, numbered flow, and claim-by-claim table repeat much of the same content (and Mermaid may show as raw code), and a phrase like '같은 job이 연속으로 들어갈 수 있습니다' is unclear. No material contradictions of substance or forbidden claims were found."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "secs": 28.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y opens with the distinction the request hinges on: callbacks already needed stdin, and the PR changed when the SDK closes it. Its frame sequence makes the race easy to follow, from the subagent leaving the ledger before `r1` to the follow-up hook losing its reply path. X is more precise on one termination rule: an `idle` after a result still goes through `_maybe_end_run()`, which defers closure if a tracked task remains (`changes.diff` lines 444–477). Y gives the fuller design rationale by explaining why waiting for one extra result can hang a foreground run, which background work actually extends a run, and why the ceiling counts only time between turns. Both understate the compatibility exception: the PR’s E2E table shows that CLI 2.1.282 passed with caller-opted-in state events even though it lacked the SDK-only flag."
+ },
+ "x": "D2",
+ "y": "A"
+}

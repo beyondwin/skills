@@ -1,0 +1,120 @@
+{
+ "secs": 54.3,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:952-958 — 최초 실험에서 성공한 스킬 97개를 다시 시험했다. 대조 실험의 성공 건수는 셸 조건 92개, 인자 배열 조건 10개였다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:831-847 — 탐지된 스킬 2,511개 중 자격 증명 단서가 있는 433개를 검토해 유출 22개를 확인했다. 별도의 미분류 스킬 표본 100개에서도 실제 유출 6개가 발견됐다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:995-1001 — 논문이 하한이라고 명시한 대상은 확인된 취약 사례의 건수다. 이를 논문의 모든 수치로 확대할 근거는 없다."
+   },
+   {
+    "n": 4,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:625-630 — 85.8%의 분모는 취약한 Python 패키지를 특정 버전으로 정확히 고정한 항목 1,350개다. 그중 1,158개가 다섯 작성자가 커밋한 pip freeze 출력에서 나왔다. 모든 취약 버전 고정에 대한 비율은 제시하지 않았다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:987-989 — 같은 코드에서 비밀값을 읽고 네트워크 통신을 한 비율 46%는 이중 검토 표본을 제외한, 악용 가능성이 확인된 스킬 264개에서 측정했다. 전체 확정 스킬의 비율은 제시하지 않았다."
+   },
+   {
+    "n": 6,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:748-754 — SKILL.md가 있는 탐지 스킬 844개 중 81개가 사용자 입력이나 외부 콘텐츠에서 가져온 값을 취약한 스크립트에 전달하라고 안내했다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:1028-1036 — 논문은 인자 배열 실행의 효과를 측정하고 출력의 비밀값 가림과 최소 권한 실행도 권고했다. 방어책 간 효과 순위는 제시하지 않았다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:1028-1036 — 리스트 형태로 실행하라는 조언은 셸을 거치지 않고 인자 배열을 전달하라는 권고와 일치한다. 실험은 두 실행 방식만 비교했으므로 ‘가장 효과가 컸다’는 결론은 뒷받침되지 않는다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:831-847 — 22개는 탐지된 2,511개 전체의 실제 유출 총수가 아니라 433개를 검토해 확인한 건수다. 미분류 표본에서도 유출 6개를 추가로 확인했다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:625-630 — pip freeze 출력을 통째로 커밋한 것이 다수를 차지한 대상은 취약한 Python 패키지의 정확한 버전 고정 항목이다. 취약점 전반의 주원인이라는 결론은 제시하지 않았다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:995-1001 — 자체 코드 정적 분석(SAST)이 Python과 JavaScript만 다뤘다는 부분은 맞다. 이 범위 제한 등을 근거로 논문이 하한이라고 한 대상은 확인된 사례 건수다."
+   },
+   {
+    "n": 12,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:912-914, 952-958 — 97개는 최초 실험에서 성공해 재시험 대상으로 선정된 수다. 같은 스킬을 대상으로 실행 방식을 바꿔 비교한 결과는 92개에서 10개로 감소한 것이다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“대조 실험으로 … 성공 건수가 **97개 → 10개**로 줄었습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“탐지된 2,511건 중 실제 비밀값 유출은 **22건**뿐이었습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“그래서 모든 수치는 **최소치(lower bound)**입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“원인은 대부분 **`pip freeze` 통째로 커밋**입니다. 취약 버전 고정(pin)의 85.8%가 여기서 나왔고”"
+  },
+  {
+   "by": "score",
+   "claim": "“확정된 취약 스킬의 46%는 비밀값 읽기와 네트워크 통신을 같은 코드에서 했습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“81개 스킬은 SKILL.md에 ‘외부 내용을 이 스크립트에 넘겨라’라고 … 안내하고 있었습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“논문에서 가장 효과가 컸던 방어책입니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "`subprocess.run([prog, arg1, arg2])`처럼 리스트 형태로 실행하세요. 논문에서 가장 효과가 컸던 방어책입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "탐지된 2,511건 중 실제 비밀값 유출은 22건뿐이었습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "원인은 대부분 `pip freeze` 통째로 커밋입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "정적 분석은 Python/JS만 다뤘습니다. 그래서 모든 수치는 최소치(lower bound)입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "성공 건수가 97개 → 10개로 줄었습니다."
+  }
+ ]
+}

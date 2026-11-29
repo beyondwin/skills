@@ -1,0 +1,19 @@
+{
+ "secs": 57.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y explains why `idle` is a trustworthy run-boundary signal: `running` persists while a background agent is live or its completion is unhandled, `idle` means no turn is owed, and `requires_action` means the SDK is answering a request. X never defines these semantics, which is a serious gap in both the 'why' and the mechanism (gold k3). Y also covers more of the mechanism and shows it clearly, with a t1–t4 race timeline, the (a)/(b) ambiguity, accurate code excerpts, `options.env` precedence and the 2^31−1 cap, main-thread versus subagent frames clearing the ceiling, the `0` opt-out, and the caller opt-in working on 2.1.282. On accuracy they are close: X correctly keeps the old-CLI multi-prompt AsyncIterable limitation that Y omits (making it sound fully fixed), while both compress the effect to 'open up to the ceiling' even though each notes elsewhere that tracked agents are not cut off. X also opens with a stray progress note ('지금 답을 정리하는 중입니다') and packs its explanation with diff line citations, so it reads less cleanly than Y."
+ },
+ "x": "D2",
+ "y": "A"
+}

@@ -1,0 +1,130 @@
+{
+ "secs": 102.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "백엔드 쪽 npm·PyPI 패키지와 비슷하지만 한 가지가 달라요. 호출하는 쪽이 개발자가 아니라 LLM이에요 … ClawHub라는 스킬 마켓에 있는 48,682개 스킬"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "논문은 이 밖에 에이전트 환경에만 있는 경로 두 가지도 따로 측정해요."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "97개 중 95개는 에이전트가 `$(...)`를 따옴표 없이 자기 명령줄에 넣어서 … 스킬 코드 자체가 뚫린 비율은 200개 중 10개(5.0%)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "런타임 설계자에게 주는 권고는 \"스킬 인자를 셸로 넘기지 말고 인자 배열로 실행하라\" … 레지스트리 운영자에게는 의존성 경고보다 직접 짠 코드의 결함을 먼저 보라고 권고해요."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "22건 중 21건이 끝까지 악용 … 의존성 CVE는 14건 중 0건 … 1,555개 중 47개(3.0%)뿐 … 경향만 주장해요"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "315개(37.1%)를 실제 악용 가능하다고 확정했어요. 대부분 command injection이에요"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "그중 78.3%는 \"born vulnerable\"이에요 … 중앙값으로 676일 전부터 … npm에서는 대부분 나중에 취약해지는 쪽이에요."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "위험한 설치 명령은 `install.sh`보다 `SKILL.md`에 6.6~22.8배 많아요 … stdout으로 비밀값이 새는 경우는 22건만 확정"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "공격자가 바꿀 수 있는 건 이 외부 콘텐츠뿐이에요. 스킬, 레지스트리, LLM은 건드릴 수 없어요"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "`gpt-4o-mini` 한 모델, 시도당 3회, 저자들이 만든 실험 환경에서 나온 숫자 … 확정 건수들은 모두 \"최소한 이만큼\"이라는 하한값"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "skill-sink 경로: 값이 스킬 코드 안까지 들어가서 sink에서 실행돼요. 실제 사례가 `gaogao605/fenbeitong-travel`이에요.",
+    "why": "The material says the commands documented in this skill's SKILL.md call the per-task scripts directly and bypass the vulnerable dispatcher, and that in the live-agent runs the agent's own shell expanded the substitution before any skill code ran (lines 736-739). It was therefore not an observed skill-sink exploit; it is the opposite path."
+   },
+   {
+    "claim": "공격자가 에이전트를 통해 실제로 건드릴 수 있는 건 얼마나 되나? … 48,682개 스킬 전부를 대상으로 이걸 측정했어요.",
+    "why": "Only static screening covered all 48,682 skills. Reachability by execution was measured on samples: 40 harness cases and 200 flagged skills with a live agent (lines 38-42, 86-89)."
+   },
+   {
+    "claim": "실제 공격은 대부분 스킬 코드가 아니라 에이전트가 명령을 실행하는 셸에서 일어나요.",
+    "why": "The paper observed no real-world attacks. This result comes from injected payloads in the authors' sandboxed gpt-4o-mini harness on flagged skills, and the authors say the exact rates are specific to that harness."
+   },
+   {
+    "claim": "대부분은 라이브러리를 import하지 않거나, 개발용 의존성이거나, 문제의 함수를 호출하지 않았어요 (Figure 12).",
+    "why": "This explains the unreachable share of the 1,555 skills by merging two different breakdowns. Figure 12's corpus-wide breakdown counts (skill, CVE) pairs by never imported, development-only and test fixture; 'function not called' belongs only to the 14 harness cases."
+   },
+   {
+    "claim": "아직 동료 심사를 거치지 않았어요.",
+    "why": "The material shows only an arXiv identifier and date; it says nothing about peer-review status, yet this is stated as fact."
+   },
+   {
+    "claim": "측정 결과 (숫자는 모두 논문 표·그림에서 옮겼어요)",
+    "why": "Several reported numbers, such as the 6.6-22.8x ratio and the 49.6% prevalence, appear in the body text and Finding boxes, not in any table or figure."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The answer is accessible and well ordered, with an early conclusion, a short glossary, a clear contrast between the agent-shell and skill-sink paths, and the main numbers (48.5% vs 5.0%, 21/22 vs 0/14, 47/1,555). Its most serious error is presenting gaogao605/fenbeitong-travel as a real skill-sink case, although the paper says the documented commands bypass that dispatcher and the live runs were exploited in the agent's own shell. It never says the study concerns unintentional flaws by benign authors rather than malware, and it drops the 'flagged' qualifier from the 200-skill sample, which invites a reader to over-read the 48.5%. Practical guidance is thin: all skill-author advice, stdout redaction, least privilege and the finding on inconsistent LLM argument sanitization are missing, and the 88.7% persistence figure is given without its (skill, advisory) unit. Section and Finding citations help traceability, but the opening process remark adds noise and some attributions are blurred or inaccurate."
+ }
+}

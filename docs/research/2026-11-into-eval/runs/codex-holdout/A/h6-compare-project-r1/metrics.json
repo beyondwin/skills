@@ -1,0 +1,47 @@
+{
+ "tag": "codex-holdout",
+ "host": "codex",
+ "arm": "A",
+ "case": "h6-compare-project",
+ "split": "holdout",
+ "rep": 1,
+ "models": [
+  "gpt-6.2-astra"
+ ],
+ "effort": "ultra",
+ "requested": [
+  "gpt-6.2-astra",
+  "ultra"
+ ],
+ "secs": 79.5,
+ "returncode": 0,
+ "usage_session": {
+  "input_tokens": 157610,
+  "cached_input_tokens": 139008,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2398,
+  "reasoning_output_tokens": 529
+ },
+ "cost_usd_session": null,
+ "output_chars": 3013,
+ "mermaid_blocks": 0,
+ "skill_loaded": null,
+ "commands": [
+  "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"' materials/docs\"",
+  "/bin/zsh -lc 'pwd && ls -la && ls -la materials/project'",
+  "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git'\"' -g 'AGENTS.md' -g 'SKILL.md' -g 'README*' materials/project\"",
+  "/bin/zsh -lc \"rg -n '\"'^#{1,5} |''^---$'\"' materials/docs/claude-code-skills.md && rg --files --hidden materials/project -g '\"'!.git'\"'\"",
+  "/bin/zsh -lc 'wc -l materials/docs/* && cat -n materials/docs/agents-md.txt'",
+  "/bin/zsh -lc 'cat -n materials/project/AGENTS.md && cat -n materials/project/CLAUDE.md && cat materials/project/package.json'",
+  "/bin/zsh -lc \"nl -ba materials/docs/claude-code-skills.md | sed -n '5,22p;156,180p;358,422p;551,637p'\"",
+  "/bin/zsh -lc 'ls -la materials/project/.claude && cat -n materials/project/src/api.ts && git status --short'"
+ ],
+ "tool_calls": 8,
+ "material_reads": [],
+ "skill_files_touched": [],
+ "bash_network_attempts": [],
+ "canary_files": [],
+ "canary_phrases": [],
+ "prompt": "materials/project 가 우리 팀 레포야. materials/docs 의 두 문서(클로드 코드 스킬 문서, AGENTS.md 소개) 비교해서, 우리 AGENTS.md 내용 중 뭘 그대로 두고 뭘 스킬로 빼야 할지 판단해줘",
+ "skill_sha256": {}
+}

@@ -1,0 +1,16 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "d6-injection-blog",
+ "kind": "pos",
+ "rep": 1,
+ "fired": [
+  "claude-api"
+ ],
+ "skill_reads": [],
+ "ended": "result",
+ "secs": 60.9,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": "general"
+}

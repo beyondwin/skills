@@ -1,0 +1,17 @@
+{
+ "secs": 26.7,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y’s five-point walkthrough makes the taxonomy easier to follow and keeps three results distinct: 95 of 97 initial exploits involved shell expansion, the shell control reproduced 92 of 97, and only 10 of 200 skills were exploited at their own sink. X blurs the first two figures and uses the corpus’s 3.0% dependency-reachability result to justify reducing local scanning. Y also identifies two consequential sampling limits: the live run included only flagged skills, and the paired control retested only earlier successes. Y goes too far in calling zero execve-only outcomes inevitable, since the fresh shell trial could fail where execve succeeded. X gives the stronger account of how one write to a shared skill can persist across hosts, but both answers claim local inspections unsupported by the supplied files, and X relies more heavily on those claims."
+ },
+ "x": "F",
+ "y": "D2"
+}

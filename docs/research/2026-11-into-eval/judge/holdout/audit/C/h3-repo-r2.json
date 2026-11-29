@@ -1,0 +1,156 @@
+{
+ "secs": 76.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:92-98 passes `prompt` and `options` to `SubprocessCLITransport`. The transport builds argv and the environment inside `connect()` at src/claude_agent_sdk/_internal/transport/subprocess_cli.py:757-770."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:515-533 treats `result` as the end of a turn. A run serving control requests can stay open for an idle event, and tracked background tasks can keep stdin open at lines 995-1012."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1211-1234 explicitly describes `Query.close()` as unbounded. The approximately 20-second worst case applies only to `SubprocessCLITransport.close()`."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "tests/test_session_resume.py:1490-1496 explicitly awaits `agen.aclose()` after `break`. Generator finalization triggers `query.close()` through the `finally` blocks in src/claude_agent_sdk/_internal/client.py:58-65 and 209-211. A bare `break` does not guarantee shutdown at loop exit."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1020 and 1046 acquire `_write_lock` for `write` and `end_input`. At lines 957-972, `close` attempts acquisition for up to five seconds and proceeds to close stdin even if the attempt times out."
+   },
+   {
+    "n": 6,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:251-253 and 751-752 give an explicit `cli_path` precedence. During discovery, lines 274-292 check the bundle first, then search absolute PATH entries for `claude.exe` on Windows. Only the non-Windows branch calls `shutil.which(\"claude\")`."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:759-770 allows `options.env` to override `sdk-py` and always sets the SDK version. Lines 808-816 insert the session-state value `1` only if the merged environment lacks that key, checked case-insensitively."
+   },
+   {
+    "n": 8,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:42 and 1065-1083 set the default to 1,048,576 and check decoded text length, so the threshold counts characters. Lines 231-234 also raise `SDKJSONDecodeError` for malformed JSON on a complete line below the limit."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "e2e-tests/test_tool_permissions.py:21-25 gives a counterexample. The CLI auto-allows certain read-only shell commands without consulting the SDK callback. Lines 71-77 describe a Write operation specifically chosen to require a permission round trip."
+   },
+   {
+    "n": 10,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:190-198 writes the string prompt and schedules the stdin task. With no SDK MCP servers, hooks, or permission callback, src/claude_agent_sdk/_internal/query.py:1096-1106 and 1135-1146 skip the run-end wait and call `end_input()` directly."
+   },
+   {
+    "n": 11,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1211-1237 confirms shielding but explicitly leaves query cleanup unbounded. src/claude_agent_sdk/_internal/transport/subprocess_cli.py:934-943 states that raw asyncio cancellation can interrupt the shielded transport cleanup and skip termination escalation."
+   },
+   {
+    "n": 12,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/query.py:1096-1106 identifies SDK MCP servers, hooks, and permission callbacks as reasons for a control round trip. e2e-tests/test_tool_permissions.py:21-25 documents tool use that the CLI auto-allows without contacting the callback."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:58-65 explains that a loop-body exception does not close the iterator. tests/test_session_resume.py:1490-1493 explicitly closes it after `break`. Once transport cleanup runs, src/claude_agent_sdk/_internal/transport/subprocess_cli.py:979-995 waits up to five seconds and calls `terminate()` only on timeout."
+   },
+   {
+    "n": 14,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/client.py:92-98 shows that the client hands the transport a prompt and configured options. The argv/environment handoff occurs at src/claude_agent_sdk/_internal/transport/subprocess_cli.py:828-835, where the transport calls `anyio.open_process(cmd, ..., env=process_env)`."
+   },
+   {
+    "n": 15,
+    "class": "contradicted",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:1061-1083 specifies one NDJSON message per line. Control and ordinary messages can occur on successive lines of the same stdout stream. src/claude_agent_sdk/_internal/query.py:445-472 routes each decoded message by its own `type`."
+   },
+   {
+    "n": 16,
+    "class": "unsupported",
+    "evidence": "src/claude_agent_sdk/_internal/transport/subprocess_cli.py:591-604 and 689-704 document `--flag=value` protection for specific options and dash-leading `extra_args` values. Other user values, including `system_prompt` at lines 525-528, are passed as separate tokens. These paths do not establish a parser-wide invariant."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "The diagram labels the handoff from `query() / InternalClient` to `SubprocessCLITransport` as “argv, env”."
+  },
+  {
+   "by": "score",
+   "claim": "“`result`가 오면 run이 끝난 것으로 보고 stdin을 닫습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“기다리는 곳마다 시간 제한이 있습니다” and “다 합쳐 최대 약 20초” describe overall cleanup."
+  },
+  {
+   "by": "score",
+   "claim": "The early-exit table presents breaking out of `async for` as triggering the shutdown sequence."
+  },
+  {
+   "by": "score",
+   "claim": "“`write`, `end_input`, `close`가 모두 `_write_lock`을 잡습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“휠에 번들된 `_bundled/claude`를 먼저 찾습니다. 없으면 `shutil.which(\"claude\")`” is given as the general lookup order."
+  },
+  {
+   "by": "score",
+   "claim": "“`CLAUDE_CODE_ENTRYPOINT=sdk-py`, `CLAUDE_AGENT_SDK_VERSION`, `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`을 넣습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“한 줄이 1MB(`max_buffer_size` 기본값)를 넘음” is given as the decode-error condition."
+  },
+  {
+   "by": "score",
+   "claim": "“도구를 쓰는 턴에는 CLI의 control_request가 중간에 끼어듭니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "For the traced example (string prompt, no callbacks): \"이 태스크는 run이 끝나면 stdin을 닫습니다\" and \"종료: `result`가 오면 run이 끝난 것으로 보고 stdin을 닫습니다. CLI가 끝나며 stdout EOF가 오면…\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"`Query.close()`와 `transport.close()`는 shield된 cancel scope 안에서 돌고, 기다리는 곳마다 시간 제한이 있습니다\" / \"정리는 취소돼도 끝까지 돕니다\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"도구를 쓰는 턴에는 CLI의 control_request가 중간에 끼어듭니다\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"사용자가 `async for` 도중 break하거나 예외가 남 → stdin을 닫고 5초 대기, 그다음 SIGTERM…\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "Diagram: \"[query() / InternalClient] ─2 argv, env─▶ [SubprocessCLITransport]\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"stdout 한 줄에 두 종류가 섞여 옵니다\""
+  },
+  {
+   "by": "score-claude",
+   "claim": "Listed as an invariant: \"사용자 값이 플래그로 해석되지 않습니다\""
+  }
+ ]
+}

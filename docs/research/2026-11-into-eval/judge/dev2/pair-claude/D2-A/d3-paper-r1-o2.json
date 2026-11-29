@@ -1,0 +1,19 @@
+{
+ "secs": 72.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "X heads its second finding with \"there is no evidence that skills lower performance\" and omits the held-out result that apparent-loss cells still average −9.9 pp [−16.8, −2.7], along with the authors' warning that non-significance does not show harmlessness; this misstates a central conclusion. X also says all four placeholder tasks had 'TODO: Implement' files (the paper reports such files in only two of the four directories), turns the cross-harness like-for-like caveat into a claim that the two conditions were not compared equally, drops the 'present in both exports' qualifier on the 8-of-13 sign flips, and omits both the evidence levels and the non-causal caveat on the three gap tasks. Y reports those caveats, includes the −9.9 pp result and the 0.7/0.34 worked example of the gating bias, states the assumptions behind the 10/24/13 pp power figures, lists the paper's limitations, and labels its transfer advice as its own judgment. Y does err in saying no strategy was significant on held-out trials while quoting a Best-of-two interval that excludes zero, and its seventh tip is muddled, but these are much smaller than X's problems. X is shorter and its grouped checklist is easier to scan, with useful practical additions such as running both arms concurrently and fixing thresholds in advance."
+ },
+ "x": "A",
+ "y": "D2"
+}

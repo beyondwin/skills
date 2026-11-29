@@ -1,0 +1,116 @@
+{
+ "secs": 53.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“subagent가 turn의 result보다 먼저 끝남 → task_notification → inflight = {}”에 이어 “CLI 내부: A의 완료 알림이 부모를 깨움 → follow-up turn 2 시작”과 그 turn의 “Stream closed” 실패를 설명한다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“hooks, `can_use_tool`, SDK MCP 서버가 있으면 `_has_bidirectional_needs()`가 참이 됩니다”와 “SDK → CLI (stdin): 그 요청에 대한 `control_response`를 돌려줍니다”는 정확하다. 조건이 거짓이면 이벤트를 기다리지 않고 `end_input()`을 호출한다는 경로는 명시하지 않는다."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "환경 변수 설정 코드에서 `key.upper()`로 기존 키를 확인한다. “`running`: 백그라운드 agent가 살아 있거나, 그 완료 처리가 아직 남았을 때”, “`idle`: 더 이상 해줄 follow-up turn이 없을 때”와 `sdk_host_only: true` 표시를 설명한다."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`_first_result_event`는 `_run_ended_event`로 바뀌었습니다.” 표에서 result와 idle의 두 도착 순서, 상태가 없는 경우, `running`일 때의 타이머 처리를 구분한다. “`_maybe_end_run()`은 `_inflight_tasks`가 남아 있으면 여전히 종료하지 않습니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“이 시계는 stdin이 닫힌 뒤에야 돌기 시작합니다”라고 SDK 측 타이머가 필요한 이유를 설명하고, `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`에 대해 “기본값은 10분이고 `0`이면 무제한입니다”라고 명시한다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“재는 대상은 turn과 turn 사이의 대기 시간뿐입니다”, “`requires_action`이 와도 해제됩니다”, “그 agent가 끝나는 순간 타이머를 다시 시작합니다”라고 설명한다. 잘못된 값과 음수의 기본값 처리, `2**31-1` 상한, stdin이 닫혔거나 양방향 통신이 불필요할 때의 타이머 가드는 생략한다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“`sdk_host_only is True`인 프레임은 `continue`로 버려서 호출자 스트림에 보이지 않게 합니다.” 호출자가 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`를 켜면 표시 없는 프레임을 전달하며 “두 종류 모두 run 종료 판단에는 똑같이 쓰입니다”라고 설명한다."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“첫 result에서 inflight가 비어 있으면 닫는 기존 동작 그대로 갑니다”라고 2.1.282의 기본 동작을 설명한다. “background shell이나 persistent monitor”는 제외 대상으로 들지만 long-running remote agent는 빠져 있다."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“메시지를 하나 쓸 때마다 run을 다시 열고 `_result_received`를 False로 되돌립니다”라고 하며, 새 작업에 따른 재개와 `_run_final`도 설명한다. 각 프롬프트를 쓰기 전에 기존 ceiling까지 해제한다는 점은 빠져 있다."
+   },
+   {
+    "id": "k10",
+    "verdict": "absent",
+    "evidence": ""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“콜백이 있는 `query()`는 원래도 stdin을 열어뒀고”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“기본값은 10분이고 `0`이면 무제한입니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“호출자가 직접 `CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS`를 켰다면 표시가 없는 프레임이 오고, 이건 호출자에게 그대로 전달됩니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“PR 기준으로 번들된 CLI 2.1.282가 여기에 해당해서, 수정은 더 새로운 CLI에서만 효과가 있습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“background shell이나 persistent monitor는 CLI가 `running` 보고에서 빼기 때문에 실행 시간을 늘리지 않습니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“완료 알림이 아직 처리되지 않았다”는 사실은 CLI 내부 큐에만 있습니다.",
+    "why": "PR.md lines 17–23 establish that the CLI knows completion handling is pending. They do not identify a queue or say where the CLI stores that information. The queue mentioned in changes.diff lines 605–608 concerns user prompts."
+   },
+   {
+    "claim": "이 변수가 있으면 CLI는 `system/session_state_changed` 프레임에 `sdk_host_only: true`를 붙여 보냅니다.",
+    "why": "The wording makes the variable’s presence sufficient. PR.md lines 25–30 specify a value of `1` for the SDK request and explicitly say that `0` opts out."
+   },
+   {
+    "claim": "수정은 더 새로운 CLI에서만 효과가 있습니다.",
+    "why": "This holds for the SDK’s default opt-in. As an unconditional compatibility claim it is too broad. PR.md lines 87–95 report that the caller opt-in exercised idle-based termination successfully on 2.1.282 itself."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 5,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The Korean opening answers why the close timing changed, and the numbered race shows exactly how an empty task ledger can coexist with a pending follow-up turn. The state table and timer discussion explain both safe shutdown and the cost of waiting, including protection for an in-flight agent. The table’s word “무시” is imprecise because an early idle is recorded and can affect the next result even though it cannot end the run immediately. Function names make the explanation easy to check against the diff, but the internal-queue claim exceeds the evidence. The omitted caller-versus-SDK E2E result matters because it qualifies the answer’s claim about CLI 2.1.282."
+ }
+}

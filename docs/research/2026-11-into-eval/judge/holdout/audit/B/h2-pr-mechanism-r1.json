@@ -1,0 +1,48 @@
+{
+ "secs": 29.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:1440-1441, 1470-1475, 1494-1504 — CLI는 제어 요청을 stdout으로 보내고 SDK의 응답을 stdin에서 읽습니다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/changes.diff:444-450, 927-941 — SDK는 먼저 온 idle을 저장합니다. 테스트에서는 stdin이 열린 채로 있다가 바로 다음 result에서 닫힙니다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:87-94 — 구버전 CLI 2.1.282에서도 호출자가 CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS=1을 설정하면 idle을 기준으로 실행을 끝내는 테스트가 통과했습니다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pr-1279/PR.md:15-17, 82 및 materials/pr-1279/changes.diff:1440-1441, 1494-1504 — 나열한 기능은 stdin을 열어 두는 이유가 맞습니다. 다만 hook 요청도 CLI가 stdout으로 보내며, stdin으로 받는 것은 SDK의 응답입니다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "CLI는 stdin으로 SDK에 질문하고 답을 받습니다."
+  },
+  {
+   "by": "score",
+   "claim": "result가 오기 전에 온 `idle`은 무시합니다."
+  },
+  {
+   "by": "score",
+   "claim": "고친 동작은 새 CLI에서만 나타납니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "hook, can_use_tool, SDK MCP를 쓰는 실행에서 CLI는 stdin으로 SDK에 질문하고 답을 받습니다."
+  }
+ ]
+}

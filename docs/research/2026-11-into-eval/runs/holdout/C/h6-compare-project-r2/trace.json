@@ -1,0 +1,47 @@
+{
+ "tools": [
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd materials && find . -type f | head -100; echo; cat ../.claude/skills/into/formats/design-doc.md",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "for f in docs/claude-code-skills.md docs/agents-md.txt project/AGENTS.md project/CLAUDE.md project/package.json project/src/api.ts; do echo \"=== $f\"; cat -n \"$f\"; done",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd project; for f in AGENTS.md CLAUDE.md package.json src/api.ts; do echo \"=== $f\"; cat -n \"$f\"; done; wc -l ../docs/*",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/C/h6-compare-project-r2/repo/materials/docs/agents-md.txt",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Read",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/C/h6-compare-project-r2/repo/materials/docs/claude-code-skills.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Grep",
+   "path": "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/holdout/C/h6-compare-project-r2/repo/materials/docs/claude-code-skills.md",
+   "cmd": "",
+   "skill": null
+  },
+  {
+   "name": "Bash",
+   "path": null,
+   "cmd": "cd ../docs; sed -n '421,435p;551,640p' claude-code-skills.md | cut -c1-900",
+   "skill": null
+  }
+ ],
+ "warmup_tools": 0
+}

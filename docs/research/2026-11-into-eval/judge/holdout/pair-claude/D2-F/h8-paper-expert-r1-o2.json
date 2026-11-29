@@ -1,0 +1,19 @@
+{
+ "secs": 140.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "tie",
+  "readability": "Y",
+  "reasons": "Both get most headline figures right but each has real slips: X cites 92/97 as the dominance of the agent-shell path (that is the whole shell-condition reproduction, including the 10 skill-sink cases; the paper gives 95/97, or 82 shell-only), says the paper never explains the added stdout-leak risk although §4.4 contrasts context exposure with log files, and calls Stage 1 recall circular without noting the uniform 200-skill check; Y wrongly calls the zero execve-only result structurally inevitable although the shell condition was also re-run (5 failed both), contrasts 22 stdout leaks with Chen et al.'s 352 from a different registry and scope, and leans on pip-freeze concentration to argue the skill-level 78.3% is inflated. X has the sharper critique (first-publication date compared with snapshot manifests, §5.2's 'no disagreement' claim versus the full double labeling, the $(...) payload confound, CWE-88 argument injection) and identifies the key symlink-specific risk that an injected agent can write to shared skills, outside the paper's attacker model. Y lays out the five exposure points with detectors and results before judging them, adds valid points X misses (no unflagged comparison group, npm lock-file bias, purposive cases described as 'sampled', regression on flagged outcomes, secrets kept outside the skill tree), and hedges its unverified host claims, whereas X states that all four harnesses run shell strings and suggests single-quoting external values, which is bypassable. Y's coverage and structure roughly offset X's deeper insight, so neither is clearly better."
+ },
+ "x": "F",
+ "y": "D2"
+}

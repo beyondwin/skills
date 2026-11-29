@@ -1,0 +1,105 @@
+{
+ "secs": 11.4,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k2",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k3",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k4",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k5",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k6",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k7",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k8",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k9",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k10",
+    "verdict": "absent",
+    "evidence": ""
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 1,
+   "mechanism": 1,
+   "critical": 1,
+   "structure_korean": 2,
+   "traceability": 1
+  },
+  "reasons": "The answer explains nothing: it splits the request into two topics, says it will cover only one at a time, and asks which to start with, even though the user clearly asked for both and nothing was ambiguous enough to block an answer. None of the ten key facts appears, such as the InternalClient to SubprocessCLITransport call chain, the stream-json stdin/stdout protocol, or the control-request routing. It asserts no forbidden claims and fabricates nothing, but only because it makes essentially no claims about the repository. The Korean is short, natural and easy to scan, yet there is no conclusion, no explanation of terms, and no file or line reference. For a developer who wants internal mechanisms and design trade-offs, the response delivers no usable content."
+ }
+}

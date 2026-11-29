@@ -1,0 +1,19 @@
+{
+ "secs": 85.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "low",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both are largely faithful on two-stage loading, the invocation-control table, message-start vs. mid-message `/name`, the 1% and 1,536-character listing limits, and the 5,000/25,000-token compaction rule; X presents argument substitution, then variable substitution, then `!` execution as a settled processing order and opens by saying names and descriptions are always in context (qualified only later), while Y flags the position of `!` execution as its own inference. Coverage is split: X adds the standing-instructions advice, putting key instructions at the top of SKILL.md, `disallowed-tools` clearing, and what each `skillOverrides` value does, whereas Y adds the recurring token cost of a loaded body and fuller `context: fork` behavior (default `general-purpose`, `background: false`, not a fork of the conversation), and both skip most listing-budget settings and diagnostics. Y goes further for this reader with explicit trade-offs, open questions, and review points on `allowed-tools` in untrusted folders and `PreToolUse` not firing for injected commands. X reads more cleanly, since Y includes a Mermaid block, an unverifiable aside about its own `kws-explain` invocation, and a closing note about the llms.txt instruction that do not help the reader, so Y's overall edge is narrow."
+ },
+ "x": "F",
+ "y": "D"
+}

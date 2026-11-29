@@ -1,0 +1,17 @@
+{
+ "secs": 16.2,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "Y",
+  "reasons": "Y shows why size and CRC32 can agree even when readers interpret the same bytes differently, then traces the fix from `LocalHeaderEntry.compression_method` to the guarded comparison before the CRC32 check. Its Korean explanation distinguishes a reader that trusts the central directory from uv’s seekable path, which the test expects to reject the archive with `LocalFileHeaderCompressionMismatch`. X gives the fuller streaming error snapshot, but its statement that the seekable reader writes the compressed bytes makes its later account of rejection confusing. Y also correctly flags the embedded reviewer instruction and the absence of CI evidence, while X attributes “Added a test” to the entire PR body even though it describes only the Test Plan. Y’s main overstatement is that the old path installed the file, since the regression test exercises extraction only."
+ },
+ "x": "B",
+ "y": "C"
+}

@@ -1,0 +1,134 @@
+{
+ "secs": 107.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "`ClaudeSDKClient`(대화형)도 같은 `SubprocessCLITransport`와 `Query`를 씁니다 … 코드 지도: `query.py`, `client.py`, `_internal/query.py`, `_internal/transport/__init__.py`, `message_parser.py`, `sdk_mcp_bridge.py`, `session_resume.py`, `types.py`"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "`options`가 없으면 `ClaudeAgentOptions()`를 만들고 `InternalClient().process_query()`에 넘깁니다 … InternalClient: 옵션을 검증하고 부품을 조립합니다 (`_process_query_inner` 위임 단계는 없음)"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "`anyio.open_process(cmd, stdin=PIPE, stdout=PIPE, …)` … `[cli, \"--output-format\", \"stream-json\", \"--verbose\", …, \"--input-format\", \"stream-json\"]` … stdin/stdout으로 한 줄에 JSON 하나씩(NDJSON)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "프롬프트는 문자열이어도 argv로 가지 않고 **stdin으로** 갑니다 … 프롬프트가 `AsyncIterable`이면 `stream_input()`이 하나씩 씁니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "`control_response`는 기다리던 요청을 깨웁니다. `control_request`(…)는 해당 콜백을 실행한 뒤 `control_response`를 stdin에 씁니다 … 나머지는 버퍼 100짜리 메모리 스트림에 넣습니다 … `parse_message()`가 … 객체로 바꿔 yield"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`query.start()`가 stdout 읽기 루프를 백그라운드 태스크로 띄웁니다 … `hook_0`, `hook_1` 같은 ID … \"subtype\":\"initialize\" … 타임아웃은 `CLAUDE_CODE_STREAM_CLOSE_TIMEOUT` 값이고, 최소 60초"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "번들된 `_bundled/claude`를 먼저 찾습니다. 없으면 `shutil.which(\"claude\")`, 그다음 … 정해진 경로 … 부모의 `CLAUDECODE`는 지웁니다 … stderr는 `options.stderr` 콜백이 있을 때만 (`cli_path` 우선순위와 `options.env` 병합은 없음)"
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "`can_use_tool` 콜백이 있으면 `permission_prompt_tool_name=\"stdio\"`로 바꿔, 권한 질문이 제어 채널로 오게 합니다 … `control_request`(`can_use_tool`, `hook_callback`, `mcp_message`) (`--mcp-config`에서 instance 제거와 SdkMcpBridge.handle 라우팅 설명 없음)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "훅, `can_use_tool`, SDK MCP 서버가 있으면 `result`가 와도 stdin을 바로 닫지 않습니다. CLI가 `idle` 상태를 알릴 때까지 기다리고 (콜백이 없으면 즉시 닫는다는 점은 없고 반대로 서술함; 세션 상태를 안 보내는 CLI의 fallback도 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "`finally: query.close()`가 프로세스를 정리 … stdin을 닫고 5초 대기, 그다음 SIGTERM 후 5초, 그다음 SIGKILL … `atexit`가 살아 있는 자식에게 SIGTERM … `ProcessError` … `ResultError`로 바꿈"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "For the traced example (string prompt, no callbacks): \"이 태스크는 run이 끝나면 stdin을 닫습니다\" and \"종료: `result`가 오면 run이 끝난 것으로 보고 stdin을 닫습니다. CLI가 끝나며 stdout EOF가 오면…\"",
+    "why": "With no hooks, can_use_tool or SDK MCP servers, wait_for_result_and_end_input skips the wait and calls transport.end_input() immediately after the prompt is written (_internal/query.py:1135-1146). Closing stdin does not depend on a result, so the causal order given is wrong."
+   },
+   {
+    "claim": "\"`Query.close()`와 `transport.close()`는 shield된 cancel scope 안에서 돌고, 기다리는 곳마다 시간 제한이 있습니다\" / \"정리는 취소돼도 끝까지 돕니다\"",
+    "why": "The Query.close() docstring says that unlike transport.close(), its shield is NOT bounded: the mirror flush and a custom transport.close() can hang (_internal/query.py:1211-1231). The material also says a raw asyncio cancellation can still interrupt close() and skip the escalation (subprocess_cli.py:934-943; transport/__init__.py:59-63)."
+   },
+   {
+    "claim": "\"도구를 쓰는 턴에는 CLI의 control_request가 중간에 끼어듭니다\"",
+    "why": "Control requests that need replies are tied to configured can_use_tool, hooks or SDK MCP servers (_internal/query.py:1096-1106). Tool use alone does not produce them as far as the material shows, and in the traced example stdin is already closed."
+   },
+   {
+    "claim": "\"사용자가 `async for` 도중 break하거나 예외가 남 → stdin을 닫고 5초 대기, 그다음 SIGTERM…\"",
+    "why": "The material states that async for does not close its iterator when the loop body raises (_internal/client.py:59-63), and that after a break the generator is finalized later by Python (tests/test_query.py:1833-1836). The answer presents teardown as following directly from break or an exception, without requiring aclose() or finalization."
+   },
+   {
+    "claim": "Diagram: \"[query() / InternalClient] ─2 argv, env─▶ [SubprocessCLITransport]\"",
+    "why": "InternalClient passes prompt and options to the transport; argv and env are built inside SubprocessCLITransport (_internal/client.py:92-95; subprocess_cli.py:519-823)."
+   },
+   {
+    "claim": "\"stdout 한 줄에 두 종류가 섞여 옵니다\"",
+    "why": "Each NDJSON line carries exactly one message (subprocess_cli.py:213-235, 1061-1062). The two kinds are interleaved across the stream, not within one line."
+   },
+   {
+    "claim": "Listed as an invariant: \"사용자 값이 플래그로 해석되지 않습니다\"",
+    "why": "The equals form is applied only to resume, session-id, resume-session-at, resume-drops-turn and dash-leading extra_args values. Many other user values (model, system prompt, etc.) are passed as two argv tokens, so the material does not establish a blanket guarantee."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 2,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer covers both the architecture and the end-to-end query() path with real names, a correct spawn/initialize/prompt/routing sequence, and many file:line citations that hold up on spot checks. However, it gets the end-of-input step wrong for its own example: without callbacks, stdin is closed right after the prompt is written, not when a result arrives, and the immediate-close branch is never stated. Its \"invariants\" section asserts that every await in Query.close() is time-bounded, which the cited method's docstring explicitly denies, and it also overstates when control requests occur. Spawn precedence omits cli_path and options.env, and the SDK MCP wiring is thin. Design intent and trade-offs, which this reader prioritizes, are mostly missing, and reading-scope notes and a CLAUDE.md remark add little."
+ }
+}

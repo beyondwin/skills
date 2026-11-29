@@ -1,0 +1,19 @@
+{
+ "secs": 45.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y actually compares the two documents and surfaces their key conflict: agents-md.txt:189-190 says deployment steps and anything you'd tell a new teammate belong in AGENTS.md, while the skills page says to move procedures out. X instead describes AGENTS.md as the place for context that applies to every task, which the page never says and which hides that conflict. X also says a skill is invisible until invoked, although model-invocable skill descriptions are listed in context by default, and it states flatly that .claude/skills/ is Claude Code-only, which neither document establishes; Y gets the listing and disable-model-invocation behavior right, flags the @AGENTS.md import mechanism as an inference, and adds compaction limits, allowed-tools pre-approval and context: fork trade-offs that suit a mechanism-oriented reader. Y has smaller flaws (it brings the release procedure's rollback into the runbook discussion, has one muddled sentence about what to block on the release side, and omits the skill-listing budget cost), and both reach essentially the same section-by-section split and catch the src/api.ts and package.json mismatches. X is shorter and easier to scan, whereas Y's line citations, diagram and reading-scope appendix make it denser."
+ },
+ "x": "A",
+ "y": "D"
+}

@@ -1,0 +1,122 @@
+{
+ "secs": 81.5,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "스킬은 LLM이 사용자 요청과 외부 콘텐츠(웹페이지, 메일 등)를 보고 인자를 만들어 실행합니다 … 평범한 `os.system()` 실수가 만나면 사용자 PC에서 코드가 실행됩니다 … 48,682개, 그중 44.3%가 실행 코드를 포함합니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "기존 공급망 문제도 그대로 따라옵니다 … 위험한 설치 명령(`curl | bash` 등)과 stdout에 비밀값을 찍는 코드를 찾습니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "97 / 200 (48.5%) … 95 / 97 … **10 / 200 (5.0%)** … 97개 중 재현 92개(94.8%) → 10개(10.3%)"
+   },
+   {
+    "id": "k4",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "취약한 함수까지 닿는 스킬은 3.0%뿐 … 22건 중 21건이 끝까지 공격됐습니다. 의존성 CVE는 14건 중 0건 … 저자는 비율이 아니라 방향만 주장합니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "경고 중 진짜는 37.1%였습니다(코드 취약점 848건 중 315건, 6쪽 표 2)"
+   },
+   {
+    "id": "k7",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k8",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "악의 없는 작성자가 실수로 남긴 보안 구멍 … 공격자가 에이전트가 읽을 콘텐츠에 지시나 값을 심어 두는 공격입니다"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "실험 에이전트는 gpt-4o-mini였고 시도는 조건마다 3번 … 레지스트리 하나를 한 시점에 봤고, 코드 분석은 Python과 JS만 했습니다. 확정된 숫자는 모두 하한선입니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "보안 전문가 두 명이 경고 3,428건을 하나하나 판정했습니다.",
+    "why": "§3.3 says one author labeled all 3,428 cases; the second author independently labeled only subsamples (150 per detector, plus all 848 code-vulnerability cases and 50 vulnerable-path skills). The paper itself calls it a single-annotator census."
+   },
+   {
+    "claim": "(경고 3,428건 판정 결과) 경고 중 진짜는 37.1%였습니다",
+    "why": "37.1% is the precision of the code-vulnerability detector only (315/848). Other detectors in Table 2 range from 3.3% to 95.0%. The parenthetical names code vulnerabilities, but the sentence presents the figure as the result for the alerts as a whole."
+   },
+   {
+    "claim": "이 스킬은 인증 토큰과 여권번호를 디스크에 저장해 두기 때문에",
+    "why": "The paper says 'passenger identity numbers', not passport numbers."
+   },
+   {
+    "claim": "실제 사례: fenbeitong-travel의 `os.system` 9곳 … 둘 다 빼낼 수 있었습니다",
+    "why": "The paper says the SKILL.md-documented commands bypass this dispatcher, and in the live runs the agent's own shell expanded the substitution before any skill code ran. The answer omits this, implying the os.system sink was what got exploited, and turns 'can exfiltrate' into a past-tense outcome."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer explains the agent-shell injection path clearly with a worked example, a diagram and a correct results table (97/200, 95/97, 10/200, 94.8% to 10.3%), and it keeps the sample framing and the main limitations, including the n=14 caveat. It drops large parts of the paper: the born-vulnerable dependency finding (78.3%, 676 days), the RQ3 and RQ4 results on SKILL.md install instructions and stdout leaks (so the agent-native threat class is barely conveyed), and every recommendation for authors, runtimes and registries, which a backend developer would need. The census description is wrong or misleading, saying two experts judged all 3,428 alerts and presenting the code-only 37.1% precision as the overall result. The case study calls identity numbers passport numbers and omits that the live agent bypassed the os.system dispatcher, and the 3.0% figure appears without its denominator. Structure is scannable, the Korean is concise, and page and figure citations are mostly accurate."
+ }
+}

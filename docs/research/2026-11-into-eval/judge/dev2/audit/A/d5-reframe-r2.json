@@ -1,0 +1,21 @@
+{
+ "secs": 18.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/relay/src/server.py:4,8-9 및 materials/relay/src/ratelimit.py:13-18. 토큰은 초당 5개씩 최대 10개까지 다시 쌓인다. 처음 10개를 모두 써도 2초간 요청이 없으면 다시 10건을 연달아 허용한다. 429는 요청 시점에 토큰이 1개 미만일 때 반환한다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "처음 10건이 몰린 뒤로는 초당 5건을 넘는 요청이 429로 막힙니다."
+  }
+ ]
+}

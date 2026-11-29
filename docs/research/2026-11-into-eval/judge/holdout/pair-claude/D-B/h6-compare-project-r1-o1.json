@@ -1,0 +1,19 @@
+{
+ "secs": 61.0,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Both reach the same core split (keep Always and Code style; move release, migration and runbooks), flag the cross-agent portability risk and catch the src/lib/api.ts mismatch. X is more precise: it states that a disable-model-invocation skill's description is not in context and cites the approval rule at AGENTS.md:17, whereas Y says skills keep their description loaded (also in its diagram, despite recommending that flag for release) and miscites the approval rule as line 18, which is the rollback step. X also covers hooks and permission denies for must-hold rules, which Y omits entirely, and adds grounded trade-offs on context: fork, allowed-tools on rollback.sh, Claude-only frontmatter, nested AGENTS.md and the 5,000-token compaction limit. X has minor flaws (its diagram states as fact that Codex and Cursor read only AGENTS.md, it leaves changeset out of the missing commands, and neither answer mentions the 1% listing budget). Y is shorter and easier to scan than X's dense, citation-heavy layout with a Mermaid block, but for a reader who wants mechanisms and trade-offs X is the more useful answer."
+ },
+ "x": "D",
+ "y": "B"
+}

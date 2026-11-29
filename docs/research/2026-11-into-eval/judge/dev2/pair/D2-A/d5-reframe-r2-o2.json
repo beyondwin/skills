@@ -1,0 +1,17 @@
+{
+ "secs": 21.9,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both answers correctly trace `tries + 1 < 3` through two requeues and a third failure that parks the job, and both preserve the uncertainty about the server’s threading model. X better serves the rewrite request because its Korean request-flow diagram makes the 429 and 202 paths easy to follow, and its spec table preserves two requirements Y omits: `run_once()` must leave jobs queued without blocking until they are due, and existing `JobQueue(handler, max_retries)` calls must keep working. Y offers more depth by explaining that a requeued job needs another `run_once()` call and showing how two workers could race between the empty check and `popleft()`. Both omit a useful detail from `queue.py:25`: `run_once()` returns `True` even when the handler fails."
+ },
+ "x": "A",
+ "y": "D2"
+}

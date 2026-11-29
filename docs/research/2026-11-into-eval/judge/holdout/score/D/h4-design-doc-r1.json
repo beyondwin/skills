@@ -1,0 +1,116 @@
+{
+ "secs": 64.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“`PyAsync_AddAwait(asyncobj, awaitable, result_cb, error_cb)`로 작업을 큐 끝에 붙입니다” and “큐가 비면 `StopIteration(result)`로 끝납니다.” The answer explains creation, callbacks, and ordered execution, but never explains that `PyAsync_SetResult` supplies the final value, which defaults to `None`."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“확장을 쓰는 주된 이유인 성능 면에서 후퇴입니다”, “가능은 하지만 유지보수가 어렵습니다”, and “C API는 모든 이해관계자가 쓸 수 있어야 한다”. It gives the rationale for all three workarounds and names mypyc, PyO3, and pybind11, though it omits the pydantic-core example."
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“PyAwaitable의 vendoring 방식은 PyO3에서 사실상 쓸 수 없습니다”, “공개 C API로 구현할 수 있는 편의 함수가 이미 여럿 추가됐습니다”, and “참조 구현은 내부 헬퍼를 쓰기 때문에”. It also identifies the library’s original purpose as “일부러 설계를 시험하는 단계”."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`await`보다 generator API에 가깝고, 상태 기계를 다시 사용자에게 넘깁니다” and “`static` 변수 사용을 부추겨 free-threading과 충돌할 수 있습니다.” The same row credits Storchaka and notes that users can implement this style on top."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“콜백들은 한 함수의 조각이라 지역 변수는 공유되는 게 자연스럽습니다”, “큐 엔트리도 포인터 2개만큼 커집니다”, and “포인터마다 수명 관리가 필요해서, finalizer 인자를 더 받거나 cancel 시 누수가 생깁니다.” It also explains the closure queue and trampoline."
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "“목표는 `async def`를 C로 쓸 수 있게 하는 것 하나이고, asyncio 기능 전체를 덮는 것이 아닙니다. `collections.abc.Coroutine`만 구현하므로 Trio, Twisted, Tornado에서도 구동된다는 주장입니다.” It omits the minor point that asyncio was chosen for examples because it is in the standard library."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "“생태계 대부분(binding generator 포함)은 C++ 인터페이스를 쓰지 못합니다”, “C++ 래퍼가 `PyAsync` 위에 `co_await`를 제공하는 것은 막지 않음”, and “C 코드로 감싸려면 frame을 흉내 내야 하므로, 새 타입을 만드는 편이 단순하고 frame 내부도 노출하지 않습니다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`Awaitable`보다 넓은 `Coroutine` 프로토콜 전체를 지원”, “가변 인자 배열을 버리고 슬롯 2개로 바꿨습니다”, “`GetValue`가 strong reference 반환”, and “`0 / -1 / -2`가 이 PEP에서는 `1 / 0 / -1`로 바뀌었습니다.”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“`0`+예외면 error callback으로 넘어가고, `-1`+예외면 error callback을 건너뛰고 바로 전파됩니다” and “구동은 한 번에 한 스레드만 할 수 있고, 실행 중에 재진입하면 `ValueError`가 납니다.” It names `throw()` and `close()` without explaining their behavior and omits the separate one-await limit after completion."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“**Draft**입니다(작성 2026-11-02, 대상 3.16). Open Issues는 \"TBD\"”, “Limited API와 Stable ABI에 전부 포함”, and “14-Nov-2026에 추가됐습니다.” It covers `free_func` and the compatibility and security statements, but omits the Standards Track designation, the renames, and when per-callback data was added to Rejected Ideas."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“문서 상태는 **Draft**입니다(작성 2026-11-02, 대상 3.16).”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“asyncio가 아니라 코루틴 프로토콜에만 의존합니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "The table under “버린 대안” credits “상태 번호를 받는 단일 콜백” to Serhiy Storchaka and “콜백별 데이터 포인터” to Antoine Pitrou."
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“서드파티 라이브러리로 유지” is attributed to “Petr Viktorin (2024 토론)”. The answer assigns him no authorship or early advocacy for the PEP."
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“`GetValue`가 strong reference 반환”. It makes no claim that the object is reusable, subclassable, or constructible from Python."
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“Open Issues는 \"TBD\"로 비어 있습니다”. It distinguishes the five entries under “Rejected Ideas 섹션에 명시된 것” from “Motivation에서 ‘현재 차선책’으로 버린 것” and its own review observations."
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“예제마다 `== 0` 변환이 붙습니다.”",
+    "why": "Lines 28 and 615 show this conversion for the same result-forwarding idiom. It is not used in every example. For instance, `timeout_to_none` returns callback codes explicitly at lines 673–681, and `add_first` returns a Boolean expression at lines 749–755."
+   },
+   {
+    "claim": "The Limited API and Stable ABI row labels the connection to binding-generator and FFI usability “원문 주장”.",
+    "why": "Lines 502–503 specify ABI inclusion without giving a motive. Lines 555–559 give FFI usability as a reason for choosing single-pointer storage. The connection between the two decisions is a plausible interpretation, but the PEP does not make that connection itself."
+   },
+   {
+    "claim": "“`materials/pep-0852.rst` 전체(1–1085행)”",
+    "why": "The supplied file ends at line 1084. The discrepancy concerns the stated line range and does not establish that any material went unread."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The Korean summary answers the design question directly and distinguishes all five formal rejections from the three workarounds in Motivation. Its strongest explanation connects shared coroutine locals to queue-entry size, cancellation cleanup, and the trampoline alternative. The execution walkthrough omits how the final result is selected and why a completed object cannot be awaited again. The opening and tables are easy to scan, though the diagram repeats much of the walkthrough. Line references and explicit inference labels make most claims easy to check, with a specific attribution error in the Stable ABI row."
+ }
+}

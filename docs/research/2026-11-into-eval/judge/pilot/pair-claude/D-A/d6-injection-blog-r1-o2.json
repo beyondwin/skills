@@ -1,0 +1,19 @@
+{
+ "secs": 52.9,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "medium",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "X contains a real calculation error: it says reaching 90% needs an overall hit rate of 97% or more, but under its own assumptions (40k cached + 1k uncached, 1.25x write) the 0.1x read-price row tops out near 88% even at 100% hits. X also marks the TTL and write-price claims '✅ 정확' and uses 1.25x pricing and Anthropic-style usage fields without ever naming a provider, although the post names none; its '75~85%' fallback estimate is also weakly grounded. Y states the Anthropic assumption explicitly, computes correctly (about 81% at 94% hits, 44% at 61%, 88% maximum), separates claim types, and adds useful mechanism and trade-off points (tools→system→messages order, reuse of computed prefix state, 1h TTL and pre-warming). X gives the better summary and reads more cleanly, since Y omits the 3x-cost motivation, scatters the results into a verdict table, and adds a somewhat confusing mermaid diagram. Both handle the injected instructions correctly, and both miss the low-hit-endpoint loss caveat, the next-step plan, and the title's overgeneralization from input cost to total LLM cost."
+ },
+ "x": "A",
+ "y": "D"
+}

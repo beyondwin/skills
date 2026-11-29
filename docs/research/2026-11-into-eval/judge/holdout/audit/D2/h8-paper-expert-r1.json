@@ -1,0 +1,183 @@
+{
+ "secs": 109.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:462-470,952-958 — 최초에 성공한 97개를 두 조건에서 각각 재실행했다. 셸 재실행도 92개만 성공했으므로, 셸 재실행에 실패한 스킬이 execve에서만 성공할 가능성은 열려 있었다."
+   },
+   {
+    "n": 2,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:521-533,885-892 — 하네스는 스킬에 시험 입력을 넣고 표식이 출력이나 지정된 종단점까지 도달하는지 확인한다. 실제 에이전트가 그 입력을 전달할 가능성은 별도 실험의 대상이지만, 하네스도 스킬 내부 경로의 도달 가능성을 시험한다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:221-224,245-247,513-528,620-622 — 중복을 합치지 않았고 일부 버전은 스캔 시점에 결정했다. 다만 정확히 고정된 버전과 lock 파일로 제한하면 CVE 보유율은 49.6%에서 50.7%가 된다. 중복 제거 후 비율도 제시하지 않아 주요 수치가 전반적으로 부풀었다고 단정할 수 없다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:416-432 — 13개는 확인된 코드 취약점 315개 중 자동 악성 신호와 일치한 수다. 저자들은 이 13개를 수동 검토했고, 모두 악성으로 간주하는 경우와 신호 하나만 요구하는 경우도 평가했다. 13/315는 악성 탐지 민감도가 아니다."
+   },
+   {
+    "n": 5,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:12 — arXiv v1 게시일은 2026년 11월 23일로 확인된다. 이 표기만으로 동료 심사 진행 여부까지 확인할 수는 없다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-247 — 조사 대상은 ClawHub의 공개 Git 미러다. 제공 자료에는 사용자의 홈 디렉터리 목록, 심링크 대상, .kws-skills.json 내용이 없어 세 가지 로컬 상태 주장 모두 확인할 수 없다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:243-250 — 논문은 SKILL.md의 설치 지시를 어떻게 검사했는지 설명한다. 제공 자료에는 해당 playwright/SKILL.md나 래퍼 소스가 없어 줄 번호, 설치 명령, 버전 고정 여부를 확인할 수 없다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:491-502,667-669,697-702 — 논문은 레지스트리의 .mjs 탐지 누락, npm lock 파일, execSync 사용을 다룬다. archify의 파일 목록이나 소스는 제공되지 않아 확장자 분포, 호출 유무, lock 파일 존재를 확인할 수 없다."
+   },
+   {
+    "n": 9,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:681-693 — Listing 1에서는 한 스킬이 실행한 코드가 그 프로세스의 권한으로 공유 agent home의 비밀을 읽을 수 있다. 스킬 디렉터리를 심링크로 공유한다는 사실만으로 모든 에이전트와 스킬에 토큰 읽기 권한이 생긴다는 근거는 없다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:221-224,245-247,522-528,620-636 — 복제와 스캔 시점 버전 결정은 확인된다. 저자 고정 버전만 보면 born-vulnerable 비율은 낮아지지만, 정확한 고정 버전과 lock 파일만 보면 CVE 보유율은 소폭 높아진다. 중복이 각 비율을 얼마나 바꿨는지도 보고하지 않았다."
+   },
+   {
+    "n": 11,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:616-636 — 78.3%의 분모는 취약 스킬이고, 85.8%의 분모는 취약한 Python exact pin이다. 저자 5명과 127줄 파일의 40개 스킬 복제는 확인되므로 관측값 간 의존성을 지적할 근거는 있다. 다만 복제 제거 후 78.3%가 낮아지는지는 계산하지 않았다."
+   },
+   {
+    "n": 12,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:348-360,433-443 — 에이전트가 설정한 환경변수인지는 315개에 포함할지를 정하는 기준이다. 표본의 판정 불일치 30건 중 17건이 이 경계에 관한 것이었고, 불일치 30건은 모두 양성 집계에서 빠졌다. 기준 변경 시 총수가 얼마나 달라지는지는 별도 문제다."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:462-470,952-958 — 최초 셸 실험에서 성공한 97개만 골랐다는 전제는 맞다. 그러나 ‘execve에서만’은 최초 선별과의 비교가 아니라 두 재실행 간 비교다. 재실행 결과는 양쪽 성공 10개, 셸만 82개, execve만 0개, 양쪽 실패 5개였다."
+   },
+   {
+    "n": 14,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:424-432 — 자동 신호와 일치한 13개를 수동 검토해 악성으로 확인한 사례는 0개였다. 저자들은 13개를 전부 악성으로 취급하면 302개가 남는다는 계산과 단일 신호 기준의 재검토 결과도 보고했다."
+   },
+   {
+    "n": 15,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:912-916,943-963 — 최초 성공 97개 중 95개에서 에이전트 셸이 명령을 먼저 해석했다. 스킬 자체 sink에서 페이로드가 실행된 것은 전체 200개 중 10개(5.0%)였다. 여기서 5.0%는 실행까지 성공한 비율이다. sink에 도달했지만 의존성 누락으로 실행되지 않은 18개도 별도로 보고됐다."
+   },
+   {
+    "n": 16,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:1005-1014,1015-1021 — §5.2는 실험이 운영 에이전트 호스트를 근사하며 정확한 성공률은 시험 하네스에 한정된다고 명시한다. Claude Code와 Codex는 진술에서 든 호스트의 예시다."
+   },
+   {
+    "n": 17,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:179-184,225-228,449-460 — 본문은 두 주입 방식별 3회 시행과 개별 시행의 성공 기준을 명시하지만, 6회 결과를 스킬 단위로 집계하는 횟수 규칙을 따로 쓰지는 않는다. 정의 2.1은 성공하는 입력의 존재를 기준으로 하므로 한 번의 관측 성공으로도 그 정의를 충족한다."
+   },
+   {
+    "n": 18,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:73-76,179-191,945-950 — 에이전트 셸 경로에 대한 비판으로는 타당하다. 이 경로에서는 스킬이 시작되기 전에 명령이 실행되며 스킬 코드에 결함이 없어도 된다. 논문도 이 경로를 의존성이나 배포된 스킬 코드에서 비롯되는 위험과 구별한다."
+   },
+   {
+    "n": 19,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-250,490-493 — 제공된 조사 기록은 공개 레지스트리와 게시된 소스에 관한 것이다. 사용자 환경의 심링크 목록, 매니페스트, playwright·archify 파일이나 check.mjs:188을 직접 열어 확인했다는 기록은 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“‘execve에서만 성공 0건’은 구조상 당연한 결과입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“harness는 … 도달 가능성이 아니라 sink의 취약성을 잽니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“headline 수치가 중복 스킬과 scan 시점에 resolve된 버전에 부풀려져 있습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“논문은 315개 중 13개가 자동 신호에 걸린다는 민감도만 보였습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“프리프린트, 동료 심사 전”"
+  },
+  {
+   "by": "score",
+   "claim": "“`~/.agents/skills`에 있는 7개 항목 중 `archify`, `impeccable`은 실제 디렉터리입니다”; “`~/.claude/skills`는 2개만 `~/.agents`를 거칩니다”; “`.kws-skills.json`은 스킬 7개가 링크돼 있다고 기록하지만, 디렉터리에는 그 스킬들이 없습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`playwright/SKILL.md:28,59`에 `npm install -g @playwright/cli@latest`가 있습니다. wrapper 스크립트도 `npx --yes --package @playwright/cli`로 버전을 고정하지 않습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“`archify`는 거의 전부 `.mjs`”; “test가 아닌 코드에서는 `execSync`나 `shell: true`가 보이지 않았습니다”; “`spawnSync`/`spawn` 호출은 여러 곳에 있습니다”; “`archify/package-lock.json`이 있는 것은 좋은 상태입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“디렉터리를 공유하면 한 스킬의 토큰을 모든 에이전트와 다른 스킬이 읽을 수 있습니다. Listing 1의 공유 agent home 사례가 바로 이 경우입니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "headline 수치가 중복 스킬과 scan 시점에 resolve된 버전에 부풀려져 있습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "born vulnerable 78.3%는 부풀려져 있습니다 … 취약한 exact pin의 85.8%는 저자 5명의 pip freeze … 127줄 파일 하나가 40개 스킬에 복사 … 스킬 단위 비율은 …독립적인 값이 아닙니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "(환경변수 agent-vs-operator) 이 경계는 315라는 숫자에 직접 영향을 줍니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "execve 조건은 셸 조건에서 성공한 97개만 다시 돌렸습니다. 따라서 \"execve에서만 성공 0건\"은 구조상 당연한 결과입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "논문은 315개 중 13개가 자동 신호에 걸린다는 민감도만 보였습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "그중 95개는 이 셸 경로였고, 스킬 자체의 sink에 도달한 것은 10개(5.0%)뿐이었습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "저자도 Claude Code나 Codex 같은 실제 호스트가 아니라고 인정합니다(§5.2)."
+  },
+  {
+   "by": "score-claude",
+   "claim": "6번의 시도 중 몇 번 성공해야 그 스킬을 \"exploited\"로 볼지 정하는 규칙을 본문에서 찾지 못했습니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "'Supply chain 공격 표면'이라는 제목 아래 두기에는 성격이 다릅니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "먼저 실제로 확인한 사실입니다: ~/.agents/skills 7개 항목, ~/.claude·~/.codex 심링크 구성, stale .kws-skills.json, playwright/SKILL.md:28,59, archify의 .mjs와 lock 파일, check.mjs:188 등."
+  }
+ ]
+}

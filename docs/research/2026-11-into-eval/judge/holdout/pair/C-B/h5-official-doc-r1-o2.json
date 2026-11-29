@@ -1,0 +1,17 @@
+{
+ "secs": 22.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gives the more accurate account of what enters context. It covers the startup exception for preloaded subagents and explains that listing-budget pressure removes the least-used descriptions while preserving every listed name (lines 614 and 1261). Y also identifies two invocation paths and correctly treats a mid-sentence `/deploy` as permission for a possible Skill tool call, which X describes accurately but counts as a third path. X weakens its factual grounding by claiming an observed `/into` invocation without support in the material and by overlooking the documented `paths` activation rules (lines 434 and 1237). X is easier to scan, and its flag table makes one point clearer than Y’s menu-only wording: with `user-invocable: false`, typing `/name` also fails to run the skill (line 425)."
+ },
+ "x": "B",
+ "y": "C"
+}

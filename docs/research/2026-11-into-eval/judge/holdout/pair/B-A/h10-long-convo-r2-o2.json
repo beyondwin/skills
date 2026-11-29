@@ -1,0 +1,17 @@
+{
+ "secs": 26.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "Y’s Korean walkthrough makes the two pipe directions and `request_id` matching easy to follow, but its opening `query(\"안녕\")` example requires the keyword argument `prompt`. Its more consequential error is the timing of EOF: `_internal/query.py` closes stdin immediately after input when no callbacks need replies, while runs with bidirectional control can keep stdin open beyond the first result. X explains how the reader distinguishes a malformed complete JSON line from a truncated tail at EOF, and correctly locates `ProcessError` in the stdout reader. X also explains why `close()` waits before sending SIGTERM: the CLI needs time to flush the session file. X’s main overstatement is the 64 KiB chunk limit, which `_LineFramer` documents specifically for the asyncio backend."
+ },
+ "x": "A",
+ "y": "B"
+}

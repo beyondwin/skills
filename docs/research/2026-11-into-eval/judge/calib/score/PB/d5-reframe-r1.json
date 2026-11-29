@@ -1,0 +1,97 @@
+{
+ "secs": 47.8,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“첫 시도 1번 + 재시도 2번”이라고 정정하고, 표에서 `(A, 0)` → `(A, 1)` → `(A, 2)`를 거쳐 “3번째 시도 실패: 2+1 < 3 아님”일 때 `A`가 parked로 이동하는 과정을 보여 준다."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“버킷(`rate=5, capacity=10`)은 모듈에 하나뿐이라 모든 요청이 같이 씁니다.” 흐름도에 `handle_request`, `TokenBucket.allow()`, “없음 → 429 (큐에 안 들어감)”, “있음 → 202, (job, 0)을 pending 끝에 추가”가 나온다."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“pending 앞에서 하나 꺼내 handler(job)”과 “parked에는 `A`만 남고 에러 메시지는 남지 않습니다”는 정확하다. 흐름도의 “pending 뒤로 다시”와 본문의 “큐 맨 앞에 다시 들어가서”가 충돌하며, 처리한 job의 성공 여부와 관계없이 `True`를 반환한다는 설명이 빠졌다."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스펙(2026-10-01)이 backoff를 요구하는 이유가 이것이고, 아직 구현되지 않았습니다”와 “스펙은 마지막 에러를 남기라고 합니다”는 두 가지 구현 차이를 짚는다. 지수 backoff 공식과 상한, 실행 시각 전까지 job을 큐에 두는 비차단 처리, 기존 생성자 호출 호환성은 빠졌다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`tokens`는 읽고 계산하고 쓰는 세 단계로 바뀌기 때문에, 여러 스레드가 동시에 부르면 race가 생길 수 있습니다.” 이어 “서버가 실제로 어떤 실행 모델로 도는지는 코드에 없습니다”라고 한계를 밝힌다."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“docstring에는 ‘retried up to `max_retries` times’라고 되어 있어서 4번으로 읽히는데” 실제 조건은 “재시도를 2번에서 멈춥니다”라고 설명한다. “어느 쪽이 맞는지부터 정해야 합니다”라고 의도가 미정임을 드러내고 큐 테스트가 없다는 점도 언급하지만, 스펙에도 횟수 기준이 없다는 근거는 빠졌다."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“토큰은 타이머로 채우지 않습니다. `allow()`가 불릴 때마다 지난 시간 × 5만큼 채우고, 10을 넘지 않게 자릅니다.” 초기 burst는 설명하지만 승인 시 토큰 하나를 차감하는 조건과 주입 가능한 기본 시계 `time.monotonic`은 빠졌다."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`tests/test_ratelimit.py` 하나뿐이고 큐 테스트는 없습니다”와 “plan의 Task 1 검증 명령이 `npm test`인데 … `python3 -m unittest`여야 합니다(README, Task 2와 같은 명령)”라고 짚는다. 유일한 테스트가 가짜 시계로 burst 소진, 차단, 재충전을 확인한다는 내용은 빠졌다."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“`max_retries=3`이면 시도는 **3번**입니다(첫 시도 1번 + 재시도 2번).”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“모듈에 하나뿐이라 모든 요청이 같이 씁니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“backoff를 요구하는 이유가 이것이고, 아직 구현되지 않았습니다.” “parked에는 `A`만 남고 에러 메시지는 남지 않습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“여러 스레드가 동시에 부르면 race가 생길 수 있습니다.” “**확인 안 됨:** 서버가 실제로 어떤 실행 모델로 도는지는 코드에 없습니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": true,
+    "evidence": "“실패한 job은 큐 맨 앞에 다시 들어가서 다른 대기 job보다 먼저 재시도됩니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“그 뒤로는 초당 5건을 넘는 요청이 429를 받습니다.”",
+    "why": "`src/ratelimit.py:12–18` replenishes five tokens per second and retains up to ten. After an idle period, more than five requests can succeed in one second. Five per second is the sustained rate, not a hard per-second cutoff."
+   },
+   {
+    "claim": "“앞 답은 docstring을 따라 계산해서 틀렸습니다.”",
+    "why": "`materials/notes/prev-answer.md` gives the incorrect count without identifying its basis. Its count fits the docstring, but the material does not establish how the previous agent calculated it."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 3
+  },
+  "reasons": "The Korean rewrite leads with the retry-count correction, and the table makes all three attempts easy to verify against `src/queue.py:21`. Its most consequential error is the sentence placing retries ahead of waiting jobs, which contradicts both its own diagram and the deque append operation. It preserves the uncertainty about the server’s threading model, but omits the spec’s capped exponential delay and non-blocking treatment of jobs that are not yet due. The queue line reference and named test and plan files aid verification, while the hard rate cutoff and the attribution of the earlier mistake to the docstring go beyond the evidence."
+ }
+}

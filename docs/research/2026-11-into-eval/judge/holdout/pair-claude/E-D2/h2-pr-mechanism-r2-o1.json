@@ -1,0 +1,19 @@
+{
+ "secs": 86.7,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "tie",
+  "depth": "X",
+  "intent": "X",
+  "readability": "tie",
+  "reasons": "The decisive gap is that X states the contract that makes the fix work (the CLI stays `running` while a background agent is live or its completion is still unhandled, and reports `idle` only when no further turn is owed), while Y never defines `running` or `idle`, so it does not fully explain why `idle` closes the race the task ledger could not. X also covers more ceiling mechanics (options.env precedence, the 2**31-1 cap, subagent frames not clearing the timer) and which background work does not extend the run; Y is better on reopening via `running`/`requires_action`, the remaining old-CLI AsyncIterable limitation, and noting that the CLI-side claims cannot be verified from the diff. Both have comparable slips: X's table says no-callback runs end immediately although `_maybe_end_run` still checks the ledger, gives an unsupported reason for ignoring an early `idle`, and implies the ceiling rescues a never-finishing background agent even though tracked agents are not cut off. Y says a background agent holds the run open for at most 10 minutes (contradicting its own tracked-agent exception), opens by saying the change is not toward keeping stdin open longer, and attributes the PR body's wording 'only starts' to a code comment that says 'only counts'. Readability is mixed: X carries template residue (뼈대 framing, out-of-order H labels, a trailing 'next' teaser, an awkward diagram arrow), while Y has a stray progress-narration opener, dense line citations, and a closing read-scope note that conflicts with its claim to have read the whole diff."
+ },
+ "x": "E",
+ "y": "D2"
+}

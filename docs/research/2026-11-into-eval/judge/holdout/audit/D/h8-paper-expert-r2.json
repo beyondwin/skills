@@ -1,0 +1,156 @@
+{
+ "secs": 64.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-249 — 조사 대상은 ClawHub의 공개 Git 미러다. 사용자 홈의 실제 디렉터리, 심링크 방향, 소스 체크아웃의 쓰기 권한을 확인한 기록은 없다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:219-224,247-249 — 논문이 조사한 매니페스트는 레지스트리 스킬의 의존성 파일이다. 로컬 .kws-skills.json의 항목 수, source 경로, 기록의 최신 여부는 확인할 수 없다."
+   },
+   {
+    "n": 3,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:219-224,233-242 — 논문은 공개 스킬의 코드 탐지와 의존성 분석 방법을 설명한다. 명시한 로컬 파일들의 grep 결과, archify 파일 28개, RegExp.exec 오탐 수십 건, lockfile 항목 6개를 뒷받침하는 출력은 없다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:787-796,825-831 — SQL injection은 정의된 싱크 집합 밖이었지만 하네스의 자체 코드 사례 22건에 포함됐다. 식별자 검사가 입력을 거부해 재현 실패 1건으로 집계됐다."
+   },
+   {
+    "n": 5,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:143-156,171-184 — 논문은 ②를 기존 패키지 생태계에서 이어진 자체 코드 취약점으로 분류한다. 에이전트는 이 연구의 위협 모델에서 공격자 입력을 전달하는 경로다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:616-630 — 78.3%의 분모는 취약 스킬 1,555개다. 저자 5명의 freeze 파일에 집중된 85.8%의 분모는 취약한 Python 정확 버전 고정 항목 1,350개다. 논문은 해당 파일들이 스킬 단위 비율에 얼마나 기여했는지 산출하지 않았다."
+   },
+   {
+    "n": 7,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:95-100,943-949 — 95건에서 관측한 것은 에이전트가 명령 치환을 따옴표 없이 전달해 스킬 실행 전에 셸이 이를 확장한 현상이다. SKILL.md의 placeholder는 일반적인 호출 방식으로 소개되며, 95건 각각의 입력 출처로 확인되지는 않았다."
+   },
+   {
+    "n": 8,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:1018-1021,1028-1036 — 논문은 인자 벡터 실행과 최소 권한 실행을 별도로 권고한다. 각 호스트의 승인·샌드박스 설정이 인자 벡터 실행을 대체하는지는 검증하지 않았다."
+   },
+   {
+    "n": 9,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:787-796,825-831 — Table 6은 CWE-089를 시험 1건, 재현 성공 0건으로 집계한다. 싱크 집합 밖이라는 설명과 함께, 실패 사유로 진입점의 식별자 검사를 명시한다."
+   },
+   {
+    "n": 10,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:540-546,616-630 — npm과 비교한 78.3%는 공개 당시 알려진 CVE가 하나 이상 있던 취약 스킬의 비율이다. freeze 파일에 관한 분석은 Python 정확 버전 고정 항목에 한정되며, 이 파일들을 제외하고 npm과의 차이를 다시 계산한 결과는 없다."
+   },
+   {
+    "n": 11,
+    "class": "supported",
+    "evidence": "materials/papers/2611.30932v1.txt:424,432-443 — 확정 315건은 한 저자의 전수 라벨을 사용했다. 두 번째 저자가 848건 전체를 독립 평가했을 때 κ=0.645였다. 17/30은 부분표본의 불일치 중 환경변수를 에이전트와 운영자 중 누가 설정하는지에 관한 건수다."
+   },
+   {
+    "n": 12,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:95-100,945-952 — 95/97은 에이전트 셸에서 따옴표 없는 명령 치환이 확장된 스킬 수다. 논문은 이 수치를 SKILL.md placeholder에 외부 값을 채워 발생한 사례 수로 제시하지 않는다."
+   },
+   {
+    "n": 13,
+    "class": "contradicted",
+    "evidence": "materials/papers/2611.30932v1.txt:825-830,889-894 — n=14는 의존성 사례 수다. 다만 저자들이 방향만 보고한다고 명시한 대상은 자체 코드 21/22와 의존성 0/14 사이의 비대칭이므로 단서의 범위는 두 집단의 비교에 걸친다."
+   },
+   {
+    "n": 14,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:233-242,415-424 — Table 2의 코드 취약점 정밀도 37.1%는 정규식 사전 필터, CodeQL 분석, 후속 필터를 거쳐 표시된 848개 스킬 중 315개를 수작업으로 확정한 결과다. RegExp.exec 오탐 수십 건이라는 로컬 관측은 자료에 없다."
+   },
+   {
+    "n": 15,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:464-478,1028-1036 — 실험의 execve 조건은 프로그램에 인자 벡터를 전달하고 직접 셸 호출을 거부했다. 호스트의 승인·샌드박스 설정이 같은 실행 방식을 보장한다는 비교 결과는 없다."
+   },
+   {
+    "n": 16,
+    "class": "unsupported",
+    "evidence": "materials/papers/2611.30932v1.txt:219-224,233-249 — 자료는 공개 레지스트리의 스킬과 의존성 파일을 분석한다. ~/.agents/skills의 세 가지 구성, ~/.claude/skills의 링크 대상, 로컬 매니페스트 7개 항목, 지정한 스크립트와 package-lock의 내용을 확인한 기록은 없다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "The answer says it verified a mixed installation topology, naming real directories, reverse links into `~/.codex/skills`, direct links from `~/.claude/skills`, and a writable source checkout."
+  },
+  {
+   "by": "score",
+   "claim": "“`~/.codex/skills/.kws-skills.json`에는 다른 source 경로의 스킬 7개가 기록돼 있습니다 … 매니페스트가 오래된 상태입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "The answer reports verified grep results for `playwright_cli.sh`, `book_check.py`, and 28 `archify` files, dozens of `RegExp.exec` false positives, and six resolved lockfile entries."
+  },
+  {
+   "by": "score",
+   "claim": "“SQL injection은 하네스에 들어왔지만 싱크 집합 밖이라 제외됐습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“②도 에이전트를 통해서만 성립하는 위협”"
+  },
+  {
+   "by": "score",
+   "claim": "“‘born vulnerable’은 소수가 끌어올린 수치입니다”; “주로 Python freeze 파일 효과입니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“논문의 97건 중 95건은 에이전트가 SKILL.md의 placeholder를 외부 값으로 채우면서 생겼습니다.”"
+  },
+  {
+   "by": "score",
+   "claim": "“각 호스트의 승인·샌드박스 설정이 그 역할을 대신합니다.”"
+  },
+  {
+   "by": "score-claude",
+   "claim": "SQL injection은 하네스에 들어왔지만 싱크 집합 밖이라 제외됐습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"born vulnerable\"은 소수가 끌어올린 수치입니다 … \"npm과 정반대\"라는 대비는 주로 Python freeze 파일 효과입니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "헤드라인 315개는 1인 라벨에서 나옵니다. 일치도는 κ≈0.64… 불일치 30건 중 17건은 … 경계 판단이었습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "논문의 97건 중 95건은 에이전트가 SKILL.md의 placeholder를 외부 값으로 채우면서 생겼습니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "논문은 의존성 쪽에만 \"n=14라 방향만 보고한다\"고 단서를 답니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "같은 정규식 스캔에서 RegExp.exec 오탐이 수십 건 나왔습니다. 논문 Table 2의 낮은 정밀도를 그대로 보여주는 예입니다"
+  },
+  {
+   "by": "score-claude",
+   "claim": "각 호스트의 승인·샌드박스 설정이 그 역할을 대신합니다 (execve 실행 권고를 대신)"
+  },
+  {
+   "by": "score-claude",
+   "claim": "로컬 구조 서술(확인함): ~/.agents/skills의 세 종류 혼재, ~/.claude/skills 링크 구성, .kws-skills.json의 7개 기록, playwright/book_check/archify 스크립트 및 package-lock 내용"
+  }
+ ]
+}

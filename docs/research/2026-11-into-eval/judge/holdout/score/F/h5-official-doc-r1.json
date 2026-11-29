@@ -1,0 +1,136 @@
+{
+ "secs": 72.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“매 턴 컨텍스트에 이름과 `description`(+ `when_to_use`) 목록이 들어갑니다.” “`SKILL.md` 내용은 호출될 때 처음으로 컨텍스트에 들어옵니다.” For preloaded subagents, “시작할 때 본문 전체가 주입됩니다.”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“메시지 맨 앞에 `/deploy staging`처럼 쓰면 바로 실행됩니다” and “이번 메시지에서 Claude가 실행해도 된다” distinguish direct invocation from permission. “대화가 목록의 설명과 맞으면 Claude가 Skill 도구로 호출합니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“사용자 메시지에 `/deploy`가 단어로 들어 있지 않은 한 차단” and “`/` 메뉴에서 숨겨지고 사용자는 호출할 수 없으며, Claude만 호출합니다.” The table gives the correct description visibility for both flags. It omits that `disable-model-invocation: true` also prevents subagent preloading."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“메시지 하나로 대화에 들어갑니다,” “이후 턴에도 컨텍스트에 있고, 파일을 다시 읽지 않습니다,” and “인자나 `!` 출력이 달라졌으면 전체 내용이 다시 붙습니다.” It also covers the identical-content note and standing instructions, but leaves the recurring token cost of the loaded body implicit."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“각 스킬의 가장 최근 호출본이 앞부분 5,000토큰까지만 다시 붙습니다.” “전체 합산 예산은 25,000토큰이고, 최근에 호출한 스킬부터 채웁니다.” It explains dropping older skills and front-loading instructions, but omits re-invocation to restore the full body."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“항목 하나당 1,536자에서 잘립니다,” “목록 전체 예산은 모델 컨텍스트 윈도우의 1%입니다,” and “가장 적게 호출된 스킬부터 설명이 빠집니다.” It includes `name-only`, but omits the budget and cap settings and the listing diagnostics."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`$ARGUMENTS`, `$0`, `$1`, `$name`,” “`ARGUMENTS: <입력>`을 덧붙입니다,” and “권한 프롬프트는 띄우지 않습니다.” It covers output substitution and invocation-wide failure, but omits the exit-code-1 exception for search and comparison commands."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“`allowed-tools`와 `disallowed-tools`는 다음 사용자 메시지를 보내면 해제되고, 다시 호출해야 다시 적용됩니다.” It discusses preapproval but omits that tools outside `allowed-tools` remain callable under normal permission rules."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“새 서브에이전트가 만들어지고 렌더링된 본문이 그 에이전트의 프롬프트가 됩니다,” “대화 기록을 보지 못합니다,” and “`-p` 실행이나 SDK에서는 결과를 기다립니다.” It covers default background execution but omits `background: false` and the default `general-purpose` agent."
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "“시작한 디렉터리부터 레포 루트까지의 상위 디렉터리를 모두 찾습니다” and “그 하위 디렉터리의 파일을 처음 읽거나 수정할 때 로드” distinguish startup discovery from nested discovery. It also identifies `paths` as “스킬을 활성화하는 파일 glob” and gives `/reload-skills` for missing updates."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“`SKILL.md` 내용은 호출될 때 처음으로 컨텍스트에 들어옵니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“`disable-model-invocation: true`: 설명이 컨텍스트에 아예 들어가지 않습니다” and “`user-invocable: false`는 반대입니다. `/` 메뉴에서 숨겨지고 사용자는 호출할 수 없으며, Claude만 호출합니다.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“파일을 다시 읽지 않습니다” and “각 스킬의 가장 최근 호출본이 앞부분 5,000토큰까지만 다시 붙습니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“항목 하나당 1,536자에서 잘립니다.” “목록 전체 예산은 모델 컨텍스트 윈도우의 1%입니다.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“`allowed-tools`와 `disallowed-tools`는 다음 사용자 메시지를 보내면 해제되고, 다시 호출해야 다시 적용됩니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“새 서브에이전트가 만들어지고” and “대화 기록을 보지 못합니다.”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“스킬 이름과 설명(description)은 세션 내내 항상 컨텍스트에 있습니다.”",
+    "why": "The opening says descriptions are always present. Lines 609, 952–957 and 1261 document hidden entries, name-only entries and descriptions dropped under budget pressure. The answer correctly gives these exceptions later."
+   },
+   {
+    "claim": "“Claude는 설명으로 매칭하지 못해 자동 호출이 되지 않습니다.”",
+    "why": "Line 1238 says malformed YAML prevents matching against the authored `description`. It does not rule out all model invocation. Line 420 also documents a fallback to the first nonempty body line when the description is missing."
+   },
+   {
+    "claim": "“권한 규칙에서 allow가 아니면 취소되므로 `allowed-tools`로 미리 허용해야 합니다. auto mode는 예외입니다.”",
+    "why": "Lines 814–822 allow an existing permission rule to approve the command. `allowed-tools` is one option for an unmatched command. Auto mode can defer an approval decision, but explicit denials still abort, and the page gives further exceptions for certain forks and missing shell tools."
+   },
+   {
+    "claim": "“다시 호출하면” an identical rendered result gets “이미 로드됨”.",
+    "why": "Line 631 specifies deduplication when Claude re-invokes the skill. The answer presents it as applying to re-invocation generally, including a user's repeated slash command, which the page does not establish."
+   },
+   {
+    "claim": "“동기화 스킬 (터미널/VS Code) … 모두 동작하지 않고 그대로 텍스트로 전달됩니다.”",
+    "why": "Line 321 says an injected command line can instead be replaced by the `disableSkillShellExecution` placeholder when that setting is enabled."
+   },
+   {
+    "claim": "“추가, 수정, 삭제가 현재 세션에 바로 반영됩니다.”",
+    "why": "Line 338 scopes live detection to the listed skill directories and explicitly excludes bare mode. The answer presents it as unconditional."
+   },
+   {
+    "claim": "“`model` 필드: 사용자가 `/name`으로 실행할 때만 적용되고”",
+    "why": "Line 428 supports the distinction for the main session model. It separately specifies that with `context: fork`, the field sets the subagent's per-invocation model. The answer's “때만” omits that scope distinction."
+   },
+   {
+    "claim": "“문서 전체(1,298줄)”",
+    "why": "The supplied file has 1,297 lines. Its last related-resource entry is on line 1297."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The Korean examples make the most consequential invocation distinction clear: a leading `/deploy` runs directly, while an inline mention grants permission for that message. The lifecycle explanation gives both compaction limits and the retention order, but misses the practical recovery step of invoking the skill again. The opening claim that descriptions are always present conflicts with the answer's own budget and visibility sections, and the permission discussion overstates the need for `allowed-tools`. Precise line references make the account easy to audit, and the introduction clearly identifies it as a reading of the documentation rather than a runtime test."
+ }
+}

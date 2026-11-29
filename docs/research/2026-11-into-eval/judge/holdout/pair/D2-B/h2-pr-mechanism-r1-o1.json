@@ -1,0 +1,17 @@
+{
+ "secs": 22.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "Y",
+  "reasons": "X gets the decisive protocol detail right: the CLI sends control requests on stdout, and the SDK writes replies to the CLI’s stdin. Y says the CLI also asks its questions over stdin, which obscures exactly what closing the pipe breaks. Both explain how a subagent can leave the task ledger before its completion wakes the parent, but X goes further by showing how `requires_action` suppresses the timer and how caller-visible state frames still drive the run-end decision. Y’s before-and-after trace and explicit account of which background work prolongs a query make its Korean explanation easier to scan. Both overstate the version limit: the PR records that CLI 2.1.282 passed the idle-based test when the caller explicitly enabled state events, although the SDK-requested variant was skipped."
+ },
+ "x": "D2",
+ "y": "B"
+}

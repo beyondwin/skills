@@ -1,0 +1,122 @@
+{
+ "secs": 88.1,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"a section of CLAUDE.md has grown into a procedure rather than a fact\"면 스킬로 (`:11`) … 두 문서가 갈리는 지점은 \"배포 절차를 어디에 두느냐\"입니다. AGENTS.md 쪽은 다 넣으라고 하고, 스킬 문서는 절차라면 빼라고 합니다. / 스킬은 세션 시작 시 `description`만 목록에 올라가고, 본문은 호출될 때 로드됩니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "항상 지켜야 하는 짧은 규칙인 `## Always`와 `## Code style`은 AGENTS.md에 그대로 둡니다 … 소개 문서 예시에서도 Code style은 AGENTS.md 본문에 있습니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "스킬 `release`, `disable-model-invocation: true` … \"You don't want Claude deciding to deploy\" … 4번 \"에이전트는 승인 버튼을 누르지 않는다\"는 AGENTS.md Always에도 남깁니다 / 스킬이 아니라 hook으로 옮기라고 함 (`:1255`)"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "스킬 `incident-runbook`, 장애 유형별 파일로 분리 … SKILL.md는 목차만 두고 `payments.md`, `search.md`처럼 나눕니다. 문서는 SKILL.md를 500줄 아래로 유지하라고 하고 / 런북을 옮기는 효과가 가장 큽니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "AGENTS.md에서 내용을 빼는 순간 그 도구들은 해당 절차를 보지 못할 수 있습니다. `.claude/skills/`를 다른 도구가 읽는지는 이번 자료로 확인되지 않습니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "지금 `CLAUDE.md`는 `@AGENTS.md` 한 줄입니다 … `@` import 문법은 이번 자료에 설명이 없어서 … 런북 400줄을 포함한 AGENTS.md 전체를 매 세션 항상 컨텍스트에 싣습니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "스킬 `db-migration`, 모델 호출 허용 … 마이그레이션을 쓸 때만 필요한 절차입니다 / \"기존 migration 파일을 수정하지 않는다\" 같은 규칙은 AGENTS.md에 남김"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "당분간 유지 — 한 줄이라 비용이 거의 없습니다. 항목이 늘거나 … 스킬로 옮깁니다(판단)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "스킬이 한 번 로드되면 본문은 이후 턴에도 남아 있습니다. compaction이 일어나면 스킬마다 앞쪽 5,000토큰만 다시 붙습니다 … SKILL.md 위쪽에 둡니다 (no 1% listing budget, per-turn description cost, or 25,000 shared budget)"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "실제 파일은 `src/api.ts`입니다. `package.json`에는 `test` 스크립트만 있습니다 … `scripts/`와 `docs/ops/gh-ost.md`는 받은 자료 안에 없습니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "읽음: `project/`의 파일 5개 전부",
+    "why": "materials/project contains only four files (AGENTS.md, CLAUDE.md, package.json, src/api.ts); the .claude directory holds no files."
+   },
+   {
+    "claim": "절차를 스킬로 옮기더라도 그 안의 금지 규칙은 AGENTS.md에 한 줄씩 남겨야 합니다 … \"기존 migration 파일을 수정하지 않는다\" 같은 규칙입니다",
+    "why": "The migration-edit prohibition is not inside any procedure being moved; it already sits in the ## Always section (AGENTS.md:6), and the DB migration section (:20-24) contains no such rule."
+   },
+   {
+    "claim": "(런북 스킬) 노드 추가 요청이나 rollback처럼 부작용이 있는 단계는 본문에 \"사람 확인 후\"라고 명시해야 합니다",
+    "why": "No rollback step appears in the shown runbook entries (AGENTS.md:27-28); rollback is step 5 of the release procedure, and the other runbook entries are omitted."
+   },
+   {
+    "claim": "compaction이 일어나면 스킬마다 앞쪽 5,000토큰만 다시 붙습니다 (확인함)",
+    "why": "Minor overstatement: claude-code-skills.md:633 says re-attached skills share a 25,000-token budget and older skills can be dropped entirely, so not every skill is re-attached."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 5,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 5
+  },
+  "reasons": "The answer leads with a clear keep/move verdict, gives a section-by-section table matching the key decisions, and keeps the approval prohibition always-on while making the release skill user-only. It surfaces the central tension between the two documents, the portability risk for non-Claude agents, and the real repo mismatches (src/api.ts, missing scripts), with accurate line citations and explicit 확인함/추정/판단 labels. The main mechanism gap is the cost side of skills: it omits the per-turn description listing budget (1% of context) and the 25,000-token shared compaction budget, which makes 'each skill keeps 5,000 tokens' slightly misleading. There are small errors, such as claiming five project files were read when there are four, and treating the Always-section migration rule as if it lived inside a moved procedure. The Korean is mostly natural and scannable, though some tangents (context: fork, /doctor) add length and the sentence '정반대로 막아야 하는 것은 release 쪽입니다' is muddled."
+ }
+}

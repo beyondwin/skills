@@ -1,0 +1,108 @@
+{
+ "secs": 45.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“평소에는 설명(description)만 컨텍스트에 있고, 본문은 쓸 때 읽힙니다. CLAUDE.md의 한 섹션이 ‘사실이 아니라 절차로 커졌을 때’ 스킬로 빼라고 합니다” / “이렇게 하면 설명도 평소 컨텍스트에서 빠집니다”"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“Always (4줄, :3-7) | **그대로** | 어떤 작업에서든 지켜야 하는 규칙” / “Code style (2줄, :9-11) | **그대로** (경로는 고치기) | 코드를 쓸 때마다 필요”"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“**스킬 `release`**, `disable-model-invocation: true` | 월 1회만 쓰고 배포라는 부수 효과가 있음” / “프로덕션 배포 승인은 사람만 한다. 에이전트는 누르지 않는다.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“**스킬 `incident-runbook`** + 항목별 보조 파일 | 가장 크고, 장애 때만 필요” / “`SKILL.md`를 500줄 아래로 두고, 자세한 내용은 따로 파일로 빼라고 합니다”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“AGENTS.md는 여러 에이전트가 공통으로 읽습니다. 스킬도 공개 표준(Agent Skills)이라고 하지만(skills:22), 우리 팀의 다른 도구가 `.claude/skills/`를 읽는지는 두 문서 어디에도 없습니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`CLAUDE.md`에는 `@AGENTS.md` 한 줄만 있습니다(CLAUDE.md:1). 그래서 오타 하나를 고치는 세션에도 약 400줄짜리 런북(AGENTS.md:29)과 월 1회 쓰는 릴리스 절차가 매번 같이 읽힙니다.”"
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“**스킬 `db-migration`**, `paths: src/db/**` | 마이그레이션을 만들 때만 필요한 절차” / “기존 마이그레이션은 수정하지 않는다.”"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“디자인 리뷰 체크리스트 (1줄, :31-32) | 지금은 그대로, 길어지면 스킬로 | 한 줄이라 매번 읽혀도 비용이 거의 없음”"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“압축 뒤에는 스킬마다 앞쪽 5,000토큰만 다시 붙습니다(skills:633 부근). 릴리스 스킬이라면 ‘중단 조건’과 ‘롤백 기준 1%’를 맨 위에 두세요.”"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“AGENTS.md:11은 `src/lib/api.ts`를 가리키지만, 실제 파일은 `src/api.ts`입니다.” / “`package.json`에는 `test` 스크립트만 있습니다. AGENTS.md에 나오는 `db:new`, `changeset`과 `scripts/*.sh`, `docs/ops/gh-ost.md`, `src/db/migrations/`는 받은 자료에 없습니다.”"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“금지 규칙이 스킬을 부르지 않은 세션에서 사라집니다.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“`CLAUDE.md`에는 `@AGENTS.md` 한 줄만 있습니다(CLAUDE.md:1).”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“평소에는 설명(description)만 컨텍스트에 있고, 본문은 쓸 때 읽힙니다.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“런북 12개 항목은 원문에서 생략돼 있어 볼 수 없었습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“CLAUDE.md의 한 섹션이 ‘사실이 아니라 절차로 커졌을 때’ 스킬로 빼라고 합니다(claude-code-skills.md:9-11).”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“쓰지 않는 400줄을 매 세션 읽게 됩니다.”",
+    "why": "The supplied AGENTS.md contains two runbook entries and an omission notice at lines 26–29. The notice reports an approximate length for the full runbook. The import loads the text actually present, so a 400-line context cost is conditional on the team’s working copy containing the omitted entries."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The opening table gives a decision for every repository section and preserves human production approval even when the release procedure moves. The main gap in the comparison is that agents-md.txt:189–190 explicitly welcomes deployment steps, while the rationale for extracting them comes from the skills guide. The answer explains invocation and the 5,000-token compaction limit, but omits the shared 25,000-token cap, the description-listing budget, and the guide’s recommendation to enforce mandatory rules with hooks. Its portability advice and API-path correction are concrete and traceable, although it overstates the verified runbook cost. The Korean is generally precise and easy to scan, with some repetition after the table and an unnecessary aside about the documentation index."
+ }
+}

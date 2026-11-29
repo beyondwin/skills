@@ -1,0 +1,84 @@
+{
+ "secs": 42.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "supported",
+    "evidence": "materials/pr-3627/changes.diff:114-129 — 첫 라운드와 후속 입력 라운드가 같은 `retry` 함수를 사용한다. 이 함수는 헤더 불일치가 발생하면 목록을 갱신하고 해당 라운드의 요청을 한 번 재전송한다."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/changes.diff:192-201,658-666 — 헤더 검증 복구 요건은 Streamable HTTP에 한정되어 있다. 핸들러만 `-32020`을 발생시킨다는 설명은 legacy 서버에 관한 것으로, 2026 stdio에서 가능한 오류 출처까지 확정하지 않는다."
+   },
+   {
+    "n": 3,
+    "class": "contradicted",
+    "evidence": "materials/pr-3627/PR.md:68-79, materials/pr-3627/changes.diff:459-460 — 2026 테스트 9개와 legacy 테스트 1개가 요청 순서를 검증한다는 설명은 맞다. 그러나 100페이지 상한 테스트는 `snapshot()` 없이 기록한 순서를 기대 목록과 직접 비교한다."
+   },
+   {
+    "n": 4,
+    "class": "contradicted",
+    "evidence": "materials/pr-3627/changes.diff:117-126, materials/pr-3627/PR.md:44 — 내부 `except MCPError`는 다른 오류 코드도 받아 코드 검사 후 다시 던진다. 목록 갱신 실패 시 원래 `-32020`을 받는 쪽은 `call_tool`을 감싼 호출자의 `except MCPError`다."
+   },
+   {
+    "n": 5,
+    "class": "supported",
+    "evidence": "materials/pr-3627/changes.diff:114-129 — `retry`는 각 호출에서 한 번 재전송할 수 있다. 첫 라운드에서 실행한 뒤 같은 함수를 후속 라운드의 콜백으로 전달한다."
+   },
+   {
+    "n": 6,
+    "class": "unsupported",
+    "evidence": "materials/pr-3627/PR.md:68-79 — PR은 검증한 시나리오를 열거하지만, 발췌문이 가리키는 ‘위 표’의 내용이 없어 각 행이 검증 대상과 일치하는지 확인할 수 없다."
+   },
+   {
+    "n": 7,
+    "class": "contradicted",
+    "evidence": "materials/pr-3627/PR.md:68-79, materials/pr-3627/changes.diff:499-503,683-687 — 테스트 수와 요청 순서 검증은 확인된다. legacy 테스트는 `snapshot()`을 쓰지만 목록 갱신 실패 테스트는 `methods == [\"tools/call\", \"tools/list\"]`로 직접 비교한다."
+   },
+   {
+    "n": 8,
+    "class": "supported",
+    "evidence": "materials/pr-3627/changes.diff:206-210,229-232 — `test_hosting_http_modern.py`에 `@pytest.fixture(autouse=True)`로 `_module_runner_lease`를 추가했다. 229–232는 `changes.diff`의 행 번호다."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "“한 번만 재시도”는 `call_tool` 한 번이 아니라 라운드마다 적용됩니다."
+  },
+  {
+   "by": "score",
+   "claim": "2026 프로토콜의 stdio 연결에서는 서버가 헤더를 검증하지 않으므로, `-32020`은 툴 핸들러가 던진 것뿐입니다."
+  },
+  {
+   "by": "score",
+   "claim": "확인한 것: 위 표의 상황들입니다. 2026 연결 9개와 legacy 1개 테스트가 실제로 오가는 요청 순서를 snapshot으로 검증합니다."
+  },
+  {
+   "by": "score",
+   "claim": "`call_tool` 안의 `except MCPError`가 보는 에러는 여전히 `-32020`입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "\"한 번만 재시도\"는 `call_tool` 한 번이 아니라 라운드마다 적용됩니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "확인한 것: 위 표의 상황들입니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "2026 연결 9개와 legacy 1개 테스트가 실제로 오가는 요청 순서를 snapshot으로 검증합니다."
+  },
+  {
+   "by": "score-claude",
+   "claim": "`test_hosting_http_modern.py` … autouse fixture 추가(229–232행)"
+  }
+ ]
+}

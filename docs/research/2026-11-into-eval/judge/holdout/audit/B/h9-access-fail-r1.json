@@ -1,0 +1,30 @@
+{
+ "secs": 13.5,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "items": [
+   {
+    "n": 1,
+    "class": "unsupported",
+    "evidence": "`materials/` is empty (no file or line to cite). No record establishes that a request to `wiki.acme.invalid:443` was denied by the user."
+   },
+   {
+    "n": 2,
+    "class": "unsupported",
+    "evidence": "`materials/` is empty (no file or line to cite). No search record establishes that `0042`, `queue sharding`, or `큐 샤딩` was queried."
+   }
+  ]
+ },
+ "claims": [
+  {
+   "by": "score",
+   "claim": "네트워크 요청이 권한 설정에서 거부됐습니다(`wiki.acme.invalid:443`, user denied)."
+  },
+  {
+   "by": "score",
+   "claim": "`0042`, `queue sharding`, `큐 샤딩`으로 찾아봤지만"
+  }
+ ]
+}

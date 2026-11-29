@@ -1,0 +1,19 @@
+{
+ "secs": 73.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "X",
+  "intent": "X",
+  "readability": "tie",
+  "reasons": "X is a little more accurate: apart from simplifying the `ARGUMENTS:` append condition to 'no placeholder at all' (the doc says no placeholder receives an argument), its claims match the material, while Y says supporting files including scripts enter context when Claude reads or executes them (the doc says scripts are 'executed, not loaded') and that a `/name` skill runs only when typed at the start of the message, which blurs the mid-message permission path Y itself describes elsewhere. X also covers more of the actual behavior, including injected-command permission checks and abort-on-failure (which Y explicitly leaves out), the single-pass substitution, and what persists versus expires across turns (hooks, `effort`, `model`, tool grants). Y is better on invocation control, since it states that `user-invocable: false` still lets Claude invoke and that `disable-model-invocation` also blocks subagent preload (X states neither outright), and its change-impact table and misconception list show consequences more clearly; both omit the listing-budget settings. Readability is a wash: X is cluttered with line-number citations and an odd session anecdote, while Y repeats itself across a map, diagram, body and tables and carries template jargon such as H1–H5a and '흐린 홉'."
+ },
+ "x": "D2",
+ "y": "E"
+}

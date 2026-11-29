@@ -1,0 +1,17 @@
+{
+ "secs": 23.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gives the better installation judgment by distinguishing the helper’s own localhost probe from the arbitrary shell commands an agent can pass through `--server`. X incorrectly says the frontmatter contains only `name` and `description`, although `SKILL.md:4` declares `license`, and the supplied files do not substantiate its claim about a single Git commit. Y also explains why shell descendants can survive cleanup and how untrusted content in a local app can reach the agent through console logs. X’s concise Korean walkthrough is easier to follow and explicitly covers the server/port count check and the trailing command’s exit code. Y overstates one failure mode, however: `static_html_automation.py:17` writes its first screenshot before the form interactions, so its claim that a missing output directory causes failure only at the end does not hold for both examples."
+ },
+ "x": "D2",
+ "y": "D"
+}

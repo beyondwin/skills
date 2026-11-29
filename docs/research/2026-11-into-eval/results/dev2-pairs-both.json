@@ -1,0 +1,52 @@
+{
+ "B>A": {
+  "n": 12,
+  "both_B": 2,
+  "both_A": 5,
+  "judge_dependent_or_tie": 5,
+  "codex_B": 6,
+  "claude_B": 3,
+  "codex_A": 5,
+  "claude_A": 7
+ },
+ "D>B": {
+  "n": 12,
+  "both_D": 7,
+  "both_B": 0,
+  "judge_dependent_or_tie": 5,
+  "codex_D": 7,
+  "claude_D": 12,
+  "codex_B": 3,
+  "claude_B": 0
+ },
+ "D2>A": {
+  "n": 12,
+  "both_D2": 4,
+  "both_A": 1,
+  "judge_dependent_or_tie": 7,
+  "codex_D2": 5,
+  "claude_D2": 7,
+  "codex_A": 5,
+  "claude_A": 2
+ },
+ "D2>B": {
+  "n": 12,
+  "both_D2": 9,
+  "both_B": 0,
+  "judge_dependent_or_tie": 3,
+  "codex_D2": 9,
+  "claude_D2": 12,
+  "codex_B": 2,
+  "claude_B": 0
+ },
+ "D2>D": {
+  "n": 12,
+  "both_D2": 2,
+  "both_D": 2,
+  "judge_dependent_or_tie": 8,
+  "codex_D2": 6,
+  "claude_D2": 3,
+  "codex_D": 4,
+  "claude_D": 6
+ }
+}

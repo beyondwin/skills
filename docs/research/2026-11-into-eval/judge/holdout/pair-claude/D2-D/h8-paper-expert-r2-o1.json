@@ -1,0 +1,19 @@
+{
+ "secs": 108.3,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "medium",
+  "accuracy": "X",
+  "depth": "tie",
+  "intent": "tie",
+  "readability": "tie",
+  "reasons": "Y's most serious error is claiming that born-vulnerability is 'pulled up by a few' and that the contrast with npm is mainly a Python freeze-file effect; 78.3% is a skill-level share (1,217 of 1,555), the file was copied into only 40 skills, and the npm 53.6% vs 58.0% newest-release figure does not support that conclusion. Y also says the SQL-injection harness case was excluded as outside the sink set, although it is the one failure counted in 21/22. X has smaller slips (it presents the 'two mechanisms' passage as the definition of all exposure points, and calls the bash -c tool sandbox-free although dynamic runs were in an isolated sandbox), while correctly spotting the 3.3% vs 3.0% denominator mismatch and the over-broad 'no disagreement entered a confirmed count' statement. Y offers strong points of its own (the abstract, caption and legend inconsistency over ⑤, the conditioning in the paired execve control, argument-vector and per-host advice), and X counters with a concrete SKILL.md quoting example, so depth and application are roughly even. Both skip much of the recall measurement and the single-registry external-validity limit."
+ },
+ "x": "D2",
+ "y": "D"
+}

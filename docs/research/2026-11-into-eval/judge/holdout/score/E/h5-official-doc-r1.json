@@ -1,0 +1,116 @@
+{
+ "secs": 67.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "“이름과 설명만 매 턴 컨텍스트에 들어가 있어요. 본문은 사용자나 Claude가 호출할 때 한 번 렌더되어 메시지 하나로 대화에 들어가고” and “서브에이전트의 `skills` 필드로 시작 시 본문 전체를 미리 넣는 방식”"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“사용자가 메시지 맨 앞에 `/name`을 쓰거나, Claude가 설명을 보고 Skill 도구를 불러요.” For a later mention, “이번 메시지에 한해 Claude에게 허가를 주는 것이고, 실행할지는 Claude가 문맥을 보고 판단해요.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“목록에서 설명이 빠지고, 메시지에 `/name`이 없으면 Claude의 호출이 차단돼요. 서브에이전트 프리로드도 막혀요.” The table marks `user-invocable: false` as affecting only “H3a” and says “`/` 메뉴에서 숨겨지고 사용자가 실행할 수 없어요. Claude는 여전히 호출할 수 있어요.”"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“Claude Code는 다음 턴에 파일을 다시 읽지 않아요.” “렌더 결과가 달라졌으니 이번에는 새 본문 전체가 붙어요.” “같은 렌더 결과로 다시 호출하면 본문 사본 대신 \"이미 로드됨\" 메모만 붙어요.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“스킬마다 가장 최근 호출을 요약 뒤에 다시 붙이는데, 스킬당 앞 5,000토큰까지예요. 전체 합계는 25,000토큰이고 최근에 호출한 스킬부터 채워요.” It also advises “중요한 지시를 `SKILL.md` 위쪽에” but omits re-invocation as the remedy after compaction."
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`description`과 `when_to_use`를 합친 텍스트이고, 1,536자에서 잘려요. 목록 전체 예산은 모델 컨텍스트 창의 1%예요. 예산을 넘으면 덜 쓰는 스킬의 설명부터 빠지고, 이름은 항상 남아요.” It identifies “`/context`의 Skills 행” but omits the budget and cap adjustment settings."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`$ARGUMENTS`, `$0`, 이름 붙인 인자, `${CLAUDE_SKILL_DIR}`를 치환해요.” “출력이 그 자리를 대체해요. 실행 중에 권한 확인 창은 뜨지 않아요.” It explains that failure aborts the invocation but omits the exit-code-1 exception for search and comparison commands."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“본문은 남지만 `allowed-tools` 허가는 다음 메시지를 보내는 순간 사라져요.” It gives the lifetime but omits the distinction between pre-approval and tool availability, as well as the lifetime of `disallowed-tools`."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“대화 기록을 보지 못하는 새 서브에이전트가 본문을 프롬프트로 받고, 결과만 돌려보내요(H5a). 기본은 백그라운드 실행이에요.” It omits the `agent` default, `background: false`, and waiting in non-interactive runs."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“시작 디렉터리부터 저장소 루트까지 부모 디렉터리를 모두 보고” and “Claude가 그 안의 파일을 처음 읽거나 편집할 때 로드돼요.” It covers `paths`, live edits, and `/reload-skills` but does not explicitly say an undiscovered nested skill is absent from the `/` menu."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“기본 설정의 스킬은 이름과 설명만 매 턴 컨텍스트에 들어가 있어요.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“목록에서 설명이 빠지고” and “Claude를 막으려면 `disable-model-invocation: true`를 써야 해요.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“Claude Code는 다음 턴에 파일을 다시 읽지 않아요.” “앞부분만 남거나 아예 빠질 수 있어요.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“1,536자에서 잘려요. 목록 전체 예산은 모델 컨텍스트 창의 1%예요.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“지시는 남고 권한은 그 턴에만 유효해요.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“대화 기록을 보지 못하는 새 서브에이전트가 본문을 프롬프트로 받고”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“지금 이 답변을 만든 스킬 호출도 본문 끝에 그 줄이 붙어서 들어왔어요.”",
+    "why": "Line 693 documents when Claude Code appends `ARGUMENTS:`. The supplied material contains no invocation record establishing that this happened while producing the answer."
+   },
+   {
+    "claim": "“`skillOverrides: \"name-only\"`”",
+    "why": "Presented as a setting in the table, this has the wrong shape. Lines 948–955 and 963–972 define `skillOverrides` as a mapping in which a skill name is the key and `\"name-only\"` is its value."
+   },
+   {
+    "claim": "“auto mode에서는 중단하지 않고 Claude가 그 명령을 먼저 실행하라는 지시와 함께 로드되지만, fork 같은 예외가 있어요.”",
+    "why": "This describes auto mode as an exception to the preceding rule for any non-allow result. Lines 814 and 822 distinguish an explicit deny, which still aborts, from a command that would otherwise require approval, which can be deferred. The fork exception specifically concerns a forked skill that sets `agent`."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 3,
+   "traceability": 3
+  },
+  "reasons": "The opening answers the central question immediately, and the distinction between a leading `/name` and a later permission-granting mention is precise. The edited-file example explains why a live update does not replace an existing conversation message, though the answer misses the practical remedy of invoking the skill again after compaction. The permission discussion overstates the auto-mode exception and leaves out the difference between pre-approving a tool and restricting its availability. The Korean is generally clear, but two diagrams and repeated H1–H6 labels make the invocation path harder to scan than necessary. Those labels point to the answer’s own sections, and the claim about how this particular answer was generated has no evidence in the supplied document."
+ }
+}

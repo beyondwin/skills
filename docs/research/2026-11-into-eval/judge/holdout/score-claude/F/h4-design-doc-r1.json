@@ -1,0 +1,130 @@
+{
+ "secs": 61.8,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "CPython에 **`PyAsync`** 객체를 추가하자는 제안입니다. 이 객체는 \"await할 작업 + 결과 콜백\"을 큐에 쌓아두고, 누군가 이 객체를 await하면 큐를 순서대로 실행합니다."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "await 부분만 Python으로 작성하고 C에서 호출 | 성능을 위해 C로 쓰는 건데 그 목적과 어긋남 … 바인딩 생성기(PyO3, pybind11 등)에 맡김 | 그쪽도 각자 구현했고 빈틈이 많음"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "바인딩 라이브러리는 CPython 밖의 API를 감쌀 수 없고, PyAwaitable의 vendoring 방식은 PyO3에서 사실상 쓸 수 없습니다 … `PyObject_GetOptionalAttr`, `PyMutex`, PEP 788 … 레퍼런스 구현은 CPython 내부 헬퍼를 사용합니다 … 설계 결함을 걸러내는 실험장"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "이건 `await`보다 제너레이터 API에 가깝고, 상태 머신을 사용자에게 떠넘깁니다 … `static` 변수 사용을 부추겨 free-threading과 충돌할 수 있습니다 … 제안된 API 위에 직접 구현할 수 있습니다."
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "콜백들은 독립된 컴포넌트가 아니라 한 함수의 조각 … 인자가 2개씩 늘고, 큐 엔트리마다 포인터 2개만큼 커집니다 … 소멸자 인자가 더 붙거나, 콜백 실행 전에 취소될 때 메모리가 샙니다 … 클로저 큐를 넣고 trampoline 콜백을 등록"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "`PyAsync`는 `collections.abc.Coroutine`만 구현합니다. `types.CoroutineType`은 아닙니다 … asyncio C API를 만드는 것이 아닙니다. 그래서 Trio, Twisted, Tornado 같은 다른 이벤트 루프에서도 동작합니다."
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "C API는 C API여야 하고, 대부분의 생태계(바인딩 생성기 포함)는 C++ 인터페이스를 쓸 수 없습니다 … 네이티브 코루틴은 바이트코드가 있는 프레임에 묶여 있습니다. C 코드를 감싸려면 프레임을 흉내 내야 합니다."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "Coroutine 프로토콜 전체를 지원하므로 기존 이름이 오해를 부름 … 배열 방식이 복잡하고 버그의 원인이었음 … strong 반환 | free-threading 대응 … 반환값 `0` / `-1` / `-2` | `1` / `0` / `-1`"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "결과 콜백: `1`은 성공, `0`은 에러 콜백으로 넘김, `-1`은 에러 콜백을 건너뛰고 바로 전파 … 어기면 `SystemError` … 객체를 구동(실행)하는 스레드는 한 번에 하나뿐입니다. (throw()/close(), 1회 await, 실행 중 재개 금지는 없음)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "대상 버전은 Python 3.16, 상태는 Draft입니다 … 전부 Limited API / Stable ABI에 포함 … \"TBD\" 상태입니다 … `AddExpr`가 `AddAwaitSteal`로 … (하위호환·보안 우려 없음 진술과 작성일은 없음)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "현재 C API에는 코루틴 함수를 정의하는 방법이 없습니다.",
+    "why": "The PEP says there is no simple interface (lines 55-56) and that hand-implementing the coroutine protocol is possible but non-trivial (lines 87-91). The answer's own table lists that workaround."
+   },
+   {
+    "claim": "바인딩 생성기(PyO3, pybind11 등)에 맡김 | 그쪽도 각자 구현했고 빈틈이 많음",
+    "why": "pybind11 has only an open feature request for async functions, whose author hand-wrote their own awaitable class (lines 74-77). The PEP does not say pybind11 implemented it. The PEP's actual objection to this option (a usable C API for all stakeholders, not a blessed few) is replaced."
+   },
+   {
+    "claim": "PyO3, pydantic-core, pybind11에도 같은 요청이 수년째 열려 있습니다.",
+    "why": "Only PyO3 (since 2021) and pybind11 (since 2020) are described as long-open requests. For pydantic-core the PEP reports a contributor's question and a maintainer's reply, with no duration or open status (lines 70-73)."
+   },
+   {
+    "claim": "2024년 Petr Viktorin이 \"꼭 CPython에 있어야 하나?\"라고 물었습니다.",
+    "why": "Viktorin did not ask this. The quoted text is a statement, \"I don't think this needs to be in CPython itself\" (lines 169-171), so the answer puts a rewritten question in quotation marks."
+   },
+   {
+    "claim": "awaitable이 아닌 인자를 호출 시점에 거부하는 것은 오류를 일찍 드러내기 위해서이며, Cancel이 실패하지 않는 것은 에러 처리 경로에서 안심하고 호출할 수 있게 하려는 것입니다.",
+    "why": "The PEP specifies both behaviors (lines 349-352, 407-410) but gives neither rationale. The answer presents inferred intent as the design reason without marking it as inference."
+   },
+   {
+    "claim": "전부 Limited API / Stable ABI에 포함: 바인딩 생성기나 다른 언어에서도 쓸 수 있게 하는 것이 동기 중 하나이므로 자연스러운 선택",
+    "why": "The Limited API section (lines 499-503) gives no rationale. FFI and binding-generator accessibility is cited only for the single-pointer storage design (lines 554-559)."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 2
+  },
+  "reasons": "The answer targets the question well: all five rejected ideas, the PyAwaitable deviations and the case for putting the API in CPython are covered accurately and in a scannable Korean structure with an early summary. Mechanism is thinner than this reader needs: it never mentions PyAsync_New, PyAsync_SetResult or the default None result, and omits throw()/close(), single-await and re-entrancy rules, the guarantee that __aexit__ always runs, and Cancel's caveats about pending exits and unclosed awaits. The Motivation table distorts the source by saying binding generators including pybind11 implemented support, drops Viktorin's all-stakeholders argument, overstates that no way exists to define coroutines, and later turns Viktorin's statement into a quoted question. Several design reasons (early TypeError, non-failing Cancel, Stable ABI inclusion) are the writer's inferences presented as the PEP's rationale. Section 5 usefully notes that the choice of 1/0/-1 codes is weakly justified, but apart from section names and one line number for a typo, claims are hard to trace to the material."
+ }
+}

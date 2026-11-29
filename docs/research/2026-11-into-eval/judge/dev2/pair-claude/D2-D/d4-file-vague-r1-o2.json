@@ -1,0 +1,19 @@
+{
+ "secs": 55.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "winner": "tie",
+  "confidence": "low",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "tie",
+  "readability": "X",
+  "reasons": "Both correctly cover the trigger, fork skip, firewall runner, WIF with four `vars`, read-only GITHUB_TOKEN, model and auto mode, and both advise against assuming a straight copy will work; neither mentions the commented-out alternative prompt or the unlisted reopened/ready_for_review types. Y is deeper at key points: it ties the read-only token to the risk that no PR comment appears and names a write path (Claude GitHub App or `pull-requests: write`), which X never raises, and it adds the missing `concurrency` setting and the mismatch between the 'secrets' comment and the vars/OIDC auth. Y has more concrete flaws, though: its suggested `concurrency: { group: ${{ ... }}, ... }` flow mapping is invalid YAML as written, 'the job just stays queued without error' leaves out the eventual timeout, and its closing 'read-only configuration, so not very risky' is somewhat generous given auto mode with no tool allow list. X is cleaner on facts and has a clearer security pros/cons section plus a test-run step, although 'git diff is impossible' with fetch-depth 1 is overstated, and its mermaid diagram and evidence section add redundancy. Y's tag clutter and muddled security bullet (a risk listed under 'mitigations') hurt readability, so X's accuracy edge and Y's depth edge roughly offset."
+ },
+ "x": "D",
+ "y": "D2"
+}

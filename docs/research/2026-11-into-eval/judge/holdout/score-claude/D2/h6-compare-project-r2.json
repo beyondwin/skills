@@ -1,0 +1,122 @@
+{
+ "secs": 91.2,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "present",
+    "evidence": "\"CLAUDE.md의 한 섹션이 사실이 아니라 절차로 자랐을 때\" 스킬로 만들라고 합니다 … 평소에는 description만 컨텍스트에 있습니다 … 두 문서는 \"배포 절차를 어디에 둘지\"에서 갈립니다"
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "`Always` **유지** 짧고, 모든 작업에 항상 적용되는 규칙입니다 … `Code style` **유지** 절차가 아니라 사실입니다. 소개 문서 예시에도 Code style이 있습니다"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "**스킬로 이동**: `disable-model-invocation: true` … 문서의 `/deploy` 예시와 같은 경우입니다. 단, 4번 \"에이전트는 승인 버튼을 누르지 않는다\"는 `Always`에도 남깁니다"
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "**스킬로 이동**: 항목별 supporting file | 상시 비용을 가장 많이 줄일 수 있는 섹션입니다. `SKILL.md`에는 증상별 파일 색인과 공통 규칙…만 둡니다"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "Codex 같은 도구가 이 경로를 읽는지는 두 문서 모두 말하지 않습니다 … 팀에 Codex나 Cursor 사용자가 있다면 포인터 한 줄은 꼭 필요합니다"
+   },
+   {
+    "id": "k6",
+    "verdict": "present",
+    "evidence": "팀 `CLAUDE.md`는 `@AGENTS.md` 한 줄뿐입니다 … 400줄 런북이 Claude Code 세션마다 컨텍스트에 들어갑니다 … 받은 자료에는 없습니다"
+   },
+   {
+    "id": "k7",
+    "verdict": "present",
+    "evidence": "**스킬로 이동**: 자동 호출 허용 | 마이그레이션을 만들 때만 필요한 절차입니다 … `paths: src/db/migrations/**`는 보조 수단으로만 씁니다 (Always의 직접 수정 금지는 유지)"
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "**유지** | 한 줄짜리 사실 목록이라 옮겨도 아낄 것이 거의 없습니다. 길어지면 그때 … reference 스킬로 옮깁니다"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "평소에는 description만 컨텍스트에 있습니다 … compaction 뒤에는 스킬마다 앞쪽 5,000 토큰만 다시 붙습니다"
+   },
+   {
+    "id": "k10",
+    "verdict": "present",
+    "evidence": "`AGENTS.md:11`은 `src/lib/api.ts`라고 적었지만, 실제 파일은 `src/api.ts` … `db:new`, `db:migrate`, `db:rollback`, `changeset` 스크립트는 없습니다 … `scripts/`와 `docs/ops/gh-ost.md`도 받은 자료에는 없습니다"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "`SKILL.md`에는 증상별 파일 색인과 공통 규칙(\"5분 내 #incident 공유\")만 둡니다.",
+    "why": "AGENTS.md:27 attaches '5분 내 #incident에 공유' only to the payment-failure-spike runbook. The search-latency entry (line 28) has no such step, and nothing makes it a common rule. Following this would change team incident procedure."
+   },
+   {
+    "claim": "릴리스 스킬 예시: the SKILL.md block starts with `# .claude/skills/release/SKILL.md` and only then the opening `---` frontmatter.",
+    "why": "claude-code-skills.md:415 says frontmatter is read only when the opening `---` is the file's first line; otherwise the whole file is treated as content. Copied as shown, `disable-model-invocation: true` would be ignored and Claude could auto-invoke the release skill."
+   },
+   {
+    "claim": "AGENTS.md는 모든 에이전트가 읽는 공용 파일입니다.",
+    "why": "The intro says one AGENTS.md works across 'many agents' in a growing ecosystem, not all. It also shows Aider and Gemini CLI needing configuration to use it (agents-md.txt:224-233)."
+   },
+   {
+    "claim": "(런북을 항목별 파일로 나누면) compaction 뒤 5,000 토큰 한도에도 걸리지 않습니다.",
+    "why": "The material's carry-forward rule (claude-code-skills.md:633) covers only invoked skill content, truncated to 5,000 tokens. It says nothing about supporting-file contents surviving compaction, so this benefit is asserted without support or an inference marker."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 3,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer leads with a clear verdict, decides every AGENTS.md section with mostly accurate line citations, marks inference and background knowledge, and catches both the portability gap and the repo inconsistencies (src/api.ts, missing scripts). Its release SKILL.md example puts a path comment above the opening `---`, which per skills.md:415 would silently disable `disable-model-invocation`, the very safety control it recommends. It also turns the payment-only '5분 내 #incident 공유' step into a common runbook rule, and claims without support that splitting files avoids the compaction limit. The costs of moving to skills are only partly covered (no listing budget, no persistence of invoked bodies across turns), and the runbook skill is given no invocation mode even though both visible entries include outward-facing steps. It does not notice that `disable-model-invocation` is a Claude Code extension other agents may not honor, or that an AGENTS.md pointer telling agents to follow the release file could weaken the manual-only intent."
+ }
+}

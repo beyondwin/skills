@@ -1,0 +1,17 @@
+{
+ "secs": 29.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "Y",
+  "confidence": "high",
+  "accuracy": "Y",
+  "depth": "Y",
+  "intent": "Y",
+  "readability": "X",
+  "reasons": "Y gets the default one-shot lifecycle right: after writing the prompt, `wait_for_result_and_end_input()` closes stdin immediately when no callbacks need it, whereas X incorrectly says it waits for the first `result` (`_internal/query.py:1108–1146`). Y also explains why even a string prompt uses streaming mode: large agent definitions can travel through stdin during `initialize`, and the same pipes can carry callback replies. X’s sequence diagram makes the two directions easier to follow, and X covers the `AsyncIterable` input path that Y omits (`_internal/client.py:199–201`). Y’s final summary does overstate the ten-minute ceiling: it bounds the wait between turns, and a tracked background agent can suspend that clock. That caveat weighs less than X’s error about when stdin closes on the default path."
+ },
+ "x": "A",
+ "y": "D2"
+}

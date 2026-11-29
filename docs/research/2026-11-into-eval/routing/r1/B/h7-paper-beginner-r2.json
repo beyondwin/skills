@@ -1,0 +1,18 @@
+{
+ "tag": "r1",
+ "variant": "B",
+ "id": "h7-paper-beginner",
+ "kind": "pos",
+ "rep": 2,
+ "fired": [
+  "into"
+ ],
+ "skill_reads": [
+  "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work/route/r1/B/h7-paper-beginner-r2/repo/.claude/skills/into/formats/paper.md"
+ ],
+ "ended": "target",
+ "secs": 8.6,
+ "into_available": true,
+ "n_skills": 29,
+ "expected_format": "paper"
+}

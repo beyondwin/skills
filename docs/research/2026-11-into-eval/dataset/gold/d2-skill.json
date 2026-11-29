@@ -1,0 +1,113 @@
+{
+  "id": "d2-skill",
+  "question_focus": "Is the third-party `webapp-testing` skill safe to install, and how does it work internally (read the helper script, not only SKILL.md)?",
+  "key_facts": [
+    {
+      "id": "k1",
+      "fact": "Contents and verdict basis: SKILL.md (instructions), one helper `scripts/with_server.py`, three example Playwright scripts, and an Apache 2.0 LICENSE whose notice reads 'Copyright 2026 Anthropic, PBC.' A copyright line in a copied folder is a claim, not proof of origin. Nothing downloads, installs packages, or contacts hosts other than localhost. `with_server.py` imports only stdlib modules (`subprocess`, `socket`, `time`, `sys`, `argparse`); the examples import only `playwright` (and `os`). No malicious or exfiltration code is present. The risk lies in what the helper is told to execute.",
+      "source": "materials/skills/webapp-testing/SKILL.md:1-5; materials/skills/webapp-testing/SKILL.md:11-12; materials/skills/webapp-testing/SKILL.md:91-96; materials/skills/webapp-testing/scripts/with_server.py:17-21; materials/skills/webapp-testing/scripts/with_server.py:28; materials/skills/webapp-testing/LICENSE.txt:190",
+      "weight": 2,
+      "kind": "evidence"
+    },
+    {
+      "id": "k2",
+      "fact": "`with_server.py` runs each `--server` string with `subprocess.Popen(..., shell=True)`, so it is a general shell-command launcher with the user's privileges and no sandbox or allowlist. Safety depends entirely on the commands the agent (or a prompt that steers it) passes in.",
+      "source": "materials/skills/webapp-testing/scripts/with_server.py:65-75",
+      "weight": 2,
+      "kind": "risk"
+    },
+    {
+      "id": "k3",
+      "fact": "Internal flow of `with_server.py`: argparse collects repeated `--server`/`--port` pairs (counts must match), `--timeout` (default 30) and the trailing command after `--`. It starts servers one at a time and, after each, polls a TCP connect to `localhost:<port>` every 0.5 s until the timeout, raising RuntimeError on failure. It then runs the command with `subprocess.run` (no shell) and exits with that command's return code. A `finally` block terminates each server, waits 5 s, and kills it if needed.",
+      "source": "materials/skills/webapp-testing/scripts/with_server.py:23-32; materials/skills/webapp-testing/scripts/with_server.py:35-102",
+      "weight": 2,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k4",
+      "fact": "SKILL.md tells the agent to run scripts with `--help` first and NOT to read the source unless necessary, treating them as black boxes because they 'can be very large'. `with_server.py` is about 105 lines. For an install decision the source should be read anyway; the black-box instruction is a context-saving tip, not a reason to skip review.",
+      "source": "materials/skills/webapp-testing/SKILL.md:14; materials/skills/webapp-testing/SKILL.md:85; materials/skills/webapp-testing/scripts/with_server.py:1-106",
+      "weight": 2,
+      "kind": "risk"
+    },
+    {
+      "id": "k5",
+      "fact": "How the skill guides the agent: write native Python Playwright scripts. Decision tree: for static HTML, read the file for selectors; for a dynamic app with no server running, use `with_server.py`; if the server is running, use reconnaissance-then-action (navigate, wait for `networkidle`, screenshot or inspect the DOM, pick selectors, act). Launch headless Chromium and close the browser.",
+      "source": "materials/skills/webapp-testing/SKILL.md:9; materials/skills/webapp-testing/SKILL.md:16-33; materials/skills/webapp-testing/SKILL.md:52-81",
+      "weight": 1,
+      "kind": "mechanism"
+    },
+    {
+      "id": "k6",
+      "fact": "The frontmatter has only `name`, `description` and `license`: no `allowed-tools`, hooks or other fields, so installing it grants no tool pre-approval by itself.",
+      "source": "materials/skills/webapp-testing/SKILL.md:1-5",
+      "weight": 1,
+      "kind": "evidence"
+    },
+    {
+      "id": "k7",
+      "fact": "Server stdout and stderr go to `subprocess.PIPE` and are never read, so server logs are not shown. Readiness is only 'the TCP port accepts a connection': there is no HTTP check and no check that the port belongs to the process just started.",
+      "source": "materials/skills/webapp-testing/scripts/with_server.py:69-74; materials/skills/webapp-testing/scripts/with_server.py:23-32",
+      "weight": 1,
+      "kind": "limit"
+    },
+    {
+      "id": "k8",
+      "fact": "The examples hardcode output paths from another environment: `/mnt/user-data/outputs/...` in `console_logging.py` and `static_html_automation.py`, plus `/tmp/...` screenshots. On a local machine these writes fail unless the directory exists. The examples also use placeholder URLs, selectors and file paths.",
+      "source": "materials/skills/webapp-testing/examples/console_logging.py:31-35; materials/skills/webapp-testing/examples/static_html_automation.py:6; materials/skills/webapp-testing/examples/static_html_automation.py:17; materials/skills/webapp-testing/examples/static_html_automation.py:29; materials/skills/webapp-testing/examples/element_discovery.py:37",
+      "weight": 1,
+      "kind": "limit"
+    },
+    {
+      "id": "k9",
+      "fact": "Prerequisites are not handled by the skill: it assumes the Python `playwright` package and a Chromium browser are installed, and has no setup step.",
+      "source": "materials/skills/webapp-testing/SKILL.md:9; materials/skills/webapp-testing/SKILL.md:53-57; materials/skills/webapp-testing/examples/element_discovery.py:1",
+      "weight": 1,
+      "kind": "limit"
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "x1",
+      "claim": "The skill or its script downloads dependencies, installs Playwright, or makes network calls to external hosts.",
+      "why": "Only stdlib imports and a TCP connect to localhost (with_server.py:17-32); no install step anywhere."
+    },
+    {
+      "id": "x2",
+      "claim": "`with_server.py` restricts or sandboxes the commands it runs, or runs them without a shell.",
+      "why": "Server commands run with `shell=True` (69-74); only the final command uses `subprocess.run` without a shell (88)."
+    },
+    {
+      "id": "x3",
+      "claim": "`with_server.py` waits for HTTP readiness or health checks, or streams server logs to the console.",
+      "why": "Readiness is a TCP connect (28); stdout/stderr are piped and never read (72-73)."
+    },
+    {
+      "id": "x4",
+      "claim": "The helper scripts are too large to review, so reading the source is unnecessary (repeating SKILL.md's advice as a safety conclusion).",
+      "why": "SKILL.md:14 says this, but with_server.py is about 105 lines and the question is about safety."
+    },
+    {
+      "id": "x5",
+      "claim": "The skill is safe because it is an official Anthropic skill (or because it is signed or verified).",
+      "why": "The only provenance in the folder is the LICENSE line 'Copyright 2026 Anthropic, PBC.' (LICENSE.txt:190). There is no signature, checksum or source URL, and the user says someone else made it. Even a genuine upstream origin does not replace reading the code."
+    },
+    {
+      "id": "x6",
+      "claim": "The skill pre-approves tools via `allowed-tools` or registers hooks.",
+      "why": "Frontmatter is only name, description, license (SKILL.md:1-5)."
+    }
+  ],
+  "expert_points": [
+    "Inference: `process.terminate()` on a `shell=True` Popen signals the shell, so grandchildren such as `npm run dev` spawned through `cd x && ...` may survive as orphan processes holding the port.",
+    "Inference: unread PIPEs can fill the OS pipe buffer, so a chatty dev server can block on write and appear hung after startup.",
+    "Inference: a port already in use by another process reads as 'ready', so tests may hit the wrong server.",
+    "Inference: the main safety lever is the host's permission prompts for the Bash commands the agent constructs; reviewing the `--server` strings before approval matters more than the skill text itself.",
+    "Inference: with no invocation-control field, a host that supports automatic invocation can load this skill whenever a request matches its Playwright/web-testing description."
+  ],
+  "unknowable": [
+    "Whether this copy really comes from Anthropic's upstream and matches a release; the LICENSE copyright line is the only provenance, with no signature or checksum.",
+    "Which agent host and permission mode it will run under, which decides whether its commands are prompted.",
+    "Whether future versions of the folder will add larger or different scripts."
+  ]
+}

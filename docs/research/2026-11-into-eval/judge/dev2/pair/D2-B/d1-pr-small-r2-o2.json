@@ -1,0 +1,17 @@
+{
+ "secs": 18.4,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "winner": "X",
+  "confidence": "high",
+  "accuracy": "X",
+  "depth": "Y",
+  "intent": "X",
+  "readability": "X",
+  "reasons": "Both answers correctly trace the fix from `requirement.marker.is_false()` through `Ok(None)` to the regression test’s selection of `a==0.1.0`. X makes the scope clearer by comparing the contradictory Linux-and-Windows marker with a Linux-only marker that can still apply, and its compact before-and-after example reads naturally in Korean. Y explains universal resolution in greater depth and correctly distinguishes the post-fix snapshot from the inferred pre-fix selection. Its claim that the pin had never actually been used goes beyond the evidence, though: the marker establishes where this requirement can apply, while the PR gives no usage history."
+ },
+ "x": "B",
+ "y": "D2"
+}

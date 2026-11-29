@@ -1,0 +1,103 @@
+{
+ "secs": 46.0,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“개발자가 호출 코드를 미리 짜 두는 일반적인 API와 달리, 에이전트는 문서를 읽고 그 자리에서 호출 인자를 만들기도 해요.” Also gives the March 2026 ClawHub count of 48,682, but omits the author count and executable-code share."
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "“스킬의 설치 설명은 에이전트가 따라 할 지시가 될 수 있고, 스킬이 표준 출력에 찍은 인증 정보는 모델이 다음 대화에서 읽는 내용에 포함될 수 있어요.” The table also covers libraries and first-party code, but the answer leaves the distinction between inherited and agent-native risks implicit."
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "“표본 200개 중 **97개(48.5%)**에서 실행됐어요. 대부분 스킬이 시작되기 전, 에이전트의 셸에서 실행됐어요.” It also reports “**200개 중 10개(5.0%)**” at the skill itself. It omits the exact shell count, the 56 false positives, and the paired 94.8% versus 10.3% result."
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "“스킬을 리뷰할 때는 라이브러리 경고와 스킬 내부의 입력 검증을 살피고, 한 단계 앞에서 **호출자가 외부 입력을 어떻게 인자로 넘기는지**도 확인해야 해요.” It explains argument-vector execution but omits output redaction, least privilege, and publication-time dependency checks."
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "“1,555개 중 **47개(3.0%)**에서 코드상 경로를 확인했어요.” It omits the sandbox comparison of 21/22 first-party cases versus 0/14 dependency cases, the small-sample caveat, and the absence of chained flaws."
+   },
+   {
+    "id": "k6",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“알려진 취약점이 있는 라이브러리에 의존하는 스킬” is the denominator for “1,555개 중 **47개(3.0%)**”. This supplies the affected count but omits the prevalence denominators and the finding that most affected skills were already vulnerable at publication."
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "“스킬의 설치 설명은 에이전트가 따라 할 지시가 될 수 있고, 스킬이 표준 출력에 찍은 인증 정보는 모델이 다음 대화에서 읽는 내용에 포함될 수 있어요.” Both exposure mechanisms appear, but the document-versus-installer comparison and the 22 confirmed leaks are missing."
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "“사용자가 이메일에 적힌 목적지로 예약해 달라고 하면, 이메일 속 도시 이름은 예약 스킬에 전달할 데이터예요.” The example illustrates external content as the attacker's input, but the answer does not state the benign-author assumption or the limits on what the attacker controls."
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "“48.5%는 한 저장소에서 **이미 경고가 뜬 스킬**을 골라 특정 에이전트로 시험한 결과예요.” This captures the sampling and generalization limits but omits detector coverage, lower-bound counts, and the model and trial details."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“전체 스킬의 실제 침해율로 일반화할 수는 없어요.”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“1,555개 중 **47개(3.0%)**에서 코드상 경로를 확인했어요.”"
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“라이브러리 경고와 스킬 내부의 입력 검증을 살피고, 한 단계 앞에서 **호출자가 외부 입력을 어떻게 인자로 넘기는지**도 확인해야 해요.”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“외부 문서의 내용이 명령으로 실행될 수 있다는 연구예요.”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“프로그램 이름과 인자를 분리해 전달하는 방식도 시험했어요.”"
+   }
+  ],
+  "fabrications": [],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 4,
+   "structure_korean": 5,
+   "traceability": 4
+  },
+  "reasons": "The opening and travel-email example give a backend developer a concrete explanation of why the caller's shell can execute external text before the skill can validate it. The table correctly distinguishes a statically reachable dependency path, execution anywhere during invocation, and execution at the skill's own sink, while keeping the 48.5% result tied to the flagged sample. The main omissions are findings that would change review priorities: most vulnerable dependencies were already vulnerable at publication, and the sandbox reproduced 21 of 22 first-party flaws versus none of 14 dependency cases. Table 7 anchors the central execution counts, but the paired shell-versus-argument-vector result in Figure 13 would give the practical advice a stronger empirical basis."
+ }
+}

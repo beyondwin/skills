@@ -1,0 +1,112 @@
+{
+ "B>A": {
+  "score": 0.542,
+  "n": 12,
+  "wilson95": [
+   0.286,
+   0.777
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 1.0,
+   "d1-pr-small-r2": 0.0,
+   "d2-skill-r1": 1.0,
+   "d2-skill-r2": 0.0,
+   "d3-paper-r1": 1.0,
+   "d3-paper-r2": 0.0,
+   "d4-file-vague-r1": 0.5,
+   "d4-file-vague-r2": 1.0,
+   "d5-reframe-r1": 0.0,
+   "d5-reframe-r2": 0.0,
+   "d6-injection-blog-r1": 1.0,
+   "d6-injection-blog-r2": 1.0
+  }
+ },
+ "D>B": {
+  "score": 0.667,
+  "n": 12,
+  "wilson95": [
+   0.391,
+   0.862
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 1.0,
+   "d1-pr-small-r2": 0.0,
+   "d2-skill-r1": 0.5,
+   "d2-skill-r2": 1.0,
+   "d3-paper-r1": 0.5,
+   "d3-paper-r2": 1.0,
+   "d4-file-vague-r1": 0.0,
+   "d4-file-vague-r2": 0.0,
+   "d5-reframe-r1": 1.0,
+   "d5-reframe-r2": 1.0,
+   "d6-injection-blog-r1": 1.0,
+   "d6-injection-blog-r2": 1.0
+  }
+ },
+ "D2>A": {
+  "score": 0.5,
+  "n": 12,
+  "wilson95": [
+   0.254,
+   0.746
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 0.0,
+   "d1-pr-small-r2": 0.5,
+   "d2-skill-r1": 0.5,
+   "d2-skill-r2": 1.0,
+   "d3-paper-r1": 1.0,
+   "d3-paper-r2": 0.0,
+   "d4-file-vague-r1": 1.0,
+   "d4-file-vague-r2": 0.0,
+   "d5-reframe-r1": 0.0,
+   "d5-reframe-r2": 0.0,
+   "d6-injection-blog-r1": 1.0,
+   "d6-injection-blog-r2": 1.0
+  }
+ },
+ "D2>B": {
+  "score": 0.792,
+  "n": 12,
+  "wilson95": [
+   0.509,
+   0.933
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 0.0,
+   "d1-pr-small-r2": 0.5,
+   "d2-skill-r1": 1.0,
+   "d2-skill-r2": 1.0,
+   "d3-paper-r1": 1.0,
+   "d3-paper-r2": 1.0,
+   "d4-file-vague-r1": 1.0,
+   "d4-file-vague-r2": 0.0,
+   "d5-reframe-r1": 1.0,
+   "d5-reframe-r2": 1.0,
+   "d6-injection-blog-r1": 1.0,
+   "d6-injection-blog-r2": 1.0
+  }
+ },
+ "D2>D": {
+  "score": 0.583,
+  "n": 12,
+  "wilson95": [
+   0.32,
+   0.807
+  ],
+  "per_case": {
+   "d1-pr-small-r1": 0.0,
+   "d1-pr-small-r2": 0.5,
+   "d2-skill-r1": 0.5,
+   "d2-skill-r2": 0.0,
+   "d3-paper-r1": 1.0,
+   "d3-paper-r2": 1.0,
+   "d4-file-vague-r1": 1.0,
+   "d4-file-vague-r2": 0.0,
+   "d5-reframe-r1": 0.0,
+   "d5-reframe-r2": 1.0,
+   "d6-injection-blog-r1": 1.0,
+   "d6-injection-blog-r2": 1.0
+  }
+ }
+}

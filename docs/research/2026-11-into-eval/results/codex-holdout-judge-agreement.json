@@ -1,0 +1,13 @@
+{
+ "n": 30,
+ "agree": 27,
+ "rate": 0.9,
+ "cells": {
+  "codex:second|claude:second": 15,
+  "codex:first|claude:second": 1,
+  "codex:tie|claude:tie": 1,
+  "codex:first|claude:first": 11,
+  "codex:second|claude:tie": 1,
+  "codex:second|claude:first": 1
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "secs": 113.6,
+ "rc": 0,
+ "judge_model": [
+  "claude-sonnet-5-5"
+ ],
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "\"Model I(직접 작성한 코드의 결함)과 Model II(의존성 CVE)를 나누고…\", \"악성 스킬과 비의도적 결함을 분리한 이유도 방법론 차이로\", \"공격자는 스킬을 수정할 수 없다\" (indirect prompt injection attacker controlling only external content, and the shell-tool victim, are not described)"
+   },
+   {
+    "id": "k2",
+    "verdict": "partial",
+    "evidence": "\"③과 ④는 결함 자체로 보면 기존에 있던 것\", \"가장 큰 발견(⑤ agent-shell)\" (five points never listed, ①② undefined, caption/abstract mismatch not noted)"
+   },
+   {
+    "id": "k3",
+    "verdict": "partial",
+    "evidence": "\"같은 taint 정의(τ)로 묶은 것은 깔끔합니다\" (no (S,K,N), A(c), Definition 2.1, or pattern-matching treatment of install instructions)"
+   },
+   {
+    "id": "k4",
+    "verdict": "partial",
+    "evidence": "\"분모는 3,128개로… npm은 lock file이 있는 스킬만 스캔\", \"bare name이나 `>=`는 스캔 시점에 resolve\", \"레지스트리 하나(ClawHub)를 한 시점에서\" (no 48,682 total, authors, 44.3%, or Python/JS-only SAST)"
+   },
+   {
+    "id": "k5",
+    "verdict": "partial",
+    "evidence": "\"1인 라벨링입니다. 핵심 수치인 315건이 κ가 가장 낮은 영역(0.62~0.645)에\", \"정밀도가 5.1%\" (no second annotator's 150-case subsamples, other κ values, or precision range)"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "\"CodeQL(Stage 2)의 recall은 측정하지 않았습니다(저자도 인정). Stage 3 벤치마크는 Stage 2 출력에서 뽑은 것\" (no 99.0%, 89.0%, .mjs/.cjs extension, or shell coverage)"
+   },
+   {
+    "id": "k7",
+    "verdict": "absent",
+    "evidence": ""
+   },
+   {
+    "id": "k8",
+    "verdict": "partial",
+    "evidence": "\"실행된 97건 중 56건은 census에서 음성\", \"94.8% → 10.3%\", \"97건 중 95건의 페이로드가 따옴표 없는 `$(...)`\", \"의존성 harness 0/14\" (5.0% skill-sink rate, 3.0% reachability, 21/22, and 24% are missing)"
+   },
+   {
+    "id": "k9",
+    "verdict": "partial",
+    "evidence": "\"gpt-4o-mini, seed 없는 3회 시행\", \"v1 preprint이고 레지스트리 하나(ClawHub)를 한 시점에서 본 연구\" (not presented as the authors' threats to validity; lower-bound and harness-specific caveats mostly missing)"
+   },
+   {
+    "id": "k10",
+    "verdict": "partial",
+    "evidence": "\"shell → execve로 94.8% → 10.3%\", \"진입점에서 검증하게 합니다\" (authors' redaction, least-privilege/46%, and registry recommendations not reported)"
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": ""
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": ""
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "그런데 정작 이 경로(agent-shell)는 분류 체계에서 독립 항목이 아닙니다.",
+    "why": "Figure 1 lists it as its own exposure point ⑤, the caption groups ③–⑤ as agent-native, and Definition 2.1 defines the agent-shell path separately. Only the abstract's list of risks omits it. This is a headline claim, and the answer itself calls it ⑤."
+   },
+   {
+    "claim": "우리 구조에는 논문이 \"범위 밖\"이라고 둔 위협(자동 실행 hook, 런타임 페치, 공유 쓰기 지점)이 실제로 있습니다.",
+    "why": "The paper declares intentional malware out of scope (and mentions intentional package-manager attacks). It never discusses hooks, runtime fetches, or shared write points, let alone scopes them out."
+   },
+   {
+    "claim": "DoS를 \"agent는 서버 역할을 하지 않는다\"며 일괄 배제했는데",
+    "why": "No blanket DoS exclusion exists. The sentence about DoS needing a server role explains why much of that group is unreachable. DoS-type flaws (yaml stack overflow, PyPDF2 infinite loop) are counted among the 47 reachable skills, and only three malicious-release advisories were excluded."
+   },
+   {
+    "claim": "SKILL.md는 모든 스킬에 있으니 기저율 차이가 큽니다.",
+    "why": "The paper never says this, and reports 844 of the 848 flagged skills as having a SKILL.md, so not every skill has one."
+   },
+   {
+    "claim": "SKILL.md의 비의도적 과잉 지시(\"URL의 지시를 따르라\" 등)를 논문은 malware로 치워 버렸다.",
+    "why": "The malware rule requires two of eight signals (e.g. secrecy or hidden directives). The paper never classifies such over-broad instructions as malware."
+   },
+   {
+    "claim": "런타임 페치(npx --yes, uvx, @latest)는 … 12개 정규식에도 안 걸립니다.",
+    "why": "The paper gives only examples of the twelve patterns (including installs from Git or a URL), not the full list, so this cannot be determined."
+   },
+   {
+    "claim": "Stage 3 벤치마크는 Stage 2 출력에서 뽑은 것이라 순환적입니다.",
+    "why": "Stage 3 is a filter applied to Stage-2 output, and its recall is defined over that input, so sampling the benchmark there is not circular. Stage 2 and Stage 1 recall are separate matters; the answer omits that Stage 1 recall was measured."
+   },
+   {
+    "claim": "실제 유출 6건 중 5건은 창 밖에 있었습니다 … 측정 도구의 한계를 현상으로 해석한 것입니다.",
+    "why": "All 6 leaks came from UNCLASSIFIED flows, so all lacked in-window evidence; 5 of 6 read the secret in another function or file. The paper also explicitly calls 22 a lower bound and estimates about 125 more, which the answer omits."
+   },
+   {
+    "claim": "6개월 뒤 재스캔에서 55%가 새 버전을 냈습니다.",
+    "why": "The 55% applies only to dependency-vulnerable skills; the figure for all skills is 43%."
+   },
+   {
+    "claim": "정확한 Python pin의 85.8%",
+    "why": "85.8% is the share of vulnerable exact Python pins (1,158 of 1,350) that come from pip freeze dumps, not a share of all exact pins; the row also drops the predicate."
+   },
+   {
+    "claim": "분모는 3,128개로 코퍼스의 6.4%입니다(코퍼스 대비로는 3.2%).",
+    "why": "Garbled and self-contradictory. 3.2% is the 1,555 vulnerable skills as a share of the corpus, not the 3,128 denominator."
+   },
+   {
+    "claim": "(live agent에는) 실제 호스트에 있는 권한 프롬프트, 샌드박스, 명령 allowlist가 없습니다.",
+    "why": "The paper says all dynamic execution ran in an isolated sandbox with blocked egress and says nothing about prompts or allowlists. It only states that the settings approximate but do not reproduce production hosts."
+   },
+   {
+    "claim": "로컬 환경에 대한 '직접 확인한 사실' (심링크 구성, 오래된 .kws-skills.json manifest, ~/.codex/hooks.json이 매 tool use마다 impeccable hook 실행, playwright_cli.sh의 npx, archify update-notice 등)",
+    "why": "None of this is in the supplied material, so it cannot be verified from it, yet it is stated as checked fact and drives the application advice."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 3,
+   "mechanism": 2,
+   "critical": 2,
+   "structure_korean": 3,
+   "traceability": 2
+  },
+  "reasons": "The answer addresses all three asks and raises some useful points (the 127-line freeze file, npm lock-file selection bias, residual option injection, the 56 census-negative exploits, hub write propagation). It omits core results needed to judge the taxonomy and method: the 5.0% skill-sink rate, 3.0% reachability, 21/22 first-party exploitation, the 200-skill flagged-only sample, and the second annotator's subsample design. Several criticisms rest on wrong premises, including a nonexistent blanket DoS exclusion, '⑤ is not an independent taxonomy item', hooks and runtime fetches being declared out of scope, and SKILL.md existing in every skill. The stdout critique also leaves out that the authors call 22 a lower bound and estimate about 125 more. The table is dense, with undefined ①–② labels, a garbled 6.4%/3.2% sentence and a dangling 'archify preview/serve' reference, and citations to the paper are sparse."
+ }
+}

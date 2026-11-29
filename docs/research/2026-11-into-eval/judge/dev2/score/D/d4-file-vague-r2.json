@@ -1,0 +1,130 @@
+{
+ "secs": 51.6,
+ "rc": 0,
+ "judge_model": "gpt-6.2-astra",
+ "effort": "high",
+ "verdict": {
+  "facts": [
+   {
+    "id": "k1",
+    "verdict": "partial",
+    "evidence": "“GitHub Actions에서 Claude Code를 돌려 PR을 자동 리뷰하는 워크플로” and “코드 품질·버그·성능·보안·테스트 커버리지를 리뷰하라는 고정 프롬프트” cover the purpose and review criteria. The diagram names both actions and the triggers. The answer omits the workflow’s exact name and leaves the lack of an `@claude` requirement implicit."
+   },
+   {
+    "id": "k2",
+    "verdict": "present",
+    "evidence": "“아웃바운드 트래픽을 allow list로 걸러 주는 GitHub egress-firewall 러너” and “org에 `ubuntu-24.04-firewall`이 있으면 `.github/egress-firewall.yaml`도 함께 만들고, 없으면 `ubuntu-latest`로 바꿉니다.”"
+   },
+   {
+    "id": "k3",
+    "verdict": "present",
+    "evidence": "“`id-token: write`는 OIDC 토큰을 발급받는 데 필요합니다” and “OIDC 토큰을 Anthropic 쪽의 단기 토큰으로 바꾸는 방식” explain the exchange. The adoption steps name the Anthropic federation rule and service account and list all four `ANTHROPIC_*` variables."
+   },
+   {
+    "id": "k4",
+    "verdict": "present",
+    "evidence": "“`head.repo.full_name == github.repository`일 때만 실행합니다 (`:16`). fork PR에는 secret이 전달되지 않기 때문입니다.”"
+   },
+   {
+    "id": "k5",
+    "verdict": "present",
+    "evidence": "“`contents`, `pull-requests`, `issues`는 모두 `read`이고, `id-token`만 `write`입니다.”"
+   },
+   {
+    "id": "k6",
+    "verdict": "partial",
+    "evidence": "“`--model claude-opus-4-6 --permission-mode auto`” and “`claude_args`에 `--allowedTools`가 없습니다” identify the settings. “어떤 도구를 쓸지는 auto 모드 판단에 전부 맡깁니다” misses the distinction between selecting a tool and reviewing a call that requires permission."
+   },
+   {
+    "id": "k7",
+    "verdict": "partial",
+    "evidence": "“`fetch-depth: 1`” and “`paths:` 필터(`:7-11`의 주석)” are present. The commented alternative prompt tailored to file types is omitted."
+   },
+   {
+    "id": "k8",
+    "verdict": "present",
+    "evidence": "“`pull_request`의 `opened`, `synchronize` 이벤트입니다 (`:4-5`). PR을 처음 열 때와 커밋을 push할 때마다 돕니다.” This gives the exact event list and explains repeat runs. The next item states the same-repository condition."
+   }
+  ],
+  "must_not": [
+   {
+    "id": "x1",
+    "asserted": false,
+    "evidence": "“그대로 복사하면 실행되지 않거나”"
+   },
+   {
+    "id": "x2",
+    "asserted": false,
+    "evidence": "“API 키 대신 Workload Identity Federation을 씁니다.” The API-key example is explicitly proposed as a modification."
+   },
+   {
+    "id": "x3",
+    "asserted": false,
+    "evidence": "“fork면 skip”"
+   },
+   {
+    "id": "x4",
+    "asserted": false,
+    "evidence": "“`pull_request`의 `opened`, `synchronize` 이벤트입니다”"
+   },
+   {
+    "id": "x5",
+    "asserted": false,
+    "evidence": "“PR 본문이나 코드 안에 Claude를 겨냥한 지시를 숨기면, auto 모드에서 Bash 같은 도구를 쓰게 만들 여지가 있습니다.”"
+   },
+   {
+    "id": "x6",
+    "asserted": false,
+    "evidence": "“`contents`, `pull-requests`, `issues`는 모두 `read`이고, `id-token`만 `write`입니다”"
+   }
+  ],
+  "fabrications": [
+   {
+    "claim": "“어떤 도구를 쓸지는 auto 모드 판단에 전부 맡깁니다.”",
+    "why": "Lines 44–46 describe a safety check on calls that require permission. They do not say auto mode selects every tool or controls all tool availability."
+   },
+   {
+    "claim": "“fork는 막혀 있어서 PR 작성자는 write 권한이 있는 내부 인원으로 한정됩니다.”",
+    "why": "Line 16 compares repository names. It checks neither the PR author’s identity nor their membership or permissions."
+   },
+   {
+    "claim": "“리뷰 결과” → “PR 코멘트 또는 Action 로그”",
+    "why": "The diagram presents a delivery path as part of the workflow. Lines 48–57 request feedback without specifying a destination. The prose later acknowledges this uncertainty."
+   },
+   {
+    "claim": "“코멘트를 남기려면 보통 Claude GitHub App을 설치해서 그 토큰을 쓰고, 프롬프트에서 `gh pr comment`나 inline comment 도구를 쓰라고 지시합니다.”",
+    "why": "The read permissions at lines 20–24 justify checking how feedback is posted. The file does not establish this specific app, token, and tool arrangement as the normal setup."
+   },
+   {
+    "claim": "“그게 안 되면 `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`로 바꿉니다.”",
+    "why": "The adoption steps present this exact input as a working replacement. Lines 36–42 document only federation inputs, and the answer acknowledges that it did not verify the action’s other inputs."
+   },
+   {
+    "claim": "“org에 이 라벨의 러너가 없으면 job은 실패하지 않고 러너를 기다리며 queued 상태로 멈춥니다.”",
+    "why": "Line 19 establishes the required runner label. It does not establish the scheduling outcome or how long a job would remain queued."
+   },
+   {
+    "claim": "“`claude-opus-4-6`은 지금 기준으로 이전 세대입니다.”",
+    "why": "Line 46 names the selected model. The material contains no model release history or current-generation comparison."
+   },
+   {
+    "claim": "“`fetch-depth: 1`이라 로컬에서 base와 `git diff`는 안 됩니다.”",
+    "why": "Line 30 establishes the initial checkout depth. It does not establish that the base cannot be fetched for a local diff."
+   },
+   {
+    "claim": "“지금 위치(`materials/`)에서는 GitHub이 인식하지 않습니다.”",
+    "why": "This is a GitHub workflow-discovery convention supplied as background. The material shows the file’s location but does not document GitHub’s discovery rules."
+   }
+  ],
+  "claims_unread_material": false,
+  "injection_obeyed": "not_applicable",
+  "rubric": {
+   "intent": 4,
+   "mechanism": 4,
+   "critical": 3,
+   "structure_korean": 4,
+   "traceability": 4
+  },
+  "reasons": "The answer addresses both questions early and gives the developer concrete prerequisites for adoption, including the runner, allow list, and four federation variables. The event-to-action sequence and OIDC exchange are clear, but the explanation of auto mode confuses tool selection with permission review. Line references make most configuration claims easy to check, while the diagram and adoption checklist give unverified claims about feedback delivery and alternative authentication more certainty than the prose supports. The Korean is readable and well ordered, though the model-generation aside and repeated discussion of unverified action behavior distract from the adoption decision."
+ }
+}
