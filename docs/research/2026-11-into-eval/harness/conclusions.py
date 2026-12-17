@@ -255,7 +255,7 @@ PEP 852 초안, arXiv 2611.33943·2611.30932, Claude Code 스킬 문서, agents.
 </section>
 
 <section id="examples"><h2>8. 실제 출력 비교 (Before / After)</h2>
-<p>같은 요청, 같은 자료, 같은 회차입니다. 첫 1,500자만 보입니다. 전체는 <code>runs/holdout/</code>에 있습니다.</p>
+<p>같은 요청, 같은 자료, 같은 회차입니다. 첫 1,500자만 보입니다. 전체는 <a href="https://github.com/beyondwin/skills/tree/2f0ee9d/docs/research/2026-11-into-eval/runs/holdout">이전 커밋</a>에 있습니다.</p>
 <h3>h8 · 논문 위협 분류의 타당성과 방법론 약점, 우리 구조 적용</h3>
 <div class="grid2"><div><div class="eyebrow">B into 원본</div><pre class="out">{c['excerpt']('holdout', 'B', 'h8-paper-expert-r1')}</pre></div>
 <div><div class="eyebrow">D2 kws-explain</div><pre class="out">{c['excerpt']('holdout', 'D2', 'h8-paper-expert-r1')}</pre></div></div>

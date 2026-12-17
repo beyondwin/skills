@@ -62,7 +62,7 @@
   `~/.agents/skills`, `installed_plugins.json` 확인). 그래서 into의 "말투는 저쪽, 그리기는 저쪽" 분리는 이 환경에서
   빈칸이 된다. into+visualize 합성은 **미실행**이다.
 - 이 환경에서 겹치는 것: how-it-works(메커니즘 설명, 직접 호출), archify(설명 페이지, 자동), kws-api-guide(API 문서).
-- Codex: `agents/openai.yaml`이 없어 암묵 호출이 허용된다. 실제 Codex 실행은 `runs/codex*`에 있다.
+- Codex: `agents/openai.yaml`이 없어 암묵 호출이 허용된다. 실제 Codex 실행은 이전 커밋 `2f0ee9d`의 `runs/codex*`에 있다.
 
 ## 8. 보안
 

@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[2]
 DATA = ROOT / "dataset"
-WORK = Path(os.environ.get("INTO_EVAL_WORK", "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work"))
+WORK = Path(os.environ.get("INTO_EVAL_WORK", "/private/tmp/into-eval/work"))
 TIMEOUT = 15 * 60
 SANDBOX = {"sandbox": {"enabled": True, "allowUnsandboxedCommands": False, "network": {"allowedDomains": []}}}
 # Skill is left out so no run pulls bundled skills (claude-api) the judge cannot see; slash invocation does not need it.

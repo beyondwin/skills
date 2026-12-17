@@ -31,7 +31,11 @@ cp raw/2611.30932v1.txt h8/papers/
 mkdir -p h5/docs h6/docs
 cp raw/cc-skills.md h5/docs/claude-code-skills.md
 cp raw/cc-skills.md h6/docs/claude-code-skills.md
-# The repo snapshots' .claude/ folders are dropped by the root .gitignore:
-cp -R raw/cas-repo/.claude h3/claude-agent-sdk-python/
-cp -R raw/cas-repo/.claude h10/claude-agent-sdk-python/
-# Every other case folder is committed as the agents saw it; compare with ../checksums.txt.
+# The repository cases are not committed either. Both are the pinned checkout without .git:
+for c in h3 h10; do
+  mkdir -p "$c/claude-agent-sdk-python"
+  git -C raw/cas-repo archive HEAD | tar -xf - -C "$c/claude-agent-sdk-python"
+done
+# Every other case folder is committed as the agents saw it. Check all of them:
+#   cd materials && shasum -a 256 -c ../checksums.txt
+# The Claude Code docs page (h5, h6) has no revision pin and fails once the page changes.

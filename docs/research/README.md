@@ -39,6 +39,12 @@ or current support claim. The
 - [Anti-slop skill source audit](2026-10-slop-skill-audit/README.md): pinned sources,
   gate and lint counterexamples, and bounded Korean editor changes; no model calls.
 
-- Raw transcripts, provider receipts, and generated task repositories are not committed. Only
-  aggregated numbers and grading results are kept.
+- Raw transcripts, provider receipts, full model responses, per-run judge output, generated
+  task repositories, and copies of external repositories are not committed. Keep the
+  conclusion, aggregated numbers, grading summaries, small case files the study wrote or
+  quoted, and a script that fetches external material at a pinned revision and checks its
+  hash. Older studies may still hold more; clean them up when you next change them.
+- Before committing a study, replace local work paths and session IDs with a placeholder.
+- If a study needs per-run files to recompute its numbers, commit them once, then remove
+  them in a later commit and record that commit and the restore command in its README.
 - The harnesses call live models. `scripts/verify.py` and CI do not run the code in this folder.
