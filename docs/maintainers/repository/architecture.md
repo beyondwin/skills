@@ -112,9 +112,10 @@ Each product's `testing.md` owns its fixture path details.
 
 Every product requires explicit invocation. Each payload carries
 `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, which Codex reads.
-For products that support Claude Code, `disable-model-invocation: true` is required
-and is the sole host-specific frontmatter exception. Other host-specific fields remain
-rejected for multi-host products.
+Each `SKILL.md` also carries `disable-model-invocation: true`, which Claude Code reads.
+It is required even for products that do not support Claude Code, because a local skill
+hub can link every product into `~/.claude/skills`. It does not add a supported host.
+Other host-specific frontmatter fields remain rejected for multi-host products.
 
 ## Interfaces
 

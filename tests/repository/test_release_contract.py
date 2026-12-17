@@ -22,7 +22,7 @@ from scripts.lib.product_contract import (  # noqa: E402
 from scripts.lib.product_registry import load_registry, PRODUCT_README_NAMES  # noqa: E402
 
 EXPECTED = {
-    "korean-writing-editor": "3.0.1",
+    "korean-writing-editor": "3.0.2",
     "how-it-works": "4.0.1",
     "kws-api-guide": "1.0.1",
     "kws-book-writer": "0.1.0",
@@ -267,6 +267,23 @@ class ProductReleaseRejectionTests(unittest.TestCase):
         )
         errors = "\n".join(validate_product(root, REGISTRY))
         self.assertIn("invocation policy must be explicit-only", errors)
+
+    def test_every_product_must_disable_model_invocation(self) -> None:
+        for name in REGISTRY.names:
+            with self.subTest(name=name):
+                root = self._copy(name)
+                skill_md = root / "SKILL.md"
+                original = skill_md.read_text(encoding="utf-8")
+                for replacement in ("", "disable-model-invocation: false\n"):
+                    mutated = original.replace(
+                        "disable-model-invocation: true\n", replacement, 1
+                    )
+                    self.assertNotEqual(mutated, original)
+                    skill_md.write_text(mutated, encoding="utf-8")
+                    self.assertIn(
+                        "Claude Code invocation policy must be explicit-only",
+                        validate_product(root, REGISTRY),
+                    )
 
     def test_dated_release_validation_is_opt_in(self) -> None:
         from scripts.lib.product_contract import require_dated_changelog

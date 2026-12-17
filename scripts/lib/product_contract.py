@@ -24,7 +24,14 @@ ALLOWED_TOP_LEVEL = frozenset({
 })
 FORBIDDEN_PAYLOAD_NAMES = frozenset({"CHANGE_PROTOCOL.md", "evals", "tests"})
 PORTABLE_FRONTMATTER_FIELDS = frozenset(
-    {"name", "description", "license", "compatibility", "metadata"}
+    {
+        "name",
+        "description",
+        "license",
+        "compatibility",
+        "metadata",
+        "disable-model-invocation",
+    }
 )
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---(?:\n|\Z)", re.DOTALL)
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
@@ -167,13 +174,12 @@ def validate_product(skill_root: Path, registry: ProductRegistry) -> list[str]:
     if frontmatter.get("name") != skill_root.name:
         errors.append("directory/frontmatter name mismatch")
     if len(product.supported_hosts) > 1:
-        allowed = PORTABLE_FRONTMATTER_FIELDS
-        if "claude-code" in product.supported_hosts:
-            allowed = allowed | {"disable-model-invocation"}
-        extra = sorted(set(frontmatter) - allowed)
+        extra = sorted(set(frontmatter) - PORTABLE_FRONTMATTER_FIELDS)
         for field in extra:
             errors.append(f"non-portable frontmatter field: {field}")
-    if "claude-code" in product.supported_hosts and frontmatter.get("disable-model-invocation") != "true":
+    # Required for every product, not only those that support Claude Code: a local
+    # skill hub can link any product into ~/.claude/skills.
+    if frontmatter.get("disable-model-invocation") != "true":
         errors.append("Claude Code invocation policy must be explicit-only")
     if frontmatter.get("license") != "Apache-2.0":
         errors.append("missing Apache declaration")
