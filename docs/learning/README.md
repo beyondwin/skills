@@ -25,7 +25,7 @@
 | [외부 into 스킬을 내 설명 스킬로 들여올까, 바꿔 만들까?](cases/2026-11-28-into-skill-evaluation.md) | 외부 스킬 검토(into), kws-explain 프로토타입, how-it-works | 2026-11-28 | 종료 | 미채택. 스킬 없음보다 낫다는 근거 없음 |
 | [API 연동 안내 문서를 만드는 일을 스킬로 만들까?](cases/2026-11-20-kws-api-guide.md) | kws-api-guide | 2026-11-20 | 완료 | 제품 추가. 읽는 사람 평가는 미측정 |
 | [책 쓰기 스킬을 만든다면 어떻게 설계할까?](cases/2026-11-20-book-writing-skill-design.md) | kws-book-writer | 2026-11-20 | 완료 | 제품 추가. 실제 채택은 미측정 |
-| [남은 두 스킬에서 어떤 규칙을 줄이고 무엇을 남길까?](cases/2026-10-28-simplify-active-skill-rules.md) | korean-writing-editor, how-it-works | 2026-10-28 | 완료 | 중복 규칙 정리. 새 품질 측정 없음 |
+| [남은 두 스킬에서 어떤 규칙을 줄이고 무엇을 남길까?](cases/2026-10-28-simplify-active-skill-rules.md) | korean-writing-editor, how-it-works. 12월 후속은 제품 네 개 | 2026-10-28 | 완료 | 중복 규칙 정리. 12월에 과거 실행 이야기 제거, 규칙 충돌 2건 해소. 새 품질 측정 없음 |
 | [이미지·동영상 스킬을 종료하고 저장소를 어떻게 줄였는가?](cases/2026-10-28-retire-image-workbench-and-simplify-repository.md) | image-workbench, grok-image, grok-video, 저장소 문서·검증 | 2026-10-28 | 완료 | 세 제품 삭제, 과거 연구 보존 |
 | [어워드를 겨냥한 완성본 전략을 어디에 남길까?](cases/2026-10-25-grok-video-finished-piece.md) | grok-video | 2026-10-25 | 종료 | 사용자 가이드로 남겼다가 제품과 함께 삭제 |
 | [보트와 머그 밖에서도 고정 이동이 통하는가?](cases/2026-10-25-grok-video-heldout.md) | grok-video | 2026-10-25 | 종료 | 새 이동 3건 중 2건 합격 |
