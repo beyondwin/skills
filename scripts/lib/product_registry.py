@@ -50,6 +50,10 @@ class ProductRegistry:
         raise KeyError(name)
 
 
+# A full run adds these itself, so a product entry that lost one would go unnoticed.
+COMMON_PRODUCT_STAGES = ("product-contract", "version-check", "python-compile")
+
+
 def contract_stage_name(name: str) -> str:
     """Every product has one stage that runs the unit tests in its test_path."""
     return f"{name}-contract"
@@ -116,11 +120,9 @@ def validate_registry(
         for stage in product.verify_stages:
             if stage not in registered_stages:
                 errors.append(f"unknown verification stage: {stage}")
-        if contract_stage_name(product.name) not in product.verify_stages:
-            errors.append(
-                f"product {product.name}: verify_stages must include "
-                f"{contract_stage_name(product.name)}"
-            )
+        for stage in (*COMMON_PRODUCT_STAGES, contract_stage_name(product.name)):
+            if stage not in product.verify_stages:
+                errors.append(f"product {product.name}: verify_stages must include {stage}")
         skill_root = root / product.skill_path
         test_root = root / product.test_path
         docs_root = root / product.maintainer_docs

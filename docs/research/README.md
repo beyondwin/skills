@@ -47,6 +47,8 @@ or current support claim. The
   quoted, and a script that fetches external material at a pinned revision and checks its
   hash. Older studies may still hold more; clean them up when you next change them.
 - Before committing a study, replace local work paths and session IDs with a placeholder.
-- If a study needs per-run files to recompute its numbers, commit them once, then remove
-  them in a later commit and record that commit and the restore command in its README.
+- Deleting a file later does not unpublish it. Keep per-run files out of Git from the start:
+  leave them local, commit the aggregate and the hash of the local set, and say in the study
+  README that others cannot recompute it. The `into` study is the one exception, because its
+  files were already public when they were removed.
 - The harnesses call live models. `scripts/verify.py` and CI do not run the code in this folder.

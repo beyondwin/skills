@@ -15,7 +15,8 @@ python3 tests/products/korean-writing-editor/live/judge.py judge <case-id> <even
 1. Follow the isolation and evidence rules in `AGENTS.md`. Give each call a fresh empty
    directory outside this checkout, so it cannot read the answer key.
 2. Save the response, or the output of `codex exec --json`, outside tracked source.
-3. Judge it. `judge` exits 1 for `failed`.
+3. Judge it. `judge` exits 1 for `failed` and 2 when it cannot judge, for example when the
+   Codex events do not end with a completed turn.
 4. Record the skill-text hash, host version, actual model and effort, and counts in a dated
    study under `docs/research/`, and keep a one-line summary with a link in the product's
    `testing.md`. Do not commit responses.

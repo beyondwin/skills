@@ -34,7 +34,7 @@ Claude.ai, Cowork, and Skills API uploads are unsupported. No skill is published
 
 ## Per-skill notes
 
-- `how-it-works`: a live run of the current install files is `not_measured`.
+- `how-it-works`: a smoke of the current install files is `not_measured`. In a separate study, six explicit calls on Claude Code loaded these files.
 - `kws-api-guide`: a live run of the current install files is `not_measured`. It needs read access to the server source. Publishing requires the Artifact tool. Without it, the skill saves a local HTML file. Codex is not supported.
 - `kws-book-writer`: macOS live runs are recorded in the repository's evaluation; the final install files were not run end to end. It needs Claude Code subagents, workspace write access, and Python 3.9+ for `book_check.py`. Codex is not supported.
 

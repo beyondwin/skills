@@ -6,13 +6,14 @@ import subprocess
 import sys
 from collections.abc import Iterable, Sequence
 
-from scripts.lib.product_registry import ProductRegistry, contract_stage_name
+from scripts.lib.product_registry import (
+    COMMON_PRODUCT_STAGES,
+    ProductRegistry,
+    contract_stage_name,
+)
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-_SHARED_PRODUCT_STAGES = frozenset(
-    {"product-contract", "version-check", "python-compile"}
-)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -93,7 +94,7 @@ def registered_stage_names(registry: ProductRegistry) -> frozenset[str]:
 
 def _full_stage_names(registry: ProductRegistry) -> tuple[str, ...]:
     names: list[str] = ["repository-contract", "version-check"]
-    seen = {"repository-contract", *_SHARED_PRODUCT_STAGES}
+    seen = {"repository-contract", *COMMON_PRODUCT_STAGES}
     for product in registry.products:
         for stage in product.verify_stages:
             if stage in seen:

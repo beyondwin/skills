@@ -135,6 +135,8 @@ class BookCheckTests(unittest.TestCase):
     def test_invalid_metadata_is_a_hard_failure(self) -> None:
         cases = {
             "broken json": "{",
+            "null": "null",
+            "list": "[]",
             "missing author": json.dumps({"title": "t", "chapters": ["chapters/01.md"]}),
             "control char": json.dumps({"title": "t\u0007", "author": "a", "chapters": ["chapters/01.md"]}),
             "missing file": json.dumps({"title": "t", "author": "a", "chapters": ["chapters/09.md"]}),

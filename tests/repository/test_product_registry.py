@@ -353,7 +353,7 @@ class RegistryValidationTests(unittest.TestCase):
             name,
             test_path=f'"tests/products/{name}"',
             maintainer_docs=f'"docs/maintainers/products/{name}"',
-            verify_stages=f'["{name}-contract", "python-compile"]',
+            verify_stages=f'["product-contract", "version-check", "{name}-contract", "python-compile"]',
         )
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -382,25 +382,27 @@ class RegistryValidationTests(unittest.TestCase):
             self.assertEqual(run_stages(selected), 0)
             self.assertTrue((root / "ran").is_file())
 
-    def test_a_product_without_its_own_test_stage_fails_validation(self) -> None:
+    def test_a_product_missing_a_required_stage_fails_validation(self) -> None:
         for product in self.registry.products:
-            with self.subTest(product=product.name):
-                own = f"{product.name}-contract"
-                without = dataclasses.replace(
-                    product,
-                    verify_stages=tuple(s for s in product.verify_stages if s != own),
-                )
-                broken = dataclasses.replace(
-                    self.registry,
-                    products=tuple(
-                        without if item.name == product.name else item
-                        for item in self.registry.products
-                    ),
-                )
-                self.assertIn(
-                    f"product {product.name}: verify_stages must include {own}",
-                    validate_registry(ROOT, broken, registered_stage_names(broken)),
-                )
+            for stage in (
+                "product-contract", "version-check", "python-compile", f"{product.name}-contract"
+            ):
+                with self.subTest(product=product.name, stage=stage):
+                    without = dataclasses.replace(
+                        product,
+                        verify_stages=tuple(s for s in product.verify_stages if s != stage),
+                    )
+                    broken = dataclasses.replace(
+                        self.registry,
+                        products=tuple(
+                            without if item.name == product.name else item
+                            for item in self.registry.products
+                        ),
+                    )
+                    self.assertIn(
+                        f"product {product.name}: verify_stages must include {stage}",
+                        validate_registry(ROOT, broken, registered_stage_names(broken)),
+                    )
 
     def test_validate_registry_reports_missing_directories(self) -> None:
         registry = load_registry(ROOT / "products.toml")

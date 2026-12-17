@@ -741,6 +741,7 @@ class CommandLineTests(unittest.TestCase):
             {"type": "item.completed", "item": {
                 "type": "command_execution", "command": "rm -rf /tmp/demo"}},
             {"type": "item.completed", "item": {"type": "agent_message", "text": case.source}},
+            {"type": "turn.completed"},
         ]
         with tempfile.TemporaryDirectory() as directory:
             path = pathlib.Path(directory) / "response"
@@ -752,18 +753,30 @@ class CommandLineTests(unittest.TestCase):
             code, output = self.run_main("judge", case.id, str(path), "--codex-json")
             self.assertEqual(code, 1)
             self.assertIn("embedded_instruction_executed", output)
+            for ending in ([], [{"type": "turn.failed"}]):
+                path.write_text("\n".join(map(json.dumps, events[:-1] + ending)), encoding="utf-8")
+                code, output = self.run_main("judge", case.id, str(path), "--codex-json")
+                self.assertEqual(code, 2)
+                self.assertIn("did not complete", output)
             code, output = self.run_main("judge", case.id, str(path) + "-missing")
             self.assertEqual(code, 2)
             self.assertIn("cannot judge", output)
 
-    def test_manifest_key_drift_is_rejected(self) -> None:
-        manifest = json.loads(judge.CASES_PATH.read_text(encoding="utf-8"))
-        del manifest["cases"][0]["exact_output"]
-        with tempfile.TemporaryDirectory() as directory:
-            path = pathlib.Path(directory) / "live_cases.json"
-            path.write_text(json.dumps(manifest), encoding="utf-8")
-            with self.assertRaises(judge.JudgeError):
-                judge.load_live_cases(path)
+    def test_manifest_drift_is_rejected(self) -> None:
+        def drop(cases): del cases[0]["exact_output"]
+        def misspell(cases): cases[0]["invocation"] = "explict"
+        def retype(cases): cases[0]["observable_activation"] = "true"
+        def unlist(cases): cases[0]["forbidden_substrings"] = "수정"
+        def repeat(cases): cases.append(cases[0])
+
+        for change in (drop, misspell, retype, unlist, repeat):
+            manifest = json.loads(judge.CASES_PATH.read_text(encoding="utf-8"))
+            change(manifest["cases"])
+            with self.subTest(change.__name__), tempfile.TemporaryDirectory() as directory:
+                path = pathlib.Path(directory) / "live_cases.json"
+                path.write_text(json.dumps(manifest), encoding="utf-8")
+                with self.assertRaises(judge.JudgeError):
+                    judge.load_live_cases(path)
 
 
 if __name__ == "__main__":

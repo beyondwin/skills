@@ -274,6 +274,8 @@ class ProductReleaseRejectionTests(unittest.TestCase):
             "missing": "",
             "commented out": "policy:\n  # allow_implicit_invocation: false\n",
             "overridden later": policy + policy.replace("false", "true"),
+            "unclosed quote": policy.replace("false", '"false'),
+            "quoted text, not a boolean": policy.replace("false", '"false"'),
         }
         for name in REGISTRY.names:
             path = self._copy(name) / "agents" / "openai.yaml"
@@ -286,13 +288,31 @@ class ProductReleaseRejectionTests(unittest.TestCase):
             path.write_text(original, encoding="utf-8")
             self.assertEqual(validate_product(path.parents[1], REGISTRY), [])
 
+    def test_private_run_material_is_rejected_from_the_payload(self) -> None:
+        root = self._copy("how-it-works")
+        for relative in (
+            "references/receipts/sample.json",
+            "references/.evidence/run.txt",
+            "references/generated-media/a.txt",
+        ):
+            with self.subTest(relative=relative):
+                (root / relative).parent.mkdir(parents=True)
+                (root / relative).write_text("{}", encoding="utf-8")
+                self.assertIn(
+                    f"payload test/eval/maintainer file: {relative}", validate_product(root, REGISTRY)
+                )
+
     def test_every_product_must_disable_model_invocation(self) -> None:
         for name in REGISTRY.names:
             with self.subTest(name=name):
                 root = self._copy(name)
                 skill_md = root / "SKILL.md"
                 original = skill_md.read_text(encoding="utf-8")
-                for replacement in ("", "disable-model-invocation: false\n"):
+                for replacement in (
+                    "",
+                    "disable-model-invocation: false\n",
+                    'disable-model-invocation: "true\n',
+                ):
                     mutated = original.replace(
                         "disable-model-invocation: true\n", replacement, 1
                     )

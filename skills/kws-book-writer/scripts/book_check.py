@@ -97,9 +97,11 @@ def load_meta(workspace: Path, report: Optional[Report] = None) -> Optional[dict
             meta = json.loads(read(path))
         except (ValueError, UnicodeDecodeError) as exc:
             errors.append("book.json is not valid UTF-8 JSON: {}".format(exc))
-    if meta is not None and not isinstance(meta, dict):
-        errors.append("book.json must be a JSON object")
-        meta = None
+        else:
+            # "null" parses to None, so test the type here and not for None below.
+            if not isinstance(meta, dict):
+                errors.append("book.json must be a JSON object")
+                meta = None
     if meta is not None:
         for key in REQUIRED_META:
             if key not in meta:

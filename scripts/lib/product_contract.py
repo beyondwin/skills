@@ -21,7 +21,17 @@ ALLOWED_TOP_LEVEL = frozenset({
     "references",
     "scripts",
 })
-FORBIDDEN_PAYLOAD_NAMES = frozenset({"CHANGE_PROTOCOL.md", "evals", "tests", "cases.json"})
+FORBIDDEN_PAYLOAD_NAMES = frozenset({
+    "CHANGE_PROTOCOL.md",
+    "evals",
+    "tests",
+    "cases.json",
+    ".evidence",
+    "receipts",
+    "generated-media",
+    ".git",
+    ".github",
+})
 TEST_MODULE_RE = re.compile(r"^test_.*\.py$")
 PORTABLE_FRONTMATTER_FIELDS = frozenset(
     {
@@ -175,7 +185,8 @@ def validate_product(skill_root: Path, registry: ProductRegistry) -> list[str]:
             errors.append(f"non-portable frontmatter field: {field}")
     # Required for every product, not only those that support Claude Code: a local
     # skill hub can link any product into ~/.claude/skills.
-    if frontmatter.get("disable-model-invocation") != "true":
+    header = FRONTMATTER_RE.match(skill_text)
+    if header is None or "disable-model-invocation: true" not in header[1].splitlines():
         errors.append("Claude Code invocation policy must be explicit-only")
     if frontmatter.get("license") != "Apache-2.0":
         errors.append("missing Apache declaration")
@@ -305,8 +316,18 @@ def _parse_openai_yaml(text: str) -> dict[str, dict[str, str]]:
             raise ValueError(f"line {number}: unsupported structure")
         if match[1] in current:
             raise ValueError(f"line {number}: duplicate key {match[1]}")
-        current[match[1]] = match[2].strip().strip("\"'")
+        current[match[1]] = _yaml_scalar(number, match[2].strip())
     return sections
+
+
+def _yaml_scalar(number: int, value: str) -> str:
+    """Unquote a string. A quoted boolean stays quoted, because YAML reads it as text."""
+    if value[0] not in "\"'":
+        return value
+    inner = value[1:-1]
+    if len(value) < 2 or value[-1] != value[0] or value[0] in inner:
+        raise ValueError(f"line {number}: unsupported quoting")
+    return value if inner in {"true", "false"} else inner
 
 
 def _validate_openai_yaml(path: Path, skill_name: str) -> list[str]:

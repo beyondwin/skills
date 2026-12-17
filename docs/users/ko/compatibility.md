@@ -34,7 +34,7 @@ kws-book-writer: Claude Code supported for local or repository-based use.
 
 ## 스킬별 메모
 
-- `how-it-works`: 현재 설치 파일의 라이브 실행은 `not_measured`입니다.
+- `how-it-works`: 현재 설치 파일의 smoke는 `not_measured`입니다. 별도 연구에서 Claude Code로 직접 호출한 여섯 번은 이 파일을 모두 불러왔습니다.
 - `kws-api-guide`: 현재 설치 파일의 라이브 실행은 `not_measured`입니다. 서버 소스 읽기 권한이 필요합니다. 게시하려면 Artifact 도구가 필요하며, 도구가 없으면 로컬 HTML 파일로 저장합니다. Codex는 지원하지 않습니다.
 - `kws-book-writer`: macOS 실제 실행 기록은 저장소 평가 기록에 있고, 최종 설치 파일로 끝까지 돌려 보지는 않았습니다. Claude Code 서브에이전트, 작업 폴더 쓰기 권한, `book_check.py` 실행용 Python 3.9 이상이 필요합니다. Codex는 지원하지 않습니다.
 

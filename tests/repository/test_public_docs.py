@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import re
 import shutil
@@ -21,6 +23,7 @@ from scripts.lib.documentation import (  # noqa: E402
 )
 from scripts.lib.product_contract import validate_product  # noqa: E402
 from scripts.lib.product_registry import load_registry, PRODUCT_README_NAMES  # noqa: E402
+from scripts import verify  # noqa: E402
 from scripts.lib.verification import stages  # noqa: E402
 from tests.repository.test_installation_contract import installation_block  # noqa: E402
 
@@ -811,6 +814,23 @@ class UserGuideFactTests(unittest.TestCase):
                 "does not prove" in text.lower() or "증명하지 않습니다" in text,
                 f"{document.name} must not treat offline fixtures as live quality evidence",
             )
+
+    def test_documented_verify_commands_match_the_command_line(self) -> None:
+        parser = verify.build_parser(REGISTRY.names)
+        checked = 0
+        for document in active_markdown_paths(ROOT):
+            if (ROOT / "docs/learning") in document.parents:
+                continue
+            for match in re.finditer(r"(?m)^\s*python3 scripts/verify\.py(.*)$", _read(document)):
+                arguments = match[1].replace("<name>", REGISTRY.names[0]).split("#")[0].split()
+                with self.subTest(document=document.name, arguments=arguments):
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        try:
+                            parser.parse_args(arguments)
+                        except SystemExit:
+                            self.fail(f"verify.py rejects the documented arguments {arguments}")
+                checked += 1
+        self.assertGreater(checked, 5)
 
     def test_verification_guide_does_not_list_product_fixture_directories(self) -> None:
         for language in ("ko", "en"):

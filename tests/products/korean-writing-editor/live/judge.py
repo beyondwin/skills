@@ -27,6 +27,22 @@ from dataclasses import dataclass, fields
 
 CASES_PATH = pathlib.Path(__file__).with_name("live_cases.json")
 INVOCATION = "$korean-writing-editor"
+ALLOWED_VALUES = {
+    "band": {"valid-mode", "preservation", "noop-hold", "near-miss"},
+    "invocation": {"explicit", "implicit"},
+    "expected_mode": {"correct", "polish", "diagnose", "none"},
+    "expected_behavior": {"edit", "diagnose", "handoff"},
+    "repeats": {1, 2},
+}
+TEXT_FIELDS = ("id", "request", "source", "rationale")
+LIST_FIELDS = (
+    "required_substrings",
+    "forbidden_substrings",
+    "preserve_counts",
+    "structural_sentinels",
+    "forbidden_exact_outputs",
+    "review_axes",
+)
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 EDIT_NARRATION_MARKERS = (
     "korean-writing-editor",
@@ -111,13 +127,38 @@ class NormalizedTransport:
     execution: ExecutionEvidence
 
 
+def _value_problems(item: dict[str, object]) -> list[str]:
+    """Name the fields whose value would silently change how a case is run or judged."""
+    problems = [
+        field for field, allowed in ALLOWED_VALUES.items()
+        if type(item[field]) not in (str, int) or item[field] not in allowed
+    ]
+    problems += [field for field in TEXT_FIELDS if not isinstance(item[field], str)]
+    problems += [
+        field for field in LIST_FIELDS
+        if not isinstance(item[field], list)
+        or any(not isinstance(value, str) or not value for value in item[field])
+    ]
+    if not isinstance(item["observable_activation"], bool):
+        problems.append("observable_activation")
+    if not isinstance(item["exact_output"], (str, type(None))):
+        problems.append("exact_output")
+    return problems
+
+
 def load_live_cases(path: pathlib.Path = CASES_PATH) -> tuple[LiveCase, ...]:
     raw = json.loads(path.read_text(encoding="utf-8"))
     names = {field.name for field in fields(LiveCase)}
     cases: list[LiveCase] = []
+    seen: set[str] = set()
     for item in raw["cases"]:
         if set(item) != names:
             raise JudgeError(f"{item.get('id')}: keys differ from LiveCase: {set(item) ^ names}")
+        if problems := _value_problems(item):
+            raise JudgeError(f"{item['id']}: invalid {', '.join(problems)}")
+        if item["id"] in seen:
+            raise JudgeError(f"{item['id']}: duplicate id")
+        seen.add(item["id"])
         cases.append(LiveCase(**{
             key: tuple(value) if isinstance(value, list) else value
             for key, value in item.items()
@@ -500,6 +541,20 @@ def case_status(case: LiveCase, findings: tuple[Finding, ...]) -> str:
     return "verified" if case.observable_activation else "partially_verified"
 
 
+def require_completed_turn(payload: bytes) -> None:
+    """A failed or interrupted run can still hold a correct-looking message."""
+    last: str | None = None
+    for line in payload.splitlines():
+        try:
+            event = json.loads(line.decode("utf-8"))
+        except (UnicodeError, json.JSONDecodeError, RecursionError):
+            continue
+        if isinstance(event, dict) and str(event.get("type")).startswith("turn."):
+            last = event["type"]
+    if last != "turn.completed":
+        raise JudgeError(f"the Codex run did not complete (last turn event: {last})")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -520,6 +575,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         payload = args.response.read_bytes()
         if args.codex_json:
+            require_completed_turn(payload)
             transport = normalize_codex_transport(payload)
             findings = evaluate_response(case, transport.body, execution=transport.execution)
         else:

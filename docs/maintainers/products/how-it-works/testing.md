@@ -1,7 +1,7 @@
 # how-it-works testing
 
-Activation is explicit-only. No live run covers the current version, so current host
-behavior is `not_measured`.
+Activation is explicit-only. No compatibility smoke covers the current version, so its
+reply format and non-activation are `not_measured` on both hosts.
 
 Keep provider-free rule checks apart from optional live runs that may cost money. Never
 commit user topics, provider conversations, or private logs as Git test fixtures.
@@ -141,7 +141,10 @@ Runs from October 2026 (3.0.1 to 4.0.1) are in the
   `SKILL.md` keeps its copy of the skeleton.
 - Removing repeated rules (3.0.3) cost nothing measurable on Opus, Sonnet, or Haiku.
 - The implicit-activation results predate the explicit-only policy and no longer apply.
-- Nothing after 3.0.3 has a live run.
+- The [into study](../../../research/2026-11-into-eval/README.md) ran the current 4.0.1 files
+  on 2026-11-28: Claude Code 2.1.332, Opus 5.5, effort high, three cases twice. All six
+  explicit calls loaded the skill. It scored explanation quality, not the reply format, so it
+  is not a compatibility smoke. Nothing else after 3.0.3 has a live run.
 
 ## Commands
 

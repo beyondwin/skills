@@ -26,7 +26,7 @@ selection also fails closed.
 | `maintainer_docs` | product | Product maintainer docs folder |
 | `supported_hosts` | product | Allowed values: `codex`, `claude-code` |
 | `owned_paths` | product | Change-routing prefixes. Folder entries end with `/` |
-| `verify_stages` | product | Stage IDs, not shell commands. Must include `<name>-contract`, which runs `test_*.py` in `test_path` and exists for every product. Other IDs are registered in `scripts/lib/verification.py` |
+| `verify_stages` | product | Stage IDs, not shell commands. Must include `product-contract`, `version-check`, `python-compile`, and `<name>-contract`, which runs `test_*.py` in `test_path` and exists for every product. Other IDs are registered in `scripts/lib/verification.py` |
 
 There are no `version`, `tag_prefix`, or `command` fields. The parser
 (`scripts/lib/product_registry.py`) preserves the declared product order and rejects

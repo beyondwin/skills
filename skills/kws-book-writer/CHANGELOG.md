@@ -8,7 +8,8 @@ All notable changes to this product are documented in this file.
   would write now. It used to look for each chapter's text inside the manuscript, so a
   chapter cut at its end, a changed order or title, a dropped chapter, or changed front or
   back matter still passed `check --final`. Fix: run `assemble` again. If the manuscript
-  changes, it needs the gate again.
+  changes, it needs the gate again. A `book.json` that holds `null` is now rejected too;
+  it used to skip every comparison.
 - First version: explicit `/kws-book-writer` invocation in Claude Code drafts a Korean
   technical or nonfiction book in a workspace folder: brief, research ledger, a plan the
   user approves, first-chapter calibration, then the remaining chapters in order, each
