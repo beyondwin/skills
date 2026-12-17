@@ -4,6 +4,9 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+- Clarify the existing HTML fallback. Publishing and updating a Claude artifact
+  require the Artifact tool. Without it, the report gives the local file path.
+
 - First version: explicit `/kws-api-guide` invocation in Claude Code writes an API
   integration guide checked against the server code and publishes it as a Claude
   artifact.

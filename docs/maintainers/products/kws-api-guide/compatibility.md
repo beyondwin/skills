@@ -3,7 +3,7 @@
 The supported host is `claude-code` from the product registry, for local or
 repository-based use. Live evidence for the current payload is `not_measured`.
 
-- Codex: not supported. The skill publishes through Claude Code's Artifact tool.
+- Codex: not supported. Local HTML output uses the same Claude Code workflow.
 - Grok, Cursor: not supported.
 - Claude.ai, Cowork, Skills API upload, marketplace publishing, and cloud sync are not
   supported.
@@ -28,6 +28,7 @@ check.
 
 ## Runtime needs
 
-- The Artifact tool, to publish and update the page.
+- The Artifact tool for publishing and updating a page. Without it, the skill saves
+  an unpublished HTML file and reports its absolute path.
 - Read access to the server source and, for the to-do section, the consumer source.
 - Git, to record commits and compute the diff against the base.

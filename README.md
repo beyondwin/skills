@@ -20,7 +20,7 @@ These are the current standalone products. A host is the tool that runs the skil
 | --- | --- | --- |
 | [`korean-writing-editor`](skills/korean-writing-editor/README.md) | Fixes spelling and sentences in Korean text you already have, keeping the meaning. | Codex |
 | [`how-it-works`](skills/how-it-works/README.md) | Explains how something works, with a diagram, at the depth you pick. | Codex, Claude Code |
-| [`kws-api-guide`](skills/kws-api-guide/README.md) | Writes a guide for developers who call APIs that were added or changed, checked against the server code, as a Claude artifact. | Claude Code |
+| [`kws-api-guide`](skills/kws-api-guide/README.md) | Checks new or changed APIs against server code and writes an integration guide as a Claude artifact or local HTML file. | Claude Code |
 | [`kws-book-writer`](skills/kws-book-writer/README.md) | Drafts a Korean technical or nonfiction book from an approved plan, chapter by chapter, with fact and acceptance checks. | Claude Code |
 
 Each skill README shows how to install it and make the first call.

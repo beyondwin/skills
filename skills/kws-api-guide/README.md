@@ -10,7 +10,7 @@ Matching requests alone do not activate it.
 API Guide writes one page that tells developers on another team how to call APIs that
 were added or changed. The readers can be web, app, or server developers. Every fact
 about the server on the page is read from the server code at a recorded commit, and the
-page is published as a Claude artifact you can share.
+page is delivered as a private Claude artifact or a local HTML file.
 
 The page has a fixed shape:
 
@@ -38,8 +38,8 @@ to review code, to implement the client, or to explain how one mechanism works
 
 kws-api-guide: Claude Code supported for local or repository-based use.
 
-The host id is `claude-code`. The skill needs the Artifact tool and read access to the
-server source. Live runs of the current install files are `not_measured`. Codex, Grok,
+The host id is `claude-code`. The skill needs read access to the server source.
+Publishing or updating an artifact requires the Artifact tool. Live runs of the current install files are `not_measured`. Codex, Grok,
 and Cursor are not supported.
 
 Claude.ai, Cowork, Skills API upload, and marketplace publishing are not supported.
@@ -119,19 +119,21 @@ against the default branch.
 
 ## Expected result
 
-One private Claude artifact and a short chat report.
+You get one page and a short chat report in the language of your request.
 
-The page has, in order: a header with base paths, the date, and the server commit; a
-to-do list when you gave the calling side's code; common rules; one card per endpoint;
-flows; and an appendix with the files it was checked against. Examples are labeled
+- With the Artifact tool, the report links to a private Claude artifact. Use the
+  Share menu to share it. Include its link in a later request to update it.
+- Without the Artifact tool, the report gives the absolute path to a local HTML
+  file and confirms that the page was not published.
+
+The header gives the base paths, date, and server commit. If you supplied client
+code, a to-do list follows. Common rules and one card per endpoint come next.
+The page can also include flows, shared caller rules, and an appendix. Examples are labeled
 captured when a running server returned them and composed otherwise.
 
 The chat report says what was checked and at which commits, what was not checked (for
 example deployed configuration values), and gaps it found in contract files such as
 OpenAPI. It reports those gaps and does not fix them.
-
-Share the page from its Share menu. Asking again with the page link updates the same
-page.
 
 ## See also
 

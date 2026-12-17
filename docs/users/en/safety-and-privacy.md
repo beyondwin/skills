@@ -16,7 +16,8 @@ Product guides: [`korean-writing-editor`](../../../skills/korean-writing-editor/
 
 ## API guide pages
 
-`kws-api-guide` reads server source in your repository. The skill files carry no company or product data. A page it writes may contain your private API facts. It is published as a private Claude artifact and is shared only when you share it.
+`kws-api-guide` reads server source in your repository. The skill files carry no company or product data. A page it writes may contain your private API facts. With the Artifact tool, the skill publishes a private Claude artifact. Without it, the page stays in a local HTML file. Review either version before sharing it.
+
 ## Book manuscripts
 
 `kws-book-writer` writes the brief, research ledger, chapters, checks, and manuscript into a workspace folder you choose. The skill files carry no manuscript text, and the skill calls no provider besides the host's own model. Keep the workspace private; never commit a manuscript to this repository.

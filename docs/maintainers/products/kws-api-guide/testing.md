@@ -9,7 +9,8 @@ The required evidence is `python3 scripts/verify.py --skill kws-api-guide`.
 `tests/products/kws-api-guide/test_contract.py` checks:
 
 - frontmatter: name, explicit-only invocation, the "Use when" and "Do not use for"
-  description, and the Artifact tool requirement
+  description, and the Artifact tool requirement for publishing
+- the local HTML fallback and its disclosure in the report and both READMEs
 - every reference named in `SKILL.md` exists
 - the page skeleton and card order in `SKILL.md`
 - Common rules split into Handle in code and Formats, in `SKILL.md` and the template

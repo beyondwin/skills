@@ -30,13 +30,13 @@ kws-book-writer: Claude Code supported for local or repository-based use.
 
 A skill folder that another host can read is not support. A new host needs a recorded smoke on the current build and an explicit decision. Support scope and measurement status are separate: if the current files have not been run, the status is `not_measured`, and the support scope stays the same.
 
-None of these skills works through Claude.ai, Cowork, or a Skills API upload, and none is published to a marketplace.
+Claude.ai, Cowork, and Skills API uploads are unsupported. No skill is published to a marketplace.
 
 ## Per-skill notes
 
 - `how-it-works`: a live run of the current install files is `not_measured`.
-- `kws-api-guide`: a live run of the current install files is `not_measured`. It needs the Artifact tool and read access to the server source. Codex is not supported.
-- `kws-book-writer`: macOS live runs are recorded in the repository's evaluation; the final install files were not run end to end. It needs Claude Code subagents and write access to the workspace folder. Codex is not supported.
+- `kws-api-guide`: a live run of the current install files is `not_measured`. It needs read access to the server source. Publishing requires the Artifact tool. Without it, the skill saves a local HTML file. Codex is not supported.
+- `kws-book-writer`: macOS live runs are recorded in the repository's evaluation; the final install files were not run end to end. It needs Claude Code subagents, workspace write access, and Python 3.9+ for `book_check.py`. Codex is not supported.
 
 ## Operating system
 
