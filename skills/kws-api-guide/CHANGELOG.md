@@ -4,6 +4,10 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+- Gotchas state the symptom and the fix instead of telling the story of earlier runs.
+  Entries that named only the symptom now also say what to check or do. Page rules are
+  unchanged and no live model run was made.
+
 ## 1.0.1 - 2026-12-18
 
 - Clarify the existing HTML fallback. Publishing and updating a Claude artifact

@@ -5,8 +5,8 @@ disable-model-invocation: true
 license: Apache-2.0
 compatibility: Requires Claude Code and read access to the server source. Publishing or updating a page requires the Artifact tool.
 metadata:
-  version: "1.0.1"
-  updated_at: "2026-12-12"
+  version: "1.0.2"
+  updated_at: "2026-12-18"
 ---
 
 # kws-api-guide
@@ -102,31 +102,29 @@ Report gaps without fixing them unless asked.
 
 ## Gotchas
 
-From checking a hand-written guide of this kind against its server code before this skill
-existed (12 endpoints in two services, 2026-11).
+Each of these has happened on a real guide or run.
 
-- The OpenAPI file listed fewer error codes than the handlers threw, and the guide also
-  missed codes the handlers threw (a body size limit, a rejected extra query parameter).
-  Read the throw sites.
-- Two claims about every endpoint were false: a cache header that only one of the two services
-  set, and which endpoints return 429 with `Retry-After`.
-- A card said its errors were the same as another endpoint's; the second endpoint rejected a
-  range of years the first accepted.
-- A boolean with the same name meant different things in two responses: one counted an item
-  still being processed, the other did not.
-- The appendix model declared fields non-null that the field table allowed to be null.
-- The to-do column listed consumer file paths and line numbers. The user wanted less consumer
-  code detail and exact server facts instead.
-- The page told callers to request a fresh upload URL after a timeout, which made a caller that
-  had already finished the upload send the whole file again. The server could not see whether
-  the upload had finished. Say what the server can and cannot observe at each step.
-- A 403 for accounts without a selected role was listed on every card because the auth library
-  defines it. The endpoints required a role that an unselected-role token also satisfied, so
-  the code never fired. The first run of the skill on another API caught it.
-
-From the first run of the skill (one new endpoint, app readers, headless `claude -p`,
-2026-11-20): the session had no Artifact tool, saved the page as a file, and then suggested
-publishing it to unrelated hosts.
-
-From the second run (same scope, Korean prompt, 2026-11-20): the page was Korean, but every
-progress update and the final report were English. No loaded instruction asked for English.
+- An OpenAPI file can list fewer error codes than the handlers throw, and a guide written from
+  it misses them too (a body size limit, a rejected extra query parameter). Read the throw
+  sites.
+- A claim about every endpoint can be false: a cache header that only one service sets, or
+  which endpoints return 429 with `Retry-After`. Check each endpoint.
+- "Same errors as another endpoint" can hide a difference, such as a range of years that one
+  endpoint rejects and the other accepts. Compare the throw sites of both.
+- A boolean with the same name can mean different things in two responses: one counts an item
+  still being processed, the other does not. Define it on each card.
+- An appendix model can declare a field non-null that the field table allows to be null. Compare
+  the two field by field.
+- A to-do column that lists consumer file paths and line numbers is more consumer code detail
+  than the reader wants. Keep to-do rows at behavior level and spend the effort on exact server
+  facts.
+- Telling callers to request a fresh upload URL after a timeout makes a caller that already
+  finished the upload send the whole file again. The server cannot see whether the upload
+  finished. Say what the server can and cannot observe at each step.
+- A shared auth library can define a code that never fires for this endpoint, such as a 403 for
+  accounts without a selected role when a token without one also satisfies the required role.
+  Trace it before listing it.
+- Without the Artifact tool, a session can save the page and then suggest publishing it to an
+  unrelated host. Give the file's path, say it was not published, and offer no other host.
+- On a Korean prompt, progress updates and the final report can come out in English while the
+  page is Korean. Keep all three in the language of the invocation text.
