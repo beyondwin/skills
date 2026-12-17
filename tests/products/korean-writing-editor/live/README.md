@@ -16,8 +16,9 @@ python3 tests/products/korean-writing-editor/live/judge.py judge <case-id> <even
    directory outside this checkout, so it cannot read the answer key.
 2. Save the response, or the output of `codex exec --json`, outside tracked source.
 3. Judge it. `judge` exits 1 for `failed`.
-4. Record the skill-text hash, host version, actual model and effort, and counts in the
-   product's `testing.md`. Do not commit responses.
+4. Record the skill-text hash, host version, actual model and effort, and counts in a dated
+   study under `docs/research/`, and keep a one-line summary with a link in the product's
+   `testing.md`. Do not commit responses.
 
 ## Status
 

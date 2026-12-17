@@ -1,6 +1,11 @@
 # Raw provider transcripts and fetched third-party originals stay local (AGENTS.md: no provider receipts).
 runs-raw/
 dataset/materials/raw/
+# Removed from the tree on 2026-12-17; README.md says how to restore them from 2f0ee9d
+runs/
+judge/
+dataset/materials/h3/
+dataset/materials/h10/
 # arXiv texts: licence unknown; re-fetch with dataset/fetch.sh
 dataset/materials/d3/papers/
 dataset/materials/h7/papers/

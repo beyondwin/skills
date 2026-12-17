@@ -33,7 +33,7 @@ revision did not generalize. No human evaluation was run.
 | `judge/<tag>/` | Every judge verdict: `score`, `score-claude`, `pair`, `pair-claude`, `audit`. Also removed; read them [at `2f0ee9d`](https://github.com/beyondwin/skills/tree/2f0ee9d/docs/research/2026-11-into-eval/judge) |
 | `routing/` | Implicit-routing probe results |
 | `results/` | Aggregates the report reads, the freeze hashes, the gate adjudication, the planted-error calibration |
-| `human/` | Blind pairwise sheet for the user (not yet filled in) |
+| `human/` | Blind pairwise sheet for the user (not yet filled in). It holds 30 full responses, as an exception to the [retention rule](../README.md), because the evaluation needs them |
 
 ## Recompute the results without model calls
 
