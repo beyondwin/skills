@@ -121,10 +121,9 @@ English banners. The skill does not call `korean-writing-editor`.
 
 ## Version and install
 
-The current product version is `4.0.1`. The source of truth is
-`skills/how-it-works/release.toml`; `SKILL.md` `metadata.version` copies it.
-`metadata.updated_at` is the date of the latest installed-file change. None of this
-metadata means a tag, publication, or GitHub Release exists.
+The version source is `skills/how-it-works/release.toml`; `SKILL.md` `metadata.version`
+copies it. `metadata.updated_at` is the date of the latest installed-file change. None of
+this metadata means the version is published; a `how-it-works-v*` tag does.
 
 Both product READMEs keep the Python block right after
 `<!-- how-it-works-local-links -->` byte-for-byte identical. The block:

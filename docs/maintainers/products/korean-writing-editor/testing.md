@@ -97,7 +97,11 @@ n = 2 per cell unless the record says otherwise:
   synthetic cases, and both explicit call forms loaded the skill.
 - The preservation probe kept every protected meaning in 12 of 12 runs on 2.0.6 and 2.0.7.
 - The implicit-activation results predate the explicit-only policy and no longer apply.
-- Nothing after 2.0.7 has a live run.
+- Claude Code 2.1.351, 3.0.2, on 2026-12-18: the model could not invoke the skill even when
+  told to, and did when `disable-model-invocation` was removed (n = 1 each,
+  [case](../../../learning/cases/2026-12-17-repository-renewal.md)).
+  This checks the invocation policy only and does not make Claude Code a supported host.
+- Nothing after 2.0.7 has a live run on Codex.
 
 ## Commands
 

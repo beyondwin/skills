@@ -4,6 +4,7 @@ import contextlib
 import io
 import json
 import re
+import shlex
 import shutil
 import sys
 import tempfile
@@ -821,16 +822,19 @@ class UserGuideFactTests(unittest.TestCase):
         for document in active_markdown_paths(ROOT):
             if (ROOT / "docs/learning") in document.parents:
                 continue
-            for match in re.finditer(r"(?m)^\s*python3 scripts/verify\.py(.*)$", _read(document)):
-                arguments = match[1].replace("<name>", REGISTRY.names[0]).split("#")[0].split()
+            for match in re.finditer(r"python3 scripts/verify\.py([^`\n]*)", _read(document)):
+                command = match[1].replace("<name>", REGISTRY.names[0])
+                arguments = shlex.split(command, comments=True)
                 with self.subTest(document=document.name, arguments=arguments):
                     with contextlib.redirect_stderr(io.StringIO()):
                         try:
                             parser.parse_args(arguments)
-                        except SystemExit:
+                        except SystemExit as stop:
+                            if stop.code == 0:  # --help
+                                continue
                             self.fail(f"verify.py rejects the documented arguments {arguments}")
                 checked += 1
-        self.assertGreater(checked, 5)
+        self.assertGreater(checked, 15)
 
     def test_verification_guide_does_not_list_product_fixture_directories(self) -> None:
         for language in ("ko", "en"):

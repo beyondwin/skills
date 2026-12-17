@@ -32,6 +32,7 @@ FORBIDDEN_PAYLOAD_NAMES = frozenset({
     ".git",
     ".github",
 })
+FORBIDDEN_FOLDED = frozenset(name.casefold() for name in FORBIDDEN_PAYLOAD_NAMES)
 TEST_MODULE_RE = re.compile(r"^test_.*\.py$")
 PORTABLE_FRONTMATTER_FIELDS = frozenset(
     {
@@ -45,6 +46,9 @@ PORTABLE_FRONTMATTER_FIELDS = frozenset(
 )
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---(?:\n|\Z)", re.DOTALL)
 MARKDOWN_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+INVOCATION_KEY_RE = re.compile(
+    r"^[\"']?disable-model-invocation[\"']?[ \t]*:(.*)$", re.MULTILINE
+)
 UNRELEASED_RE = re.compile(r"^## Unreleased\s*$", re.MULTILINE)
 HOME_PREFIX = "/Users/"
 ARCHIVE_MARKERS = ("SKILLS_ARCHIVE_CHECKOUT", "source/private")
@@ -185,8 +189,10 @@ def validate_product(skill_root: Path, registry: ProductRegistry) -> list[str]:
             errors.append(f"non-portable frontmatter field: {field}")
     # Required for every product, not only those that support Claude Code: a local
     # skill hub can link any product into ~/.claude/skills.
+    # Read the raw lines: the parser above strips quotes and keeps only the last duplicate.
     header = FRONTMATTER_RE.match(skill_text)
-    if header is None or "disable-model-invocation: true" not in header[1].splitlines():
+    policy = INVOCATION_KEY_RE.findall(header[1]) if header else []
+    if [value.strip() for value in policy] != ["true"]:
         errors.append("Claude Code invocation policy must be explicit-only")
     if frontmatter.get("license") != "Apache-2.0":
         errors.append("missing Apache declaration")
@@ -263,7 +269,8 @@ def validate_product(skill_root: Path, registry: ProductRegistry) -> list[str]:
             errors.append(f"symlink is not allowed: {relative}")
             continue
         if TEST_MODULE_RE.match(path.name) or any(
-            part in FORBIDDEN_PAYLOAD_NAMES for part in path.relative_to(skill_root).parts
+            # macOS opens Receipts/ and receipts/ as the same folder.
+            part.casefold() in FORBIDDEN_FOLDED for part in path.relative_to(skill_root).parts
         ):
             errors.append(f"payload test/eval/maintainer file: {relative}")
         if stat.S_ISDIR(info.st_mode):
@@ -321,11 +328,15 @@ def _parse_openai_yaml(text: str) -> dict[str, dict[str, str]]:
 
 
 def _yaml_scalar(number: int, value: str) -> str:
-    """Unquote a string. A quoted boolean stays quoted, because YAML reads it as text."""
+    """Unquote a string. A quoted boolean stays quoted, because YAML reads it as text.
+
+    Escapes are rejected instead of decoded; no product needs one.
+    """
     if value[0] not in "\"'":
         return value
     inner = value[1:-1]
-    if len(value) < 2 or value[-1] != value[0] or value[0] in inner:
+    escaped = value[0] == '"' and "\\" in inner
+    if len(value) < 2 or value[-1] != value[0] or value[0] in inner or escaped:
         raise ValueError(f"line {number}: unsupported quoting")
     return value if inner in {"true", "false"} else inner
 

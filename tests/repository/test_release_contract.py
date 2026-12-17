@@ -275,6 +275,7 @@ class ProductReleaseRejectionTests(unittest.TestCase):
             "commented out": "policy:\n  # allow_implicit_invocation: false\n",
             "overridden later": policy + policy.replace("false", "true"),
             "unclosed quote": policy.replace("false", '"false'),
+            "escaped closing quote": policy + '  note: "broken\\"\n',
             "quoted text, not a boolean": policy.replace("false", '"false"'),
         }
         for name in REGISTRY.names:
@@ -294,6 +295,7 @@ class ProductReleaseRejectionTests(unittest.TestCase):
             "references/receipts/sample.json",
             "references/.evidence/run.txt",
             "references/generated-media/a.txt",
+            "references/Raw/Receipts/sample.json",
         ):
             with self.subTest(relative=relative):
                 (root / relative).parent.mkdir(parents=True)
@@ -312,6 +314,8 @@ class ProductReleaseRejectionTests(unittest.TestCase):
                     "",
                     "disable-model-invocation: false\n",
                     'disable-model-invocation: "true\n',
+                    "disable-model-invocation: true\ndisable-model-invocation: false\n",
+                    'disable-model-invocation: true\n"disable-model-invocation": false\n',
                 ):
                     mutated = original.replace(
                         "disable-model-invocation: true\n", replacement, 1

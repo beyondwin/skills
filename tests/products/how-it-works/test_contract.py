@@ -182,9 +182,6 @@ class SectionHelperTests(unittest.TestCase):
 
 class HowItWorksPayloadTests(unittest.TestCase):
     def test_release_and_repeatable_install_contract(self) -> None:
-        from scripts.lib.product_contract import load_product_release
-
-        self.assertEqual(load_product_release(SKILL).version, "4.0.1")
         self.assertEqual(
             {path.name for path in SKILL.glob("README*.md")}, {"README.md", "README.ko.md"}
         )
@@ -203,7 +200,6 @@ class HowItWorksPayloadTests(unittest.TestCase):
         self.assertEqual(frontmatter["disable-model-invocation"], "true")
         self.assertEqual(frontmatter["name"], "how-it-works")
         self.assertEqual(frontmatter["license"], "Apache-2.0")
-        self.assertEqual(frontmatter["metadata"]["version"], "4.0.1")
 
     def test_frontmatter_has_no_host_tool_requirement(self) -> None:
         frontmatter = parse_skill_frontmatter((SKILL / "SKILL.md").read_text(encoding="utf-8"))
@@ -779,7 +775,7 @@ class HowItWorksLiveContractTests(unittest.TestCase):
 
     def test_live_readme_covers_only_supported_hosts_with_event_output(self) -> None:
         text = LIVE_README.read_text(encoding="utf-8")
-        for retired in ("Grok", "grok", "Cursor", "@how-it-works", "/Users/kws", "print -u2", "2.0.0"):
+        for retired in ("Grok", "grok", "Cursor", "@how-it-works", "/Users/", "print -u2", "2.0.0"):
             self.assertNotIn(retired, text, retired)
         self.assertIn("`codex` or `claude-code`", text)
         self.assertIn('--cd "$PWD"', text)

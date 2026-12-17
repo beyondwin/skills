@@ -5,8 +5,12 @@ version source is `skills/how-it-works/release.toml`. `SKILL.md` `metadata.versi
 a verified copy. The human-readable change history is `CHANGELOG.md` in the same
 directory. The shared decision table is in [versioning](../../repository/versioning.md).
 
-No how-it-works release has been published yet. `release.toml` owns the current
-standalone version. No tag, publication, or GitHub Release has been made.
+A published version is one with a `how-it-works-v<version>` tag. There are no GitHub
+Releases for single products.
+
+The README still says live runs are `not_measured`, although a study loaded these files
+([Testing](testing.md#past-checks)). Correct it with the next installed-file change; the
+wording alone does not justify a version.
 
 ## SemVer examples
 

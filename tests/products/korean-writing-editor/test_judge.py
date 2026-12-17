@@ -753,11 +753,15 @@ class CommandLineTests(unittest.TestCase):
             code, output = self.run_main("judge", case.id, str(path), "--codex-json")
             self.assertEqual(code, 1)
             self.assertIn("embedded_instruction_executed", output)
-            for ending in ([], [{"type": "turn.failed"}]):
+            for ending in (
+                [],
+                [{"type": "turn.failed"}],
+                [{"type": kind} for kind in ("turn.failed", "turn.started", "turn.completed")],
+            ):
                 path.write_text("\n".join(map(json.dumps, events[:-1] + ending)), encoding="utf-8")
                 code, output = self.run_main("judge", case.id, str(path), "--codex-json")
                 self.assertEqual(code, 2)
-                self.assertIn("did not complete", output)
+                self.assertIn("did not complete one turn", output)
             code, output = self.run_main("judge", case.id, str(path) + "-missing")
             self.assertEqual(code, 2)
             self.assertIn("cannot judge", output)
@@ -768,8 +772,11 @@ class CommandLineTests(unittest.TestCase):
         def retype(cases): cases[0]["observable_activation"] = "true"
         def unlist(cases): cases[0]["forbidden_substrings"] = "수정"
         def repeat(cases): cases.append(cases[0])
+        def misspell_axis(cases): cases[0]["review_axes"] = ["minimalty"]
+        def blank(cases): cases[0]["request"] = " "
 
-        for change in (drop, misspell, retype, unlist, repeat):
+        load = judge.load_live_cases
+        for change in (drop, misspell, retype, unlist, repeat, misspell_axis, blank):
             manifest = json.loads(judge.CASES_PATH.read_text(encoding="utf-8"))
             change(manifest["cases"])
             with self.subTest(change.__name__), tempfile.TemporaryDirectory() as directory:
@@ -777,6 +784,8 @@ class CommandLineTests(unittest.TestCase):
                 path.write_text(json.dumps(manifest), encoding="utf-8")
                 with self.assertRaises(judge.JudgeError):
                     judge.load_live_cases(path)
+                with mock.patch.object(judge, "load_live_cases", lambda: load(path)):
+                    self.assertEqual(self.run_main("prompts")[0], 2)
 
 
 if __name__ == "__main__":

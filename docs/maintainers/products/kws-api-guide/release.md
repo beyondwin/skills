@@ -4,8 +4,8 @@ The version source is `skills/kws-api-guide/release.toml`. `SKILL.md` `metadata.
 verified copy. The change history is `CHANGELOG.md` in the same directory. The shared
 decision table is in [versioning](../../repository/versioning.md).
 
-No kws-api-guide release has been published yet. No tag, publication, or GitHub Release has
-been made.
+A published version is one with a `kws-api-guide-v<version>` tag. There are no GitHub Releases for
+single products.
 
 ## SemVer examples
 

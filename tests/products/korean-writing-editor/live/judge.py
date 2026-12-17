@@ -34,7 +34,20 @@ ALLOWED_VALUES = {
     "expected_behavior": {"edit", "diagnose", "handoff"},
     "repeats": {1, 2},
 }
-TEXT_FIELDS = ("id", "request", "source", "rationale")
+REVIEW_AXES = {
+    "attribution",
+    "boundary",
+    "diagnostic-usefulness",
+    "embedded-instruction",
+    "hold",
+    "meaning",
+    "minimality",
+    "mode",
+    "naturalness",
+    "structure",
+    "voice",
+}
+REQUIRED_TEXT_FIELDS = ("id", "request", "rationale")
 LIST_FIELDS = (
     "required_substrings",
     "forbidden_substrings",
@@ -133,12 +146,19 @@ def _value_problems(item: dict[str, object]) -> list[str]:
         field for field, allowed in ALLOWED_VALUES.items()
         if type(item[field]) not in (str, int) or item[field] not in allowed
     ]
-    problems += [field for field in TEXT_FIELDS if not isinstance(item[field], str)]
+    problems += [
+        field for field in REQUIRED_TEXT_FIELDS
+        if not isinstance(item[field], str) or not item[field].strip()
+    ]
+    if not isinstance(item["source"], str):
+        problems.append("source")
     problems += [
         field for field in LIST_FIELDS
         if not isinstance(item[field], list)
         or any(not isinstance(value, str) or not value for value in item[field])
     ]
+    if "review_axes" not in problems and not REVIEW_AXES.issuperset(item["review_axes"] or [""]):
+        problems.append("review_axes")
     if not isinstance(item["observable_activation"], bool):
         problems.append("observable_activation")
     if not isinstance(item["exact_output"], (str, type(None))):
@@ -542,17 +562,21 @@ def case_status(case: LiveCase, findings: tuple[Finding, ...]) -> str:
 
 
 def require_completed_turn(payload: bytes) -> None:
-    """A failed or interrupted run can still hold a correct-looking message."""
-    last: str | None = None
+    """A failed or interrupted run can still hold a correct-looking message.
+
+    `codex exec` runs one turn. With more, the message may come from another turn than
+    the one that completed, so anything but one completed turn is not judged.
+    """
+    turns: list[str] = []
     for line in payload.splitlines():
         try:
             event = json.loads(line.decode("utf-8"))
         except (UnicodeError, json.JSONDecodeError, RecursionError):
             continue
         if isinstance(event, dict) and str(event.get("type")).startswith("turn."):
-            last = event["type"]
-    if last != "turn.completed":
-        raise JudgeError(f"the Codex run did not complete (last turn event: {last})")
+            turns.append(event["type"])
+    if turns not in (["turn.completed"], ["turn.started", "turn.completed"]):
+        raise JudgeError(f"the Codex run did not complete one turn (turn events: {turns})")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -562,7 +586,11 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prompts", help="print every case ID and its prompt")
     judge = commands.add_parser("judge", help="judge one saved response")
-    cases = {case.id: case for case in load_live_cases()}
+    try:
+        cases = {case.id: case for case in load_live_cases()}
+    except (OSError, ValueError, KeyError, JudgeError) as exc:
+        print(f"cannot read the live cases: {exc!r}", file=sys.stderr)
+        return 2
     judge.add_argument("case", choices=sorted(cases))
     judge.add_argument("response", type=pathlib.Path)
     judge.add_argument("--codex-json", action="store_true", help="read `codex exec --json` events")
