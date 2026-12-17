@@ -27,6 +27,8 @@ or current support claim. The
 | [Image generation quality comparison](2026-10-image-quality/README.md) | 2026-10-22 | Ordinary Grok versus image-workbench, blinded first-candidate judgments, rejected prompt expansion and targeted constraint repairs; no overall craft advantage established |
 | [Agent workflow comparison](2026-09-agent-workflow-comparison/README.md) | 2026-09-27 | 9 tools, including superpowers and dryforge, plus plain Claude Code, measured on the same 3 tasks |
 | [waygent design and evaluation](2026-09-waygent-eval/README.md) | 2026-09-27 | The `waygent` skill built from the study above, measured 22 times against plain Claude Code and superpowers on a 10-Task job |
+| [how-it-works checks](2026-10-how-it-works-checks/README.md) | 2026-10-01–28 | Reply-format and activation probes on Claude Code and Codex for 3.0.1 to 4.0.1; small n, before the current version |
+| [korean-writing-editor checks](2026-10-korean-writing-editor-checks/README.md) | 2026-10-01–28 | Codex output-contract smoke, activation and preservation probes for 2.0.5 to 3.0.1; small n, before the current version |
 | [Pre-SDD Review versus ordinary review](2026-10-pre-sdd-review-eval/README.md) | 2026-10-08–09 | Frozen 6.1.2 versus ordinary review on Sol, Astra, Opus and Grok; protocol ablation, repair, process audit and a bounded 6.1.3 correction |
 | [Korean technical-writing policy](2026-10-ko-clear-writing-eval/README.md) | 2026-10-09 | Supplied-kit reproduction, independent boundary probes and a frozen three-condition Codex/Opus/Grok pilot |
 | [Personal Korean technical-writing pilot](2026-10-personal-writing-pilot/README.md) | 2026-10-09 | Personal skill candidate; native discovery and evidence-reading comparison on synthetic repositories |

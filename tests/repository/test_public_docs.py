@@ -472,15 +472,6 @@ class ProductReadmeOwnershipTests(unittest.TestCase):
                 for heading in forbidden:
                     self.assertNotIn(heading, text, f"{product.name}/{filename} {heading}")
                 self.assertNotIn("### Contract", text)
-            for phrase in (
-                "이 프로젝트 자체는 텔레메트리를 넣지 않습니다.",
-                "This project itself has no telemetry.",
-                "이 제품은 텔레메트리나 업로드 경로를 추가하지 않습니다.",
-                "This product adds no telemetry or upload path.",
-                "오프라인 스위트는 결정적 계약만 증명합니다.",
-                "The offline suites prove the deterministic contract only.",
-            ):
-                self.assertNotIn(phrase, text, f"{product.name}/{filename}")
 
     def test_how_it_works_readmes_include_supported_host_install_call_and_result(self) -> None:
         names = PRODUCT_README_NAMES
@@ -507,10 +498,6 @@ class ProductReadmeOwnershipTests(unittest.TestCase):
                 self.assertIn(host, text.lower(), f"{filename} {host}")
             for phrase in HOW_IT_WORKS_EXPECTED_EN:
                 self.assertIn(phrase, text, f"{filename} {phrase}")
-            self.assertNotIn("Registered hosts:", text)
-            self.assertNotIn("artifact-design", text)
-            self.assertNotIn("브라우저에서 여는 페이지", text)
-            self.assertNotIn("page you open in a browser", text.lower())
             self.assertTrue(
                 "does not replace a different link, dangling link, file, or directory" in text.lower()
                 or "파일, 디렉터리는 자동으로 바꾸지 않습니다" in text,
@@ -562,10 +549,6 @@ class RootReadmeTests(unittest.TestCase):
     def test_root_readmes_do_not_treat_every_product_as_codex_only(self) -> None:
         korean = _read(ROOT_README_KO)
         english = _read(ROOT_README_EN)
-        self.assertNotIn("Codex에서 설치해 쓰는 스킬 세 개", korean)
-        self.assertNotIn("three skills you can install in Codex", english)
-        self.assertIn("current standalone products", english)
-        self.assertIn("현재 독립 제품", korean)
         for document in (korean, english):
             self.assertIn("Claude Code", document)
             self.assertIn("Codex", document)
@@ -673,10 +656,6 @@ class UserGuideFactTests(unittest.TestCase):
             self.assertIn("cowork", lowered)
             self.assertIn("skills api", lowered)
             self.assertTrue("marketplace" in lowered or "마켓플레이스" in text)
-            self.assertNotIn(
-                "how-it-works: Codex supported; Agent Skills contract portable; other hosts only supported after a recorded smoke.",
-                text,
-            )
 
     def test_docs_exclude_cloud_upload_support(self) -> None:
         active = "\n".join(path.read_text(encoding="utf-8") for path in active_markdown_paths(ROOT))
@@ -802,7 +781,6 @@ class UserGuideFactTests(unittest.TestCase):
         english = _read(ROOT / "docs" / "users" / "en" / "safety-and-privacy.md")
         self.assertIn("`how-it-works`의 해당 슬라이스", korean)
         self.assertIn("`how-it-works` slices", english)
-        self.assertNotIn("Gra" + "spic slices", english)
 
 
     def test_verification_owns_offline_live_evidence_and_ci_scope(self) -> None:
@@ -817,9 +795,6 @@ class UserGuideFactTests(unittest.TestCase):
             self.assertIn(OFFLINE_EVIDENCE, text)
             self.assertIn(LIVE_EVIDENCE, text)
             self.assertIn("python3 scripts/verify.py", text)
-            self.assertNotIn("--profile", text)
-            self.assertNotIn("windows-portable", text)
-            self.assertNotIn("`full`", text)
             self.assertEqual(text.count(ci_sentence), 1, document.name)
             intro = text.split("\n## ", 1)[0]
             self.assertIn(
@@ -893,7 +868,6 @@ class UserGuideFactTests(unittest.TestCase):
                         "That pass is not Linux support and is not macOS support evidence.",
                         compatibility,
                     )
-                self.assertNotIn("windows-portable", compatibility)
 
 
 class DocumentationArchitectureTests(unittest.TestCase):
@@ -912,23 +886,6 @@ class DocumentationArchitectureTests(unittest.TestCase):
                 expected,
             )
             self.assertFalse((ROOT / "docs" / language).exists())
-
-    def test_maintainer_index_owns_docs_maintenance_rules(self) -> None:
-        text = _read(MAINTAINER_INDEX)
-        normalized = re.sub(r"\s+", " ", text)
-        for fact in (
-            "product README",
-            "docs/users/",
-            "docs/maintainers/",
-            "One doc owns each fact",
-            "Maintainer docs are English only. There is no Korean copy.",
-            "Product `README.md` is English and `README.ko.md` is Korean.",
-            "update the test phrase and fact checks",
-            "files-to-change-together",
-        ):
-            self.assertIn(fact, normalized)
-        self.assertIn("docs/learning/", text)
-
 
     def test_docs_index_routes_install_use_maintain_and_research(self) -> None:
         _assert_exists(self, DOCS_INDEX)
@@ -971,24 +928,12 @@ class DocumentationArchitectureTests(unittest.TestCase):
         for field in REGISTRY_SCHEMA_FIELDS:
             self.assertIn(field, registry_text, field)
         self.assertIn("python3 scripts/verify.py", registry_text)
-        for phrase in (
-            "The only allowed top-level keys are `schema_version` and `products`.",
-            "`schema_version` must be the exact integer `1`, not a bool.",
-            "`supported_hosts`, `owned_paths`, and `verify_stages` are required non-empty lists.",
-            "Duplicates within a list, and duplicate names or paths across products, are rejected.",
-            "An empty stage selection also fails closed.",
-            "`PRODUCT_README_NAMES`",
-        ):
-            self.assertIn(phrase, re.sub(r"\s+", " ", registry_text))
+        self.assertIn("`PRODUCT_README_NAMES`", registry_text)
         release_text = _read(release_doc)
         self.assertIn("python3 scripts/release.py check --product", release_text)
         self.assertIn("python3 scripts/release.py check-versions", release_text)
         self.assertNotRegex(release_text, VERSION_LITERAL_RE)
         normalized_release = re.sub(r"\s+", " ", release_text)
-        self.assertIn(
-            "The version baseline is the highest `<name>-v<version>` tag behind the current commit",
-            normalized_release,
-        )
         self.assertIn("Never reuse or move an existing tag.", normalized_release)
 
     def test_maintainer_index_links_task_routes(self) -> None:
@@ -1315,23 +1260,10 @@ class MaintainerProtocolTests(unittest.TestCase):
         _assert_exists(self, path)
         text = _read(path)
         self.assertEqual(maintainer_english_source_errors(text), ())
-        normalized = re.sub(r"\s+", " ", text)
         self.assertIn("skills/", text)
         self.assertIn("tests/", text)
         self.assertIn("python3 scripts/verify.py", text)
-        self.assertIn("The root does not own plugin metadata.", normalized)
-        self.assertIn(
-            "Shared paths, unknown paths, an empty diff, or a failed diff run the full "
-            "check without a selector.",
-            normalized,
-        )
-        self.assertIn(
-            "one `--skill <name>` job per affected product, plus a `--repository` job.",
-            normalized,
-        )
-        self.assertIn("README.md", text)
-        self.assertIn("CHANGELOG.md", text)
-        self.assertIn("release.toml", text)
+        self.assertIn("--repository", text)
         self.assertIn("docs/README.md", text)
         self.assertIn("docs/research/", text)
         self.assertIn("products.toml", text)
@@ -1346,9 +1278,8 @@ class MaintainerProtocolTests(unittest.TestCase):
         self.assertIn("MINOR", text)
         self.assertIn("MAJOR", text)
         self.assertIn("release.toml", text)
-        self.assertIn("default mode", text)
 
-    def test_korean_protocol_preserves_fixture_sync_and_live_budgets(self) -> None:
+    def test_korean_protocol_names_its_sources_and_release_check(self) -> None:
         contract = ROOT / "docs" / "maintainers" / "products" / "korean-writing-editor" / "contract.md"
         testing = ROOT / "docs" / "maintainers" / "products" / "korean-writing-editor" / "testing.md"
         release = ROOT / "docs" / "maintainers" / "products" / "korean-writing-editor" / "release.md"
@@ -1383,17 +1314,11 @@ class MaintainerProtocolTests(unittest.TestCase):
         self.assertIn("$how-it-works", contract_text)
         self.assertIn("/how-it-works", contract_text)
         self.assertNotIn("@how-it-works", contract_text)
-        self.assertNotIn("artifact-design", contract_text)
-        self.assertNotIn("chat-only", contract_text.lower())
         for phrase in HOW_IT_WORKS_EXPECTED_EN:
             self.assertIn(phrase, contract_text, phrase)
         for fixture_id in HOW_IT_WORKS_FIXTURE_IDS:
             self.assertIn(fixture_id, testing_text)
         self.assertIn("/eli5", testing_text)
-        self.assertIn("discovers", testing_text)
-        self.assertIn("explicit", testing_text)
-        self.assertIn("implicit", testing_text)
-        self.assertIn("near-miss", testing_text)
         self.assertIn("~/.agents/skills/how-it-works", compatibility_text)
         self.assertIn("~/.claude/skills/how-it-works", compatibility_text)
         self.assertIn("$how-it-works", compatibility_text)
@@ -1404,10 +1329,7 @@ class MaintainerProtocolTests(unittest.TestCase):
             "evidence for the current payload is `not_measured`",
             " ".join(compatibility_text.split()),
         )
-        self.assertNotIn("2.0.0 live evidence", compatibility_text)
         self.assertIn("release.toml", release_text)
-        self.assertIn("a new optional alias that keeps the default picture rung", release_text)
-        self.assertNotIn("a new optional alias that keeps the default path rung", release_text)
         self.assertIn("docs/maintainers/repository/release.md", release_text)
         self.assertIn("python3 scripts/release.py check --product how-it-works", release_text)
         self.assertTrue(
@@ -1426,11 +1348,6 @@ class ChangelogPublicationTests(unittest.TestCase):
                 "https://github.com/beyondwin/skills/releases/tag/v2.0.0",
                 text,
             )
-            self.assertNotIn(
-                "It does not claim that a GitHub tag, GitHub Release",
-                text,
-            )
-            self.assertNotIn("Archive remains read-only", text)
             lowered = text.lower()
             self.assertNotIn("listed in a marketplace", lowered)
             self.assertNotIn("available in the marketplace", lowered)

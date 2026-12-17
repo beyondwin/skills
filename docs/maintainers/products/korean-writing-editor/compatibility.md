@@ -33,7 +33,7 @@ Follow [Testing](testing.md) and
 
 The four Codex smokes were run on 2026-10-01 with a direct probe (discovery,
 `$` and `/` explicit calls, an implicit call and a near-miss, and the output
-contract); see [Testing](testing.md), "Codex smoke, 2026-10-01".
+contract); see the [dated record](../../../research/2026-10-korean-writing-editor-checks/README.md#codex-smoke-2026-10-01).
 
 ## Adding a host
 
