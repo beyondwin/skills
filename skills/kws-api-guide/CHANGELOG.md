@@ -4,6 +4,8 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+## 1.0.1 - 2026-12-18
+
 - Clarify the existing HTML fallback. Publishing and updating a Claude artifact
   require the Artifact tool. Without it, the report gives the local file path.
 

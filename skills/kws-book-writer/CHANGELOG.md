@@ -4,6 +4,8 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-18
+
 - Breaking: `book_check.py check` fails unless `manuscript.md` is exactly what `assemble`
   would write now. It used to look for each chapter's text inside the manuscript, so a
   chapter cut at its end, a changed order or title, a dropped chapter, or changed front or

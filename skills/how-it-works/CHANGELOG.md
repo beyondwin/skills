@@ -4,6 +4,8 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+## 4.0.1 - 2026-12-18
+
 - Breaking: require explicit invocation; disable automatic skill selection.
 - Consolidate repeated activation, routing, and runtime instructions. Keep the
   in-body reply skeleton and reference-reading fallback that address observed
