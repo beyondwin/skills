@@ -1,33 +1,74 @@
-# Working rules
+# Working in this repository
 
-- Put the user's request and the approved scope first. Make routine choices yourself and finish through implementation and verification. Do not ask again about work that is already approved.
-- If a skill's instructions make you stop, name the file, the exact wording, and why it applies. Do not run the procedure of a `SKILL.md` you are editing as if it applied to the current task.
-- Check the relevant contracts before you start, and keep any changes already in the working tree.
-- Report to the user in Korean, briefly: what changed, what verification actually ran, and what is left.
-- Docs are English except `docs/learning/`, whose index, cases, insights, and templates are Korean originals with no English duplicate. User-facing READMEs and user guides get a Korean copy (`README.ko.md`, `docs/users/ko/`). Legacy is not supported: delete old paths, names, and shims instead of keeping them working.
+- Check the branch and working tree before editing. Preserve existing changes.
+  Make routine decisions within the approved scope and finish through verification
+  without asking again.
+- Treat a `SKILL.md` you are editing as product content. Do not follow its procedure
+  to perform the edit. If an applicable skill blocks work, quote the exact rule,
+  name the file, and explain why it applies.
+- Report briefly in Korean. Say what changed, what checks actually ran, and what remains.
 
-## Repository
+## Find the current contract
 
-- How the tree is split: [Architecture](docs/maintainers/repository/architecture.md).
-- Products and owned paths: [products.toml](products.toml). Contribution scope: [CONTRIBUTING.md](CONTRIBUTING.md).
-- Before you create or improve a skill, read [Skill practices](docs/maintainers/repository/skill-practices.md): measured rules for writing a skill and measuring a change. Add a rule there only with its evidence.
-- For a meaningful design, behavior, cost, support, or retirement decision, read related [learning cases](docs/learning/README.md), then create or update one case in Korean as part of the work. Record intent and alternatives while available; close with actual results, limits, and evidence. Keep unknown reasons unknown, without blocking routine work. Include the case link in the handoff. Typos and mechanical version updates need no case.
-- When you edit `skills/<name>/`, check the contracts in `tests/products/<name>/` and `docs/maintainers/products/<name>/`.
-- When an installed product file changes, update `skills/<name>/release.toml`, `metadata.version` in `SKILL.md`, and the `Unreleased` section of `CHANGELOG.md` together, per [Versioning](docs/maintainers/repository/versioning.md).
-- A supported-host change goes into the product list, the docs, and the tests together.
-- A declared set (an enum, a key list, a count, a version literal, a digest) usually lives in several files, and a diff scoped to one file cannot show the others. Before changing one, grep its name across the skill, its maintainer docs and tests, the CHANGELOG, and `scripts/release.py`, and change every copy in the same commit.
-- Never commit private source text or images, credentials, provider receipts, or generated media. Run live model calls only within explicitly approved scope.
+- Use [products.toml](products.toml) for active products, supported hosts, owned
+  paths, and verification stages. Support is macOS only. Adding a product requires
+  an explicit scope change under [Contributing](CONTRIBUTING.md#scope).
+- Before creating or changing a skill, read [Skill practices](docs/maintainers/repository/skill-practices.md).
+  Add a practice only with a link to the run that supports it.
+- Read `skills/<name>/SKILL.md` and the relevant tests in `tests/products/<name>/`.
+  In `docs/maintainers/products/<name>/`, check `contract.md` and `testing.md`,
+  plus `compatibility.md` for host changes and `release.md` for releases.
+- Only `skills/<name>/` ships. Keep runtime dependencies there and tests, research,
+  and maintainer docs outside it. [Local links](docs/users/en/install-local.md)
+  can expose checkout edits immediately. Inspect targets before changing an installation.
 
-## Verification
+## Keep changes consistent
 
-- If you changed only product files, run `python3 scripts/verify.py --skill <name>` first. The required check before merge is `python3 scripts/verify.py`.
-- A passing full run on CI Ubuntu is not evidence of macOS support. Run live `--execute` only after that product's runtime or execution contract changed, on macOS, and only when explicitly asked.
-- For doc-only changes, check the content, links, and diff. Run the checks that fit the change, and do not repeat a passing check unless something new changed or a concern is still open.
-- Default verification runs with no credentials and no provider calls. Do not stretch an offline pass into evidence of real model quality or of runs in other environments.
+- Preserve [explicit invocation](docs/maintainers/repository/architecture.md#invocation-policy)
+  in the skill text and host settings. Update host support in `products.toml`,
+  compatibility docs, user guides, READMEs, and tests together.
+- Before changing a version, enum, key list, count, digest, or install command,
+  search across the skill, CHANGELOG, docs, tests, and `scripts/release.py`. Update all
+  current copies in the same commit. Remove obsolete paths and shims. Preserve
+  historical evidence as described in the [registry guide](docs/maintainers/repository/products-registry.md#retiring-a-product).
+- For installed changes, including product README edits, follow [Versioning](docs/maintainers/repository/versioning.md).
+  Update the version in `release.toml`, `metadata.version` in `SKILL.md`, and the
+  `Unreleased` entry in `CHANGELOG.md` together. Skip version bumps for changes
+  outside the installed files.
+- Write docs in English. Keep user-facing `README.md` and `README.ko.md` in sync,
+  along with `docs/users/en/` and `docs/users/ko/`. Write `docs/learning/` in Korean only.
+- For significant design, behavior, cost, support, or retirement decisions, read
+  related [learning cases](docs/learning/README.md). Create or update one case per
+  question. Record intent and alternatives early, then results, limits, and evidence.
+  Leave unknowns explicit. Update the index and link the case in the handoff.
+  Skip cases for mechanical edits.
 
-## Live runs
+## Verify the change
 
-- Process command lines on this Mac carry other agents' API keys. Do not print `ps aux`, `pgrep -fl`, or `pgrep -a`; `pgrep -f <path>` prints only pids.
-- Codex: isolate each run with its own `HOME` and `CODEX_HOME` holding a copy of `auth.json`, and turn memories off so runs share no state. A `$skill` mention also injects the natively installed copy of that skill, so for a pinned copy leave the native one out of the run's home. `codex exec` does not expand `$skill` for an explicit-only skill.
-- The model and effort in `~/.codex/config.toml` are not always what runs (on 2026-10-02 it named `gpt-6.1-sol`/low, which a ChatGPT account rejects, while 12 of the last 15 sessions ran `gpt-6-astra`/high). Read what ran from the rollout's `turn_context`.
-- `/usr/bin/python3` on stock macOS is 3.9, and product scripts have broken on it (`910bd21`). Keep product scripts free of newer syntax.
+Use Python 3.11+ for repository tools. Keep installed scripts compatible with
+macOS Python 3.9.
+
+| Change | Check |
+| --- | --- |
+| Documentation only | Check facts, links, language parity where applicable, and `git diff --check`. Installed docs also follow the product checks below. |
+| Product files | Run `python3 scripts/verify.py --skill <name>` first for each affected product. |
+| Shared tooling, unclear scope, or before merge | Run `python3 scripts/verify.py` for the whole repository. |
+
+Repeat a passing check only when inputs change or a concern remains. Default
+verification uses no credentials or provider calls. It cannot establish model
+quality. An Ubuntu CI pass cannot establish macOS support.
+
+## Live runs and privacy
+
+- Never commit private prompts, source text or images, credentials, provider
+  receipts, or generated media. Process arguments can contain keys. Use PID-only
+  output such as `pgrep -f <path>`. Never print `ps aux`, `pgrep -fl`, or `pgrep -a` output.
+- Limit live calls to the explicitly approved scope. Run `--execute` only on macOS,
+  only after a runtime or execution contract change, and only when explicitly asked.
+- For Codex evaluations, isolate each run with separate `HOME` and `CODEX_HOME`,
+  a private copy of `auth.json`, and memories disabled. Keep native copies out of
+  pinned runs. Verify which skill files loaded instead of assuming a `$skill`
+  mention in `codex exec` loaded the intended copy.
+- Pin the evaluated files and record the actual model and effort from the transcript.
+  Use the rollout's `turn_context` for Codex. Follow [Claude Code notes](CLAUDE.md)
+  for Claude Code isolation and transcript fields.
