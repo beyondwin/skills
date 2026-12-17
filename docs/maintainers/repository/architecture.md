@@ -46,7 +46,7 @@ English; the Korean guide is `README.ko.md`
 
 | Term | Meaning |
 | --- | --- |
-| payload | The skill folder users install: `skills/<name>/`. Also the file set inside a release ZIP |
+| payload | The skill folder users install: `skills/<name>/` |
 | development evidence | Tests and maintainer docs. Never installed |
 | standalone product | A skill listed in `products.toml` that installs on its own |
 | host | The program that runs a skill: Codex or Claude Code. Each product's `supported_hosts` in `products.toml` decides |
@@ -91,7 +91,7 @@ Repository only, never installed:
 | `docs/learning/` | Durable decision cases and conditional insights. See [learning](../../learning/README.md). Historical names are evidence, not supported products or aliases |
 | `scripts/verify.py` | Model-free checks |
 | `scripts/changed_targets.py` | Picks the CI check scope from changed paths |
-| `scripts/release.py` | Product check, build, verify-download. See [release](release.md) |
+| `scripts/release.py` | Version check for every product and the pre-tag check. See [release](release.md) |
 
 The learning index, cases, insights, and templates are Korean originals. They have
 no parallel English copy; product and maintainer documentation keep their existing

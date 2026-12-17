@@ -62,6 +62,7 @@ class FrontmatterTest(unittest.TestCase):
         self.assertIn("Do not use for", description)
         self.assertIn("how-it-works", description)
         self.assertIn("Artifact tool", str(data["compatibility"]))
+        self.assertIn("/kws-api-guide", SKILL_TEXT)
 
 
 class SkillBodyTest(unittest.TestCase):

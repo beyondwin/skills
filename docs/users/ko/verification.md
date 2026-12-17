@@ -17,6 +17,7 @@ python3 scripts/verify.py
 인자 없이 실행하면 아래 순서로 검사하고 처음 실패한 단계에서 멈춥니다.
 
 - repository-contract
+- version-check
 - korean-package
 - korean-offline
 - korean-live-unit
@@ -28,7 +29,7 @@ python3 scripts/verify.py
 
 CI는 Ubuntu에서 이 검증을 돌립니다. Ubuntu CI 통과는 macOS 지원을 증명하지 않습니다.
 
-스킬 하나를 지정하면 `product-contract`, 해당 스킬의 검사, `python-compile` 순으로 실행합니다. 다음은 How It Works를 검사하는 예입니다.
+스킬 하나를 지정하면 `product-contract`, `version-check`, 해당 스킬의 검사, `python-compile` 순으로 실행합니다. 다음은 How It Works를 검사하는 예입니다.
 
 ```bash
 python3 scripts/verify.py --skill how-it-works

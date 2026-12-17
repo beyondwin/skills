@@ -44,14 +44,6 @@ class ProductReleaseTests(unittest.TestCase):
         self.assertNotIn("PRODUCT_NAMES =", source)
         self.assertEqual(self.registry.names, tuple(product.name for product in self.registry.products))
 
-    def test_how_it_works_current_archive_identity(self) -> None:
-        product = load_product_release(ROOT / "skills/how-it-works")
-        version = EXPECTED["how-it-works"]
-        self.assertEqual(product.version, version)
-        self.assertEqual(product.tag, f"how-it-works-v{version}")
-        self.assertEqual(product.artifact_name, f"how-it-works-v{version}.zip")
-
-
     def test_each_product_owns_an_independent_release_manifest(self) -> None:
         self.assertEqual(set(self.registry.names), set(EXPECTED))
         for name, version in EXPECTED.items():
@@ -60,7 +52,6 @@ class ProductReleaseTests(unittest.TestCase):
             self.assertEqual(release.name, name)
             self.assertEqual(release.version, version)
             self.assertEqual(release.tag, f"{name}-v{version}")
-            self.assertEqual(release.artifact_name, f"{name}-v{version}.zip")
             self.assertEqual(validate_product(release.root, self.registry), [])
 
     def test_one_product_version_can_change_without_changing_neighbors(self) -> None:
@@ -191,6 +182,17 @@ class ProductReleaseRejectionTests(unittest.TestCase):
         (root / "notes.txt").write_text("not part of the product\n", encoding="utf-8")
         errors = "\n".join(validate_product(root, REGISTRY))
         self.assertIn("unexpected top-level file: notes.txt", errors)
+
+    def test_rejects_test_material_anywhere_in_the_payload(self) -> None:
+        for relative in ("references/test_contract.py", "references/cases.json"):
+            with self.subTest(relative=relative):
+                root = self._copy("kws-api-guide")
+                (root / relative).write_text("{}\n", encoding="utf-8")
+                self.assertIn(
+                    f"payload test/eval/maintainer file: {relative}",
+                    validate_product(root, REGISTRY),
+                )
+                shutil.rmtree(root)
 
     def test_rejects_directory_frontmatter_name_mismatch(self) -> None:
         root = self._copy("how-it-works")

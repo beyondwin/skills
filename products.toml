@@ -14,6 +14,7 @@ owned_paths = [
 ]
 verify_stages = [
   "product-contract",
+  "version-check",
   "korean-package",
   "korean-offline",
   "korean-live-unit",
@@ -33,7 +34,7 @@ owned_paths = [
   "tests/products/how-it-works/",
   "docs/maintainers/products/how-it-works/",
 ]
-verify_stages = ["product-contract", "how-it-works-contract", "python-compile"]
+verify_stages = ["product-contract", "version-check", "how-it-works-contract", "python-compile"]
 
 [[products]]
 name = "kws-api-guide"
@@ -47,7 +48,7 @@ owned_paths = [
   "tests/products/kws-api-guide/",
   "docs/maintainers/products/kws-api-guide/",
 ]
-verify_stages = ["product-contract", "kws-api-guide-contract", "python-compile"]
+verify_stages = ["product-contract", "version-check", "kws-api-guide-contract", "python-compile"]
 
 [[products]]
 name = "kws-book-writer"
@@ -61,4 +62,4 @@ owned_paths = [
   "tests/products/kws-book-writer/",
   "docs/maintainers/products/kws-book-writer/",
 ]
-verify_stages = ["product-contract", "kws-book-writer-contract", "python-compile"]
+verify_stages = ["product-contract", "version-check", "kws-book-writer-contract", "python-compile"]

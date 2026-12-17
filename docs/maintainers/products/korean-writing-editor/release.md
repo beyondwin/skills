@@ -30,28 +30,14 @@ Release evidence must include all of:
 
 - runner 18 product verification
 - the thirty-seven offline cases (`normative=10 preservation=9 noop=7 voice=4 trigger=7`)
-- a README relative-link check on a copied or unpacked standalone payload
+- a README relative-link check on a copied standalone payload
 
-A pass on the repository source payload does not replace ZIP verification.
 `release.toml` sets the current standalone version. Local preparation alone
 does not publish a new GitHub tag or Release.
 
-## Check, build, download
+## Check and tag
 
-For the shared check / build / verify-download commands, see
-[`docs/maintainers/repository/release.md`](../../repository/release.md).
-The product check is `python3 scripts/release.py check --product korean-writing-editor`.
-
-The product tag is `korean-writing-editor-v<version>`.
-
-## Recovering from failure
-
-- Local verification fails: fix the files, version, CHANGELOG, or tests, then
-  verify again.
-- Packaging fails: rebuild into a fresh output directory. Do not reuse partial
-  output.
-- Draft fails after tagging: do not move the tag. Fix and verify only the exact
-  artifact from the same commit, or prepare a new version if code must change.
-- Remote verification fails: keep the Draft private. Local success does not
-  stand in for public evidence.
-- This product fails: do not change another product's version, tag, or Release.
+For the shared steps and failure recovery, see
+[`docs/maintainers/repository/release.md`](../../repository/release.md). The check before a
+tag is `python3 scripts/release.py check --product korean-writing-editor`. The product tag
+is `korean-writing-editor-v<version>`.

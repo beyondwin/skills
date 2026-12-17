@@ -109,7 +109,7 @@ class RegistryParsingTests(unittest.TestCase):
             normalize_repo_path(".github/workflows/verify.yml"),
             ".github/workflows/verify.yml",
         )
-        self.assertEqual(normalize_repo_path("./scripts/lib/archive.py"), "scripts/lib/archive.py")
+        self.assertEqual(normalize_repo_path("./scripts/lib/documentation.py"), "scripts/lib/documentation.py")
 
     def test_require_returns_the_named_product(self) -> None:
         product = load_registry(ROOT / "products.toml").require("how-it-works")
@@ -132,7 +132,7 @@ class RegistryParsingTests(unittest.TestCase):
         )
         self.assertEqual(
             product.verify_stages,
-            ("product-contract", "how-it-works-contract", "python-compile"),
+            ("product-contract", "version-check", "how-it-works-contract", "python-compile"),
         )
 
     def test_registry_types_are_frozen(self) -> None:

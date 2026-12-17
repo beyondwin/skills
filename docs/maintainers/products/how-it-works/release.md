@@ -31,24 +31,11 @@ Rules:
 - When installed files change, the `release.toml` and `SKILL.md` versions and the
   product CHANGELOG entry must be in the same change.
 
-## Check, build, download
+## Check and tag
 
-For the shared check / build / verify-download commands, see
-[`docs/maintainers/repository/release.md`](../../repository/release.md). The product
-check is `python3 scripts/release.py check --product how-it-works`.
-
-The product tag is `how-it-works-v<version>`. Tags and drafts are explicit release
-work, never a side effect of a local build.
-
-## Recovering from failure
-
-- Local verification fails: fix the files, version, CHANGELOG, or tests, then verify
-  again.
-- Packaging fails: rebuild into a fresh output directory. Don't reuse partial output.
-- The draft fails after tagging: don't move the tag. Fix and verify only the exact
-  artifact from the same commit, or prepare a new version if code must change.
-- Remote verification fails: keep the draft private. A local pass is not public
-  evidence.
-- This product fails: don't change another product's version, tag, or Release.
+For the shared steps and failure recovery, see
+[`docs/maintainers/repository/release.md`](../../repository/release.md). The check before a
+tag is `python3 scripts/release.py check --product how-it-works`. The product tag is
+`how-it-works-v<version>`.
 
 This command does not create a tag or a GitHub Release.

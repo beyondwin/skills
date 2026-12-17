@@ -17,6 +17,7 @@ python3 scripts/verify.py
 With no arguments it runs the following stages in order and stops at the first failure.
 
 - repository-contract
+- version-check
 - korean-package
 - korean-offline
 - korean-live-unit
@@ -28,7 +29,7 @@ With no arguments it runs the following stages in order and stops at the first f
 
 CI runs this verification on Ubuntu. An Ubuntu CI pass does not prove macOS support.
 
-To check one skill, pass its name. This runs `product-contract`, that skill's own stages, and `python-compile`. For example, to check How It Works, run the following command.
+To check one skill, pass its name. This runs `product-contract`, `version-check`, that skill's own stages, and `python-compile`. For example, to check How It Works, run the following command.
 
 ```bash
 python3 scripts/verify.py --skill how-it-works

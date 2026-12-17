@@ -10,7 +10,9 @@ from scripts.lib.product_registry import ProductRegistry
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-_SHARED_PRODUCT_STAGES = frozenset({"product-contract", "python-compile"})
+_SHARED_PRODUCT_STAGES = frozenset(
+    {"product-contract", "version-check", "python-compile"}
+)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -39,8 +41,9 @@ def _compile_paths(root: pathlib.Path) -> tuple[str, ...]:
     return tuple(paths)
 
 
-def _stage_map(root: pathlib.Path) -> dict[str, Stage]:
+def _stage_map(root: pathlib.Path, skill: str | None = None) -> dict[str, Stage]:
     root = pathlib.Path(root)
+    product_option = () if skill is None else ("--product", skill)
     return {
         "repository-contract": Stage(
             "repository-contract",
@@ -85,6 +88,11 @@ def _stage_map(root: pathlib.Path) -> dict[str, Stage]:
         "product-contract": Stage(
             "product-contract",
             _python("-m", "unittest", "tests.repository.test_release_contract"),
+            cwd=root,
+        ),
+        "version-check": Stage(
+            "version-check",
+            _python(_posix("scripts", "release.py"), "check-versions", *product_option),
             cwd=root,
         ),
         "korean-package": Stage(
@@ -146,7 +154,7 @@ REGISTERED_STAGE_NAMES = frozenset(_stage_map(ROOT))
 
 
 def _full_stage_names(registry: ProductRegistry) -> tuple[str, ...]:
-    names: list[str] = ["repository-contract"]
+    names: list[str] = ["repository-contract", "version-check"]
     seen = {"repository-contract", *_SHARED_PRODUCT_STAGES}
     for product in registry.products:
         for stage in product.verify_stages:
@@ -171,7 +179,7 @@ def stages(
             raise ValueError(f"unknown skill: {skill}") from exc
     else:
         names = _full_stage_names(registry)
-    stage_map = _stage_map(root)
+    stage_map = _stage_map(root, skill)
     return tuple(stage_map[name] for name in names)
 
 

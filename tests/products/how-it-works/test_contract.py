@@ -298,11 +298,6 @@ class HowItWorksPayloadTests(unittest.TestCase):
         self.assertIn("current reply", release)
         self.assertIn("focused references", release)
 
-    def test_release_smoke_accepts_portable_frontmatter(self) -> None:
-        from scripts.release import _smoke_how_it_works
-
-        self.assertEqual(_smoke_how_it_works(SKILL), [])
-
     def test_runtime_does_not_require_openai_yaml(self) -> None:
         runtime_paths = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))]
         runtime = "\n".join(path.read_text(encoding="utf-8") for path in runtime_paths)

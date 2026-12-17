@@ -998,19 +998,14 @@ class DocumentationArchitectureTests(unittest.TestCase):
             self.assertIn(phrase, re.sub(r"\s+", " ", registry_text))
         release_text = _read(release_doc)
         self.assertIn("python3 scripts/release.py check --product", release_text)
-        self.assertIn("python3 scripts/release.py build --product", release_text)
-        self.assertIn("python3 scripts/release.py verify-download --product", release_text)
+        self.assertIn("python3 scripts/release.py check-versions", release_text)
         self.assertNotRegex(release_text, VERSION_LITERAL_RE)
         normalized_release = re.sub(r"\s+", " ", release_text)
         self.assertIn(
-            "checksum → archive checks → extract → metadata → trusted source hash → smoke",
+            "The version baseline is the highest `<name>-v<version>` tag behind the current commit",
             normalized_release,
         )
-        self.assertIn("A checksum alone is not authentication.", normalized_release)
-        self.assertIn(
-            "The version baseline is the latest `<name>-v<version>` tag.",
-            normalized_release,
-        )
+        self.assertIn("Never reuse or move an existing tag.", normalized_release)
 
     def test_maintainer_index_links_task_routes(self) -> None:
         _assert_exists(self, MAINTAINER_INDEX)
@@ -1442,11 +1437,6 @@ class MaintainerProtocolTests(unittest.TestCase):
         self.assertNotIn("a new optional alias that keeps the default path rung", release_text)
         self.assertIn("docs/maintainers/repository/release.md", release_text)
         self.assertIn("python3 scripts/release.py check --product how-it-works", release_text)
-        self.assertNotIn("python3 scripts/release.py build --product how-it-works", release_text)
-        self.assertNotIn(
-            "python3 scripts/release.py verify-download --product how-it-works",
-            release_text,
-        )
         self.assertTrue(
             release_text.rstrip().endswith(HOW_IT_WORKS_RELEASE_NO_PUBLICATION),
             "release.md must end with the no-publication sentence",

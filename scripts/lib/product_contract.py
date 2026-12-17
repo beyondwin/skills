@@ -4,7 +4,6 @@ import dataclasses
 import hashlib
 import json
 import re
-import shutil
 import stat
 import tomllib
 from pathlib import Path
@@ -22,7 +21,8 @@ ALLOWED_TOP_LEVEL = frozenset({
     "references",
     "scripts",
 })
-FORBIDDEN_PAYLOAD_NAMES = frozenset({"CHANGE_PROTOCOL.md", "evals", "tests"})
+FORBIDDEN_PAYLOAD_NAMES = frozenset({"CHANGE_PROTOCOL.md", "evals", "tests", "cases.json"})
+TEST_MODULE_RE = re.compile(r"^test_.*\.py$")
 PORTABLE_FRONTMATTER_FIELDS = frozenset(
     {
         "name",
@@ -54,10 +54,6 @@ class ProductRelease:
     @property
     def tag(self) -> str:
         return f"{self.tag_prefix}{self.version}"
-
-    @property
-    def artifact_name(self) -> str:
-        return f"{self.name}-v{self.version}.zip"
 
 
 def load_product_release(skill_root: Path) -> ProductRelease:
@@ -255,7 +251,9 @@ def validate_product(skill_root: Path, registry: ProductRegistry) -> list[str]:
         if stat.S_ISLNK(info.st_mode):
             errors.append(f"symlink is not allowed: {relative}")
             continue
-        if any(part in FORBIDDEN_PAYLOAD_NAMES for part in path.relative_to(skill_root).parts):
+        if TEST_MODULE_RE.match(path.name) or any(
+            part in FORBIDDEN_PAYLOAD_NAMES for part in path.relative_to(skill_root).parts
+        ):
             errors.append(f"payload test/eval/maintainer file: {relative}")
         if stat.S_ISDIR(info.st_mode):
             continue
@@ -275,24 +273,6 @@ def validate_product(skill_root: Path, registry: ProductRegistry) -> list[str]:
         if path.suffix.lower() in {".md", ".markdown"}:
             errors.extend(_check_relative_links(skill_root, relative, content))
     return errors
-
-
-def stage_product(skill_root: Path, destination: Path, registry: ProductRegistry) -> Path:
-    skill_root = Path(skill_root)
-    errors = validate_product(skill_root, registry)
-    if errors:
-        raise ValueError("\n".join(errors))
-    target = Path(destination) / skill_root.name
-    shutil.copytree(
-        skill_root,
-        target,
-        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"),
-        symlinks=False,
-    )
-    staged_errors = validate_product(target, registry)
-    if staged_errors:
-        raise ValueError("\n".join(staged_errors))
-    return target
 
 
 def _normalized_mode(mode: int, data: bytes) -> str:

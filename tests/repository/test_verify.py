@@ -32,6 +32,7 @@ from scripts.lib.verification import (  # noqa: E402
 VERIFY_PATH = ROOT / "scripts" / "verify.py"
 FULL_STAGE_NAMES = (
     "repository-contract",
+    "version-check",
     "korean-package",
     "korean-offline",
     "korean-live-unit",
@@ -255,7 +256,7 @@ class VerifyStageTests(unittest.TestCase):
 
     def test_how_it_works_selection_runs_only_shared_and_how_it_works_gates(self) -> None:
         names = [stage.name for stage in self._selected(skill="how-it-works")]
-        self.assertEqual(names, ["product-contract", "how-it-works-contract", "python-compile"])
+        self.assertEqual(names, ["product-contract", "version-check", "how-it-works-contract", "python-compile"])
 
 
     def test_korean_selection_runs_only_shared_and_korean_gates(self) -> None:
@@ -267,6 +268,7 @@ class VerifyStageTests(unittest.TestCase):
             names,
             [
                 "product-contract",
+                "version-check",
                 "korean-package",
                 "korean-offline",
                 "korean-live-unit",
@@ -282,6 +284,15 @@ class VerifyStageTests(unittest.TestCase):
         self.assertEqual(
             stage.argv[1:4],
             ("-m", "unittest", "tests.repository.test_release_contract"),
+        )
+
+    def test_version_check_covers_the_selected_product_or_all(self) -> None:
+        self.assertEqual(
+            self._stage("version-check").argv[1:], ("scripts/release.py", "check-versions")
+        )
+        self.assertEqual(
+            self._stage("version-check", skill="how-it-works").argv[1:],
+            ("scripts/release.py", "check-versions", "--product", "how-it-works"),
         )
 
     def test_full_run_covers_public_docs_through_repository_discovery(self) -> None:

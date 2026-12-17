@@ -56,7 +56,7 @@ Before any merge, run `python3 scripts/verify.py`.
 | [Architecture](repository/architecture.md) | Payload versus development evidence, check scope |
 | [Products registry](repository/products-registry.md) | `products.toml` schema and registration |
 | [Versioning](repository/versioning.md) | Product SemVer rules and tags |
-| [Release](repository/release.md) | Per-product check, build, and verify-download |
+| [Release](repository/release.md) | Version check, pre-tag check, and tagging |
 | [Skill practices](repository/skill-practices.md) | Measured rules for writing and changing a skill, and how to measure a change |
 
 ## Product docs
