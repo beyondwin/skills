@@ -1348,7 +1348,7 @@ class MaintainerProtocolTests(unittest.TestCase):
             normalized,
         )
         self.assertIn(
-            "one `--skill <name>` job per affected product.",
+            "one `--skill <name>` job per affected product, plus a `--repository` job.",
             normalized,
         )
         self.assertIn("README.md", text)

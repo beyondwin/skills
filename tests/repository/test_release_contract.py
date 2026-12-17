@@ -270,6 +270,28 @@ class ProductReleaseRejectionTests(unittest.TestCase):
         errors = "\n".join(validate_product(root, REGISTRY))
         self.assertIn("invocation policy must be explicit-only", errors)
 
+    def test_openai_policy_must_sit_under_the_policy_section(self) -> None:
+        policy = "policy:\n  allow_implicit_invocation: false\n"
+        cases = {
+            "misnamed section": "polices:\n  allow_implicit_invocation: false\n",
+            "wrong section": "  allow_implicit_invocation: false\n",
+            "top-level key": "allow_implicit_invocation: false\n",
+            "wrong indentation": "policy:\n    allow_implicit_invocation: false\n",
+            "missing": "",
+            "commented out": "policy:\n  # allow_implicit_invocation: false\n",
+            "overridden later": policy + policy.replace("false", "true"),
+        }
+        for name in REGISTRY.names:
+            path = self._copy(name) / "agents" / "openai.yaml"
+            original = path.read_text(encoding="utf-8")
+            self.assertIn(policy, original)
+            for case, replacement in cases.items():
+                with self.subTest(name=name, case=case):
+                    path.write_text(original.replace(policy, replacement), encoding="utf-8")
+                    self.assertNotEqual(validate_product(path.parents[1], REGISTRY), [])
+            path.write_text(original, encoding="utf-8")
+            self.assertEqual(validate_product(path.parents[1], REGISTRY), [])
+
     def test_every_product_must_disable_model_invocation(self) -> None:
         for name in REGISTRY.names:
             with self.subTest(name=name):

@@ -286,6 +286,14 @@ class VerifyStageTests(unittest.TestCase):
             ("-m", "unittest", "tests.repository.test_release_contract"),
         )
 
+    def test_repository_flag_runs_only_the_repository_contract(self) -> None:
+        verify = self._load()
+        with mock.patch.object(verify, "run_stages", return_value=0) as run:
+            self.assertEqual(verify.main(["--repository"]), 0)
+        self.assertEqual([stage.name for stage in run.call_args.args[0]], ["repository-contract"])
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            verify.main(["--repository", "--skill", "how-it-works"])
+
     def test_version_check_covers_the_selected_product_or_all(self) -> None:
         self.assertEqual(
             self._stage("version-check").argv[1:], ("scripts/release.py", "check-versions")

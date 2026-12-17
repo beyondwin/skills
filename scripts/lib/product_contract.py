@@ -284,27 +284,48 @@ def _is_ignored_residue(name: str) -> bool:
     return name in IGNORE_NAMES or Path(name).suffix in BYTECODE_SUFFIXES
 
 
-def _yaml_scalar(text: str, field: str) -> str | None:
-    prefix = f"{field}:"
-    for line in text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith(prefix):
-            return stripped.split(":", 1)[1].strip().strip("\"'")
-    return None
+def _parse_openai_yaml(text: str) -> dict[str, dict[str, str]]:
+    """Read `section:` blocks that hold only two-space `key: value` lines.
+
+    Anything else is an error: a key that moved to another section would otherwise
+    look present while the host ignores it.
+    """
+    sections: dict[str, dict[str, str]] = {}
+    current: dict[str, str] | None = None
+    for number, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if match := re.fullmatch(r"([a-z_]+):", line):
+            if match[1] in sections:
+                raise ValueError(f"line {number}: duplicate section {match[1]}")
+            current = sections[match[1]] = {}
+            continue
+        match = re.fullmatch(r"  ([a-z_]+): (\S.*)", line)
+        if match is None or current is None:
+            raise ValueError(f"line {number}: unsupported structure")
+        if match[1] in current:
+            raise ValueError(f"line {number}: duplicate key {match[1]}")
+        current[match[1]] = match[2].strip().strip("\"'")
+    return sections
 
 
 def _validate_openai_yaml(path: Path, skill_name: str) -> list[str]:
+    try:
+        data = _parse_openai_yaml(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        return [f"agents/openai.yaml: {exc}"]
     errors: list[str] = []
-    text = path.read_text(encoding="utf-8")
-    for field in ("display_name:", "short_description:", "default_prompt:"):
-        if field not in text:
-            errors.append(f"missing {field[:-1]} in agents/openai.yaml")
-    default_prompt = _yaml_scalar(text, "default_prompt")
-    if default_prompt is None or f"${skill_name}" not in default_prompt:
+    interface = data.get("interface", {})
+    for field in ("display_name", "short_description", "default_prompt"):
+        if not interface.get(field):
+            errors.append(f"missing interface.{field} in agents/openai.yaml")
+    if f"${skill_name}" not in interface.get("default_prompt", ""):
         errors.append("default_prompt must mention the skill")
-    implicit = _yaml_scalar(text, "allow_implicit_invocation")
-    if implicit != "false" or "allow_implicit_invocation: true" in text:
-        errors.append(f"{skill_name} invocation policy must be explicit-only")
+    if data.get("policy", {}).get("allow_implicit_invocation") != "false":
+        errors.append(
+            f"{skill_name} invocation policy must be explicit-only: "
+            "policy.allow_implicit_invocation must be false"
+        )
     return errors
 
 

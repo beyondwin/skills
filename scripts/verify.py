@@ -28,7 +28,13 @@ from scripts.lib.verification import (  # noqa: E402
 
 def build_parser(names: tuple[str, ...]) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--skill", choices=names)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--skill", choices=names, help="run one product's stages")
+    scope.add_argument(
+        "--repository",
+        action="store_true",
+        help="run only the repository contract (registry, links, public guides)",
+    )
     return parser
 
 
@@ -41,7 +47,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     parser = build_parser(registry.names)
     args = parser.parse_args(argv)
-    return run_stages(stages(ROOT, registry, skill=args.skill))
+    selected = stages(ROOT, registry, skill=args.skill)
+    if args.repository:
+        selected = [stage for stage in selected if stage.name == "repository-contract"]
+    return run_stages(selected)
 
 
 if __name__ == "__main__":

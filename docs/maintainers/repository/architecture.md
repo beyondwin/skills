@@ -102,7 +102,7 @@ and outcomes in a learning case before removing the plan; Git history retains it
 
 Payload folder rules:
 
-- No `CHANGE_PROTOCOL.md`, `evals/`, or `tests/`.
+- No `CHANGE_PROTOCOL.md`, `evals/`, `tests/`, `test_*.py`, or `cases.json`.
 - `README.md`, `README.ko.md`, `CHANGELOG.md`, and `release.toml` are allowed and
   required.
 
@@ -144,7 +144,8 @@ In CI, [changed_targets.py](../../../scripts/changed_targets.py) uses the
 [event and path rules](../../../scripts/lib/change_routing.py) to select checks.
 
 - Pull requests that touch only `owned_paths` in `products.toml` run one
-  `--skill <name>` job per affected product.
+  `--skill <name>` job per affected product, plus a `--repository` job. That job runs the
+  repository contract, because a product change can break links or public guides.
 - Shared paths, unknown paths, an empty diff, or a failed diff run the full check
   without a selector. A push to `main` or a manual run also checks the whole repository.
 

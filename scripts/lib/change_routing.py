@@ -9,6 +9,9 @@ from scripts.lib.product_registry import ProductRegistry, normalize_repo_path
 
 
 CI_OS = "ubuntu-latest"
+# Links, public guides, and the registry can break from inside a product folder, so a
+# product-only pull request runs this row next to its product rows.
+REPOSITORY_ROW = {"target": "repository", "os": CI_OS, "selector": "--repository"}
 FULL_REPOSITORY_EVENTS = frozenset({"push", "workflow_dispatch"})
 
 
@@ -71,8 +74,11 @@ def matrix_for_targets(
         selected = order
     return {
         "include": [
-            {"target": target, "os": CI_OS, "selector": _selector(target)}
-            for target in selected
+            dict(REPOSITORY_ROW),
+            *(
+                {"target": target, "os": CI_OS, "selector": _selector(target)}
+                for target in selected
+            ),
         ]
     }
 
