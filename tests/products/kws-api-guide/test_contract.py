@@ -62,6 +62,7 @@ class FrontmatterTest(unittest.TestCase):
         self.assertIn("Do not use for", description)
         self.assertIn("how-it-works", description)
         self.assertIn("Artifact tool", str(data["compatibility"]))
+        self.assertIn("/kws-api-guide", SKILL_TEXT)
 
 
 class SkillBodyTest(unittest.TestCase):
@@ -98,6 +99,23 @@ class SkillBodyTest(unittest.TestCase):
     def test_language_follows_invocation(self) -> None:
         self.assertIn("| language | the language of the invocation text", SKILL_TEXT)
         self.assertIn("In the language of the invocation text", section(SKILL_TEXT, "## Report"))
+
+    def test_unpublished_html_fallback(self) -> None:
+        steps = " ".join(section(SKILL_TEXT, "## Steps").split())
+        self.assertIn("Without the Artifact tool, save the page as an HTML file", steps)
+        self.assertIn("say it was not published", steps)
+        self.assertIn("Do not offer other hosting", steps)
+        report = " ".join(section(SKILL_TEXT, "## Report").split())
+        self.assertIn("artifact link or the absolute path to the unpublished HTML file", report)
+        for name, terms in (
+            ("README.md", ("Without the Artifact tool", "absolute path", "not published")),
+            ("README.ko.md", ("Artifact 도구가 없으면", "절대 경로", "게시하지 않았")),
+        ):
+            with self.subTest(name=name):
+                guide = " ".join((SKILL / name).read_text(encoding="utf-8").split())
+                self.assertIn("HTML", guide)
+                for term in terms:
+                    self.assertIn(term, guide)
 
     def test_verify_rules_present(self) -> None:
         body = " ".join(section(SKILL_TEXT, "## Verify").split())

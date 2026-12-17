@@ -2,7 +2,8 @@
 
 [English](../en/verification.md) · [호환성](compatibility.md) · [안전과 개인정보](safety-and-privacy.md)
 
-필수 검사는 자격 증명 없이 돌고 모델을 부르지 않습니다. 통과는 저장소가 자기 규칙을 지키고 있다는 뜻입니다. 모델의 교정이나 설명 품질을 보장하지는 않습니다.
+저장소 루트에서 아래 명령을 실행하세요. 자격 증명이나 모델 호출은 필요하지 않습니다.
+검사를 통과하면 테스트한 조건을 충족한 것입니다. 모델이 작성한 결과물의 품질은 별도로 평가해야 합니다.
 
 저장소 도구는 표준 라이브러리 `tomllib`을 사용하므로 Python 3.11 이상이 필요합니다.
 이는 개발·검증 도구의 요구사항이며, 설치한 스킬을 읽고 쓰는 조건과는 별개입니다.
@@ -13,13 +14,12 @@
 python3 scripts/verify.py
 ```
 
-인자 없이 돌리면 아래 순서로 모든 단계를 돌리고 첫 실패에서 멈춥니다.
+인자 없이 실행하면 아래 순서로 검사하고 처음 실패한 단계에서 멈춥니다.
 
 - repository-contract
-- korean-package
+- version-check
+- korean-writing-editor-contract
 - korean-offline
-- korean-live-unit
-- korean-live-dry-run
 - how-it-works-contract
 - kws-api-guide-contract
 - kws-book-writer-contract
@@ -27,7 +27,7 @@ python3 scripts/verify.py
 
 CI는 Ubuntu에서 이 검증을 돌립니다. Ubuntu CI 통과는 macOS 지원을 증명하지 않습니다.
 
-스킬 하나만 검사하려면 이름을 넘깁니다. `product-contract`, 그 스킬의 단계, `python-compile`만 돕니다. 제품 이름 중 하나를 사용합니다. 예:
+스킬 하나를 지정하면 `product-contract`, `version-check`, 해당 스킬의 검사, `python-compile` 순으로 실행합니다. 다음은 How It Works를 검사하는 예입니다.
 
 ```bash
 python3 scripts/verify.py --skill how-it-works
@@ -45,7 +45,7 @@ Live execution: local, explicit, optional, potentially billable, and never requi
 
 오프라인 검사는 고정된 계약만 증명합니다. 제품별 픽스처 경로는 각 제품 관리자 `testing.md`에 있습니다.
 
-- Korean Writing Editor: 오프라인 37개(`normative=10 preservation=9 noop=7 voice=4 trigger=7`). 새 라이브 증거는 runner 18을 쓰며, 예전 runner 영수증은 거절됩니다.
+- Korean Writing Editor: 오프라인 37개(`normative=10 preservation=9 noop=7 voice=4 trigger=7`).
 - 한국어 후보: hard 검사(필수 검사)가 하나라도 실패하면 `failed`입니다. hard 검사를 통과해도 의미·귀속·요청한 편집이 관측되지 않으면 `partially_verified`입니다. 오프라인 통과만으로 라이브 상태가 되지 않습니다.
 - How It Works: fence/hop 유효성, loading, syntax, meaning은 각각 따로 증거가 필요합니다. 메타데이터가 맞는 것만으로 모델 실행을 증명하지 않습니다.
 - API Guide: 계약 테스트는 파일 모양만 증명합니다. 실행이 코드를 바르게 읽는지, 올린 페이지가 정확한지는 증명하지 않습니다.
@@ -55,9 +55,9 @@ Live execution: local, explicit, optional, potentially billable, and never requi
 
 ## 라이브 실행
 
-라이브 실행은 로컬에서만 합니다. 명시 플래그, 이름 있는 런타임, 호출 상한, 추적 소스 밖의 증거 폴더가 있어야 합니다. CI는 라이브를 요구하지 않고, 공급자를 몰래 바꾸지 않습니다.
+라이브 실행은 로컬에서만 합니다. 명시적인 승인, 이름 있는 런타임, 호출 상한, 추적 소스 밖의 증거 폴더가 있어야 합니다. CI는 라이브를 요구하지 않고, 공급자를 몰래 바꾸지 않습니다.
 
-한국어 라이브 범위는 14 cases / 17 repeats입니다. 호출 상한은 관리자 문서의 119 / 3 / 122 / 38 / 160 예산을 따릅니다. 운영 절차는 `tests/products/korean-writing-editor/live/README.md`에 있습니다.
+한국어 라이브 평가를 실행하는 도구는 없습니다. 합성 사례 14개와 저장한 응답 하나를 판정하는 도구만 있습니다. 사용법은 `tests/products/korean-writing-editor/live/README.md`에 있습니다.
 
 상태 이름:
 

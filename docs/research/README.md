@@ -27,6 +27,8 @@ or current support claim. The
 | [Image generation quality comparison](2026-10-image-quality/README.md) | 2026-10-22 | Ordinary Grok versus image-workbench, blinded first-candidate judgments, rejected prompt expansion and targeted constraint repairs; no overall craft advantage established |
 | [Agent workflow comparison](2026-09-agent-workflow-comparison/README.md) | 2026-09-27 | 9 tools, including superpowers and dryforge, plus plain Claude Code, measured on the same 3 tasks |
 | [waygent design and evaluation](2026-09-waygent-eval/README.md) | 2026-09-27 | The `waygent` skill built from the study above, measured 22 times against plain Claude Code and superpowers on a 10-Task job |
+| [how-it-works checks](2026-10-how-it-works-checks/README.md) | 2026-10-01–28 | Reply-format and activation probes on Claude Code and Codex for 3.0.1 to 4.0.1; small n, before the current version |
+| [korean-writing-editor checks](2026-10-korean-writing-editor-checks/README.md) | 2026-10-01–28 | Codex output-contract smoke, activation and preservation probes for 2.0.5 to 3.0.1; small n, before the current version |
 | [Pre-SDD Review versus ordinary review](2026-10-pre-sdd-review-eval/README.md) | 2026-10-08–09 | Frozen 6.1.2 versus ordinary review on Sol, Astra, Opus and Grok; protocol ablation, repair, process audit and a bounded 6.1.3 correction |
 | [Korean technical-writing policy](2026-10-ko-clear-writing-eval/README.md) | 2026-10-09 | Supplied-kit reproduction, independent boundary probes and a frozen three-condition Codex/Opus/Grok pilot |
 | [Personal Korean technical-writing pilot](2026-10-personal-writing-pilot/README.md) | 2026-10-09 | Personal skill candidate; native discovery and evidence-reading comparison on synthetic repositories |
@@ -39,6 +41,14 @@ or current support claim. The
 - [Anti-slop skill source audit](2026-10-slop-skill-audit/README.md): pinned sources,
   gate and lint counterexamples, and bounded Korean editor changes; no model calls.
 
-- Raw transcripts, provider receipts, and generated task repositories are not committed. Only
-  aggregated numbers and grading results are kept.
+- Raw transcripts, provider receipts, full model responses, per-run judge output, generated
+  task repositories, and copies of external repositories are not committed. Keep the
+  conclusion, aggregated numbers, grading summaries, small case files the study wrote or
+  quoted, and a script that fetches external material at a pinned revision and checks its
+  hash. Older studies may still hold more; clean them up when you next change them.
+- Before committing a study, replace local work paths and session IDs with a placeholder.
+- Deleting a file later does not unpublish it. Keep per-run files out of Git from the start:
+  leave them local, commit the aggregate and the hash of the local set, and say in the study
+  README that others cannot recompute it. The `into` study is the one exception, because its
+  files were already public when they were removed.
 - The harnesses call live models. `scripts/verify.py` and CI do not run the code in this folder.

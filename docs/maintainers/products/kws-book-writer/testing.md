@@ -7,15 +7,11 @@ for readers is `not_measured` until a user judges a pilot.
 ## Provider-free evidence
 
 The required evidence is `python3 scripts/verify.py --skill kws-book-writer`. It runs
-`product-contract`, the `kws-book-writer-contract` stage, and `python-compile`. The
+`product-contract`, `version-check`, the `kws-book-writer-contract` stage, and
+`python-compile`. The
 contract stage discovers `test_*.py` in `tests/products/kws-book-writer/`; those tests
 own the checks on `SKILL.md`, its references, and `scripts/book_check.py`, using
 synthetic fixtures only.
-
-The release smoke in `scripts/release.py` also checks that `SKILL.md` is explicit-only,
-has "Use when" and `/kws-book-writer`, and that the payload carries `LICENSE.txt`,
-`agents/openai.yaml`, `references/workflow.md`, `references/acceptance.md`, and
-`scripts/book_check.py`, and no test file.
 
 These prove file shape and the mechanical check only. They do not prove that a run
 writes a good or accurate book.

@@ -1,20 +1,20 @@
 ---
 name: kws-api-guide
-description: Use when explicitly invoked and the user wants a shareable guide that tells web, app, or server developers how to call APIs that were added or changed, checked against the server code and published as a Claude artifact. Do not use for writing or fixing OpenAPI files, generating a reference site from a spec, code review, implementing the client, or explaining how one mechanism works (how-it-works).
+description: Use when explicitly invoked and the user wants a shareable guide that tells web, app, or server developers how to call APIs that were added or changed, checked against the server code and delivered as a Claude artifact or a local HTML file when publishing is unavailable. Do not use for writing or fixing OpenAPI files, generating a reference site from a spec, code review, implementing the client, or explaining how one mechanism works (how-it-works).
 disable-model-invocation: true
 license: Apache-2.0
-compatibility: Requires Claude Code with the Artifact tool and read access to the server source.
+compatibility: Requires Claude Code and read access to the server source. Publishing or updating a page requires the Artifact tool.
 metadata:
-  version: "1.0.0"
-  updated_at: "2026-11-20"
+  version: "1.0.1"
+  updated_at: "2026-12-12"
 ---
 
 # kws-api-guide
 
 Activate only on explicit invocation: `/kws-api-guide`. Matching task text alone does not activate it.
 
-The result is one page, published as a Claude artifact, that lets a developer on another team
-call the APIs without reading the server code. Server facts on the page must be exact. Advice
+The result is one page that lets a developer on another team call the APIs without
+reading the server code. Server facts on the page must be exact. Advice
 about the calling side stays at the level of behavior.
 
 ## Inputs
@@ -43,10 +43,10 @@ the first such slot; otherwise use the default and say which default you used.
    every sentence by `references/writing.md`. Follow the host's artifact design skill for the
    page contract; for a flow diagram, its diagramming skill.
 6. Run the checks in Verify. Fix the page, then check again.
-7. Publish with the Artifact tool. A revision publishes the same file to the same URL. The page
-   is private; tell the user it is shared from the page's Share menu. Without the Artifact tool
-   (a headless `claude -p` session has none), save the page as an HTML file, give its absolute
-   path, and say it was not published. Do not offer other hosting.
+7. With the Artifact tool, publish a private page. For revisions, publish the same file to
+   the same URL. Tell the user how to share it from the page's Share menu.
+   Without the Artifact tool, save the page as an HTML file, give its absolute path,
+   and say it was not published. Do not offer other hosting.
 8. Report, per Report.
 
 ## Page skeleton
@@ -74,7 +74,7 @@ Fixed order. Leave out a section only where marked optional.
 
 ## Verify
 
-Before publishing, every item holds:
+Check every item before publishing or saving the page.
 
 - Every path, field, enum value, code, header, and limit has a code location you read at the
   recorded commit.
@@ -95,9 +95,10 @@ Before publishing, every item holds:
 
 ## Report
 
-In the language of the invocation text, briefly: the link, what was checked and at which commits, what was not
-checked (deployed values, live calls), gaps found in contract files (report them; do not fix
-them unless asked), and one next step.
+In the language of the invocation text, give the artifact link or the absolute path to the
+unpublished HTML file. Briefly list what you checked and at which commits, what you did
+not check (deployed values, live calls), gaps in contract files, and one next step.
+Report gaps without fixing them unless asked.
 
 ## Gotchas
 

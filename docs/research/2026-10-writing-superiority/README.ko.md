@@ -75,7 +75,7 @@
 없습니다. 모델의 사실 보존 점수와 사람이 읽기 자연스럽다고 느끼는지는 따로 평가합니다.
 사후에 고른 세 쌍과 독자 한 명의 피드백이며 이해 정확도·읽기 시간은 측정하지 않았습니다.
 이번 자료는 0.2.2 대상이고 0.3.2를 평가하지 않았습니다.
-로컬 파일: `/Users/kws/Downloads/ko_writing_reading_check_20261009/index.html`.
+로컬 파일: `<home>/Downloads/ko_writing_reading_check_20261009/index.html`.
 
 ## 근거
 

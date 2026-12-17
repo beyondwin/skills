@@ -50,7 +50,9 @@ Manuscripts stay in the user's workspace and are never committed to this reposit
 - a `manuscript.md` SHA-256 that does not match the last verdict in
   `checks/acceptance.json` when that verdict passed, or in `--final` mode
 - invalid `book.json` metadata
-- a chapter file that differs from its copy in `manuscript.md` (assemble again)
+- a `manuscript.md` that is not exactly what `assemble` would write from the current
+  `book.json`, chapters, and front and back matter (assemble again). Source comments are
+  stripped on assembly, so editing one does not fail
 
 `--final` also fails without a passing verdict (`ACCEPT` or `USER_APPROVED`). Editing a
 blocked draft before the next gate round is expected and only reported.

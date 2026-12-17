@@ -24,8 +24,8 @@ Run only within explicitly approved scope (AGENTS.md).
 
 - Isolate with `--setting-sources project --strict-mcp-config`, not a fake `HOME`: a fake
   `HOME` logs `claude -p` out on macOS. Unset `CLAUDECODE` and `CLAUDE_CODE_*` first.
-- Typical launch: `claude -p --output-format stream-json --verbose --setting-sources project
-  --strict-mcp-config --permission-mode bypassPermissions --model opus --effort high`.
+- Use the approved model, effort, and permissions. For a transcript, use
+  `--output-format stream-json --verbose`.
 - Set effort with `--effort` or `CLAUDE_CODE_EFFORT_LEVEL`. `CLAUDE_EFFORT` is output only, and
   `--setting-sources project` skips the user's `effortLevel`, so a launch without `--effort`
   runs at the session default.
@@ -34,6 +34,6 @@ Run only within explicitly approved scope (AGENTS.md).
 - `--resume` reports `total_cost_usd` as a running total. Take the last value per session;
   sum only across sessions.
 - Headless sessions end at end of turn and kill backgrounded children. Wait in the
-  foreground (for example `run_worker.py wait`).
+  foreground for all work needed to evaluate the result.
 - Use a fresh fixture repo per run at a fixed path, with no `cp -R` or symlinks, and record
   the SHA-256 of the skill text each run used.

@@ -3,14 +3,10 @@ from __future__ import annotations
 import os
 import re
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest import mock
-import warnings
-import zipfile
 from pathlib import Path
 
 
@@ -19,517 +15,210 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts import release  # noqa: E402
-from scripts.lib.archive import (  # noqa: E402
-    ArchiveMember,
-    ReleaseError,
-    extract_archive,
-    hashes,
-    verify_product_archive,
-    write_checksums,
-    write_zip,
-    zip_names,
-)
+from scripts.lib.product_contract import load_product_release  # noqa: E402
+from scripts.lib.product_registry import load_registry  # noqa: E402
 
 
-ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
+REGISTRY = load_registry(ROOT / "products.toml")
+NAME = "how-it-works"
+OTHER = "kws-api-guide"
 
 
-def unix_mode(info: zipfile.ZipInfo) -> int:
-    return (info.external_attr >> 16) & 0o777
+class GitFixture(unittest.TestCase):
+    """A throwaway repository that holds real payloads at known versions."""
 
-
-class ProductBuildTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self._tempdir = tempfile.TemporaryDirectory()
-        self.output = Path(self._tempdir.name)
-
-    def tearDown(self) -> None:
-        self._tempdir.cleanup()
-
-    def test_build_product_emits_only_requested_product_and_checksums(self) -> None:
-        artifacts = release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        self.assertEqual(
-            {path.name for path in artifacts},
-            {release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name, "SHA256SUMS"},
-        )
-        names = zip_names(self.output / release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name)
-        self.assertTrue(names)
-        self.assertEqual({name.split("/", 1)[0] for name in names}, {"how-it-works"})
-        self.assertTrue(all(name.startswith("how-it-works/") for name in names))
-        self.assertIn("how-it-works/release.toml", names)
-        self.assertNotIn("korean-writing-editor/SKILL.md", names)
-
-    def test_how_it_works_archive_extracts_to_product_root(self) -> None:
-        archive, _checksums = release.build_product(
-            ROOT,
-            "how-it-works",
-            self.output,
-            require_release_entry=False,
-        )
-        names = zip_names(archive)
-        self.assertTrue(names)
-        self.assertEqual({name.split("/", 1)[0] for name in names}, {"how-it-works"})
-        self.assertTrue(all(name.startswith("how-it-works/") for name in names))
-        with tempfile.TemporaryDirectory() as directory:
-            destination = Path(directory)
-            self.assertEqual(extract_archive(archive, destination), [])
-            children = [path.name for path in destination.iterdir()]
-            self.assertEqual(children, ["how-it-works"])
-            self.assertTrue((destination / "how-it-works").is_dir())
-            self.assertFalse((destination / "how-it-works").is_symlink())
-            leftover = [
-                path.name
-                for path in destination.rglob("*")
-                if path.is_file()
-                and not path.is_relative_to(destination / "how-it-works")
-            ]
-            self.assertEqual(leftover, [])
-
-    def test_build_rejects_nonempty_output(self) -> None:
-        (self.output / "keep.txt").write_text("keep\n", encoding="utf-8")
-        with self.assertRaises(ReleaseError):
-            release.build_product(ROOT, "korean-writing-editor", self.output, require_release_entry=False)
-
-    def test_build_requires_dated_changelog_by_default(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            skill = root / "skills" / "how-it-works"
-            shutil.copytree(ROOT / "skills" / "how-it-works", skill)
-            changelog = skill / "CHANGELOG.md"
-            original = changelog.read_text(encoding="utf-8")
-            version = release.load_product_release(skill).version
-            mutated = re.sub(rf"(?m)^## {re.escape(version)} - [0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}\n", "", original, count=1)
-            changelog.write_text(mutated, encoding="utf-8")
-            with self.assertRaises(ReleaseError) as raised:
-                release.build_product(root, "how-it-works", self.output)
-        self.assertIn("dated release heading", str(raised.exception))
-        self.assertEqual(list(self.output.iterdir()), [])
-
-
-class ReleaseReproducibilityTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self._tempdir = tempfile.TemporaryDirectory()
-        root = Path(self._tempdir.name)
-        self.one = root / "one"
-        self.two = root / "two"
-        self.one.mkdir()
-        self.two.mkdir()
-
-    def tearDown(self) -> None:
-        self._tempdir.cleanup()
-
-    def test_two_builds_are_byte_identical(self) -> None:
-        first = release.build_product(ROOT, "how-it-works", self.one, require_release_entry=False)
-        second = release.build_product(ROOT, "how-it-works", self.two, require_release_entry=False)
-        self.assertEqual(hashes(first), hashes(second))
-
-    def test_zip_members_are_sorted_epoch_stamped_and_mode_normalized(self) -> None:
-        artifact, _checksums = release.build_product(
-            ROOT,
-            "korean-writing-editor",
-            self.one,
-            require_release_entry=False,
-        )
-        with zipfile.ZipFile(artifact) as archive:
-            names = archive.namelist()
-            self.assertEqual(names, sorted(names))
-            self.assertTrue(all(name.startswith("korean-writing-editor/") for name in names))
-            self.assertNotIn("how-it-works/SKILL.md", names)
-            for info in archive.infolist():
-                self.assertEqual(info.date_time, ZIP_EPOCH)
-                self.assertEqual(info.compress_type, zipfile.ZIP_DEFLATED)
-                mode = unix_mode(info)
-                file_type = (info.external_attr >> 16) & 0o170000
-                self.assertEqual(file_type, stat.S_IFREG)
-                self.assertEqual(mode, 0o644)
-
-
-class ArchiveSafetyTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self._tempdir = tempfile.TemporaryDirectory()
-        self.output = Path(self._tempdir.name)
-
-    def tearDown(self) -> None:
-        self._tempdir.cleanup()
-
-    def _zip(self, members: list[str], payload: bytes = b"x\n") -> Path:
-        path = self.output / "how-it-works-v1.0.0.zip"
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
-            with zipfile.ZipFile(path, "w") as archive:
-                for member in members:
-                    archive.writestr(member, payload)
-        return path
-
-    def test_verify_product_archive_rejects_absolute_paths(self) -> None:
-        path = self._zip(["/tmp/evil", "how-it-works/SKILL.md", "how-it-works/LICENSE.txt"])
-        errors = "\n".join(verify_product_archive(path, "how-it-works"))
-        self.assertIn("absolute", errors.lower())
-
-    def test_verify_product_archive_rejects_parent_segments(self) -> None:
-        path = self._zip(["how-it-works/../etc/passwd"])
-        errors = "\n".join(verify_product_archive(path, "how-it-works"))
-        self.assertIn("..", errors)
-
-    def test_verify_product_archive_rejects_duplicates(self) -> None:
-        path = self._zip(["how-it-works/SKILL.md", "how-it-works/SKILL.md"])
-        errors = "\n".join(verify_product_archive(path, "how-it-works"))
-        self.assertIn("duplicate", errors.lower())
-
-    def test_verify_product_archive_rejects_case_fold_collisions(self) -> None:
-        path = self._zip(["how-it-works/SKILL.md", "how-it-works/skill.md", "how-it-works/LICENSE.txt"])
-        errors = "\n".join(verify_product_archive(path, "how-it-works"))
-        self.assertIn("case-fold", errors.lower())
-
-    def test_write_zip_rejects_absolute_paths(self) -> None:
-        with self.assertRaises(ReleaseError):
-            write_zip(
-                self.output / "out.zip",
-                [ArchiveMember("/tmp/evil", b"x\n", False)],
-            )
-
-    def test_write_zip_rejects_parent_segments(self) -> None:
-        with self.assertRaises(ReleaseError):
-            write_zip(
-                self.output / "out.zip",
-                [ArchiveMember("how-it-works/../SKILL.md", b"x\n", False)],
-            )
-
-    def test_write_zip_rejects_duplicates_and_case_fold_collisions(self) -> None:
-        with self.assertRaises(ReleaseError):
-            write_zip(
-                self.output / "dup.zip",
-                [
-                    ArchiveMember("how-it-works/SKILL.md", b"one\n", False),
-                    ArchiveMember("how-it-works/SKILL.md", b"two\n", False),
-                ],
-            )
-        with self.assertRaises(ReleaseError):
-            write_zip(
-                self.output / "fold.zip",
-                [
-                    ArchiveMember("how-it-works/SKILL.md", b"one\n", False),
-                    ArchiveMember("how-it-works/skill.md", b"two\n", False),
-                ],
-            )
-
-    @unittest.skipIf(
-        sys.platform == "win32" or not hasattr(__import__("os"), "mkfifo"),
-        "symlink and FIFO zip members are asserted via Unix mode bits",
-    )
-    def test_verify_product_archive_rejects_symlink_and_special_file_members(self) -> None:
-        symlink = self.output / "symlink.zip"
-        with zipfile.ZipFile(symlink, "w") as archive:
-            skill = zipfile.ZipInfo("how-it-works/SKILL.md")
-            skill.external_attr = (stat.S_IFREG | 0o644) << 16
-            archive.writestr(skill, b"# skill\n")
-            license_info = zipfile.ZipInfo("how-it-works/LICENSE.txt")
-            license_info.external_attr = (stat.S_IFREG | 0o644) << 16
-            archive.writestr(license_info, b"Apache License\nVersion 2.0\n")
-            link = zipfile.ZipInfo("how-it-works/link.md")
-            link.external_attr = (stat.S_IFLNK | 0o644) << 16
-            archive.writestr(link, b"SKILL.md")
-        errors = "\n".join(verify_product_archive(symlink, "how-it-works"))
-        self.assertIn("symlink", errors.lower())
-
-        fifo = self.output / "fifo.zip"
-        with zipfile.ZipFile(fifo, "w") as archive:
-            skill = zipfile.ZipInfo("how-it-works/SKILL.md")
-            skill.external_attr = (stat.S_IFREG | 0o644) << 16
-            archive.writestr(skill, b"# skill\n")
-            license_info = zipfile.ZipInfo("how-it-works/LICENSE.txt")
-            license_info.external_attr = (stat.S_IFREG | 0o644) << 16
-            archive.writestr(license_info, b"Apache License\nVersion 2.0\n")
-            pipe = zipfile.ZipInfo("how-it-works/pipe")
-            pipe.external_attr = (stat.S_IFIFO | 0o644) << 16
-            archive.writestr(pipe, b"")
-        fifo_errors = "\n".join(verify_product_archive(fifo, "how-it-works"))
-        self.assertIn("special", fifo_errors.lower())
-
-
-class ProductDownloadTests(unittest.TestCase):
     def setUp(self) -> None:
         self._tempdir = tempfile.TemporaryDirectory()
         self.addCleanup(self._tempdir.cleanup)
-        fixture = Path(self._tempdir.name)
-        self.output = fixture / "download"
-        self.output.mkdir()
-        # Builds read Git index blobs; snapshot the working payload without
-        # staging any changes in the contributor's real index.
-        index_environment = mock.patch.dict(
-            os.environ, {"GIT_INDEX_FILE": str(fixture / "index")}
+        self.root = Path(self._tempdir.name) / "repo"
+        self.root.mkdir()
+        self.git("init", "-q", "-b", "main")
+        for name in (NAME, OTHER):
+            shutil.copytree(ROOT / "skills" / name, self.root / "skills" / name)
+        for relative in release.SHARED_RELEASE_PATHS:
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / relative, target)
+        self.set_version("1.0.0")
+        self.commit("base")
+
+    def git(self, *arguments: str) -> str:
+        # No user configuration, hooks, or signing may reach the fixture.
+        environment = {
+            key: value for key, value in os.environ.items() if not key.startswith("GIT_")
+        }
+        environment.update(
+            GIT_CONFIG_GLOBAL=os.devnull,
+            GIT_CONFIG_SYSTEM=os.devnull,
+            GIT_AUTHOR_NAME="Fixture",
+            GIT_AUTHOR_EMAIL="fixture@example.invalid",
+            GIT_COMMITTER_NAME="Fixture",
+            GIT_COMMITTER_EMAIL="fixture@example.invalid",
         )
-        index_environment.start()
-        self.addCleanup(index_environment.stop)
-        subprocess.run(
-            [
-                "git", "-C", str(ROOT), "add", "--",
-                *(str(product.skill_path) for product in release.REGISTRY.products),
-            ],
+        return subprocess.run(
+            ["git", "-C", str(self.root), "-c", "gc.auto=0", "-c", "maintenance.auto=false", *arguments],
             check=True,
             capture_output=True,
+            text=True,
+            env=environment,
+        ).stdout.strip()
+
+    def commit(self, message: str) -> None:
+        self.git("add", "-A")
+        self.git("commit", "-q", "--allow-empty", "-m", message)
+
+    def tag(self, version: str, name: str = NAME) -> None:
+        self.git("tag", "-a", f"{name}-v{version}", "-m", f"{name} {version}")
+
+    def set_version(self, version: str, name: str = NAME) -> None:
+        skill = self.root / "skills" / name
+        current = load_product_release(skill).version
+        for relative, pattern in (
+            ("release.toml", 'version = "{}"'),
+            ("SKILL.md", 'version: "{}"'),
+        ):
+            path = skill / relative
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(pattern.format(current), text)
+            path.write_text(
+                text.replace(pattern.format(current), pattern.format(version), 1),
+                encoding="utf-8",
+            )
+
+    def edit_payload(self, name: str = NAME) -> None:
+        path = self.root / "skills" / name / "references" / "extra.md"
+        path.write_text("# Extra\n", encoding="utf-8")
+
+    def version_errors(self, name: str = NAME) -> list[str]:
+        return release.check_version(self.root, name)[0]
+
+
+class VersionCheckTests(GitFixture):
+    def test_no_tag_is_reported_as_not_compared(self) -> None:
+        self.edit_payload()
+        errors, status = release.check_version(self.root, NAME)
+        self.assertEqual(errors, [])
+        self.assertIn("not compared", status)
+
+    def test_unchanged_right_after_a_tag_passes(self) -> None:
+        self.tag("1.0.0")
+        errors, status = release.check_version(self.root, NAME)
+        self.assertEqual(errors, [])
+        self.assertIn("unchanged since how-it-works-v1.0.0", status)
+
+    def test_changed_payload_without_a_new_version_fails(self) -> None:
+        self.tag("1.0.0")
+        self.edit_payload()
+        self.assertIn("version did not advance", "\n".join(self.version_errors()))
+        self.commit("change")
+        self.assertIn("version did not advance", "\n".join(self.version_errors()))
+        self.assertEqual(self.version_errors(OTHER), [])
+
+    def test_changed_payload_with_a_new_version_passes_more_than_once(self) -> None:
+        self.tag("1.0.0")
+        self.set_version("1.0.1")
+        self.commit("first change")
+        self.assertEqual(self.version_errors(), [])
+        self.edit_payload()
+        self.commit("second change, same unreleased version")
+        self.assertEqual(self.version_errors(), [])
+
+    def test_lower_version_fails(self) -> None:
+        self.tag("1.0.0")
+        self.set_version("0.9.9")
+        self.assertIn("is lower than released 1.0.0", "\n".join(self.version_errors()))
+
+    def test_tag_on_another_branch_is_ignored(self) -> None:
+        self.tag("1.0.0")
+        self.git("checkout", "-q", "-b", "elsewhere")
+        self.set_version("2.0.0")
+        self.commit("major elsewhere")
+        self.tag("2.0.0")
+        self.git("checkout", "-q", "main")
+        errors, status = release.check_version(self.root, NAME)
+        self.assertEqual(errors, [])
+        self.assertIn("how-it-works-v1.0.0", status)
+
+    def test_versions_are_compared_as_numbers(self) -> None:
+        self.set_version("1.9.0")
+        self.commit("1.9.0")
+        self.tag("1.9.0")
+        self.set_version("1.10.0")
+        self.commit("1.10.0")
+        self.tag("1.10.0")
+        self.edit_payload()
+        self.assertIn("how-it-works-v1.10.0", "\n".join(self.version_errors()))
+
+    def test_executable_bit_does_not_look_like_a_change(self) -> None:
+        tool = self.root / "skills" / NAME / "references" / "tool"
+        tool.write_text("no shebang\n", encoding="utf-8")
+        tool.chmod(0o755)
+        self.commit("executable")
+        self.tag("1.0.0")
+        self.assertIn("unchanged", release.check_version(self.root, NAME)[1])
+
+    def test_unreadable_repository_fails_closed(self) -> None:
+        shutil.rmtree(self.root / ".git")
+        self.assertNotEqual(self.version_errors(), [])
+
+
+class ReleaseCheckTests(GitFixture):
+    def date_changelog(self, version: str) -> None:
+        path = self.root / "skills" / NAME / "CHANGELOG.md"
+        text = path.read_text(encoding="utf-8")
+        text = re.sub(rf"(?m)^## {re.escape(version)} - .*\n", "", text)
+        path.write_text(
+            text.replace("## Unreleased\n", f"## Unreleased\n\n## {version} - 2026-12-17\n", 1),
+            encoding="utf-8",
         )
 
-    def _checksums(self, archive: Path) -> None:
-        write_checksums((archive,), self.output / "SHA256SUMS")
+    def errors(self) -> str:
+        return "\n".join(release.check_release(self.root, NAME, REGISTRY))
 
-    def _rewrite_zip(
-        self,
-        archive: Path,
-        rewriter,
-    ) -> None:
-        with zipfile.ZipFile(archive) as source:
-            items = [(info, source.read(info)) for info in source.infolist()]
-        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as dest:
-            for info, data in rewriter(items):
-                dest.writestr(info, data)
+    def test_ready_product_passes_and_fails_again_once_tagged(self) -> None:
+        self.set_version("7.0.0")
+        self.date_changelog("7.0.0")
+        self.commit("release 7.0.0")
+        self.assertEqual(self.errors(), "")
+        self.tag("7.0.0")
+        self.assertIn("tag already exists: how-it-works-v7.0.0", self.errors())
 
-    def test_verify_product_download_accepts_valid_two_file_directory(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        self.assertEqual(
-            {path.name for path in self.output.iterdir()},
-            {release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name, "SHA256SUMS"},
-        )
-        self.assertEqual(release.verify_product_download(ROOT, "how-it-works", self.output), [])
+    def test_requires_a_dated_changelog_heading(self) -> None:
+        self.set_version("7.0.0")
+        self.commit("undated")
+        self.assertIn("CHANGELOG.md missing dated release heading for 7.0.0", self.errors())
 
-    def test_verify_product_download_runs_registered_product_smokes(self) -> None:
-        for name in release.REGISTRY.names:
-            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
-                output = Path(directory)
-                release.build_product(ROOT, name, output, require_release_entry=False)
-                self.assertEqual(release.verify_product_download(ROOT, name, output), [])
+    def test_requires_a_clean_tree(self) -> None:
+        self.set_version("7.0.0")
+        self.date_changelog("7.0.0")
+        self.commit("release 7.0.0")
+        self.edit_payload()
+        self.assertIn("working tree is not clean", self.errors())
 
-
-    def test_recomputed_checksum_cannot_replace_trusted_payload(self) -> None:
-        mutations = (
-            ("how-it-works", "references/output.md"),
-            ("korean-writing-editor", "references/editorial-guide.md"),
-            ("kws-api-guide", "references/facts.md"),
-            ("kws-book-writer", "references/workflow.md"),
-        )
-        for name, relative in mutations:
-            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
-                output = Path(tmp)
-                archive, _ = release.build_product(
-                    ROOT,
-                    name,
-                    output,
-                    require_release_entry=False,
-                )
-                member = f"{name}/{relative}"
-                suffix = (
-                    b"\n# download mutation\n"
-                    if relative.endswith(".py")
-                    else b"\n<!-- download mutation -->\n"
-                )
-                changed = []
-
-                def rewrite(items):
-                    for info, data in items:
-                        if info.filename == member:
-                            data += suffix
-                            changed.append(info.filename)
-                        yield info, data
-
-                self._rewrite_zip(archive, rewrite)
-                self.assertEqual(changed, [member])
-                write_checksums((archive,), output / "SHA256SUMS")
-                with mock.patch.object(
-                    release,
-                    "_run_product_smoke",
-                    return_value=[],
-                ) as smoke:
-                    errors = release.verify_product_download(ROOT, name, output)
-                self.assertIn(
-                    f"{name}: extracted payload does not match current source payload",
-                    errors,
-                )
-                smoke.assert_not_called()
+    def test_a_tag_on_another_branch_still_blocks_the_same_name(self) -> None:
+        self.set_version("7.0.0")
+        self.date_changelog("7.0.0")
+        self.commit("release 7.0.0")
+        self.git("checkout", "-q", "-b", "elsewhere")
+        self.commit("elsewhere")
+        self.tag("7.0.0")
+        self.git("checkout", "-q", "main")
+        self.assertIn("tag already exists", self.errors())
 
 
-
-
-
-    def test_verify_product_download_rejects_missing_checksum(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        (self.output / "SHA256SUMS").unlink()
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertIn("missing SHA256SUMS", errors)
-
-    def test_verify_product_download_rejects_malformed_digest(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        (self.output / "SHA256SUMS").write_text(
-            f"not-a-digest  {release.load_product_release(ROOT / 'skills' / 'how-it-works').artifact_name}\n",
-            encoding="ascii",
-        )
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertTrue(any("malformed digest" in error for error in errors), errors)
-
-    def test_verify_product_download_rejects_another_products_zip(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        (self.output / "korean-writing-editor-v2.0.1.zip").write_bytes(b"not a zip")
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertIn("unexpected zip in download directory: korean-writing-editor-v2.0.1.zip", errors)
-
-    def test_verify_product_download_rejects_renamed_zip(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        (self.output / release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name).rename(self.output / "how-it-works-renamed.zip")
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertIn("unexpected zip in download directory: how-it-works-renamed.zip", errors)
-
-    def test_verify_product_download_rejects_checksum_mismatch(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        archive = self.output / release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name
-        archive.write_bytes(archive.read_bytes() + b"\x00")
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertTrue(any("checksum mismatch" in error for error in errors), errors)
-
-    def test_verify_product_download_rejects_unexpected_file(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        (self.output / "notes.txt").write_text("extra\n", encoding="utf-8")
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertIn("unexpected file in download directory: notes.txt", errors)
-
-    def test_verify_product_download_rejects_extra_checksum_row(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        checksums = self.output / "SHA256SUMS"
-        checksums.write_text(
-            checksums.read_text(encoding="ascii") + ("0" * 64) + "  extra.zip\n",
-            encoding="ascii",
-        )
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertTrue(
-            any("SHA256SUMS must list exactly the expected product zip" in error for error in errors),
-            errors,
-        )
-
-    def test_verify_product_download_rejects_unsafe_member(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        archive = self.output / release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name
-
-        def add_absolute(items):
-            yield from items
-            evil = zipfile.ZipInfo("/tmp/evil")
-            evil.external_attr = (stat.S_IFREG | 0o644) << 16
-            yield evil, b"x\n"
-
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
-            self._rewrite_zip(archive, add_absolute)
-        self._checksums(archive)
-        errors = "\n".join(release.verify_product_download(ROOT, "how-it-works", self.output))
-        self.assertIn("absolute", errors.lower())
-
-    def test_verify_product_download_rejects_metadata_version_mismatch(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        archive = self.output / release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name
-        version = release.load_product_release(ROOT / "skills" / "how-it-works").version
-
-        def bump_version(items):
-            for info, data in items:
-                text = data.decode("utf-8")
-                if info.filename == "how-it-works/release.toml":
-                    text = text.replace(f'version = "{version}"', 'version = "9.9.9"')
-                    self.assertNotEqual(text.encode("utf-8"), data)
-                    data = text.encode("utf-8")
-                elif info.filename == "how-it-works/SKILL.md":
-                    text = text.replace(f'version: "{version}"', 'version: "9.9.9"')
-                    self.assertNotEqual(text.encode("utf-8"), data)
-                    data = text.encode("utf-8")
-                yield info, data
-
-        self._rewrite_zip(archive, bump_version)
-        self._checksums(archive)
-        errors = release.verify_product_download(ROOT, "how-it-works", self.output)
-        self.assertTrue(any("metadata version mismatch" in error for error in errors), errors)
-
-    def test_verify_product_download_rejects_extracted_validation_failure(self) -> None:
-        release.build_product(ROOT, "how-it-works", self.output, require_release_entry=False)
-        archive = self.output / release.load_product_release(ROOT / "skills" / "how-it-works").artifact_name
-
-        def drop_changelog(items):
-            for info, data in items:
-                if info.filename == "how-it-works/CHANGELOG.md":
-                    continue
-                yield info, data
-
-        self._rewrite_zip(archive, drop_changelog)
-        self._checksums(archive)
-        errors = "\n".join(release.verify_product_download(ROOT, "how-it-works", self.output))
-        self.assertIn("CHANGELOG", errors)
-
-    def test_extract_archive_restores_executable_mode(self) -> None:
-        artifact = self.output / "sample.zip"
-        write_zip(artifact, (
-            ArchiveMember("sample/scripts/run.py", b"#!/usr/bin/env python3\n", executable=True),
-            ArchiveMember("sample/README.md", b"# Sample\n", executable=False),
-        ))
-        with zipfile.ZipFile(artifact) as archive:
-            self.assertEqual(unix_mode(archive.getinfo("sample/scripts/run.py")), 0o755)
-            self.assertEqual(unix_mode(archive.getinfo("sample/README.md")), 0o644)
-        with tempfile.TemporaryDirectory() as directory:
-            destination = Path(directory)
-            self.assertEqual(extract_archive(artifact, destination), [])
-            script = destination / "sample/scripts/run.py"
-            self.assertTrue(script.is_file())
-            if os.name != "nt":
-                self.assertTrue(script.stat().st_mode & stat.S_IXUSR)
-                self.assertFalse((destination / "sample/README.md").stat().st_mode & stat.S_IXUSR)
-
-    def test_verify_download_cli_requires_input_and_rejects_output(self) -> None:
-        script = ROOT / "scripts" / "release.py"
-        missing_input = subprocess.run(
-            [sys.executable, str(script), "verify-download", "--product", "how-it-works"],
+class CommandLineTests(unittest.TestCase):
+    def test_check_versions_prints_one_status_per_product(self) -> None:
+        completed = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "release.py"), "check-versions"],
             cwd=ROOT,
             check=False,
             capture_output=True,
             text=True,
         )
-        self.assertNotEqual(missing_input.returncode, 0)
-        unexpected_output = subprocess.run(
-            [
-                sys.executable,
-                str(script),
-                "verify-download",
-                "--product",
-                "how-it-works",
-                "--output",
-                str(self.output),
-            ],
-            cwd=ROOT,
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        self.assertNotEqual(unexpected_output.returncode, 0)
-        unexpected_input = subprocess.run(
-            [
-                sys.executable,
-                str(script),
-                "build",
-                "--product",
-                "how-it-works",
-                "--input",
-                str(self.output),
-            ],
-            cwd=ROOT,
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-        self.assertNotEqual(unexpected_input.returncode, 0)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(len(completed.stdout.splitlines()), len(REGISTRY.names))
 
-
-class SharedReleasePathTests(unittest.TestCase):
-    def test_shared_release_paths_cover_registry_and_lib(self) -> None:
-        expected = {
-            "products.toml",
-            "scripts/release.py",
-            "scripts/lib/archive.py",
-            "scripts/lib/product_contract.py",
-            "scripts/lib/product_registry.py",
-        }
-        self.assertEqual(set(release.SHARED_RELEASE_PATHS), expected)
+    def test_shared_release_paths_exist(self) -> None:
         for relative in release.SHARED_RELEASE_PATHS:
             self.assertTrue((ROOT / relative).is_file(), relative)
 

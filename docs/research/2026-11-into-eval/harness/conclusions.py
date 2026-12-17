@@ -150,8 +150,8 @@ D의 깊이와 D2의 정확성 규칙을 합친 D3는 만들지 않았습니다.
 <li>스킬은 <code>~/.agents/skills</code> 한 곳에 두고 심링크로 연결. 이 저장소 스킬은 직접 호출 전용(2026-10-24 결정)</li>
 <li>visualize, ELI5, ASD-STE100, reframe, sharpen은 설치돼 있지 않음. 겹치는 것은 how-it-works, archify</li></ul></div>
 <div class="card"><h3>기록에서 추론한 것 <span class="tag warn">추정</span></h3><ul>
-<li>입력 2,429개의 길이 중앙값은 15자입니다. 짧은 요청에서 의도를 읽어야 합니다.</li>
-<li>'분석·왜·원리'(142회)가 '요약'(6회)보다 훨씬 많습니다. 낱말 빈도라서 요청 유형을 분류한 것은 아닙니다.</li>
+<li>짧은 요청이 기본이라 짧은 요청에서 의도를 읽어야 합니다. '요약'보다 '분석·왜·원리'를 자주 묻습니다.
+로컬 입력 기록에서 본 경향이며, 세부 수치는 개인 사용 기록이라 2026-12-17에 공개본에서 지웠습니다.</li>
 <li><code>/how-it-works</code> 같은 설명 스킬 호출은 0건입니다. 직접 호출 스킬은 잊히기 쉽다는 위험 신호입니다.</li></ul></div>
 </div>
 <p class="meta">전체: <code>analysis-user.md</code></p>
@@ -255,7 +255,7 @@ PEP 852 초안, arXiv 2611.33943·2611.30932, Claude Code 스킬 문서, agents.
 </section>
 
 <section id="examples"><h2>8. 실제 출력 비교 (Before / After)</h2>
-<p>같은 요청, 같은 자료, 같은 회차입니다. 첫 1,500자만 보입니다. 전체는 <code>runs/holdout/</code>에 있습니다.</p>
+<p>같은 요청, 같은 자료, 같은 회차입니다. 첫 1,500자만 보입니다. 전체는 <a href="https://github.com/beyondwin/skills/tree/2f0ee9d/docs/research/2026-11-into-eval/runs/holdout">이전 커밋</a>에 있습니다.</p>
 <h3>h8 · 논문 위협 분류의 타당성과 방법론 약점, 우리 구조 적용</h3>
 <div class="grid2"><div><div class="eyebrow">B into 원본</div><pre class="out">{c['excerpt']('holdout', 'B', 'h8-paper-expert-r1')}</pre></div>
 <div><div class="eyebrow">D2 kws-explain</div><pre class="out">{c['excerpt']('holdout', 'D2', 'h8-paper-expert-r1')}</pre></div></div>

@@ -13,6 +13,10 @@ Korean source text. Implicit activation is disabled, including clear editing req
 explicit call with no source text and no excluded task asks once for the text
 in one short Korean line.
 
+`agents/openai.yaml` disables implicit invocation on Codex. `SKILL.md` also sets
+`disable-model-invocation: true` because a local skill hub can link this folder into
+`~/.claude/skills`. Claude Code is still not a supported host.
+
 A valid request defaults to conservative `polish`.
 
 The requested editing span bounds both correction and polish: even errors

@@ -77,7 +77,7 @@ def criteria_table(tag, pair):
 
 def excerpt(tag, arm, rid, n=1500):
     t = (ROOT / "runs" / tag / arm / rid / "output.md").read_text()
-    return esc(t[:n] + ("\n…(이하 생략, 전체는 runs/ 폴더)" if len(t) > n else ""))
+    return esc(t[:n] + ("\n…(이하 생략, 전체는 이전 커밋 2f0ee9d의 runs/)" if len(t) > n else ""))
 
 
 def per_case_heat():

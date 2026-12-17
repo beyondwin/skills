@@ -17,7 +17,6 @@ if str(ROOT) not in sys.path:
 
 from scripts.lib.product_contract import (  # noqa: E402
     load_product_release,
-    stage_product,
     validate_product,
 )
 from scripts.lib.product_registry import load_registry  # noqa: E402
@@ -326,47 +325,6 @@ class ValidateSkillRejectionTests(unittest.TestCase):
         self.assertIn("unlisted skill", errors)
 
 
-class StageProductTests(unittest.TestCase):
-    def test_stage_product_copies_a_valid_payload(self) -> None:
-        source = SKILLS[0]
-        self.assertTrue(
-            (source / "LICENSE.txt").is_file(),
-            "korean-writing-editor LICENSE.txt is absent",
-        )
-        with tempfile.TemporaryDirectory() as directory:
-            staged = stage_product(source, Path(directory), REGISTRY)
-            self.assertEqual(staged.name, source.name)
-            self.assertTrue((staged / "SKILL.md").is_file())
-            self.assertTrue((staged / "LICENSE.txt").is_file())
-            self.assertTrue((staged / "CHANGELOG.md").is_file())
-            self.assertTrue((staged / "release.toml").is_file())
-            self.assertTrue((staged / "agents" / "openai.yaml").is_file())
-            self.assertTrue((staged / "README.md").is_file())
-            self.assertTrue((staged / "README.ko.md").is_file())
-            self.assertFalse((staged / "evals").exists())
-            self.assertEqual(validate_product(staged, REGISTRY), [])
-
-    def test_stage_product_rejects_invalid_payload(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            workspace = Path(directory)
-            mutated = _copy_skill(SKILLS[0], workspace / "source")
-            (mutated / "notes.txt").write_text("not part of the product\n", encoding="utf-8")
-            with self.assertRaises(ValueError) as raised:
-                stage_product(mutated, workspace / "dest", REGISTRY)
-            self.assertIn("unexpected top-level file: notes.txt", str(raised.exception))
-
-    def test_stage_product_permits_readme_names(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
-            workspace = Path(directory)
-            mutated = _copy_skill(SKILLS[0], workspace / "source")
-            (mutated / "README.md").write_text("# Korean Writing Editor\n", encoding="utf-8")
-            (mutated / "README.ko.md").write_text("# Korean Writing Editor\n", encoding="utf-8")
-            staged = stage_product(mutated, workspace / "dest", REGISTRY)
-            self.assertTrue((staged / "README.md").is_file())
-            self.assertTrue((staged / "README.ko.md").is_file())
-            self.assertEqual(validate_product(staged, REGISTRY), [])
-
-
 class RepositoryContractTests(unittest.TestCase):
     def test_layout_contract_accepts_package_marker_and_untracked_roots_but_rejects_other_tracked_roots(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -419,7 +377,6 @@ class RepositoryContractTests(unittest.TestCase):
             "product_contract.py",
             "verification.py",
             "change_routing.py",
-            "archive.py",
             "documentation.py",
         ):
             self.assertTrue((ROOT / "scripts/lib" / name).is_file(), name)

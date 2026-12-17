@@ -215,3 +215,8 @@ all four rounds, including generation, judges, reader probes, controls and smoke
 The six missing answers comprise three Codex capacity failures and three timeouts.
 Two early candidates were rejected; their results and the final regression are kept
 separate. No new reader trial or broad benchmark claim is manufactured from reruns.
+
+The Codex session IDs in the `rollout_sha256` file names of the three result files were
+replaced with `<session-id>` in December 2026. The hashes are still those of the original
+rollout files. `harness.py` and `external.py` keep one absolute home path each, because the
+protocols pin their SHA-256 and the scripts check it before they run.

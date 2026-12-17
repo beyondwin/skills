@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import re
 import shutil
@@ -21,6 +23,8 @@ from scripts.lib.documentation import (  # noqa: E402
 )
 from scripts.lib.product_contract import validate_product  # noqa: E402
 from scripts.lib.product_registry import load_registry, PRODUCT_README_NAMES  # noqa: E402
+from scripts import verify  # noqa: E402
+from scripts.lib.verification import stages  # noqa: E402
 from tests.repository.test_installation_contract import installation_block  # noqa: E402
 
 REGISTRY = load_registry(ROOT / "products.toml")
@@ -76,24 +80,25 @@ INSTALLER_COMMANDS = {
     for product in REGISTRY.products
     if "codex" in product.supported_hosts
 }
-KOREAN_SUPPORT = (
-    "korean-writing-editor: Codex supported; Agent Skills contract portable; other hosts only supported after a recorded smoke."
+HOST_LABELS = {"codex": "Codex", "claude-code": "Claude Code"}
+# Codex-only products install through $skill-installer; the rest use local links.
+CODEX_PRODUCTS = tuple(
+    product.name for product in REGISTRY.products if product.supported_hosts == ("codex",)
 )
-HOW_IT_WORKS_SUPPORT = (
-    "how-it-works: Codex and Claude Code supported for local or repository-based use."
-)
-API_GUIDE_SUPPORT = (
-    "kws-api-guide: Claude Code supported for local or repository-based use."
-)
-KWS_BOOK_WRITER_SUPPORT = (
-    "kws-book-writer: Claude Code supported for local or repository-based use."
+LOCAL_PRODUCTS = tuple(
+    product for product in REGISTRY.products if product.name not in CODEX_PRODUCTS
 )
 SUPPORT_BY_PRODUCT = {
-    "korean-writing-editor": KOREAN_SUPPORT,
-    "how-it-works": HOW_IT_WORKS_SUPPORT,
-    "kws-api-guide": API_GUIDE_SUPPORT,
-    "kws-book-writer": KWS_BOOK_WRITER_SUPPORT,
+    name: f"{name}: Codex supported; Agent Skills contract portable; "
+    "other hosts only supported after a recorded smoke."
+    for name in CODEX_PRODUCTS
+} | {
+    product.name: f"{product.name}: "
+    f"{' and '.join(HOST_LABELS[host] for host in product.supported_hosts)} "
+    "supported for local or repository-based use."
+    for product in LOCAL_PRODUCTS
 }
+HOST_SKILL_FOLDERS = {"codex": ".agents/skills", "claude-code": ".claude/skills"}
 HOW_IT_WORKS_MKDIR = "mkdir -p ~/.agents/skills ~/.claude/skills"
 HOW_IT_WORKS_AGENTS_INVOCATION = (
     'python3 - "$PWD/skills/how-it-works" "$HOME/.agents/skills/how-it-works" <<\'PY\''
@@ -103,14 +108,6 @@ HOW_IT_WORKS_CLAUDE_INVOCATION = (
 )
 HOW_IT_WORKS_UNLINK_AGENTS = "unlink ~/.agents/skills/how-it-works"
 HOW_IT_WORKS_UNLINK_CLAUDE = "unlink ~/.claude/skills/how-it-works"
-API_GUIDE_CLAUDE_INVOCATION = (
-    'python3 - "$PWD/skills/kws-api-guide" "$HOME/.claude/skills/kws-api-guide" <<\'PY\''
-)
-API_GUIDE_UNLINK_CLAUDE = "unlink ~/.claude/skills/kws-api-guide"
-KWS_BOOK_WRITER_CLAUDE_INVOCATION = (
-    'python3 - "$PWD/skills/kws-book-writer" "$HOME/.claude/skills/kws-book-writer" <<\'PY\''
-)
-KWS_BOOK_WRITER_UNLINK_CLAUDE = "unlink ~/.claude/skills/kws-book-writer"
 HOW_IT_WORKS_EXPECTED_EN = (
     "one-sentence claim",
     "Mermaid",
@@ -145,7 +142,6 @@ PRIMARY_INSTALL_PATHS = tuple(
 )
 OPTIONAL_NPX = "npx skills add beyondwin/skills --skill korean-writing-editor"
 GIT_CLONE = "git clone https://github.com/beyondwin/skills"
-LIVE_BUDGETS = ("119", "3", "122", "38", "160")
 # The root README is English-first like every product README: README.md is
 # English and README.ko.md is Korean.
 ROOT_README_EN = ROOT / "README.md"
@@ -169,9 +165,6 @@ USER_GUIDES = (
     ROOT / "docs" / "users" / "en" / "compatibility.md",
     ROOT / "docs" / "users" / "en" / "safety-and-privacy.md",
     ROOT / "docs" / "users" / "en" / "verification.md",
-)
-CODEX_PRODUCTS = (
-    "korean-writing-editor",
 )
 DOCS_INDEX = ROOT / "docs" / "README.md"
 DOCS_INDEX_KO = ROOT / "docs" / "README.ko.md"
@@ -482,15 +475,6 @@ class ProductReadmeOwnershipTests(unittest.TestCase):
                 for heading in forbidden:
                     self.assertNotIn(heading, text, f"{product.name}/{filename} {heading}")
                 self.assertNotIn("### Contract", text)
-            for phrase in (
-                "이 프로젝트 자체는 텔레메트리를 넣지 않습니다.",
-                "This project itself has no telemetry.",
-                "이 제품은 텔레메트리나 업로드 경로를 추가하지 않습니다.",
-                "This product adds no telemetry or upload path.",
-                "오프라인 스위트는 결정적 계약만 증명합니다.",
-                "The offline suites prove the deterministic contract only.",
-            ):
-                self.assertNotIn(phrase, text, f"{product.name}/{filename}")
 
     def test_how_it_works_readmes_include_supported_host_install_call_and_result(self) -> None:
         names = PRODUCT_README_NAMES
@@ -517,10 +501,6 @@ class ProductReadmeOwnershipTests(unittest.TestCase):
                 self.assertIn(host, text.lower(), f"{filename} {host}")
             for phrase in HOW_IT_WORKS_EXPECTED_EN:
                 self.assertIn(phrase, text, f"{filename} {phrase}")
-            self.assertNotIn("Registered hosts:", text)
-            self.assertNotIn("artifact-design", text)
-            self.assertNotIn("브라우저에서 여는 페이지", text)
-            self.assertNotIn("page you open in a browser", text.lower())
             self.assertTrue(
                 "does not replace a different link, dangling link, file, or directory" in text.lower()
                 or "파일, 디렉터리는 자동으로 바꾸지 않습니다" in text,
@@ -572,10 +552,6 @@ class RootReadmeTests(unittest.TestCase):
     def test_root_readmes_do_not_treat_every_product_as_codex_only(self) -> None:
         korean = _read(ROOT_README_KO)
         english = _read(ROOT_README_EN)
-        self.assertNotIn("Codex에서 설치해 쓰는 스킬 세 개", korean)
-        self.assertNotIn("three skills you can install in Codex", english)
-        self.assertIn("current standalone products", english)
-        self.assertIn("현재 독립 제품", korean)
         for document in (korean, english):
             self.assertIn("Claude Code", document)
             self.assertIn("Codex", document)
@@ -656,7 +632,7 @@ class UserGuideFactTests(unittest.TestCase):
             "safety-and-privacy.md": all_products,
             "verification.md": all_products,
             "install-codex.md": CODEX_PRODUCTS,
-            "install-local.md": ("how-it-works", "kws-api-guide", "kws-book-writer"),
+            "install-local.md": tuple(product.name for product in LOCAL_PRODUCTS),
         }
         for language in ("ko", "en"):
             for filename, names in owned.items():
@@ -683,10 +659,6 @@ class UserGuideFactTests(unittest.TestCase):
             self.assertIn("cowork", lowered)
             self.assertIn("skills api", lowered)
             self.assertTrue("marketplace" in lowered or "마켓플레이스" in text)
-            self.assertNotIn(
-                "how-it-works: Codex supported; Agent Skills contract portable; other hosts only supported after a recorded smoke.",
-                text,
-            )
 
     def test_docs_exclude_cloud_upload_support(self) -> None:
         active = "\n".join(path.read_text(encoding="utf-8") for path in active_markdown_paths(ROOT))
@@ -718,21 +690,19 @@ class UserGuideFactTests(unittest.TestCase):
             self.assertTrue("inspect" in text.lower() or "확인" in text)
             self.assertTrue("third-party" in text.lower() or "제3자" in text)
 
-    def test_install_local_owns_how_it_works_links(self) -> None:
+    def test_local_install_guide_pairs_each_link_with_its_removal(self) -> None:
         for language in ("ko", "en"):
             rel = f"docs/users/{language}/install-local.md"
             text = _read(ROOT / rel)
-            self.assertIn(HOW_IT_WORKS_MKDIR, text)
-            self.assertTrue(installation_block(rel))
-            self.assertIn(HOW_IT_WORKS_AGENTS_INVOCATION, text)
-            self.assertIn(HOW_IT_WORKS_CLAUDE_INVOCATION, text)
-            self.assertIn(HOW_IT_WORKS_UNLINK_AGENTS, text)
-            self.assertIn(HOW_IT_WORKS_UNLINK_CLAUDE, text)
-            self.assertIn(API_GUIDE_CLAUDE_INVOCATION, text)
-            self.assertIn(API_GUIDE_UNLINK_CLAUDE, text)
-            self.assertIn(KWS_BOOK_WRITER_CLAUDE_INVOCATION, text)
-            self.assertIn(KWS_BOOK_WRITER_UNLINK_CLAUDE, text)
-            self.assertNotIn("$skill-installer https://github.com/beyondwin/skills/tree/main/skills/korean-writing-editor", text)
+            self.assertEqual(text.count(GIT_CLONE), 1)
+            self.assertIn("target.parent.mkdir(parents=True, exist_ok=True)", installation_block(rel))
+            for product in LOCAL_PRODUCTS:
+                for host in product.supported_hosts:
+                    link = f"{HOST_SKILL_FOLDERS[host]}/{product.name}"
+                    self.assertIn(
+                        f'python3 - "$PWD/{product.skill_path}" "$HOME/{link}" <<\'PY\'', text
+                    )
+                    self.assertIn(f"| `ls -ld ~/{link}` | `unlink ~/{link}` |", text)
             for name in CODEX_PRODUCTS:
                 self.assertNotIn(INSTALLER_COMMANDS[name], text, rel)
 
@@ -773,7 +743,7 @@ class UserGuideFactTests(unittest.TestCase):
                     f"{path.name} lists $skill-installer for how-it-works without the agents destination",
                 )
 
-    def test_safety_docs_own_telemetry_text_images_rights_and_high_stakes(self) -> None:
+    def test_safety_docs_own_telemetry_sources_rights_and_high_stakes(self) -> None:
         for document in (
             ROOT / "docs" / "users" / "ko" / "safety-and-privacy.md",
             ROOT / "docs" / "users" / "en" / "safety-and-privacy.md",
@@ -781,6 +751,17 @@ class UserGuideFactTests(unittest.TestCase):
             _assert_exists(self, document)
             text = _read(document)
             lowered = text.lower()
+            sources = {
+                f"../../../{product.skill_path.as_posix()}/references/sources.md"
+                for product in REGISTRY.products
+                if (ROOT / product.skill_path / "references/sources.md").is_file()
+            }
+            self.assertEqual(
+                {link for link in markdown_links(document) if link.endswith("/references/sources.md")},
+                sources,
+            )
+            self.assertIn("research/ledger.md", text)
+            self.assertIn("HTML", text)
             self.assertIn("hash", lowered)
             self.assertIn("provenance", lowered)
             self.assertIn("consent", lowered)
@@ -803,7 +784,6 @@ class UserGuideFactTests(unittest.TestCase):
         english = _read(ROOT / "docs" / "users" / "en" / "safety-and-privacy.md")
         self.assertIn("`how-it-works`의 해당 슬라이스", korean)
         self.assertIn("`how-it-works` slices", english)
-        self.assertNotIn("Gra" + "spic slices", english)
 
 
     def test_verification_owns_offline_live_evidence_and_ci_scope(self) -> None:
@@ -818,9 +798,6 @@ class UserGuideFactTests(unittest.TestCase):
             self.assertIn(OFFLINE_EVIDENCE, text)
             self.assertIn(LIVE_EVIDENCE, text)
             self.assertIn("python3 scripts/verify.py", text)
-            self.assertNotIn("--profile", text)
-            self.assertNotIn("windows-portable", text)
-            self.assertNotIn("`full`", text)
             self.assertEqual(text.count(ci_sentence), 1, document.name)
             intro = text.split("\n## ", 1)[0]
             self.assertIn(
@@ -828,11 +805,32 @@ class UserGuideFactTests(unittest.TestCase):
                 intro,
                 f"{document.name} must state the CI scope next to the stage list",
             )
+            self.assertEqual(
+                re.findall(r"^- ([a-z-]+)$", intro, re.MULTILINE),
+                [stage.name for stage in stages(ROOT, REGISTRY)],
+            )
             self.assertLess(intro.index("- python-compile"), intro.index(ci_sentence))
             self.assertTrue(
                 "does not prove" in text.lower() or "증명하지 않습니다" in text,
                 f"{document.name} must not treat offline fixtures as live quality evidence",
             )
+
+    def test_documented_verify_commands_match_the_command_line(self) -> None:
+        parser = verify.build_parser(REGISTRY.names)
+        checked = 0
+        for document in active_markdown_paths(ROOT):
+            if (ROOT / "docs/learning") in document.parents:
+                continue
+            for match in re.finditer(r"(?m)^\s*python3 scripts/verify\.py(.*)$", _read(document)):
+                arguments = match[1].replace("<name>", REGISTRY.names[0]).split("#")[0].split()
+                with self.subTest(document=document.name, arguments=arguments):
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        try:
+                            parser.parse_args(arguments)
+                        except SystemExit:
+                            self.fail(f"verify.py rejects the documented arguments {arguments}")
+                checked += 1
+        self.assertGreater(checked, 5)
 
     def test_verification_guide_does_not_list_product_fixture_directories(self) -> None:
         for language in ("ko", "en"):
@@ -865,8 +863,7 @@ class UserGuideFactTests(unittest.TestCase):
                 base = ROOT / "docs/users" / language
                 verification = _read(base / "verification.md")
                 for phrase in (
-                    "runner 18",
-                    "14 cases / 17 repeats", "119 / 3 / 122 / 38 / 160",
+                    "tests/products/korean-writing-editor/live/README.md",
                     "hard", "failed", "partially_verified", "fence/hop",
                     "loading", "syntax", "meaning",
                 ):
@@ -891,7 +888,6 @@ class UserGuideFactTests(unittest.TestCase):
                         "That pass is not Linux support and is not macOS support evidence.",
                         compatibility,
                     )
-                self.assertNotIn("windows-portable", compatibility)
 
 
 class DocumentationArchitectureTests(unittest.TestCase):
@@ -911,23 +907,6 @@ class DocumentationArchitectureTests(unittest.TestCase):
             )
             self.assertFalse((ROOT / "docs" / language).exists())
 
-    def test_maintainer_index_owns_docs_maintenance_rules(self) -> None:
-        text = _read(MAINTAINER_INDEX)
-        normalized = re.sub(r"\s+", " ", text)
-        for fact in (
-            "product README",
-            "docs/users/",
-            "docs/maintainers/",
-            "One doc owns each fact",
-            "Maintainer docs are English only. There is no Korean copy.",
-            "Product `README.md` is English and `README.ko.md` is Korean.",
-            "update the test phrase and fact checks",
-            "files-to-change-together",
-        ):
-            self.assertIn(fact, normalized)
-        self.assertIn("docs/learning/", text)
-
-
     def test_docs_index_routes_install_use_maintain_and_research(self) -> None:
         _assert_exists(self, DOCS_INDEX)
         text = _read(DOCS_INDEX)
@@ -936,12 +915,10 @@ class DocumentationArchitectureTests(unittest.TestCase):
         korean = _read(DOCS_INDEX_KO)
         self.assertIn("[English](README.md)", korean)
         self.assertRegex(korean, r"[가-힣]")
-        for product in REGISTRY.products:
-            self.assertIn(f"{product.skill_path.as_posix()}/README.ko.md)", korean)
+        # The installation guide links every product README (see the owned-link test).
+        self.assertIn("users/ko/installation.md", korean)
+        self.assertIn("users/en/installation.md", text)
         self.assertIn("docs/users/", text)
-        for product in REGISTRY.products:
-            for filename in PRODUCT_README_NAMES.values():
-                self.assertIn(f"{product.skill_path.as_posix()}/{filename})", text)
         self.assertIn("docs/maintainers/", text)
         self.assertIn("docs/research/", text)
         self.assertIn(
@@ -971,30 +948,13 @@ class DocumentationArchitectureTests(unittest.TestCase):
         for field in REGISTRY_SCHEMA_FIELDS:
             self.assertIn(field, registry_text, field)
         self.assertIn("python3 scripts/verify.py", registry_text)
-        for phrase in (
-            "The only allowed top-level keys are `schema_version` and `products`.",
-            "`schema_version` must be the exact integer `1`, not a bool.",
-            "`supported_hosts`, `owned_paths`, and `verify_stages` are required non-empty lists.",
-            "Duplicates within a list, and duplicate names or paths across products, are rejected.",
-            "An empty stage selection also fails closed.",
-            "`PRODUCT_README_NAMES`",
-        ):
-            self.assertIn(phrase, re.sub(r"\s+", " ", registry_text))
+        self.assertIn("`PRODUCT_README_NAMES`", registry_text)
         release_text = _read(release_doc)
         self.assertIn("python3 scripts/release.py check --product", release_text)
-        self.assertIn("python3 scripts/release.py build --product", release_text)
-        self.assertIn("python3 scripts/release.py verify-download --product", release_text)
+        self.assertIn("python3 scripts/release.py check-versions", release_text)
         self.assertNotRegex(release_text, VERSION_LITERAL_RE)
         normalized_release = re.sub(r"\s+", " ", release_text)
-        self.assertIn(
-            "checksum → archive checks → extract → metadata → trusted source hash → smoke",
-            normalized_release,
-        )
-        self.assertIn("A checksum alone is not authentication.", normalized_release)
-        self.assertIn(
-            "The version baseline is the latest `<name>-v<version>` tag.",
-            normalized_release,
-        )
+        self.assertIn("Never reuse or move an existing tag.", normalized_release)
 
     def test_maintainer_index_links_task_routes(self) -> None:
         _assert_exists(self, MAINTAINER_INDEX)
@@ -1309,15 +1269,9 @@ class MaintainerStructureTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_product_testing_docs_own_fixture_paths(self) -> None:
-        expected = {
-            "korean-writing-editor": "tests/products/korean-writing-editor/offline/",
-            "how-it-works": "tests/products/how-it-works/",
-            "kws-api-guide": "tests/products/kws-api-guide/",
-            "kws-book-writer": "tests/products/kws-book-writer/",
-        }
-        for name, path in expected.items():
-            text = _read(ROOT / "docs" / "maintainers" / "products" / name / "testing.md")
-            self.assertIn(path, text, name)
+        for product in REGISTRY.products:
+            text = _read(ROOT / product.maintainer_docs / "testing.md")
+            self.assertIn(f"{product.test_path.as_posix()}/", text, product.name)
 
 
 class MaintainerProtocolTests(unittest.TestCase):
@@ -1326,28 +1280,14 @@ class MaintainerProtocolTests(unittest.TestCase):
         _assert_exists(self, path)
         text = _read(path)
         self.assertEqual(maintainer_english_source_errors(text), ())
-        normalized = re.sub(r"\s+", " ", text)
         self.assertIn("skills/", text)
         self.assertIn("tests/", text)
         self.assertIn("python3 scripts/verify.py", text)
-        self.assertIn("The root does not own plugin metadata.", normalized)
-        self.assertIn(
-            "Shared paths, unknown paths, an empty diff, or a failed diff run the full "
-            "check without a selector.",
-            normalized,
-        )
-        self.assertIn(
-            "Only a product-only change runs the narrow check with that product's selector.",
-            normalized,
-        )
-        self.assertIn("README.md", text)
-        self.assertIn("CHANGELOG.md", text)
-        self.assertIn("release.toml", text)
+        self.assertIn("--repository", text)
         self.assertIn("docs/README.md", text)
         self.assertIn("docs/research/", text)
-        for product in REGISTRY.products:
-            self.assertIn(product.name, text)
-            self.assertIn(f"tests/products/{product.name}/", text)
+        self.assertIn("products.toml", text)
+        self.assertIn("tests/products/<name>/", text)
 
     def test_versioning_owns_the_semver_table(self) -> None:
         path = ROOT / "docs" / "maintainers" / "repository" / "versioning.md"
@@ -1358,9 +1298,8 @@ class MaintainerProtocolTests(unittest.TestCase):
         self.assertIn("MINOR", text)
         self.assertIn("MAJOR", text)
         self.assertIn("release.toml", text)
-        self.assertIn("default mode", text)
 
-    def test_korean_protocol_preserves_fixture_sync_and_live_budgets(self) -> None:
+    def test_korean_protocol_names_its_sources_and_release_check(self) -> None:
         contract = ROOT / "docs" / "maintainers" / "products" / "korean-writing-editor" / "contract.md"
         testing = ROOT / "docs" / "maintainers" / "products" / "korean-writing-editor" / "testing.md"
         release = ROOT / "docs" / "maintainers" / "products" / "korean-writing-editor" / "release.md"
@@ -1371,11 +1310,7 @@ class MaintainerProtocolTests(unittest.TestCase):
         release_text = _read(release)
         for token in ("trigger", "mode", "output", "tier"):
             self.assertIn(token, contract_text.lower())
-        for budget in LIVE_BUDGETS:
-            self.assertIn(budget, testing_text)
-        self.assertIn("119", testing_text)
-        self.assertIn("producer", testing_text.lower())
-        self.assertIn("reviewer", testing_text.lower())
+        self.assertIn("tests/products/korean-writing-editor/live/README.md", testing_text)
         self.assertIn("release.toml", release_text)
         self.assertIn("docs/maintainers/repository/release.md", release_text)
         self.assertIn("python3 scripts/release.py check --product korean-writing-editor", release_text)
@@ -1399,17 +1334,11 @@ class MaintainerProtocolTests(unittest.TestCase):
         self.assertIn("$how-it-works", contract_text)
         self.assertIn("/how-it-works", contract_text)
         self.assertNotIn("@how-it-works", contract_text)
-        self.assertNotIn("artifact-design", contract_text)
-        self.assertNotIn("chat-only", contract_text.lower())
         for phrase in HOW_IT_WORKS_EXPECTED_EN:
             self.assertIn(phrase, contract_text, phrase)
         for fixture_id in HOW_IT_WORKS_FIXTURE_IDS:
             self.assertIn(fixture_id, testing_text)
         self.assertIn("/eli5", testing_text)
-        self.assertIn("discovers", testing_text)
-        self.assertIn("explicit", testing_text)
-        self.assertIn("implicit", testing_text)
-        self.assertIn("near-miss", testing_text)
         self.assertIn("~/.agents/skills/how-it-works", compatibility_text)
         self.assertIn("~/.claude/skills/how-it-works", compatibility_text)
         self.assertIn("$how-it-works", compatibility_text)
@@ -1420,17 +1349,9 @@ class MaintainerProtocolTests(unittest.TestCase):
             "evidence for the current payload is `not_measured`",
             " ".join(compatibility_text.split()),
         )
-        self.assertNotIn("2.0.0 live evidence", compatibility_text)
         self.assertIn("release.toml", release_text)
-        self.assertIn("a new optional alias that keeps the default picture rung", release_text)
-        self.assertNotIn("a new optional alias that keeps the default path rung", release_text)
         self.assertIn("docs/maintainers/repository/release.md", release_text)
         self.assertIn("python3 scripts/release.py check --product how-it-works", release_text)
-        self.assertNotIn("python3 scripts/release.py build --product how-it-works", release_text)
-        self.assertNotIn(
-            "python3 scripts/release.py verify-download --product how-it-works",
-            release_text,
-        )
         self.assertTrue(
             release_text.rstrip().endswith(HOW_IT_WORKS_RELEASE_NO_PUBLICATION),
             "release.md must end with the no-publication sentence",
@@ -1447,11 +1368,6 @@ class ChangelogPublicationTests(unittest.TestCase):
                 "https://github.com/beyondwin/skills/releases/tag/v2.0.0",
                 text,
             )
-            self.assertNotIn(
-                "It does not claim that a GitHub tag, GitHub Release",
-                text,
-            )
-            self.assertNotIn("Archive remains read-only", text)
             lowered = text.lower()
             self.assertNotIn("listed in a marketplace", lowered)
             self.assertNotIn("available in the marketplace", lowered)

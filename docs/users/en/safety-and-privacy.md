@@ -16,7 +16,8 @@ Product guides: [`korean-writing-editor`](../../../skills/korean-writing-editor/
 
 ## API guide pages
 
-`kws-api-guide` reads server source in your repository. The skill files carry no company or product data. A page it writes may contain your private API facts. It is published as a private Claude artifact and is shared only when you share it.
+`kws-api-guide` reads server source in your repository. The skill files carry no company or product data. A page it writes may contain your private API facts. With the Artifact tool, the skill publishes a private Claude artifact. Without it, the page stays in a local HTML file. Review either version before sharing it.
+
 ## Book manuscripts
 
 `kws-book-writer` writes the brief, research ledger, chapters, checks, and manuscript into a workspace folder you choose. The skill files carry no manuscript text, and the skill calls no provider besides the host's own model. Keep the workspace private; never commit a manuscript to this repository.
@@ -34,8 +35,11 @@ A hash shows whether bytes match. Provenance is a claimed origin. Consent is per
 | Repository code and Apache-2.0 | License for this skill code | Ownership of outputs or rights in supplied source material |
 | Output hash (SHA-256) | Byte identity | Origin, consent, or commercial permission |
 | Source URL | Where a document was read | Reuse rights |
-| C2PA or other provenance metadata | A declared origin claim | Truth, consent, or commercial permission |
+| Server commit | Code revision used for an API guide | Live deployment settings or API behavior |
 
-Source locations and pins are in each skill's `references/sources.md`. An outside project's license covers that code; it grants no rights in a prompt, gallery, or example image.
+See the [Korean Writing Editor sources](../../../skills/korean-writing-editor/references/sources.md)
+and [How It Works citation rules](../../../skills/how-it-works/references/sources.md).
+For API Guide, check the commits in the chat report. For KWS Book Writer, check
+`research/ledger.md` in your manuscript workspace.
 
 Report vulnerabilities privately through [SECURITY.md](../../../SECURITY.md).

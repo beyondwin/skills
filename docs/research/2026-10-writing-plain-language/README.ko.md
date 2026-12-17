@@ -79,4 +79,4 @@
 
 새 대화에서는 이름을 바꾼 `$readable`로 사용하세요.
 실제 출력 발췌는 로컬 파일
-`/Users/kws/Downloads/ko_writing_plain_language_native_20261009/reading-examples.md`에 있습니다.
+`<home>/Downloads/ko_writing_plain_language_native_20261009/reading-examples.md`에 있습니다.

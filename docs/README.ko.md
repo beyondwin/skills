@@ -17,12 +17,8 @@
 
 ## 스킬 쓰기
 
-설치, 첫 호출, 한계는 각 스킬 README에 있습니다.
-
-- [`korean-writing-editor`](../skills/korean-writing-editor/README.ko.md)
-- [`how-it-works`](../skills/how-it-works/README.ko.md)
-- [`kws-api-guide`](../skills/kws-api-guide/README.ko.md)
-- [`kws-book-writer`](../skills/kws-book-writer/README.ko.md)
+설치, 첫 호출, 한계는 각 스킬 README에 있습니다. [설치 안내](users/ko/installation.md)에서
+모두 찾아갈 수 있습니다.
 
 ## 관리·변경·릴리스
 

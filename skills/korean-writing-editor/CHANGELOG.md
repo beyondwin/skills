@@ -4,7 +4,11 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+## 3.0.2 - 2026-12-18
+
 - Breaking: require explicit invocation; disable automatic skill selection.
+- Set `disable-model-invocation: true` so a Claude Code session that can see this
+  folder does not select the skill on its own. Codex remains the only supported host.
 
 ### Fixed
 

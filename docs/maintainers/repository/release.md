@@ -1,51 +1,48 @@
 # Product release
 
-This is how to check one product, build its ZIP, and verify the downloaded file after
-publishing. Current version numbers are not written here.
+This is how to check one product and tag it. A release is an annotated tag on a commit
+of `main`; users install from the repository, so there is no ZIP to build. Current
+version numbers are not written here.
 
 - Version source: `skills/<name>/release.toml`
 - SemVer rules: [versioning](versioning.md)
 - Product examples: `docs/maintainers/products/<name>/release.md`
 
-## Check, build, verify download
+## Two checks
 
-Use Python 3.11 or newer and run on a clean tracked tree.
+Use Python 3.11 or newer.
 
 ```bash
-python3 scripts/verify.py --skill <name>
-python3 scripts/release.py check --product <name>
-python3 scripts/release.py build --product <name> --output <new-empty-directory>
-python3 scripts/release.py verify-download --product <name> --input <fresh-download-directory>
+python3 scripts/release.py check-versions                  # development, every product
+python3 scripts/release.py check --product <name>          # right before a tag, clean tree
 ```
 
-- `check` confirms a clean tracked tree, SemVer, CHANGELOG, no tag collision, product
-  scope, and required checks. The version baseline is the latest `<name>-v<version>`
-  tag.
-- `build` writes only to a new empty output directory and makes one standalone ZIP
-  and `SHA256SUMS`.
-- `verify-download` checks the freshly downloaded bytes: checksum, ZIP structure, the
-  hash of the extracted payload, product checks, and an install smoke.
+- `check-versions` runs in every verification as the `version-check` stage. The version
+  baseline is the highest `<name>-v<version>` tag behind the current commit; a tag on
+  another branch does not count. It fails when the installed files changed since that tag
+  but the version did not advance, or when the version went down. It passes right after a
+  tag, and it lets several changes share one unreleased version. Without a tag it compares
+  nothing and prints `not compared`.
+- `check` is for publishing only. It also requires a clean tracked tree, a dated CHANGELOG
+  heading for the version, and a tag name that does not exist yet. It is expected to fail
+  during development.
 
-Download check order: checksum → archive checks → extract → metadata → trusted source
-hash → smoke. A checksum alone is not authentication. Bind the extracted payload to
-the trusted source payload hash before running the smoke.
+## Tag a product
 
-## Tags and publishing
+1. Turn `Unreleased` into `## <version> - <date>` in the product CHANGELOG and open a new
+   empty `Unreleased` section. Commit.
+2. Run `python3 scripts/verify.py`, then `check --product <name>`.
+3. Once the commit is on `main`, create the annotated `<name>-v<version>` tag there.
+4. Push the tag.
 
-- Local `dist/` is not publication evidence.
-- A product tag is an annotated `<name>-v<version>` tag. Never reuse or move an
-  existing tag.
-- Tags and GitHub Releases are an explicit release task, never a side effect of a
-  local build.
+Tags and GitHub Releases are an explicit release task that the owner approves, never a
+side effect of a local check. Never reuse or move an existing tag.
+
+The `v2.0.0` tag and GitHub Release belong to the retired multi-product bundle. They are
+not a baseline for any current product.
 
 ## Failure recovery
 
-- Local check fails: fix the files, version, CHANGELOG, or tests, then check again.
-- Packaging fails: build again into a new output directory. Do not reuse partial
-  output.
-- Draft (unpublished GitHub Release) fails after tagging: do not move the tag. Fix and
-  verify only the exact artifacts from the same commit, or prepare a new version if
-  code must change.
-- Remote check fails: keep the Draft unpublished. Local success is not publication
-  evidence.
-- One product fails: do not change other products' versions, tags, or Releases.
+- A check fails: fix the files, version, CHANGELOG, or tests, then check again.
+- A pushed tag is wrong: do not move it. Prepare a new version.
+- One product fails: do not change other products' versions or tags.

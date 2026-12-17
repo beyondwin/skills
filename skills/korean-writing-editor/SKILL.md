@@ -1,11 +1,12 @@
 ---
 name: korean-writing-editor
 description: Use only when explicitly invoked and the user asks to proofread, correct, or polish Korean text they provide. Do not use for translation, drafting, summarization, general writing or Korean-learning advice, code review, casual Korean conversation, AI-authorship detection, detector evasion, or named-author imitation.
+disable-model-invocation: true
 license: Apache-2.0
 compatibility: Requires Korean source text and local Agent Skills file access. Uses the active model.
 metadata:
-  version: "3.0.1"
-  updated_at: "2026-10-28"
+  version: "3.0.2"
+  updated_at: "2026-12-17"
 ---
 
 # Korean Writing Editor

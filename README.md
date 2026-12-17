@@ -20,7 +20,7 @@ These are the current standalone products. A host is the tool that runs the skil
 | --- | --- | --- |
 | [`korean-writing-editor`](skills/korean-writing-editor/README.md) | Fixes spelling and sentences in Korean text you already have, keeping the meaning. | Codex |
 | [`how-it-works`](skills/how-it-works/README.md) | Explains how something works, with a diagram, at the depth you pick. | Codex, Claude Code |
-| [`kws-api-guide`](skills/kws-api-guide/README.md) | Writes a guide for developers who call APIs that were added or changed, checked against the server code, as a Claude artifact. | Claude Code |
+| [`kws-api-guide`](skills/kws-api-guide/README.md) | Checks new or changed APIs against server code and writes an integration guide as a Claude artifact or local HTML file. | Claude Code |
 | [`kws-book-writer`](skills/kws-book-writer/README.md) | Drafts a Korean technical or nonfiction book from an approved plan, chapter by chapter, with fact and acceptance checks. | Claude Code |
 
 Each skill README shows how to install it and make the first call.
@@ -49,9 +49,9 @@ Updates, removal, and every option are in [Installation](docs/users/en/installat
 
 ## Verify
 
-Use Python 3.11 or newer to check the repo rules offline, with no credentials
-and no model calls
-([what a pass means](docs/users/en/verification.md)):
+Run this command from the repository root with Python 3.11 or newer.
+It checks repository contracts offline without credentials or model calls.
+See [what a pass means](docs/users/en/verification.md) for the limits of these checks.
 
 ```bash
 python3 scripts/verify.py

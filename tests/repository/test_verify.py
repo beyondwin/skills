@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import ast
-import builtins
 import contextlib
 import dataclasses
 import importlib.util
@@ -22,7 +20,6 @@ if str(ROOT) not in sys.path:
 
 from scripts.lib.product_registry import load_registry  # noqa: E402
 from scripts.lib.verification import (  # noqa: E402
-    REGISTERED_STAGE_NAMES,
     Stage,
     run_stage,
     run_stages,
@@ -32,35 +29,14 @@ from scripts.lib.verification import (  # noqa: E402
 VERIFY_PATH = ROOT / "scripts" / "verify.py"
 FULL_STAGE_NAMES = (
     "repository-contract",
-    "korean-package",
+    "version-check",
+    "korean-writing-editor-contract",
     "korean-offline",
-    "korean-live-unit",
-    "korean-live-dry-run",
     "how-it-works-contract",
     "kws-api-guide-contract",
     "kws-book-writer-contract",
     "python-compile",
 )
-LIVE_TEST_PATH = (
-    ROOT
-    / "tests"
-    / "products"
-    / "korean-writing-editor"
-    / "live"
-    / "test_live_matrix.py"
-)
-REQUIRED_UNIX_ONLY_LIVE_TESTS = (
-    "test_manifest_ignores_only_validated_regenerated_python_cache",
-    "test_manifest_rejects_every_unsafe_python_cache_shape",
-    "test_fd_relative_manifest_matches_canonical_hash_and_rejects_specials",
-    "test_reuse_rechecks_evidence_names_after_intervening_validation",
-    "test_first_preflight_rejects_every_incomplete_or_unsafe_install_bootstrap",
-    "test_held_evidence_read_rejects_same_size_rewrite_during_validation",
-    "test_held_evidence_read_rejects_same_size_metadata_change_during_validation",
-    "test_report_lease_binds_directory_target_inode_hash_and_state",
-    "test_manifest_hash_rejects_symlink",
-)
-
 
 def load_verify() -> ModuleType:
     name = "scripts.verify"
@@ -166,25 +142,6 @@ class VerifyStageTests(unittest.TestCase):
         self.assertIn("full", stage.argv)
 
 
-    def test_korean_live_unit_discovers_live_tests(self) -> None:
-        stage = self._stage("korean-live-unit")
-        self.assertEqual(stage.argv[1:4], ("-m", "unittest", "discover"))
-        self.assertIn("tests/products/korean-writing-editor/live", stage.argv)
-
-    def test_korean_live_dry_run_is_dry_run_only(self) -> None:
-        stage = self._stage("korean-live-dry-run")
-        self.assertTrue(stage.argv[1].replace("\\", "/").endswith(
-            "tests/products/korean-writing-editor/live/live_matrix.py"
-        ))
-        self.assertIn("--dry-run", stage.argv)
-        self.assertNotIn("--execute", stage.argv)
-        self.assertNotIn("--preflight", stage.argv)
-
-    def test_no_stage_invokes_live_execute(self) -> None:
-        for stage in self._selected():
-            self.assertNotIn("--execute", stage.argv)
-            self.assertNotIn("--preflight", stage.argv)
-
     def test_python_compile_covers_scripts_skill_scripts_and_tests(self) -> None:
         stage = self._stage("python-compile")
         self.assertEqual(stage.argv[1:3], ("-m", "compileall"))
@@ -255,7 +212,7 @@ class VerifyStageTests(unittest.TestCase):
 
     def test_how_it_works_selection_runs_only_shared_and_how_it_works_gates(self) -> None:
         names = [stage.name for stage in self._selected(skill="how-it-works")]
-        self.assertEqual(names, ["product-contract", "how-it-works-contract", "python-compile"])
+        self.assertEqual(names, ["product-contract", "version-check", "how-it-works-contract", "python-compile"])
 
 
     def test_korean_selection_runs_only_shared_and_korean_gates(self) -> None:
@@ -267,10 +224,9 @@ class VerifyStageTests(unittest.TestCase):
             names,
             [
                 "product-contract",
-                "korean-package",
+                "version-check",
+                "korean-writing-editor-contract",
                 "korean-offline",
-                "korean-live-unit",
-                "korean-live-dry-run",
                 "python-compile",
             ],
         )
@@ -284,6 +240,23 @@ class VerifyStageTests(unittest.TestCase):
             ("-m", "unittest", "tests.repository.test_release_contract"),
         )
 
+    def test_repository_flag_runs_only_the_repository_contract(self) -> None:
+        verify = self._load()
+        with mock.patch.object(verify, "run_stages", return_value=0) as run:
+            self.assertEqual(verify.main(["--repository"]), 0)
+        self.assertEqual([stage.name for stage in run.call_args.args[0]], ["repository-contract"])
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            verify.main(["--repository", "--skill", "how-it-works"])
+
+    def test_version_check_covers_the_selected_product_or_all(self) -> None:
+        self.assertEqual(
+            self._stage("version-check").argv[1:], ("scripts/release.py", "check-versions")
+        )
+        self.assertEqual(
+            self._stage("version-check", skill="how-it-works").argv[1:],
+            ("scripts/release.py", "check-versions", "--product", "how-it-works"),
+        )
+
     def test_full_run_covers_public_docs_through_repository_discovery(self) -> None:
         stage = self._stage("repository-contract")
         self.assertEqual(stage.argv[0], sys.executable)
@@ -291,12 +264,11 @@ class VerifyStageTests(unittest.TestCase):
         self.assertIn("tests/repository", stage.argv)
         self.assertEqual(stage.argv[stage.argv.index("-p") + 1], "test_*.py")
 
-    def test_korean_package_runs_korean_package_module(self) -> None:
-        stage = self._stage("korean-package", skill="korean-writing-editor"
-        )
+    def test_korean_contract_runs_every_korean_unit_test(self) -> None:
+        stage = self._stage("korean-writing-editor-contract", skill="korean-writing-editor")
         self.assertEqual(stage.argv[1:4], ("-m", "unittest", "discover"))
         self.assertIn("tests/products/korean-writing-editor", stage.argv)
-        self.assertIn("test_package.py", stage.argv)
+        self.assertIn("test_*.py", stage.argv)
 
     def test_how_it_works_contract_runs_how_it_works_module(self) -> None:
         stage = self._stage("how-it-works-contract", skill="how-it-works")
@@ -362,88 +334,11 @@ class VerifyStageTests(unittest.TestCase):
             verify.stages = original  # type: ignore[method-assign]
         self.assertEqual(recorded, ["how-it-works"])
 
-    def test_live_unit_module_is_importable_without_fcntl(self) -> None:
-        self.assertTrue(LIVE_TEST_PATH.is_file(), "live unit tests are absent")
-        error: BaseException | None = None
-        try:
-            _load_live_tests_without_fcntl()
-        except ModuleNotFoundError as exc:
-            error = exc
-        self.assertIsNone(
-            error,
-            f"live unit discovery would ERROR on Windows: {error}",
-        )
-
-    def test_unix_only_live_tests_are_skipped_without_unix_specials(self) -> None:
-        self.assertTrue(LIVE_TEST_PATH.is_file(), "live unit tests are absent")
-        skipped = _unix_skipped_live_test_names(
-            LIVE_TEST_PATH.read_text(encoding="utf-8")
-        )
-        missing = [
-            name for name in REQUIRED_UNIX_ONLY_LIVE_TESTS if name not in skipped
-        ]
-        self.assertEqual(
-            missing,
-            [],
-            "Unix-only live tests must skipIf FIFO/fcntl/dir_fd fixtures on Windows",
-        )
-
     def _stage(self, name: str, *, skill: str | None = None):
         for stage in self._selected(skill=skill):
             if stage.name == name:
                 return stage
         self.fail(f"selection {skill or 'full'!r} is missing stage {name!r}")
-
-
-def _load_live_tests_without_fcntl() -> ModuleType:
-    name = "live_unit_windows_import_probe"
-    spec = importlib.util.spec_from_file_location(name, LIVE_TEST_PATH)
-    if spec is None or spec.loader is None:
-        raise FileNotFoundError(LIVE_TEST_PATH)
-    module = importlib.util.module_from_spec(spec)
-    original_import = builtins.__import__
-
-    def guarded_import(
-        module_name: str,
-        globals: dict[str, object] | None = None,
-        locals: dict[str, object] | None = None,
-        fromlist: tuple[str, ...] = (),
-        level: int = 0,
-    ):
-        if module_name.split(".")[0] == "fcntl":
-            raise ModuleNotFoundError("No module named 'fcntl'")
-        return original_import(module_name, globals, locals, fromlist, level)
-
-    sys.modules[name] = module
-    builtins.__import__ = guarded_import
-    try:
-        spec.loader.exec_module(module)
-        return module
-    finally:
-        builtins.__import__ = original_import
-        sys.modules.pop(name, None)
-
-
-def _unix_skipped_live_test_names(source: str) -> set[str]:
-    tree = ast.parse(source)
-    skipped: set[str] = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
-            for decorator in node.decorator_list:
-                text = ast.get_source_segment(source, decorator) or ""
-                lowered = text.lower()
-                if "skipif" in lowered or "unix_only" in lowered or "os.name" in text:
-                    skipped.add(node.name)
-        if isinstance(node, ast.Assign):
-            targets = [
-                target.id for target in node.targets if isinstance(target, ast.Name)
-            ]
-            if "unix_only_test_names" not in targets:
-                continue
-            for const in ast.walk(node.value):
-                if isinstance(const, ast.Constant) and isinstance(const.value, str):
-                    skipped.add(const.value)
-    return skipped
 
 
 if __name__ == "__main__":

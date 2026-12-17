@@ -19,7 +19,9 @@ branch. A missing slot that would change the page gets one question.
 
 ## Output
 
-One page published as a Claude artifact, plus a short chat report.
+Deliver one page and a short chat report. With the Artifact tool, publish a private
+Claude artifact and report its link. Without it, save a local HTML file, give its
+absolute path, and state that the page was not published. Do not suggest another host.
 
 - `SKILL.md` "Page skeleton" owns the section order and the card order (Request,
   Response, Errors, Handling). `references/page.html` follows the same order, and a test
@@ -38,7 +40,7 @@ One page published as a Claude artifact, plus a short chat report.
 - The to-do section exists only with a consumer repository and stays at behavior level:
   no consumer file paths, line numbers, or class names (`references/consumer.md`).
 
-## Checks before publishing
+## Checks before delivery
 
 `SKILL.md` "Verify" lists them: a code location for every fact, a counterexample search
 before any universal claim, per-card definitions for shared field names, appendix and
@@ -49,4 +51,4 @@ defaults named as defaults, and examples labeled captured or composed. After the
 ## Safety
 
 The payload carries no company or product data. Pages the skill writes may contain the
-user's private API facts; they are published private and shared only by the user.
+user's private API facts. Keep local files private and leave artifact sharing to the user.

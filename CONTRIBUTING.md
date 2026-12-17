@@ -1,28 +1,17 @@
 # Contributing
 
-This repository ships four standalone products. Where documents live is in
-[docs/README.md](docs/README.md). How the tree is split is in
+This repository ships the standalone products listed in [`products.toml`](products.toml).
+Where documents live is in [docs/README.md](docs/README.md). How the tree is split is in
 [architecture](docs/maintainers/repository/architecture.md).
-
-- `korean-writing-editor`
-- `how-it-works`
-- `kws-api-guide`
-- `kws-book-writer`
 
 ## Scope
 
-New skills are not accepted by default. The repository owner added `kws-api-guide` and `kws-book-writer` by explicit owner decisions. A pull request that adds another skill is out of scope unless repository governance is changed first.
+New skills are not accepted by default. Only the repository owner adds one, by an explicit decision. A pull request that adds another skill is out of scope unless repository governance is changed first.
 
 The supported OS is macOS only. Windows and Linux are unsupported. An Ubuntu CI pass is not OS support evidence.
 
-Host support:
-
-- `how-it-works` currently claims Codex and Claude Code only.
-- `kws-api-guide` currently claims Claude Code only.
-- `kws-book-writer` currently claims Claude Code only.
-- Do not broaden host support for `korean-writing-editor`.
-
-Host-support changes must update `products.toml`, the matching docs, and tests together.
+Each product supports only the hosts in its `supported_hosts` entry. Do not broaden them
+without the recorded checks in that product's `compatibility.md`. Host-support changes must update `products.toml`, the matching docs, and tests together.
 
 ## What we accept
 
@@ -64,8 +53,8 @@ python3 scripts/verify.py
 
 - After a product edit, run `python3 scripts/verify.py --skill <name>` first.
 - Before merge, run `python3 scripts/verify.py`.
-- Run live `--execute` only when that product's runtime or execution contract changed, on macOS, and only with explicit approval.
+- Run a live evaluation only when that product's runtime or execution contract changed, on macOS, and only with explicit approval.
 
-CI runs only `python scripts/verify.py`, on the whole repo or with `--skill <name>`. It does not use secrets, live `--execute`/`--preflight`, a provider CLI, or a remote image call. An Ubuntu CI pass is not macOS support evidence.
+CI runs only `python scripts/verify.py`, on the whole repo or with `--skill <name>`. It does not use secrets, live evaluations, a provider CLI, or a remote image call. An Ubuntu CI pass is not macOS support evidence.
 
 See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.

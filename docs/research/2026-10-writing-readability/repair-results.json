@@ -23,7 +23,7 @@
       "skill_read_evidence": true,
       "reference_read_evidence": true,
       "receipt_sha256": {
-        "home/.codex/sessions/2026/10/09/rollout-2026-10-09T10-27-12-01a11e45-789a-7ce3-9db4-91c6f2b8dc3e.jsonl": "e14769d933babe47fcd5398b65c6df5092f4083a8c03123f2d8184f9e49a9ca3"
+        "home/.codex/sessions/2026/10/09/rollout-2026-10-09T10-27-12-<session-id>.jsonl": "e14769d933babe47fcd5398b65c6df5092f4083a8c03123f2d8184f9e49a9ca3"
       },
       "usage": [
         {
@@ -132,7 +132,7 @@
       "skill_read_evidence": true,
       "reference_read_evidence": true,
       "receipt_sha256": {
-        "home/.codex/sessions/2026/10/09/rollout-2026-10-09T10-26-38-01a11e44-f506-7780-96a8-9f4befca0ca6.jsonl": "a63e6844a979aa5629b5419e99a73be926cf57ab9ba1f7cb69a45ac7d52c0e73"
+        "home/.codex/sessions/2026/10/09/rollout-2026-10-09T10-26-38-<session-id>.jsonl": "a63e6844a979aa5629b5419e99a73be926cf57ab9ba1f7cb69a45ac7d52c0e73"
       },
       "usage": [
         {
@@ -292,7 +292,7 @@
       "skill_read_evidence": true,
       "reference_read_evidence": true,
       "receipt_sha256": {
-        "home/.codex/sessions/2026/10/09/rollout-2026-10-09T10-26-23-01a11e44-b75f-7550-a9b4-e560a9eb35da.jsonl": "40a1ac18feb6da40062d69a59341db58128771cd9907484ba4e03bae327ddd52"
+        "home/.codex/sessions/2026/10/09/rollout-2026-10-09T10-26-23-<session-id>.jsonl": "40a1ac18feb6da40062d69a59341db58128771cd9907484ba4e03bae327ddd52"
       },
       "usage": [
         {

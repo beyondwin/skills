@@ -4,31 +4,22 @@
 
 How It Works, API Guide, and KWS Book Writer use a local link. You clone this repo once and add a link (symlink) from each host's skill folder to the skill folder in your clone. A `git pull` in the clone then updates every host at once.
 
-Installation has three steps:
+Use the same clone for all the skills you link.
 
-1. Clone the repo and create the host folders.
-2. Run the Python block once per link.
-3. Start a new turn and try the first call in the product README.
+1. Open the root of your existing clone or clone once with the commands below.
+2. Run the Python block once for each skill and host you want to link.
+3. Start a new conversation and try the first call in the product README.
+
+```bash
+git clone https://github.com/beyondwin/skills.git
+cd skills
+```
 
 ## How to run the Python block
 
 The block takes two arguments: the skill folder (source) and where the link goes (target). It checks that the source is a skill folder, treats an identical link as success, and never replaces a different link, a broken link, a file, or a folder. If something appears at the target while it runs, it stops; look at the target, then run it again.
 
-In a terminal, type the first line given in the section (`python3 - ... <<'PY'`), paste the block unchanged on the next lines, and end with `PY` on its own line. Keep the quotes around both arguments.
-
-## how-it-works
-
-For Codex and Claude Code. Public path: https://github.com/beyondwin/skills/tree/main/skills/how-it-works. You make two links: Codex reads `~/.agents/skills/how-it-works`, Claude Code reads `~/.claude/skills/how-it-works`. Do not add a copy under `~/.codex`.
-
-1. Clone and create the folders.
-
-```bash
-git clone https://github.com/beyondwin/skills.git
-cd skills
-mkdir -p ~/.agents/skills ~/.claude/skills
-```
-
-2. Run the block once per link.
+In a terminal, enter the [first line for your skill and host](#first-line-by-skill-and-host) (`python3 - ... <<'PY'`), paste the block unchanged on the next lines, and end with `PY` on its own line. Keep the quotes around both arguments.
 
 <!-- how-it-works-local-links -->
 ```python
@@ -61,63 +52,36 @@ except FileExistsError:
 print("linked")
 ```
 
+## First line by skill and host
+
+Choose only the hosts you use. For How It Works on Codex, use
+`~/.agents/skills/how-it-works` and avoid a second copy under `~/.codex`.
+The Python block creates any missing parent directories.
+
+### [how-it-works](../../../skills/how-it-works/README.md)
+
 - Codex: `python3 - "$PWD/skills/how-it-works" "$HOME/.agents/skills/how-it-works" <<'PY'`
 - Claude Code: `python3 - "$PWD/skills/how-it-works" "$HOME/.claude/skills/how-it-works" <<'PY'`
 
-3. First calls are in the [`how-it-works` README](../../../skills/how-it-works/README.md).
-
-## kws-api-guide
-
-For Claude Code only. Public path: https://github.com/beyondwin/skills/tree/main/skills/kws-api-guide. You make one link: Claude Code reads `~/.claude/skills/kws-api-guide`.
-
-1. Clone and create the folder.
-
-```bash
-git clone https://github.com/beyondwin/skills.git
-cd skills
-mkdir -p ~/.claude/skills
-```
-
-2. Run the Python block from the how-it-works section with this first line:
+### [kws-api-guide](../../../skills/kws-api-guide/README.md)
 
 - Claude Code: `python3 - "$PWD/skills/kws-api-guide" "$HOME/.claude/skills/kws-api-guide" <<'PY'`
 
-3. First calls are in the [`kws-api-guide` README](../../../skills/kws-api-guide/README.md).
-
-## kws-book-writer
-
-For Claude Code only. Public path: https://github.com/beyondwin/skills/tree/main/skills/kws-book-writer. You make one link: Claude Code reads `~/.claude/skills/kws-book-writer`.
-
-1. Clone and create the folder.
-
-```bash
-git clone https://github.com/beyondwin/skills.git
-cd skills
-mkdir -p ~/.claude/skills
-```
-
-2. Run the Python block from the how-it-works section with this first line:
+### [kws-book-writer](../../../skills/kws-book-writer/README.md)
 
 - Claude Code: `python3 - "$PWD/skills/kws-book-writer" "$HOME/.claude/skills/kws-book-writer" <<'PY'`
 
-3. First calls are in the [`kws-book-writer` README](../../../skills/kws-book-writer/README.md).
-
 ## Update and uninstall
 
-To update, run `git pull` in your clone; the links pick up the change. To remove a skill, inspect each link with `ls -ld`, then remove only that link.
+Run `git pull` in your clone to update all linked skills. To remove one link, run the
+inspection command in its row first. Only run the removal command if the entry is a
+symlink pointing to the expected clone. Stop if it is a regular file or directory.
 
-```bash
-# how-it-works
-ls -ld ~/.agents/skills/how-it-works ~/.claude/skills/how-it-works
-unlink ~/.agents/skills/how-it-works
-unlink ~/.claude/skills/how-it-works
-
-# kws-api-guide
-ls -ld ~/.claude/skills/kws-api-guide
-unlink ~/.claude/skills/kws-api-guide
-# kws-book-writer
-ls -ld ~/.claude/skills/kws-book-writer
-unlink ~/.claude/skills/kws-book-writer
-```
+| Skill and host | Inspect first | Remove just this link |
+| --- | --- | --- |
+| how-it-works · Codex | `ls -ld ~/.agents/skills/how-it-works` | `unlink ~/.agents/skills/how-it-works` |
+| how-it-works · Claude Code | `ls -ld ~/.claude/skills/how-it-works` | `unlink ~/.claude/skills/how-it-works` |
+| kws-api-guide · Claude Code | `ls -ld ~/.claude/skills/kws-api-guide` | `unlink ~/.claude/skills/kws-api-guide` |
+| kws-book-writer · Claude Code | `ls -ld ~/.claude/skills/kws-book-writer` | `unlink ~/.claude/skills/kws-book-writer` |
 
 Never delete the parent `skills` folder or a home folder. Never pipe a remote script into a shell, and never replace an install you have not inspected.

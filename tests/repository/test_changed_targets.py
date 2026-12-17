@@ -186,15 +186,6 @@ class TargetMappingTests(RegistryRoutingTestCase):
 
     def test_all_targets_follow_registry_order(self) -> None:
         self.assertEqual(self.all_targets, self.registry.names)
-        self.assertEqual(
-            self.registry.names,
-            (
-                "korean-writing-editor",
-                "how-it-works",
-                "kws-api-guide",
-                "kws-book-writer",
-            ),
-        )
 
     def test_routing_follows_replaced_owned_paths(self) -> None:
         original = self.registry.require("how-it-works")
@@ -225,6 +216,7 @@ class MatrixSerializationTests(RegistryRoutingTestCase):
         self.assertEqual(
             matrix["include"],
             [
+                {"os": "ubuntu-latest", "selector": "--repository", "target": "repository"},
                 {
                     "os": "ubuntu-latest",
                     "selector": "--skill how-it-works",
@@ -237,7 +229,7 @@ class MatrixSerializationTests(RegistryRoutingTestCase):
         matrix = matrix_for_targets(self.all_targets, self.registry)
         self.assertEqual(
             [row["os"] for row in matrix["include"]],
-            ["ubuntu-latest"] * len(self.all_targets),
+            ["ubuntu-latest"] * (len(self.all_targets) + 1),
         )
         self.assertFalse(
             any(row["os"] == "windows-latest" for row in matrix["include"])
@@ -248,7 +240,7 @@ class MatrixSerializationTests(RegistryRoutingTestCase):
         matrix = matrix_for_targets(("how-it-works", "korean-writing-editor"), self.registry)
         self.assertEqual(
             [row["target"] for row in matrix["include"]],
-            ["korean-writing-editor", "how-it-works"],
+            ["repository", "korean-writing-editor", "how-it-works"],
         )
 
     def test_selectors_are_fixed_strings(self) -> None:
@@ -257,6 +249,7 @@ class MatrixSerializationTests(RegistryRoutingTestCase):
             for row in matrix_for_targets(self.all_targets, self.registry)["include"]
         }
         expected = {name: f"--skill {name}" for name in self.registry.names}
+        expected["repository"] = "--repository"
         self.assertEqual(by_target, expected)
 
     def test_json_serialization_is_canonical_and_compact(self) -> None:
@@ -301,7 +294,7 @@ class MatrixSerializationTests(RegistryRoutingTestCase):
                 ]
                 self.assertIn("repository-contract", names)
 
-    def test_product_only_pr_retains_narrow_selector(self) -> None:
+    def test_product_only_pr_runs_the_product_and_the_repository_contract(self) -> None:
         with mock.patch(
             "scripts.lib.change_routing.changed_paths",
             return_value=("skills/how-it-works/SKILL.md",),
@@ -309,10 +302,9 @@ class MatrixSerializationTests(RegistryRoutingTestCase):
             matrix = matrix_for_event(
                 "pull_request", ROOT, self.registry, "base", "head"
             )
-        self.assertEqual(len(matrix["include"]), 1)
         self.assertEqual(
-            {row["selector"] for row in matrix["include"]},
-            {"--skill how-it-works"},
+            [row["selector"] for row in matrix["include"]],
+            ["--repository", "--skill how-it-works"],
         )
 
     def test_all_product_paths_retain_narrow_product_selectors(self) -> None:
@@ -323,10 +315,9 @@ class MatrixSerializationTests(RegistryRoutingTestCase):
             matrix = matrix_for_event(
                 "pull_request", ROOT, self.registry, "base", "head"
             )
-        self.assertEqual(len(matrix["include"]), len(self.registry.products))
         self.assertEqual(
-            {row["selector"] for row in matrix["include"]},
-            {f"--skill {name}" for name in self.registry.names},
+            [row["selector"] for row in matrix["include"]],
+            ["--repository", *(f"--skill {name}" for name in self.registry.names)],
         )
 
     def test_unknown_event_uses_full_repository_matrix(self) -> None:
@@ -458,8 +449,10 @@ class ChangedPathAndCliTests(RegistryRoutingTestCase):
                 serialize_matrix(matrix_for_targets(("korean-writing-editor",), self.registry)),
             )
             matrix = json.loads(payload)
-            self.assertEqual({row["target"] for row in matrix["include"]}, {"korean-writing-editor"})
-            self.assertEqual(len(matrix["include"]), 1)
+            self.assertEqual(
+                [row["target"] for row in matrix["include"]],
+                ["repository", "korean-writing-editor"],
+            )
 
     def test_cli_returns_nonzero_on_registry_errors(self) -> None:
         import scripts.changed_targets as module

@@ -133,7 +133,7 @@ that translating every term or adding more rules establishes naturalness. Model
 fidelity scores and reader-perceived naturalness require separate evidence. This is
 one reader, three post-hoc pairs, no order reversal, no comprehension or timing test,
 and no evaluation of 0.3.2. Installation remains unchanged.
-The standalone file is in `/Users/kws/Downloads/ko_writing_reading_check_20261009/`.
+The standalone file is in `<home>/Downloads/ko_writing_reading_check_20261009/`.
 
 ## Reproduction
 

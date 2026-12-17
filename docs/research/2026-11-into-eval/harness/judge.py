@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "dataset"
-WORK = Path(os.environ.get("INTO_EVAL_WORK", "/private/tmp/claude-501/-Users-kws-source-private-skills/6f30eb40-e8f1-4a83-916b-d4132196e318/scratchpad/work")) / "judge"
+WORK = Path(os.environ.get("INTO_EVAL_WORK", "/private/tmp/into-eval/work")) / "judge"
 CODEX_MODEL, CODEX_EFFORT = "gpt-6.2-astra", "high"
 READER = ("독자: 한국어를 주로 쓰는 실무 개발자. 단순한 사용법보다 개념, 원리, 내부 메커니즘, 설계 의도, 트레이드오프를 "
           "이해하는 것을 중시한다. 기술적 정확성을 희생한 쉬운 설명을 원하지 않는다. 전문용어는 유지하되 필요한 경우 맥락과 함께 "

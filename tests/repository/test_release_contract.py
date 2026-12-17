@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 import os
-import re
 import shutil
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -21,12 +21,6 @@ from scripts.lib.product_contract import (  # noqa: E402
 )
 from scripts.lib.product_registry import load_registry, PRODUCT_README_NAMES  # noqa: E402
 
-EXPECTED = {
-    "korean-writing-editor": "3.0.1",
-    "how-it-works": "4.0.1",
-    "kws-api-guide": "1.0.0",
-    "kws-book-writer": "0.1.0",
-}
 REGISTRY = load_registry(ROOT / "products.toml")
 
 
@@ -44,23 +38,14 @@ class ProductReleaseTests(unittest.TestCase):
         self.assertNotIn("PRODUCT_NAMES =", source)
         self.assertEqual(self.registry.names, tuple(product.name for product in self.registry.products))
 
-    def test_how_it_works_current_archive_identity(self) -> None:
-        product = load_product_release(ROOT / "skills/how-it-works")
-        version = EXPECTED["how-it-works"]
-        self.assertEqual(product.version, version)
-        self.assertEqual(product.tag, f"how-it-works-v{version}")
-        self.assertEqual(product.artifact_name, f"how-it-works-v{version}.zip")
-
-
     def test_each_product_owns_an_independent_release_manifest(self) -> None:
-        self.assertEqual(set(self.registry.names), set(EXPECTED))
-        for name, version in EXPECTED.items():
+        for name in self.registry.names:
+            raw = tomllib.loads((ROOT / "skills" / name / "release.toml").read_text(encoding="utf-8"))
             release = load_product_release(ROOT / "skills" / name)
             self.assertIsInstance(release, ProductRelease)
             self.assertEqual(release.name, name)
-            self.assertEqual(release.version, version)
-            self.assertEqual(release.tag, f"{name}-v{version}")
-            self.assertEqual(release.artifact_name, f"{name}-v{version}.zip")
+            self.assertEqual(release.version, raw["version"])
+            self.assertEqual(release.tag, f"{name}-v{raw['version']}")
             self.assertEqual(validate_product(release.root, self.registry), [])
 
     def test_one_product_version_can_change_without_changing_neighbors(self) -> None:
@@ -192,6 +177,17 @@ class ProductReleaseRejectionTests(unittest.TestCase):
         errors = "\n".join(validate_product(root, REGISTRY))
         self.assertIn("unexpected top-level file: notes.txt", errors)
 
+    def test_rejects_test_material_anywhere_in_the_payload(self) -> None:
+        for relative in ("references/test_contract.py", "references/cases.json"):
+            with self.subTest(relative=relative):
+                root = self._copy("kws-api-guide")
+                (root / relative).write_text("{}\n", encoding="utf-8")
+                self.assertIn(
+                    f"payload test/eval/maintainer file: {relative}",
+                    validate_product(root, REGISTRY),
+                )
+                shutil.rmtree(root)
+
     def test_rejects_directory_frontmatter_name_mismatch(self) -> None:
         root = self._copy("how-it-works")
         skill_md = root / "SKILL.md"
@@ -267,6 +263,65 @@ class ProductReleaseRejectionTests(unittest.TestCase):
         )
         errors = "\n".join(validate_product(root, REGISTRY))
         self.assertIn("invocation policy must be explicit-only", errors)
+
+    def test_openai_policy_must_sit_under_the_policy_section(self) -> None:
+        policy = "policy:\n  allow_implicit_invocation: false\n"
+        cases = {
+            "misnamed section": "polices:\n  allow_implicit_invocation: false\n",
+            "wrong section": "  allow_implicit_invocation: false\n",
+            "top-level key": "allow_implicit_invocation: false\n",
+            "wrong indentation": "policy:\n    allow_implicit_invocation: false\n",
+            "missing": "",
+            "commented out": "policy:\n  # allow_implicit_invocation: false\n",
+            "overridden later": policy + policy.replace("false", "true"),
+            "unclosed quote": policy.replace("false", '"false'),
+            "quoted text, not a boolean": policy.replace("false", '"false"'),
+        }
+        for name in REGISTRY.names:
+            path = self._copy(name) / "agents" / "openai.yaml"
+            original = path.read_text(encoding="utf-8")
+            self.assertIn(policy, original)
+            for case, replacement in cases.items():
+                with self.subTest(name=name, case=case):
+                    path.write_text(original.replace(policy, replacement), encoding="utf-8")
+                    self.assertNotEqual(validate_product(path.parents[1], REGISTRY), [])
+            path.write_text(original, encoding="utf-8")
+            self.assertEqual(validate_product(path.parents[1], REGISTRY), [])
+
+    def test_private_run_material_is_rejected_from_the_payload(self) -> None:
+        root = self._copy("how-it-works")
+        for relative in (
+            "references/receipts/sample.json",
+            "references/.evidence/run.txt",
+            "references/generated-media/a.txt",
+        ):
+            with self.subTest(relative=relative):
+                (root / relative).parent.mkdir(parents=True)
+                (root / relative).write_text("{}", encoding="utf-8")
+                self.assertIn(
+                    f"payload test/eval/maintainer file: {relative}", validate_product(root, REGISTRY)
+                )
+
+    def test_every_product_must_disable_model_invocation(self) -> None:
+        for name in REGISTRY.names:
+            with self.subTest(name=name):
+                root = self._copy(name)
+                skill_md = root / "SKILL.md"
+                original = skill_md.read_text(encoding="utf-8")
+                for replacement in (
+                    "",
+                    "disable-model-invocation: false\n",
+                    'disable-model-invocation: "true\n',
+                ):
+                    mutated = original.replace(
+                        "disable-model-invocation: true\n", replacement, 1
+                    )
+                    self.assertNotEqual(mutated, original)
+                    skill_md.write_text(mutated, encoding="utf-8")
+                    self.assertIn(
+                        "Claude Code invocation policy must be explicit-only",
+                        validate_product(root, REGISTRY),
+                    )
 
     def test_dated_release_validation_is_opt_in(self) -> None:
         from scripts.lib.product_contract import require_dated_changelog

@@ -22,7 +22,7 @@ from scripts.lib.product_registry import (  # noqa: E402
     PRODUCT_README_NAMES,
     validate_registry,
 )
-from scripts.lib.verification import REGISTERED_STAGE_NAMES  # noqa: E402
+from scripts.lib.verification import registered_stage_names, run_stages, stages  # noqa: E402
 from tests.repository.test_public_docs import CODEX_PRODUCTS  # noqa: E402
 
 
@@ -75,16 +75,9 @@ def _registry(*products: str, schema_version: int = 1) -> str:
 
 class RegistryParsingTests(unittest.TestCase):
     def test_repository_registry_preserves_product_order(self) -> None:
+        raw = tomllib.loads((ROOT / "products.toml").read_text(encoding="utf-8"))
         registry = load_registry(ROOT / "products.toml")
-        self.assertEqual(
-            registry.names,
-            (
-                "korean-writing-editor",
-                "how-it-works",
-                "kws-api-guide",
-                "kws-book-writer",
-            ),
-        )
+        self.assertEqual(registry.names, tuple(item["name"] for item in raw["products"]))
 
     def test_explanation_product_has_measured_supported_hosts(self) -> None:
         product = load_registry(ROOT / "products.toml").require("how-it-works")
@@ -109,7 +102,7 @@ class RegistryParsingTests(unittest.TestCase):
             normalize_repo_path(".github/workflows/verify.yml"),
             ".github/workflows/verify.yml",
         )
-        self.assertEqual(normalize_repo_path("./scripts/lib/archive.py"), "scripts/lib/archive.py")
+        self.assertEqual(normalize_repo_path("./scripts/lib/documentation.py"), "scripts/lib/documentation.py")
 
     def test_require_returns_the_named_product(self) -> None:
         product = load_registry(ROOT / "products.toml").require("how-it-works")
@@ -132,7 +125,7 @@ class RegistryParsingTests(unittest.TestCase):
         )
         self.assertEqual(
             product.verify_stages,
-            ("product-contract", "how-it-works-contract", "python-compile"),
+            ("product-contract", "version-check", "how-it-works-contract", "python-compile"),
         )
 
     def test_registry_types_are_frozen(self) -> None:
@@ -343,7 +336,7 @@ class RegistryValidationTests(unittest.TestCase):
     def test_current_registry_has_no_validation_errors(self) -> None:
         registry = load_registry(ROOT / "products.toml")
         self.assertEqual(
-            validate_registry(ROOT, registry, REGISTERED_STAGE_NAMES),
+            validate_registry(ROOT, registry, registered_stage_names(registry)),
             [],
         )
 
@@ -352,7 +345,64 @@ class RegistryValidationTests(unittest.TestCase):
             self.registry,
             products=(dataclasses.replace(self.registry.products[0], verify_stages=("missing-stage",)),) + self.registry.products[1:],
         )
-        self.assertIn("unknown verification stage: missing-stage", validate_registry(ROOT, broken, REGISTERED_STAGE_NAMES))
+        self.assertIn("unknown verification stage: missing-stage", validate_registry(ROOT, broken, registered_stage_names(broken)))
+
+    def test_a_new_product_needs_only_its_own_files_and_a_registry_entry(self) -> None:
+        name = "demo-product"
+        entry = _product(
+            name,
+            test_path=f'"tests/products/{name}"',
+            maintainer_docs=f'"docs/maintainers/products/{name}"',
+            verify_stages=f'["product-contract", "version-check", "{name}-contract", "python-compile"]',
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for relative, text in {
+                "products.toml": _registry(entry),
+                f"skills/{name}/SKILL.md": f"---\nname: {name}\n---\n",
+                f"skills/{name}/release.toml": f'name = "{name}"\n',
+                f"docs/maintainers/products/{name}/contract.md": "# Contract\n",
+                f"tests/products/{name}/test_contract.py": (
+                    "import pathlib, unittest\n"
+                    "class T(unittest.TestCase):\n"
+                    "    def test_ran(self):\n"
+                    "        pathlib.Path('ran').touch()\n"
+                ),
+            }.items():
+                (root / relative).parent.mkdir(parents=True, exist_ok=True)
+                (root / relative).write_text(text, encoding="utf-8")
+            registry = load_registry(root / "products.toml")
+            self.assertEqual(
+                validate_registry(root, registry, registered_stage_names(registry)), []
+            )
+            selected = [
+                stage for stage in stages(root, registry, skill=name)
+                if stage.name == f"{name}-contract"
+            ]
+            self.assertEqual(run_stages(selected), 0)
+            self.assertTrue((root / "ran").is_file())
+
+    def test_a_product_missing_a_required_stage_fails_validation(self) -> None:
+        for product in self.registry.products:
+            for stage in (
+                "product-contract", "version-check", "python-compile", f"{product.name}-contract"
+            ):
+                with self.subTest(product=product.name, stage=stage):
+                    without = dataclasses.replace(
+                        product,
+                        verify_stages=tuple(s for s in product.verify_stages if s != stage),
+                    )
+                    broken = dataclasses.replace(
+                        self.registry,
+                        products=tuple(
+                            without if item.name == product.name else item
+                            for item in self.registry.products
+                        ),
+                    )
+                    self.assertIn(
+                        f"product {product.name}: verify_stages must include {stage}",
+                        validate_registry(ROOT, broken, registered_stage_names(broken)),
+                    )
 
     def test_validate_registry_reports_missing_directories(self) -> None:
         registry = load_registry(ROOT / "products.toml")
@@ -360,7 +410,7 @@ class RegistryValidationTests(unittest.TestCase):
             errors = validate_registry(
                 Path(directory),
                 registry,
-                REGISTERED_STAGE_NAMES,
+                registered_stage_names(registry),
             )
         joined = "\n".join(errors)
         self.assertTrue(errors)

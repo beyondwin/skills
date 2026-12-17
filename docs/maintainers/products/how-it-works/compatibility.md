@@ -3,10 +3,10 @@
 This document sets which hosts and OS how-it-works supports and what backs that. The
 supported hosts are `codex` and `claude-code` from the product registry, for local or
 repository-based use only. Support scope and current measurement are separate. Live
-evidence for the current payload is `not_measured` on Codex. Claude Code has one
-format probe of the 3.0.2 text before the version bump and before the Runtime
-reading-list change ([testing](testing.md), "Live record, 2026-10-01"), so the
-current payload is `not_measured` there too.
+evidence for the current payload is `not_measured` on Codex. On Claude
+Code, six explicit calls loaded the current 4.0.1 files in a separate study, and format
+probes cover older text only; the compatibility smoke is `not_measured` there too. Both are
+in [Testing](testing.md#past-checks).
 
 - Grok: not supported.
 - Cursor: not a support target.

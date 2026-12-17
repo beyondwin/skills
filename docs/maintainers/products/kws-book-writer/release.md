@@ -16,11 +16,11 @@ Release has been made.
   `book.json` schema, or adding a required host tool
 - No bump: tests or maintainer docs only
 
-## Check, build, download
+## Check and tag
 
-For the shared commands, see
-[`docs/maintainers/repository/release.md`](../../repository/release.md). The product check
-is `python3 scripts/release.py check --product kws-book-writer`. The product tag is
+For the shared steps, see
+[`docs/maintainers/repository/release.md`](../../repository/release.md). The check before a
+tag is `python3 scripts/release.py check --product kws-book-writer`. The product tag is
 `kws-book-writer-v<version>`.
 
 This command does not create a tag or a GitHub Release.

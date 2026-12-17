@@ -9,6 +9,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.lib.product_registry import PRODUCT_README_NAMES, load_registry  # noqa: E402
+
 DOCUMENTS = (
     "skills/how-it-works/README.md",
     "skills/how-it-works/README.ko.md",
@@ -187,15 +192,16 @@ class InstallationContractTests(unittest.TestCase):
 
 
 LINKER_FIXTURE = ROOT / "tests" / "repository" / "fixtures" / "link-skill.py"
+REGISTRY = load_registry(ROOT / "products.toml")
+# The shared guide shows the linker once, under the how-it-works marker.
 LINKER_SURFACES = (
-    ("skills/how-it-works/README.md", "<!-- how-it-works-local-links -->"),
-    ("skills/how-it-works/README.ko.md", "<!-- how-it-works-local-links -->"),
-    ("docs/users/ko/install-local.md", "<!-- how-it-works-local-links -->"),
-    ("docs/users/en/install-local.md", "<!-- how-it-works-local-links -->"),
-    ("skills/kws-api-guide/README.md", "<!-- kws-api-guide-local-links -->"),
-    ("skills/kws-api-guide/README.ko.md", "<!-- kws-api-guide-local-links -->"),
-    ("skills/kws-book-writer/README.md", "<!-- kws-book-writer-local-links -->"),
-    ("skills/kws-book-writer/README.ko.md", "<!-- kws-book-writer-local-links -->"),
+    ("docs/users/ko/install-local.md", MARKER),
+    ("docs/users/en/install-local.md", MARKER),
+) + tuple(
+    (f"{product.skill_path.as_posix()}/{readme}", f"<!-- {product.name}-local-links -->")
+    for product in REGISTRY.products
+    if "claude-code" in product.supported_hosts
+    for readme in PRODUCT_README_NAMES.values()
 )
 
 

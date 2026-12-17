@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | [`korean-writing-editor`](skills/korean-writing-editor/README.ko.md) | 작성된 한국어 글의 뜻을 유지하면서 맞춤법과 문장을 고칩니다. | Codex |
 | [`how-it-works`](skills/how-it-works/README.ko.md) | 작동 원리를 원하는 깊이로 그림과 함께 설명합니다. | Codex, Claude Code |
-| [`kws-api-guide`](skills/kws-api-guide/README.ko.md) | 새로 생기거나 바뀐 API 를 붙일 개발자용 안내를, 서버 코드와 대조해 Claude 아티팩트로 만듭니다. | Claude Code |
+| [`kws-api-guide`](skills/kws-api-guide/README.ko.md) | 새로 생기거나 바뀐 API를 서버 코드와 대조해 연동 안내를 Claude 아티팩트나 로컬 HTML 파일로 만듭니다. | Claude Code |
 | [`kws-book-writer`](skills/kws-book-writer/README.ko.md) | 승인한 장 계획에 따라 한국어 기술서·논픽션 초고를 장마다 쓰고, 사실 확인과 수용 판정을 거칩니다. | Claude Code |
 
 스킬 이름을 누르면 자세한 사용법과 첫 요청 예시를 볼 수 있습니다.
@@ -59,7 +59,7 @@ API Guide와 KWS Book Writer는 Claude Code에서만 씁니다. 설치도 같은
 python3 scripts/verify.py
 ```
 
-검사 통과가 모델의 교정이나 설명 품질을 보장하지는 않습니다.
+모델이 작성한 결과물의 품질은 별도로 평가해야 합니다.
 확인 범위는 [검증 안내](docs/users/ko/verification.md)를 보세요.
 
 ## 문서

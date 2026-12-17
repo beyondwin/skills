@@ -12,8 +12,9 @@ When you bump a product version, change these together in one change:
 - The `Unreleased` entry in `skills/<name>/CHANGELOG.md`.
 
 During development, `release.toml` `version` is the next release target. If the
-payload differs from the last published product tag but the version is unchanged, the
-check fails. When preparing a release, turn `Unreleased` into `## <version> - <date>`
+payload differs from the last product tag behind the current commit but the version is
+unchanged, the `version-check` stage fails. A product without a tag is not compared; see
+[release](release.md#two-checks). When preparing a release, turn `Unreleased` into `## <version> - <date>`
 and open a new empty `Unreleased` section.
 
 ## Skill SemVer

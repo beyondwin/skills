@@ -1,7 +1,7 @@
 ## Summary
 
-Describe the change for `korean-writing-editor`, `how-it-works`, `kws-api-guide`, and/or `kws-book-writer`,
-or repository documentation and tooling. Historical records do not restore retired products.
+Describe the change for a current product (see `products.toml`) or for repository
+documentation and tooling. Historical records do not restore retired products.
 
 For a significant decision, link its learning case and note any unknown reason or
 unmeasured result. Mechanical edits need no case. See `docs/learning/README.md`.

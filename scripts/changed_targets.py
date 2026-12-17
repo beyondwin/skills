@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.lib.change_routing import matrix_for_event, serialize_matrix  # noqa: E402
 from scripts.lib.product_registry import load_registry, validate_registry  # noqa: E402
-from scripts.lib.verification import REGISTERED_STAGE_NAMES  # noqa: E402
+from scripts.lib.verification import registered_stage_names  # noqa: E402
 
 
 def write_github_output(matrix: dict[str, list[dict[str, str]]]) -> None:
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--head", default="")
     args = parser.parse_args(argv)
     registry = load_registry(ROOT / "products.toml")
-    errors = validate_registry(ROOT, registry, REGISTERED_STAGE_NAMES)
+    errors = validate_registry(ROOT, registry, registered_stage_names(registry))
     if errors:
         for error in errors:
             print(error, file=sys.stderr)

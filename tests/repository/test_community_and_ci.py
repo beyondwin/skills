@@ -154,8 +154,6 @@ class CommunityPolicyTests(unittest.TestCase):
         self.assertIn("apache-2.0", lowered)
         self.assertIn("reproduction", lowered)
         self.assertIn("deterministic", lowered)
-        for name in REGISTRY.names:
-            self.assertIn(name, text)
         self.assertIn("products.toml", text)
         self.assertIn("host-support", lowered)
         self.assertIn("private", lowered)
@@ -229,12 +227,8 @@ class CommunityPolicyTests(unittest.TestCase):
         for path in (BUG_TEMPLATE_PATH, DOCS_TEMPLATE_PATH):
             _assert_exists(self, path)
             text = _read(path)
-            for name in REGISTRY.names:
-                self.assertIn(name, text)
-            lowered = text.lower()
-            self.assertNotIn("two curated skills", lowered)
-            self.assertNotIn("two skills only", lowered)
-            self.assertNotIn("three curated products", lowered)
+            options = re.findall(r"(?m)^        - ([a-z0-9-]+)$", text)
+            self.assertEqual(tuple(options[: len(REGISTRY.names)]), REGISTRY.names, path.name)
 
     def test_pull_request_template_requires_curated_evidence(self) -> None:
         _assert_exists(self, PR_TEMPLATE_PATH)
@@ -250,11 +244,7 @@ class CommunityPolicyTests(unittest.TestCase):
             "host-support changes update the product registry, docs, and tests together",
             text,
         )
-        for name in REGISTRY.names:
-            self.assertIn(name, text)
-        self.assertNotIn("two curated skills", text)
-        self.assertNotIn("two skills only", text)
-        self.assertNotIn("three curated products", text)
+        self.assertIn("products.toml", text)
 
     def test_governance_files_omit_personal_paths_and_credentials(self) -> None:
         paths = (
