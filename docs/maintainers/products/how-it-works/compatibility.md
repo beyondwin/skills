@@ -4,7 +4,7 @@ This document sets which hosts and OS how-it-works supports and what backs that.
 supported hosts are `codex` and `claude-code` from the product registry, for local or
 repository-based use only. Support scope and current measurement are separate. Live
 evidence for the current payload is `not_measured` on Codex. On Claude
-Code, six explicit calls loaded the current 4.0.1 files in a separate study, and format
+Code, six explicit calls loaded the 4.0.1 files in a separate study, and format
 probes cover older text only; the compatibility smoke is `not_measured` there too. Both are
 in [Testing](testing.md#past-checks).
 

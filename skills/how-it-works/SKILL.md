@@ -5,8 +5,8 @@ disable-model-invocation: true
 license: Apache-2.0
 compatibility: Requires an Agent Skills host that can read this directory and return Markdown text.
 metadata:
-  version: "4.0.1"
-  updated_at: "2026-10-28"
+  version: "4.0.2"
+  updated_at: "2026-12-18"
 ---
 
 # how-it-works
@@ -41,7 +41,7 @@ How these paths apply to common requests:
 
 - Re-explaining your own earlier answer: the slice is the one mechanism that answer rests on.
 - A bundled ask that is not a mechanism (pending decisions, a recap): answer it after the next move as a short separate list.
-- More than one mechanism in the request: Ask one, or Cut.
+- More than one mechanism in the request: Ask one, or Cut. The exception is a comparison of mechanisms that are each already cut: it is one slice with type 비교, so take Direct.
 
 Do not stack two questions. Do not re-ask a filled slot. Do not survey genre, audience, or tone.
 
@@ -155,5 +155,5 @@ Read `references/output.md`, then `references/visuals.md`. If Korean → `refere
 
 ## Gotchas
 
-- Replies written without reading the references dropped parts of the skeleton. In 2026-10-01 Claude Code runs on the text before the skeleton was copied here, Haiku got hop ids right in 0 of 3 runs, and the one Sonnet run that skipped the references failed them. With the copy, Haiku still skipped the reference reads and missed hop ids in 2 of 4 runs.
-- A skeleton that printed Korean and English labels side by side had both echoed back. The paired labels in After EXPLAIN are one choice per reply language.
+- Replies written without reading the references have dropped skeleton parts or hop ids. Follow the read rule in Runtime even though the skeleton is copied here.
+- Paired Korean and English labels side by side get both echoed back. The paired labels in After EXPLAIN are one choice per reply language.

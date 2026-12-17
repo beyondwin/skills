@@ -135,6 +135,12 @@
       "prompt": "/how-it-works 고정금리와 변동금리의 작동 차이를 그림으로 비교해줘",
       "must": ["conditional_tradeoff"],
       "forbidden": ["forced_personal_recommendation"]
+    },
+    {
+      "id": "comparison-is-one-slice",
+      "prompt": "/how-it-works 뮤텍스와 세마포어를 비교해줘",
+      "must": ["comparison_table", "body"],
+      "forbidden": ["one_closed_question", "three_slices"]
     }
   ]
 }

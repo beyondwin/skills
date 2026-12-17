@@ -24,7 +24,9 @@ The Direct, Ask one, and Cut paths also cover three common request shapes:
   that answer rests on.
 - A bundled ask that is not a mechanism (pending decisions, a recap) is answered after
   the next move as a short separate list.
-- More than one mechanism in one request goes to Ask one or Cut.
+- More than one mechanism in one request goes to Ask one or Cut. A comparison of mechanisms
+  that are each already cut is the exception: it is one slice and is explained in the same
+  turn. A comparison of broad topics still goes to Cut.
 - The intent template belongs to Direct, when the slice and rung are known.
   A scope question does not invent a slice, rung, or moving thing.
 

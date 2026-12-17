@@ -50,6 +50,8 @@ Deterministic fixtures (rungs by English label):
 - `high-stakes-english`: picks the English banner only.
 - `high-stakes-comparison`: explains the tradeoff under the user's conditions and
   doesn't force a personal recommendation.
+- `comparison-is-one-slice`: a comparison of two cut mechanisms is explained in the same
+  turn, with no closed question and no three-slice cut.
 
 What these checks prove and don't prove:
 
@@ -141,10 +143,11 @@ Runs from October 2026 (3.0.1 to 4.0.1) are in the
   `SKILL.md` keeps its copy of the skeleton.
 - Removing repeated rules (3.0.3) cost nothing measurable on Opus, Sonnet, or Haiku.
 - The implicit-activation results predate the explicit-only policy and no longer apply.
-- The [into study](../../../research/2026-11-into-eval/README.md) ran the current 4.0.1 files
+- The [into study](../../../research/2026-11-into-eval/README.md) ran the 4.0.1 files
   on 2026-11-28: Claude Code 2.1.332, Opus 5.5, effort high, three cases twice. All six
   explicit calls loaded the skill. It scored explanation quality, not the reply format, so it
-  is not a compatibility smoke. Since then only the CHANGELOG heading has changed. Nothing else after 3.0.3 has a live run.
+  is not a compatibility smoke. 4.0.2 rewrote the two Gotchas and the comparison path, and has no
+  live run. Nothing else after 3.0.3 has one.
 
 ## Commands
 

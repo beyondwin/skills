@@ -38,6 +38,7 @@ CASE_IDS = [
     "high-stakes-no-lookup",
     "high-stakes-english",
     "high-stakes-comparison",
+    "comparison-is-one-slice",
 ]
 REQUIRED_DELIVERABLE_PHRASES = (
     "one-sentence claim",
@@ -331,8 +332,8 @@ class HowItWorksPayloadTests(unittest.TestCase):
         text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertLess(text.index("## Red flags"), text.index("## Gotchas"))
         gotchas = text.split("## Gotchas", 1)[1]
-        self.assertIn("Haiku still skipped the reference reads", gotchas)
-        self.assertIn("Korean and English labels side by side had both echoed back", gotchas)
+        self.assertIn("have dropped skeleton parts or hop ids", gotchas)
+        self.assertIn("Korean and English labels side by side get both echoed back", gotchas)
 
     def test_description_excludes_eli5_and_workflow(self) -> None:
         frontmatter = parse_skill_frontmatter((SKILL / "SKILL.md").read_text(encoding="utf-8"))

@@ -4,6 +4,13 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+- Fix a conflict between two rules: a comparison of two mechanisms that are each already
+  cut is explained in the same turn, as the comparison recipe expects. The rule for more
+  than one mechanism used to send it to a question.
+- Gotchas state the current symptom and fix instead of past run counts, dates, and model
+  names. The first one now points to the read rule in Runtime.
+- No live model run was made for this patch.
+
 ## 4.0.1 - 2026-12-18
 
 - Breaking: require explicit invocation; disable automatic skill selection.
