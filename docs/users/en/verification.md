@@ -2,7 +2,8 @@
 
 [한국어](../ko/verification.md) · [Compatibility](compatibility.md) · [Safety and privacy](safety-and-privacy.md)
 
-The required check needs no credentials and calls no model. A pass means the repo still follows its own rules. It does not establish a model’s editing or explanation quality.
+Run the check from the repository root. It needs no credentials and calls no model.
+A pass confirms the tested contracts. It cannot establish the quality of model output.
 
 Repository tools require Python 3.11 or newer; the standard-library `tomllib` module is required.
 This is a development requirement, separate from installed skill use.
@@ -13,7 +14,7 @@ Terms: a fixture is a saved test example. A smoke is a recorded live run. `not_m
 python3 scripts/verify.py
 ```
 
-With no arguments it runs every stage in this order and stops at the first failure:
+With no arguments it runs the following stages in order and stops at the first failure.
 
 - repository-contract
 - korean-package
@@ -27,7 +28,7 @@ With no arguments it runs every stage in this order and stops at the first failu
 
 CI runs this verification on Ubuntu. An Ubuntu CI pass does not prove macOS support.
 
-To check one skill, pass its name. This runs `product-contract`, that skill's own stages, and `python-compile`. Any product name works, for example:
+To check one skill, pass its name. This runs `product-contract`, that skill's own stages, and `python-compile`. For example, to check How It Works, run the following command.
 
 ```bash
 python3 scripts/verify.py --skill how-it-works

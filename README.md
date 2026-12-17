@@ -49,9 +49,9 @@ Updates, removal, and every option are in [Installation](docs/users/en/installat
 
 ## Verify
 
-Use Python 3.11 or newer to check the repo rules offline, with no credentials
-and no model calls
-([what a pass means](docs/users/en/verification.md)):
+Run this command from the repository root with Python 3.11 or newer.
+It checks repository contracts offline without credentials or model calls.
+See [what a pass means](docs/users/en/verification.md) for the limits of these checks.
 
 ```bash
 python3 scripts/verify.py

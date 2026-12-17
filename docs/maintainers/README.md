@@ -9,8 +9,8 @@ Install help for users lives in each product README and in `docs/users/`.
 
 | Task | Edit | Change with it | Check |
 | --- | --- | --- | --- |
-| Create or improve a skill | Read [skill practices](repository/skill-practices.md) first | Add a rule there only with its evidence | None |
-| Change product behavior | `skills/<name>/` | The files-to-change-together list in that product's `contract.md` ([products](products/)), `testing.md`, and the version if needed | `python3 scripts/verify.py --skill <name>` |
+| Create or improve a skill | Read [skill practices](repository/skill-practices.md) first | Confirm [scope](../../CONTRIBUTING.md#scope) for new products. Add practices only with evidence. | `python3 scripts/verify.py --skill <name>` |
+| Change product behavior | `skills/<name>/` | The files-to-change-together list in that product's `contract.md` ([products](products/)), `testing.md`, and the [product version](repository/versioning.md) | `python3 scripts/verify.py --skill <name>` |
 | Add host support | That product's `compatibility.md` ([products](products/)) | `products.toml`, public docs, tests | `python3 scripts/verify.py` |
 | Register a product | `products.toml` | `skills/<name>/`, `tests/products/<name>/`, `docs/maintainers/products/<name>/`. Steps: [products registry](repository/products-registry.md) | `python3 scripts/verify.py` |
 | Bump a version | `skills/<name>/release.toml` | `SKILL.md` `metadata.version`, `CHANGELOG.md`. Rules: [versioning](repository/versioning.md) | `python3 scripts/verify.py --skill <name>` |

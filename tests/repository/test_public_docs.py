@@ -21,6 +21,7 @@ from scripts.lib.documentation import (  # noqa: E402
 )
 from scripts.lib.product_contract import validate_product  # noqa: E402
 from scripts.lib.product_registry import load_registry, PRODUCT_README_NAMES  # noqa: E402
+from scripts.lib.verification import stages  # noqa: E402
 from tests.repository.test_installation_contract import installation_block  # noqa: E402
 
 REGISTRY = load_registry(ROOT / "products.toml")
@@ -718,21 +719,21 @@ class UserGuideFactTests(unittest.TestCase):
             self.assertTrue("inspect" in text.lower() or "확인" in text)
             self.assertTrue("third-party" in text.lower() or "제3자" in text)
 
-    def test_install_local_owns_how_it_works_links(self) -> None:
+    def test_local_install_guide_pairs_each_link_with_its_removal(self) -> None:
         for language in ("ko", "en"):
             rel = f"docs/users/{language}/install-local.md"
             text = _read(ROOT / rel)
-            self.assertIn(HOW_IT_WORKS_MKDIR, text)
-            self.assertTrue(installation_block(rel))
-            self.assertIn(HOW_IT_WORKS_AGENTS_INVOCATION, text)
-            self.assertIn(HOW_IT_WORKS_CLAUDE_INVOCATION, text)
-            self.assertIn(HOW_IT_WORKS_UNLINK_AGENTS, text)
-            self.assertIn(HOW_IT_WORKS_UNLINK_CLAUDE, text)
-            self.assertIn(API_GUIDE_CLAUDE_INVOCATION, text)
-            self.assertIn(API_GUIDE_UNLINK_CLAUDE, text)
-            self.assertIn(KWS_BOOK_WRITER_CLAUDE_INVOCATION, text)
-            self.assertIn(KWS_BOOK_WRITER_UNLINK_CLAUDE, text)
-            self.assertNotIn("$skill-installer https://github.com/beyondwin/skills/tree/main/skills/korean-writing-editor", text)
+            self.assertEqual(text.count(GIT_CLONE), 1)
+            self.assertIn("target.parent.mkdir(parents=True, exist_ok=True)", installation_block(rel))
+            for install, remove in (
+                (HOW_IT_WORKS_AGENTS_INVOCATION, HOW_IT_WORKS_UNLINK_AGENTS),
+                (HOW_IT_WORKS_CLAUDE_INVOCATION, HOW_IT_WORKS_UNLINK_CLAUDE),
+                (API_GUIDE_CLAUDE_INVOCATION, API_GUIDE_UNLINK_CLAUDE),
+                (KWS_BOOK_WRITER_CLAUDE_INVOCATION, KWS_BOOK_WRITER_UNLINK_CLAUDE),
+            ):
+                self.assertIn(install, text)
+                destination = remove.removeprefix("unlink ")
+                self.assertIn(f"| `ls -ld {destination}` | `{remove}` |", text)
             for name in CODEX_PRODUCTS:
                 self.assertNotIn(INSTALLER_COMMANDS[name], text, rel)
 
@@ -773,7 +774,7 @@ class UserGuideFactTests(unittest.TestCase):
                     f"{path.name} lists $skill-installer for how-it-works without the agents destination",
                 )
 
-    def test_safety_docs_own_telemetry_text_images_rights_and_high_stakes(self) -> None:
+    def test_safety_docs_own_telemetry_sources_rights_and_high_stakes(self) -> None:
         for document in (
             ROOT / "docs" / "users" / "ko" / "safety-and-privacy.md",
             ROOT / "docs" / "users" / "en" / "safety-and-privacy.md",
@@ -781,6 +782,17 @@ class UserGuideFactTests(unittest.TestCase):
             _assert_exists(self, document)
             text = _read(document)
             lowered = text.lower()
+            sources = {
+                f"../../../{product.skill_path.as_posix()}/references/sources.md"
+                for product in REGISTRY.products
+                if (ROOT / product.skill_path / "references/sources.md").is_file()
+            }
+            self.assertEqual(
+                {link for link in markdown_links(document) if link.endswith("/references/sources.md")},
+                sources,
+            )
+            self.assertIn("research/ledger.md", text)
+            self.assertIn("HTML", text)
             self.assertIn("hash", lowered)
             self.assertIn("provenance", lowered)
             self.assertIn("consent", lowered)
@@ -827,6 +839,10 @@ class UserGuideFactTests(unittest.TestCase):
                 ci_sentence,
                 intro,
                 f"{document.name} must state the CI scope next to the stage list",
+            )
+            self.assertEqual(
+                re.findall(r"^- ([a-z-]+)$", intro, re.MULTILINE),
+                [stage.name for stage in stages(ROOT, REGISTRY)],
             )
             self.assertLess(intro.index("- python-compile"), intro.index(ci_sentence))
             self.assertTrue(
@@ -1337,7 +1353,7 @@ class MaintainerProtocolTests(unittest.TestCase):
             normalized,
         )
         self.assertIn(
-            "Only a product-only change runs the narrow check with that product's selector.",
+            "one `--skill <name>` job per affected product.",
             normalized,
         )
         self.assertIn("README.md", text)

@@ -10,11 +10,13 @@ In Codex, install [`korean-writing-editor`](../../../skills/korean-writing-edito
 $skill-installer https://github.com/beyondwin/skills/tree/main/skills/korean-writing-editor
 ```
 
-Each skill lands in `$CODEX_HOME/skills/<skill-name>` (`~/.codex/skills` when `CODEX_HOME` is unset). If that folder already exists, the installer stops.
+The editor lands in `$CODEX_HOME/skills/korean-writing-editor` (`~/.codex/skills` when `CODEX_HOME` is unset). If that folder already exists, the installer stops.
 
 Then start a new turn and try the first call in the product README.
 
-How It Works, API Guide, and KWS Book Writer are not installed this way. Use [Local links](install-local.md).
+For How It Works, see [Local links](install-local.md) or the
+[product README](../../../skills/how-it-works/README.md) for the Codex alternative.
+API Guide and KWS Book Writer require Claude Code.
 
 ## Optional: third-party installer
 
@@ -39,7 +41,8 @@ ls -ld "$SKILL_SOURCE"
 ls -ld "$SKILL_TARGET"
 ```
 
-Copy only if `$SKILL_TARGET` does not exist, or is a link you have confirmed points to this skill. If a real folder is already there, stop and do not copy over it.
+Copy the folder only if the target is absent. If you find a file, directory, or
+symlink (including a broken link), stop and inspect it. Never copy through a link.
 
 ## Update and uninstall
 

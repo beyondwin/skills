@@ -3,7 +3,9 @@
 [English](../en/install-codex.md) · [설치](installation.md) · [호환성](compatibility.md) · [안전과 개인정보](safety-and-privacy.md) · [검증](verification.md)
 
 이 안내는 Codex에서 [`korean-writing-editor`](../../../skills/korean-writing-editor/README.ko.md)를 설치하는 방법입니다.
-How It Works, API Guide, KWS Book Writer는 [로컬 링크](install-local.md) 안내를 따르세요.
+How It Works는 [로컬 링크](install-local.md)로 설치할 수 있습니다. 다른 Codex 설치 방법은
+[제품 README](../../../skills/how-it-works/README.ko.md)를 보세요.
+API Guide와 KWS Book Writer는 Claude Code에서만 지원합니다.
 
 ## `$skill-installer`로 설치
 
@@ -13,7 +15,7 @@ Codex 대화에 아래 설치 요청을 입력합니다.
 $skill-installer https://github.com/beyondwin/skills/tree/main/skills/korean-writing-editor
 ```
 
-스킬은 `$CODEX_HOME/skills/<skill-name>`에 설치됩니다. `CODEX_HOME`이 설정되지
+스킬은 `$CODEX_HOME/skills/korean-writing-editor`에 설치됩니다. `CODEX_HOME`이 설정되지
 않았다면 `~/.codex/skills`를 사용합니다. 대상 폴더가 이미 있으면 설치기가 멈춥니다.
 기존 설치를 바꾸려는 경우에는 아래의 갱신과 제거 절차에 따라 대상을 먼저 확인하세요.
 
@@ -47,8 +49,8 @@ ls -ld "$SKILL_TARGET"
 확인 결과에 따라 다음과 같이 진행하세요.
 
 - `$SKILL_TARGET`이 없으면 스킬 폴더를 복사할 수 있습니다.
-- 링크가 있으면 이 스킬을 가리키는지 확인한 경우에만 복사합니다.
-- 실제 폴더가 이미 있으면 복사를 멈추고 덮어쓰지 않습니다.
+- 파일, 폴더 또는 링크가 있다면 복사를 멈추고 대상을 확인하세요. 끊어진 링크도 포함합니다.
+- 링크를 통해 원본 폴더에 덮어쓰지 마세요.
 
 ## 갱신과 제거
 

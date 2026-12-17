@@ -2,7 +2,8 @@
 
 [English](../en/verification.md) · [호환성](compatibility.md) · [안전과 개인정보](safety-and-privacy.md)
 
-필수 검사는 자격 증명 없이 돌고 모델을 부르지 않습니다. 통과는 저장소가 자기 규칙을 지키고 있다는 뜻입니다. 모델의 교정이나 설명 품질을 보장하지는 않습니다.
+저장소 루트에서 아래 명령을 실행하세요. 자격 증명이나 모델 호출은 필요하지 않습니다.
+검사를 통과하면 테스트한 조건을 충족한 것입니다. 모델이 작성한 결과물의 품질은 별도로 평가해야 합니다.
 
 저장소 도구는 표준 라이브러리 `tomllib`을 사용하므로 Python 3.11 이상이 필요합니다.
 이는 개발·검증 도구의 요구사항이며, 설치한 스킬을 읽고 쓰는 조건과는 별개입니다.
@@ -13,7 +14,7 @@
 python3 scripts/verify.py
 ```
 
-인자 없이 돌리면 아래 순서로 모든 단계를 돌리고 첫 실패에서 멈춥니다.
+인자 없이 실행하면 아래 순서로 검사하고 처음 실패한 단계에서 멈춥니다.
 
 - repository-contract
 - korean-package
@@ -27,7 +28,7 @@ python3 scripts/verify.py
 
 CI는 Ubuntu에서 이 검증을 돌립니다. Ubuntu CI 통과는 macOS 지원을 증명하지 않습니다.
 
-스킬 하나만 검사하려면 이름을 넘깁니다. `product-contract`, 그 스킬의 단계, `python-compile`만 돕니다. 제품 이름 중 하나를 사용합니다. 예:
+스킬 하나를 지정하면 `product-contract`, 해당 스킬의 검사, `python-compile` 순으로 실행합니다. 다음은 How It Works를 검사하는 예입니다.
 
 ```bash
 python3 scripts/verify.py --skill how-it-works

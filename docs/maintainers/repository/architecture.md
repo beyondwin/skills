@@ -8,7 +8,7 @@ each skill.
 
 The current products are the ones in `products.toml`: `korean-writing-editor`,
 `how-it-works`, `kws-api-guide`, and `kws-book-writer`. Each has
-its own version and installs on its own from a GitHub path.
+its own version and [installation method](../../users/en/installation.md).
 
 ```mermaid
 flowchart TB
@@ -25,7 +25,7 @@ flowchart TB
   live --> D["docs/maintainers/products/"]
 ```
 
-The repository root is a workspace for installing single skills by GitHub path.
+Install individual skills from a GitHub path or a local clone.
 The root does not own plugin metadata. There is no `.codex-plugin/` at the root.
 
 Where to look:
@@ -60,7 +60,7 @@ English; the Korean guide is `README.ko.md`
 
 ## Payload and development evidence
 
-A GitHub-path install fetches only `skills/<name>/`. Files needed at run time and user
+Each installation exposes one `skills/<name>/` folder. Files needed at run time and user
 guides go there. Tests, maintainer docs, live evidence, and repository tools stay
 outside the payload.
 
@@ -139,11 +139,15 @@ python3 scripts/verify.py
 It runs with no credentials and no provider calls. To narrow it to one product, add
 the selector: `python3 scripts/verify.py --skill <name>`.
 
-Changed paths decide the scope. Shared paths, unknown paths, an empty diff, or a
-failed diff run the full check without a selector. Only a product-only change runs
-the narrow check with that product's selector. Product-only paths are the
-`owned_paths` in `products.toml`. In CI, `scripts/changed_targets.py` applies this
-rule.
+In CI, [changed_targets.py](../../../scripts/changed_targets.py) uses the
+[event and path rules](../../../scripts/lib/change_routing.py) to select checks.
+
+- Pull requests that touch only `owned_paths` in `products.toml` run one
+  `--skill <name>` job per affected product.
+- Shared paths, unknown paths, an empty diff, or a failed diff run the full check
+  without a selector. A push to `main` or a manual run also checks the whole repository.
+
+Local verification uses the arguments you pass. Run the full check before merging.
 
 Korean live evaluation is an explicit local task.
 

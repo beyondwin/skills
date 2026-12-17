@@ -59,7 +59,7 @@ API Guide와 KWS Book Writer는 Claude Code에서만 씁니다. 설치도 같은
 python3 scripts/verify.py
 ```
 
-검사 통과가 모델의 교정이나 설명 품질을 보장하지는 않습니다.
+모델이 작성한 결과물의 품질은 별도로 평가해야 합니다.
 확인 범위는 [검증 안내](docs/users/ko/verification.md)를 보세요.
 
 ## 문서

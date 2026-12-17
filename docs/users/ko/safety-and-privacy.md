@@ -26,17 +26,20 @@
 
 법률·의료·금융처럼 이해관계가 큰 한국어 글은 기계적 `correct` 또는 `diagnose`가 기본입니다. `how-it-works`의 해당 슬라이스는 작동 방식만 설명합니다.
 
-## hash, provenance, consent, 권리
+## 출처와 사용 권리
 
-hash는 바이트가 같은지, provenance는 어디서 왔다고 적혀 있는지, consent는 사람의 동의가 있는지, rights는 다시 써도 되는지를 말합니다. 서로 다른 것이며, 어느 하나만으로 소유, consent, 사실, 상업 이용 권리(rights)를 증명하지 않습니다.
+해시(hash)는 파일의 바이트가 같은지 확인하는 데 쓰입니다. 출처 정보(provenance)는 자료가 어디에서 왔다고 기록됐는지를 보여 줍니다. 당사자의 동의(consent)와 재사용 권리는 별도로 확인하세요.
 
 | 증거 | 의미 | 증명하지 않는 것 |
 | --- | --- | --- |
 | 저장소 코드와 Apache-2.0 | 이 스킬 코드의 라이선스 | 출력물 소유나 제공된 원자료의 권리 |
-| 출력 hash (SHA-256) | 바이트 동일성 | 출처, 동의, 상업 허가 |
-| source URL | 자료를 읽은 위치 | 재사용 권리 |
-| C2PA 또는 기타 provenance 메타데이터 | 선언된 출처 주장 | 진실, 동의, 상업 허가 |
+| 출력물 해시 (SHA-256) | 바이트 동일성 | 출처, 동의, 상업 허가 |
+| 출처 URL | 자료를 읽은 위치 | 재사용 권리 |
+| 서버 커밋 | API 안내 작성에 사용한 코드 버전 | 실제 배포 설정이나 API 동작 |
 
-출처 위치와 pin은 각 스킬의 `references/sources.md`에 있습니다. 외부 프로젝트의 라이선스는 그 코드에만 적용되며, prompt·gallery·example image에 대한 권리를 주지 않습니다.
+[Korean Writing Editor의 참고 자료](../../../skills/korean-writing-editor/references/sources.md)와
+[How It Works의 인용 규칙](../../../skills/how-it-works/references/sources.md)을 확인하세요.
+API Guide는 채팅 보고에 확인한 커밋을 남깁니다. KWS Book Writer의 조사 기록은
+원고 작업 폴더의 `research/ledger.md`에 있습니다.
 
 취약점은 [SECURITY.md](../../../SECURITY.md)의 비공개 보고 경로로 알려 주세요.
