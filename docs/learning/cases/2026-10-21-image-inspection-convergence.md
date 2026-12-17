@@ -59,7 +59,7 @@ Grok CLI 1.0.62, 실행 기록상 grok-4.7-build에서 다음 결과를 확인�
 
 삭제 직전까지 유지되던 세션 식별자와 본문 바인딩 기록은
 [스모크 기록](https://github.com/beyondwin/skills/blob/6564ed5f039f3a7c1b1729d0652cc8015ab80f2d/tests/products/image-workbench/live/smoke-record.json)에 있습니다.
-원래 실패 세션은 `01a15ce2-b688-7243-89f9-d6b843dd1a84`입니다. 전체 리소스의
+원래 실패 세션의 식별자는 공개 기록에서 뺐습니다. 전체 리소스의
 변경 전후 해시와 원본 로그는 로컬 평가 폴더에만 있어, 저장소만으로 원본 실행을
 재채점할 수 없다는 한계가 있습니다. 실행 전후 설치 리소스 해시 일치를 확인했습니다.
 

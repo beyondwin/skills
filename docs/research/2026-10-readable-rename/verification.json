@@ -18,7 +18,7 @@
     "references/documents.md": "5bb5d62597be07b95615c4a9135a79b97b738836268c0d98102c4e76ba640dd6"
   },
   "installation": {
-    "path": "/Users/kws/.codex/skills/readable",
+    "path": "<home>/.codex/skills/readable",
     "manifest_matches": true,
     "previous_path_removed": true,
     "previous_backup_manifest_matches_source": true,

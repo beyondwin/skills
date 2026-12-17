@@ -144,7 +144,7 @@ Runs from October 2026 (3.0.1 to 4.0.1) are in the
 - The [into study](../../../research/2026-11-into-eval/README.md) ran the current 4.0.1 files
   on 2026-11-28: Claude Code 2.1.332, Opus 5.5, effort high, three cases twice. All six
   explicit calls loaded the skill. It scored explanation quality, not the reply format, so it
-  is not a compatibility smoke. Nothing else after 3.0.3 has a live run.
+  is not a compatibility smoke. Since then only the CHANGELOG heading has changed. Nothing else after 3.0.3 has a live run.
 
 ## Commands
 
