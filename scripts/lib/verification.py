@@ -59,27 +59,6 @@ def _stage_map(root: pathlib.Path, skill: str | None = None) -> dict[str, Stage]
             ),
             cwd=root,
         ),
-        "korean-live-unit": Stage(
-            "korean-live-unit",
-            _python(
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                _posix("tests", "products", "korean-writing-editor", "live"),
-                "-p",
-                "test_*.py",
-            ),
-            cwd=root,
-        ),
-        "korean-live-dry-run": Stage(
-            "korean-live-dry-run",
-            _python(
-                _posix("tests", "products", "korean-writing-editor", "live", "live_matrix.py"),
-                "--dry-run",
-            ),
-            cwd=root,
-        ),
         "python-compile": Stage(
             "python-compile",
             _python("-m", "compileall", "-q", *_compile_paths(root)),
@@ -104,7 +83,7 @@ def _stage_map(root: pathlib.Path, skill: str | None = None) -> dict[str, Stage]
                 "-s",
                 _posix("tests", "products", "korean-writing-editor"),
                 "-p",
-                "test_package.py",
+                "test_*.py",
             ),
             cwd=root,
         ),

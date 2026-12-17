@@ -20,8 +20,6 @@ With no arguments it runs the following stages in order and stops at the first f
 - version-check
 - korean-package
 - korean-offline
-- korean-live-unit
-- korean-live-dry-run
 - how-it-works-contract
 - kws-api-guide-contract
 - kws-book-writer-contract
@@ -47,7 +45,7 @@ Live execution: local, explicit, optional, potentially billable, and never requi
 
 Offline tests prove the fixed contract only. Each product's fixture paths are in its maintainer `testing.md`.
 
-- Korean Writing Editor: 37 offline cases (`normative=10 preservation=9 noop=7 voice=4 trigger=7`). New live evidence uses runner 18; older runner receipts are rejected.
+- Korean Writing Editor: 37 offline cases (`normative=10 preservation=9 noop=7 voice=4 trigger=7`).
 - Korean candidates: any hard failure makes the result `failed`. If hard checks pass but meaning, attribution, or the requested edit was not observed, the result is `partially_verified`. An offline pass alone is never a live status.
 - How It Works: fence/hop validity, loading, syntax, and meaning each need their own evidence. Matching metadata alone proves no model run.
 - API Guide: contract tests prove file shape only. They do not prove that a run reads the code correctly or that a published page is accurate.
@@ -57,9 +55,9 @@ A pass does not prove general quality.
 
 ## Live execution
 
-Live runs are local only. Each needs an explicit flag, a named runtime, a capped call budget, and an evidence folder outside tracked source. CI never needs them, and a provider is never swapped in silently.
+Live runs are local only. Each needs explicit approval, a named runtime, a call limit, and an evidence folder outside tracked source. CI never needs them, and a provider is never swapped in silently.
 
-Korean live coverage is 14 cases / 17 repeats. Its call caps are the 119 / 3 / 122 / 38 / 160 budgets in the maintainer protocol. Operator steps are in `tests/products/korean-writing-editor/live/README.md`.
+The repository has no tool that runs a Korean live evaluation. It keeps 14 synthetic cases and a judge for one saved response; see `tests/products/korean-writing-editor/live/README.md`.
 
 Status labels:
 

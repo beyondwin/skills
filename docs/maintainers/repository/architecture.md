@@ -80,7 +80,7 @@ Repository only, never installed:
 | `products.toml` | Current standalone product list. See [products registry](products-registry.md) |
 | `tests/repository/` | Manifest, links, packaging, public doc facts |
 | `tests/products/korean-writing-editor/offline/` | Deterministic trigger, mode, preservation, and output fixtures |
-| `tests/products/korean-writing-editor/live/` | Synthetic live runner, unit tests, dry-run, operator notes |
+| `tests/products/korean-writing-editor/live/` | Synthetic live cases and a judge for one saved response. Makes no model call |
 | `tests/products/how-it-works/` | Synthetic DNS and rebase fixtures and payload tests |
 | `tests/products/kws-api-guide/` | Payload contract tests for frontmatter, references, and the page skeleton |
 | `tests/products/kws-book-writer/` | Payload contract tests and synthetic `book_check.py` fixtures |
@@ -151,7 +151,7 @@ In CI, [changed_targets.py](../../../scripts/changed_targets.py) uses the
 
 Local verification uses the arguments you pass. Run the full check before merging.
 
-Korean live evaluation is an explicit local task.
+Live evaluation is an explicit local task; no repository tool starts one.
 
 Product protocols:
 [korean-writing-editor](../products/korean-writing-editor/contract.md),

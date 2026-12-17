@@ -146,7 +146,6 @@ PRIMARY_INSTALL_PATHS = tuple(
 )
 OPTIONAL_NPX = "npx skills add beyondwin/skills --skill korean-writing-editor"
 GIT_CLONE = "git clone https://github.com/beyondwin/skills"
-LIVE_BUDGETS = ("119", "3", "122", "38", "160")
 # The root README is English-first like every product README: README.md is
 # English and README.ko.md is Korean.
 ROOT_README_EN = ROOT / "README.md"
@@ -881,8 +880,7 @@ class UserGuideFactTests(unittest.TestCase):
                 base = ROOT / "docs/users" / language
                 verification = _read(base / "verification.md")
                 for phrase in (
-                    "runner 18",
-                    "14 cases / 17 repeats", "119 / 3 / 122 / 38 / 160",
+                    "tests/products/korean-writing-editor/live/README.md",
                     "hard", "failed", "partially_verified", "fence/hop",
                     "loading", "syntax", "meaning",
                 ):
@@ -1382,11 +1380,7 @@ class MaintainerProtocolTests(unittest.TestCase):
         release_text = _read(release)
         for token in ("trigger", "mode", "output", "tier"):
             self.assertIn(token, contract_text.lower())
-        for budget in LIVE_BUDGETS:
-            self.assertIn(budget, testing_text)
-        self.assertIn("119", testing_text)
-        self.assertIn("producer", testing_text.lower())
-        self.assertIn("reviewer", testing_text.lower())
+        self.assertIn("tests/products/korean-writing-editor/live/README.md", testing_text)
         self.assertIn("release.toml", release_text)
         self.assertIn("docs/maintainers/repository/release.md", release_text)
         self.assertIn("python3 scripts/release.py check --product korean-writing-editor", release_text)

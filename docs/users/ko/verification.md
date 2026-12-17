@@ -20,8 +20,6 @@ python3 scripts/verify.py
 - version-check
 - korean-package
 - korean-offline
-- korean-live-unit
-- korean-live-dry-run
 - how-it-works-contract
 - kws-api-guide-contract
 - kws-book-writer-contract
@@ -47,7 +45,7 @@ Live execution: local, explicit, optional, potentially billable, and never requi
 
 오프라인 검사는 고정된 계약만 증명합니다. 제품별 픽스처 경로는 각 제품 관리자 `testing.md`에 있습니다.
 
-- Korean Writing Editor: 오프라인 37개(`normative=10 preservation=9 noop=7 voice=4 trigger=7`). 새 라이브 증거는 runner 18을 쓰며, 예전 runner 영수증은 거절됩니다.
+- Korean Writing Editor: 오프라인 37개(`normative=10 preservation=9 noop=7 voice=4 trigger=7`).
 - 한국어 후보: hard 검사(필수 검사)가 하나라도 실패하면 `failed`입니다. hard 검사를 통과해도 의미·귀속·요청한 편집이 관측되지 않으면 `partially_verified`입니다. 오프라인 통과만으로 라이브 상태가 되지 않습니다.
 - How It Works: fence/hop 유효성, loading, syntax, meaning은 각각 따로 증거가 필요합니다. 메타데이터가 맞는 것만으로 모델 실행을 증명하지 않습니다.
 - API Guide: 계약 테스트는 파일 모양만 증명합니다. 실행이 코드를 바르게 읽는지, 올린 페이지가 정확한지는 증명하지 않습니다.
@@ -57,9 +55,9 @@ Live execution: local, explicit, optional, potentially billable, and never requi
 
 ## 라이브 실행
 
-라이브 실행은 로컬에서만 합니다. 명시 플래그, 이름 있는 런타임, 호출 상한, 추적 소스 밖의 증거 폴더가 있어야 합니다. CI는 라이브를 요구하지 않고, 공급자를 몰래 바꾸지 않습니다.
+라이브 실행은 로컬에서만 합니다. 명시적인 승인, 이름 있는 런타임, 호출 상한, 추적 소스 밖의 증거 폴더가 있어야 합니다. CI는 라이브를 요구하지 않고, 공급자를 몰래 바꾸지 않습니다.
 
-한국어 라이브 범위는 14 cases / 17 repeats입니다. 호출 상한은 관리자 문서의 119 / 3 / 122 / 38 / 160 예산을 따릅니다. 운영 절차는 `tests/products/korean-writing-editor/live/README.md`에 있습니다.
+한국어 라이브 평가를 실행하는 도구는 없습니다. 합성 사례 14개와 저장한 응답 하나를 판정하는 도구만 있습니다. 사용법은 `tests/products/korean-writing-editor/live/README.md`에 있습니다.
 
 상태 이름:
 

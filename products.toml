@@ -17,8 +17,6 @@ verify_stages = [
   "version-check",
   "korean-package",
   "korean-offline",
-  "korean-live-unit",
-  "korean-live-dry-run",
   "python-compile",
 ]
 

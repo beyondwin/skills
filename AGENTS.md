@@ -63,7 +63,7 @@ quality. An Ubuntu CI pass cannot establish macOS support.
 - Never commit private prompts, source text or images, credentials, provider
   receipts, or generated media. Process arguments can contain keys. Use PID-only
   output such as `pgrep -f <path>`. Never print `ps aux`, `pgrep -fl`, or `pgrep -a` output.
-- Limit live calls to the explicitly approved scope. Run `--execute` only on macOS,
+- Limit live calls to the explicitly approved scope. Run live evaluations only on macOS,
   only after a runtime or execution contract change, and only when explicitly asked.
 - For Codex evaluations, isolate each run with separate `HOME` and `CODEX_HOME`,
   a private copy of `auth.json`, and memories disabled. Keep native copies out of

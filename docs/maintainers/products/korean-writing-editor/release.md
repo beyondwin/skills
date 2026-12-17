@@ -28,7 +28,7 @@ When installed files change, the version decision in `release.toml` and
 
 Release evidence must include all of:
 
-- runner 18 product verification
+- `python3 scripts/verify.py --skill korean-writing-editor`
 - the thirty-seven offline cases (`normative=10 preservation=9 noop=7 voice=4 trigger=7`)
 - a README relative-link check on a copied standalone payload
 

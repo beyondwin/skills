@@ -10,8 +10,6 @@ cases (`normative=10 preservation=9 noop=7 voice=4 trigger=7`) and the mutation
 checks in its `cases.json` and `run.py`. A mutation check confirms that a
 deliberately broken candidate fails.
 
-The numeric limits in this document are live-call budgets.
-
 ## Payload checks
 
 `--scope full` also reads `README.md` and `README.ko.md` as required payload
@@ -87,56 +85,22 @@ retaining an error elsewhere; mutations also test lost context and date drift.
 The latter rejects needless terminology, contrast, and register changes.
 The live `noop-repetition-voice` control now combines deliberate repetition,
 technical language, and a typo outside the requested span. Its unit test
-accepts the unchanged body and rejects four altered candidates. The existing
-14-case / 17-repeat plan and call budgets are unchanged. These are oracle
+accepts the unchanged body and rejects four altered candidates. These are oracle
 checks and prepared live inputs, not before/after model measurements.
 
-The source of truth for the procedure is
-`tests/products/korean-writing-editor/live/README.md`. That document defines
-reservations, receipts, report leases, and status names.
+`tests/products/korean-writing-editor/live/` holds 14 synthetic cases and `judge.py`,
+which judges one saved response.
+`tests/products/korean-writing-editor/live/README.md` owns the procedure and status
+names. The judge makes no model call: the runner that planned, reserved, resumed, and reviewed 122 calls
+was removed on 2026-12-17 without a recorded baseline
+([case](../../../learning/cases/2026-12-17-retire-korean-live-runner.md)).
 
-When you change the live harness (the tool that evaluates with real model
-calls), update `tests/products/korean-writing-editor/live/live_cases.json`,
-`live_matrix.py`, `test_live_matrix.py`, and
-`tests/products/korean-writing-editor/live/README.md` together. Live cases are
-synthetic. Do not put private manuscripts or full transcripts in these files.
-A `live_cases.json` change also updates `APPROVED_CASES_SHA256` in
-`live_matrix.py`.
+When you change a live case or a judge rule, update `live_cases.json`, `judge.py`,
+`tests/products/korean-writing-editor/test_judge.py`, and that README together. Live cases
+are synthetic. Do not put private manuscripts or full transcripts in these files.
 
 Near-miss live cases forbid markers of the excluded task's output, and edit
 cases fail on skill or mode narration (`process_narration`).
-
-Before the first preflight of a run ID, `live_matrix.py --bootstrap-install`
-swaps the reviewed source into the install target (default
-`${CODEX_HOME:-~/.codex}/skills/korean-writing-editor`) and keeps the previous
-install in the run directory.
-
-Product evidence must be made fresh with runner 18 (live runner version 18).
-Records from older runners are rejected and cannot resume or skip a run.
-
-### Budget
-
-When you change the live budget, update the 119-producer, 3-reviewer,
-122-baseline, 38-remediation, 160-total dry-run and the parser assertions
-together. A producer call makes the edit, a reviewer call reviews it, and
-remediation is a separately approved follow-up run.
-
-The dry-run (prints the plan without calls) must report `producer_calls=119`,
-`reviewer_calls=3`, `baseline_calls=122`, `remediation_calls=38`, and
-`approved_total_ceiling=160`. Starting several cycles does not add up to one
-approved 160-call result.
-
-### Resume and remediation
-
-- A resume change (continuing an interrupted run) with a report needs two real
-  temporary Git tests: first publish with no prior report, and a crash after
-  the report is published.
-- Remediation binds at least one immutable planned producer call ID, in the
-  canonical full-plan order, to the run identity.
-- Do not send reviewer calls until a separately approved reviewer mechanism is
-  designed.
-- Before a paid call (dispatch), reserve the state that matches the report
-  target. Do not use the final report write as the first ownership claim.
 
 ## Codex smoke, 2026-10-01
 
@@ -229,7 +193,7 @@ Both texts kept every invariant in 12 of 12 runs (two repeats each). In 1 of the
 python3 scripts/verify.py --skill korean-writing-editor
 python3 scripts/verify.py
 python3 tests/products/korean-writing-editor/offline/run.py --self-test --scope full
-python3 tests/products/korean-writing-editor/live/live_matrix.py --dry-run
+python3 tests/products/korean-writing-editor/live/judge.py prompts
 git diff --check
 ```
 

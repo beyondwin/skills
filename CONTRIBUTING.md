@@ -64,8 +64,8 @@ python3 scripts/verify.py
 
 - After a product edit, run `python3 scripts/verify.py --skill <name>` first.
 - Before merge, run `python3 scripts/verify.py`.
-- Run live `--execute` only when that product's runtime or execution contract changed, on macOS, and only with explicit approval.
+- Run a live evaluation only when that product's runtime or execution contract changed, on macOS, and only with explicit approval.
 
-CI runs only `python scripts/verify.py`, on the whole repo or with `--skill <name>`. It does not use secrets, live `--execute`/`--preflight`, a provider CLI, or a remote image call. An Ubuntu CI pass is not macOS support evidence.
+CI runs only `python scripts/verify.py`, on the whole repo or with `--skill <name>`. It does not use secrets, live evaluations, a provider CLI, or a remote image call. An Ubuntu CI pass is not macOS support evidence.
 
 See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
