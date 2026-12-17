@@ -18,7 +18,7 @@ With no arguments it runs the following stages in order and stops at the first f
 
 - repository-contract
 - version-check
-- korean-package
+- korean-writing-editor-contract
 - korean-offline
 - how-it-works-contract
 - kws-api-guide-contract

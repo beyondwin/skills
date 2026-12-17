@@ -186,15 +186,6 @@ class TargetMappingTests(RegistryRoutingTestCase):
 
     def test_all_targets_follow_registry_order(self) -> None:
         self.assertEqual(self.all_targets, self.registry.names)
-        self.assertEqual(
-            self.registry.names,
-            (
-                "korean-writing-editor",
-                "how-it-works",
-                "kws-api-guide",
-                "kws-book-writer",
-            ),
-        )
 
     def test_routing_follows_replaced_owned_paths(self) -> None:
         original = self.registry.require("how-it-works")

@@ -1,24 +1,18 @@
 # Repository architecture
 
-This repository holds four skills that install separately. This doc says where to look
+This repository holds skills that install separately. This doc says where to look
 and what to check when you change something. Apache-2.0 applies to the root and to
 each skill.
 
 ## At a glance
 
-The current products are the ones in `products.toml`: `korean-writing-editor`,
-`how-it-works`, `kws-api-guide`, and `kws-book-writer`. Each has
+The current products are the ones in [`products.toml`](../../../products.toml). Each has
 its own version and [installation method](../../users/en/installation.md).
 
 ```mermaid
 flowchart TB
   R["products.toml<br/>name · paths · hosts"]
-  subgraph live ["Current products"]
-    K[korean-writing-editor]
-    H[how-it-works]
-    A[kws-api-guide]
-    B[kws-book-writer]
-  end
+  live["Current products"]
   R --> live
   live --> SK["skills/ payload"]
   live --> T["tests/products/"]
@@ -81,9 +75,7 @@ Repository only, never installed:
 | `tests/repository/` | Manifest, links, packaging, public doc facts |
 | `tests/products/korean-writing-editor/offline/` | Deterministic trigger, mode, preservation, and output fixtures |
 | `tests/products/korean-writing-editor/live/` | Synthetic live cases and a judge for one saved response. Makes no model call |
-| `tests/products/how-it-works/` | Synthetic DNS and rebase fixtures and payload tests |
-| `tests/products/kws-api-guide/` | Payload contract tests for frontmatter, references, and the page skeleton |
-| `tests/products/kws-book-writer/` | Payload contract tests and synthetic `book_check.py` fixtures |
+| `tests/products/<name>/` | Every product: payload contract tests and synthetic fixtures |
 | `docs/README.md` | Routes to install, use, maintain, research, and decisions |
 | `docs/users/` | Shared install, compatibility, safety, and verification guides |
 | `docs/maintainers/` | Architecture, registry, versioning, release, product rules |
@@ -153,8 +145,4 @@ Local verification uses the arguments you pass. Run the full check before mergin
 
 Live evaluation is an explicit local task; no repository tool starts one.
 
-Product protocols:
-[korean-writing-editor](../products/korean-writing-editor/contract.md),
-[how-it-works](../products/how-it-works/contract.md),
-[kws-api-guide](../products/kws-api-guide/contract.md),
-[kws-book-writer](../products/kws-book-writer/contract.md).
+Product protocols are in the [maintainer index](../README.md#product-docs).

@@ -76,4 +76,4 @@ What each doc holds:
 - Contract: triggers, defaults, output, safety, files to change together
 - Testing: deterministic fixtures, commands, evidence limits
 - Compatibility: current hosts, capabilities, evidence bounds, rules for new support
-- Release: version source, SemVer examples, check/build/download, failure recovery
+- Release: version source, SemVer examples, checks, tags, failure recovery

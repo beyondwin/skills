@@ -20,7 +20,6 @@ if str(ROOT) not in sys.path:
 
 from scripts.lib.product_registry import load_registry  # noqa: E402
 from scripts.lib.verification import (  # noqa: E402
-    REGISTERED_STAGE_NAMES,
     Stage,
     run_stage,
     run_stages,
@@ -31,7 +30,7 @@ VERIFY_PATH = ROOT / "scripts" / "verify.py"
 FULL_STAGE_NAMES = (
     "repository-contract",
     "version-check",
-    "korean-package",
+    "korean-writing-editor-contract",
     "korean-offline",
     "how-it-works-contract",
     "kws-api-guide-contract",
@@ -226,7 +225,7 @@ class VerifyStageTests(unittest.TestCase):
             [
                 "product-contract",
                 "version-check",
-                "korean-package",
+                "korean-writing-editor-contract",
                 "korean-offline",
                 "python-compile",
             ],
@@ -265,9 +264,8 @@ class VerifyStageTests(unittest.TestCase):
         self.assertIn("tests/repository", stage.argv)
         self.assertEqual(stage.argv[stage.argv.index("-p") + 1], "test_*.py")
 
-    def test_korean_package_runs_every_korean_unit_test(self) -> None:
-        stage = self._stage("korean-package", skill="korean-writing-editor"
-        )
+    def test_korean_contract_runs_every_korean_unit_test(self) -> None:
+        stage = self._stage("korean-writing-editor-contract", skill="korean-writing-editor")
         self.assertEqual(stage.argv[1:4], ("-m", "unittest", "discover"))
         self.assertIn("tests/products/korean-writing-editor", stage.argv)
         self.assertIn("test_*.py", stage.argv)

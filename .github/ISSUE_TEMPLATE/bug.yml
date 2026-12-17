@@ -6,9 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Report a defect in `korean-writing-editor`, `how-it-works`, `kws-api-guide`, or `kws-book-writer` only.
-        Host-support claims
-        must match `products.toml`, the docs, and the tests.
+        Report a defect in one of the skills below only. Host-support claims must match `products.toml`, the docs, and the tests.
 
         Do not include personal Korean text, a private prompt, a private image,
         credentials, provider receipts, or generated media.

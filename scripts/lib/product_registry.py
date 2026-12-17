@@ -50,6 +50,11 @@ class ProductRegistry:
         raise KeyError(name)
 
 
+def contract_stage_name(name: str) -> str:
+    """Every product has one stage that runs the unit tests in its test_path."""
+    return f"{name}-contract"
+
+
 def normalize_repo_path(value: str | pathlib.PurePath) -> str:
     normalized = str(value).replace("\\", "/")
     while normalized.startswith("./"):
@@ -111,6 +116,11 @@ def validate_registry(
         for stage in product.verify_stages:
             if stage not in registered_stages:
                 errors.append(f"unknown verification stage: {stage}")
+        if contract_stage_name(product.name) not in product.verify_stages:
+            errors.append(
+                f"product {product.name}: verify_stages must include "
+                f"{contract_stage_name(product.name)}"
+            )
         skill_root = root / product.skill_path
         test_root = root / product.test_path
         docs_root = root / product.maintainer_docs

@@ -6,7 +6,7 @@ import subprocess
 import sys
 from collections.abc import Iterable, Sequence
 
-from scripts.lib.product_registry import ProductRegistry
+from scripts.lib.product_registry import ProductRegistry, contract_stage_name
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -41,7 +41,9 @@ def _compile_paths(root: pathlib.Path) -> tuple[str, ...]:
     return tuple(paths)
 
 
-def _stage_map(root: pathlib.Path, skill: str | None = None) -> dict[str, Stage]:
+def _stage_map(
+    root: pathlib.Path, registry: ProductRegistry, skill: str | None = None
+) -> dict[str, Stage]:
     root = pathlib.Path(root)
     product_option = () if skill is None else ("--product", skill)
     return {
@@ -74,62 +76,19 @@ def _stage_map(root: pathlib.Path, skill: str | None = None) -> dict[str, Stage]
             _python(_posix("scripts", "release.py"), "check-versions", *product_option),
             cwd=root,
         ),
-        "korean-package": Stage(
-            "korean-package",
-            _python(
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                _posix("tests", "products", "korean-writing-editor"),
-                "-p",
-                "test_*.py",
-            ),
-            cwd=root,
-        ),
-        "kws-api-guide-contract": Stage(
-            "kws-api-guide-contract",
-            _python(
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                _posix("tests", "products", "kws-api-guide"),
-                "-p",
-                "test_*.py",
-            ),
-            cwd=root,
-        ),
-        "how-it-works-contract": Stage(
-            "how-it-works-contract",
-            _python(
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                _posix("tests", "products", "how-it-works"),
-                "-p",
-                "test_*.py",
-            ),
-            cwd=root,
-        ),
-        "kws-book-writer-contract": Stage(
-            "kws-book-writer-contract",
-            _python(
-                "-m",
-                "unittest",
-                "discover",
-                "-s",
-                _posix("tests", "products", "kws-book-writer"),
-                "-p",
-                "test_*.py",
-            ),
-            cwd=root,
-        ),
+        **{
+            contract_stage_name(product.name): Stage(
+                contract_stage_name(product.name),
+                _python("-m", "unittest", "discover", "-s", product.test_path.as_posix(), "-p", "test_*.py"),
+                cwd=root,
+            )
+            for product in registry.products
+        },
     }
 
 
-REGISTERED_STAGE_NAMES = frozenset(_stage_map(ROOT))
+def registered_stage_names(registry: ProductRegistry) -> frozenset[str]:
+    return frozenset(_stage_map(ROOT, registry))
 
 
 def _full_stage_names(registry: ProductRegistry) -> tuple[str, ...]:
@@ -158,7 +117,7 @@ def stages(
             raise ValueError(f"unknown skill: {skill}") from exc
     else:
         names = _full_stage_names(registry)
-    stage_map = _stage_map(root, skill)
+    stage_map = _stage_map(root, registry, skill)
     return tuple(stage_map[name] for name in names)
 
 

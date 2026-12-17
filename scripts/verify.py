@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.lib.product_registry import load_registry, validate_registry  # noqa: E402
 from scripts.lib.verification import (  # noqa: E402
-    REGISTERED_STAGE_NAMES,
+    registered_stage_names,
     run_stages,
     stages,
 )
@@ -40,7 +40,7 @@ def build_parser(names: tuple[str, ...]) -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     registry = load_registry(ROOT / "products.toml")
-    errors = validate_registry(ROOT, registry, REGISTERED_STAGE_NAMES)
+    errors = validate_registry(ROOT, registry, registered_stage_names(registry))
     if errors:
         for error in errors:
             print(error, file=sys.stderr)

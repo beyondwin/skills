@@ -15,7 +15,7 @@ owned_paths = [
 verify_stages = [
   "product-contract",
   "version-check",
-  "korean-package",
+  "korean-writing-editor-contract",
   "korean-offline",
   "python-compile",
 ]

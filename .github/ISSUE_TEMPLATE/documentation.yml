@@ -6,8 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Report a documentation issue for `korean-writing-editor`, `how-it-works`,
-        `kws-api-guide`, `kws-book-writer`, or repository documentation.
+        Report a documentation issue for a skill below or for the repository documentation.
         Host-support claims must match `products.toml`, the docs, and the
         tests.
 

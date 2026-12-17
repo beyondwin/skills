@@ -18,7 +18,7 @@ python3 scripts/verify.py
 
 - repository-contract
 - version-check
-- korean-package
+- korean-writing-editor-contract
 - korean-offline
 - how-it-works-contract
 - kws-api-guide-contract

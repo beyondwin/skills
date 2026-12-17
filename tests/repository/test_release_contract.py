@@ -5,6 +5,7 @@ import re
 import shutil
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -21,12 +22,6 @@ from scripts.lib.product_contract import (  # noqa: E402
 )
 from scripts.lib.product_registry import load_registry, PRODUCT_README_NAMES  # noqa: E402
 
-EXPECTED = {
-    "korean-writing-editor": "3.0.2",
-    "how-it-works": "4.0.1",
-    "kws-api-guide": "1.0.1",
-    "kws-book-writer": "1.0.0",
-}
 REGISTRY = load_registry(ROOT / "products.toml")
 
 
@@ -45,13 +40,13 @@ class ProductReleaseTests(unittest.TestCase):
         self.assertEqual(self.registry.names, tuple(product.name for product in self.registry.products))
 
     def test_each_product_owns_an_independent_release_manifest(self) -> None:
-        self.assertEqual(set(self.registry.names), set(EXPECTED))
-        for name, version in EXPECTED.items():
+        for name in self.registry.names:
+            raw = tomllib.loads((ROOT / "skills" / name / "release.toml").read_text(encoding="utf-8"))
             release = load_product_release(ROOT / "skills" / name)
             self.assertIsInstance(release, ProductRelease)
             self.assertEqual(release.name, name)
-            self.assertEqual(release.version, version)
-            self.assertEqual(release.tag, f"{name}-v{version}")
+            self.assertEqual(release.version, raw["version"])
+            self.assertEqual(release.tag, f"{name}-v{raw['version']}")
             self.assertEqual(validate_product(release.root, self.registry), [])
 
     def test_one_product_version_can_change_without_changing_neighbors(self) -> None:

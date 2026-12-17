@@ -77,24 +77,25 @@ INSTALLER_COMMANDS = {
     for product in REGISTRY.products
     if "codex" in product.supported_hosts
 }
-KOREAN_SUPPORT = (
-    "korean-writing-editor: Codex supported; Agent Skills contract portable; other hosts only supported after a recorded smoke."
+HOST_LABELS = {"codex": "Codex", "claude-code": "Claude Code"}
+# Codex-only products install through $skill-installer; the rest use local links.
+CODEX_PRODUCTS = tuple(
+    product.name for product in REGISTRY.products if product.supported_hosts == ("codex",)
 )
-HOW_IT_WORKS_SUPPORT = (
-    "how-it-works: Codex and Claude Code supported for local or repository-based use."
-)
-API_GUIDE_SUPPORT = (
-    "kws-api-guide: Claude Code supported for local or repository-based use."
-)
-KWS_BOOK_WRITER_SUPPORT = (
-    "kws-book-writer: Claude Code supported for local or repository-based use."
+LOCAL_PRODUCTS = tuple(
+    product for product in REGISTRY.products if product.name not in CODEX_PRODUCTS
 )
 SUPPORT_BY_PRODUCT = {
-    "korean-writing-editor": KOREAN_SUPPORT,
-    "how-it-works": HOW_IT_WORKS_SUPPORT,
-    "kws-api-guide": API_GUIDE_SUPPORT,
-    "kws-book-writer": KWS_BOOK_WRITER_SUPPORT,
+    name: f"{name}: Codex supported; Agent Skills contract portable; "
+    "other hosts only supported after a recorded smoke."
+    for name in CODEX_PRODUCTS
+} | {
+    product.name: f"{product.name}: "
+    f"{' and '.join(HOST_LABELS[host] for host in product.supported_hosts)} "
+    "supported for local or repository-based use."
+    for product in LOCAL_PRODUCTS
 }
+HOST_SKILL_FOLDERS = {"codex": ".agents/skills", "claude-code": ".claude/skills"}
 HOW_IT_WORKS_MKDIR = "mkdir -p ~/.agents/skills ~/.claude/skills"
 HOW_IT_WORKS_AGENTS_INVOCATION = (
     'python3 - "$PWD/skills/how-it-works" "$HOME/.agents/skills/how-it-works" <<\'PY\''
@@ -104,14 +105,6 @@ HOW_IT_WORKS_CLAUDE_INVOCATION = (
 )
 HOW_IT_WORKS_UNLINK_AGENTS = "unlink ~/.agents/skills/how-it-works"
 HOW_IT_WORKS_UNLINK_CLAUDE = "unlink ~/.claude/skills/how-it-works"
-API_GUIDE_CLAUDE_INVOCATION = (
-    'python3 - "$PWD/skills/kws-api-guide" "$HOME/.claude/skills/kws-api-guide" <<\'PY\''
-)
-API_GUIDE_UNLINK_CLAUDE = "unlink ~/.claude/skills/kws-api-guide"
-KWS_BOOK_WRITER_CLAUDE_INVOCATION = (
-    'python3 - "$PWD/skills/kws-book-writer" "$HOME/.claude/skills/kws-book-writer" <<\'PY\''
-)
-KWS_BOOK_WRITER_UNLINK_CLAUDE = "unlink ~/.claude/skills/kws-book-writer"
 HOW_IT_WORKS_EXPECTED_EN = (
     "one-sentence claim",
     "Mermaid",
@@ -169,9 +162,6 @@ USER_GUIDES = (
     ROOT / "docs" / "users" / "en" / "compatibility.md",
     ROOT / "docs" / "users" / "en" / "safety-and-privacy.md",
     ROOT / "docs" / "users" / "en" / "verification.md",
-)
-CODEX_PRODUCTS = (
-    "korean-writing-editor",
 )
 DOCS_INDEX = ROOT / "docs" / "README.md"
 DOCS_INDEX_KO = ROOT / "docs" / "README.ko.md"
@@ -656,7 +646,7 @@ class UserGuideFactTests(unittest.TestCase):
             "safety-and-privacy.md": all_products,
             "verification.md": all_products,
             "install-codex.md": CODEX_PRODUCTS,
-            "install-local.md": ("how-it-works", "kws-api-guide", "kws-book-writer"),
+            "install-local.md": tuple(product.name for product in LOCAL_PRODUCTS),
         }
         for language in ("ko", "en"):
             for filename, names in owned.items():
@@ -724,15 +714,13 @@ class UserGuideFactTests(unittest.TestCase):
             text = _read(ROOT / rel)
             self.assertEqual(text.count(GIT_CLONE), 1)
             self.assertIn("target.parent.mkdir(parents=True, exist_ok=True)", installation_block(rel))
-            for install, remove in (
-                (HOW_IT_WORKS_AGENTS_INVOCATION, HOW_IT_WORKS_UNLINK_AGENTS),
-                (HOW_IT_WORKS_CLAUDE_INVOCATION, HOW_IT_WORKS_UNLINK_CLAUDE),
-                (API_GUIDE_CLAUDE_INVOCATION, API_GUIDE_UNLINK_CLAUDE),
-                (KWS_BOOK_WRITER_CLAUDE_INVOCATION, KWS_BOOK_WRITER_UNLINK_CLAUDE),
-            ):
-                self.assertIn(install, text)
-                destination = remove.removeprefix("unlink ")
-                self.assertIn(f"| `ls -ld {destination}` | `{remove}` |", text)
+            for product in LOCAL_PRODUCTS:
+                for host in product.supported_hosts:
+                    link = f"{HOST_SKILL_FOLDERS[host]}/{product.name}"
+                    self.assertIn(
+                        f'python3 - "$PWD/{product.skill_path}" "$HOME/{link}" <<\'PY\'', text
+                    )
+                    self.assertIn(f"| `ls -ld ~/{link}` | `unlink ~/{link}` |", text)
             for name in CODEX_PRODUCTS:
                 self.assertNotIn(INSTALLER_COMMANDS[name], text, rel)
 
@@ -950,12 +938,10 @@ class DocumentationArchitectureTests(unittest.TestCase):
         korean = _read(DOCS_INDEX_KO)
         self.assertIn("[English](README.md)", korean)
         self.assertRegex(korean, r"[가-힣]")
-        for product in REGISTRY.products:
-            self.assertIn(f"{product.skill_path.as_posix()}/README.ko.md)", korean)
+        # The installation guide links every product README (see the owned-link test).
+        self.assertIn("users/ko/installation.md", korean)
+        self.assertIn("users/en/installation.md", text)
         self.assertIn("docs/users/", text)
-        for product in REGISTRY.products:
-            for filename in PRODUCT_README_NAMES.values():
-                self.assertIn(f"{product.skill_path.as_posix()}/{filename})", text)
         self.assertIn("docs/maintainers/", text)
         self.assertIn("docs/research/", text)
         self.assertIn(
@@ -1318,15 +1304,9 @@ class MaintainerStructureTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_product_testing_docs_own_fixture_paths(self) -> None:
-        expected = {
-            "korean-writing-editor": "tests/products/korean-writing-editor/offline/",
-            "how-it-works": "tests/products/how-it-works/",
-            "kws-api-guide": "tests/products/kws-api-guide/",
-            "kws-book-writer": "tests/products/kws-book-writer/",
-        }
-        for name, path in expected.items():
-            text = _read(ROOT / "docs" / "maintainers" / "products" / name / "testing.md")
-            self.assertIn(path, text, name)
+        for product in REGISTRY.products:
+            text = _read(ROOT / product.maintainer_docs / "testing.md")
+            self.assertIn(f"{product.test_path.as_posix()}/", text, product.name)
 
 
 class MaintainerProtocolTests(unittest.TestCase):
@@ -1354,9 +1334,8 @@ class MaintainerProtocolTests(unittest.TestCase):
         self.assertIn("release.toml", text)
         self.assertIn("docs/README.md", text)
         self.assertIn("docs/research/", text)
-        for product in REGISTRY.products:
-            self.assertIn(product.name, text)
-            self.assertIn(f"tests/products/{product.name}/", text)
+        self.assertIn("products.toml", text)
+        self.assertIn("tests/products/<name>/", text)
 
     def test_versioning_owns_the_semver_table(self) -> None:
         path = ROOT / "docs" / "maintainers" / "repository" / "versioning.md"

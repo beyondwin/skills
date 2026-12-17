@@ -26,7 +26,7 @@ selection also fails closed.
 | `maintainer_docs` | product | Product maintainer docs folder |
 | `supported_hosts` | product | Allowed values: `codex`, `claude-code` |
 | `owned_paths` | product | Change-routing prefixes. Folder entries end with `/` |
-| `verify_stages` | product | Stage IDs registered in code. Not shell commands |
+| `verify_stages` | product | Stage IDs, not shell commands. Must include `<name>-contract`, which runs `test_*.py` in `test_path` and exists for every product. Other IDs are registered in `scripts/lib/verification.py` |
 
 There are no `version`, `tag_prefix`, or `command` fields. The parser
 (`scripts/lib/product_registry.py`) preserves the declared product order and rejects
@@ -57,8 +57,12 @@ change:
    `docs/maintainers/products/<name>/`.
 3. Add the four maintainer docs: `contract.md`, `testing.md`, `compatibility.md`,
    `release.md`.
-4. List registered stage IDs in `verify_stages`.
-5. Make registry validation pass.
+4. Set `verify_stages` to `product-contract`, `version-check`, `<name>-contract`, and
+   `python-compile`. No code change is needed.
+5. Add the name to the two issue-form dropdowns, the stage list in
+   `tests/repository/test_verify.py`, the READMEs, the maintainer index, and the shared
+   user guides in both languages.
+6. Run `python3 scripts/verify.py`. It fails for a missing registration, document, or link.
 
 These all fail verification: an unregistered folder under `skills/`,
 `tests/products/`, or `docs/maintainers/products/`; an unknown host or stage; a name
