@@ -18,7 +18,7 @@
   into는 "다른 스킬보다 먼저" 암묵 호출되도록 설계됐다.
 - 겹치는 스킬: how-it-works, archify. into가 함께 쓰라고 한 visualize, ELI5, ASD-STE100은 설치돼 있지 않다.
 - 실행 환경: Claude Code 2.1.332, `claude-opus-5-5`, effort high. Codex 0.172.0, `gpt-6.2-astra`, ultra(transcript로 확인).
-- 사용 이력(추론, 한계 있음): 입력 2,429개의 길이 중앙값은 15자다. `/how-it-works`나 `/into` 호출 기록은 없다.
+- 사용 이력(추론, 한계 있음): 짧은 한국어 요청이 기본이다(세부 수치는 2026-12-17에 지움). `/how-it-works`나 `/into` 호출 기록은 없다.
 
 ## 대안과 선택
 

@@ -309,7 +309,7 @@ python3 tests/products/korean-writing-editor/live/live_matrix.py --dry-run   # F
 ls -ld ~/.claude/skills/* ~/.agents/skills/*           # F1
 diff -rq docs/research/2026-11-into-eval/dataset/materials/h3 \
   docs/research/2026-11-into-eval/dataset/materials/h10                       # F5
-git grep -lE '2,429|분석 70' 5145b7f -- docs | wc -l      # F6: 5
+git grep -lE '길이 중앙값' 5145b7f -- docs | wc -l        # F6: 5
 git grep -lE 'claude-501/[^ ]*[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}' \
   5145b7f -- docs | wc -l                                # F6: 255
 ```
