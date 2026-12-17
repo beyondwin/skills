@@ -155,6 +155,63 @@ class BookCheckTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("chapters/01.md differs from manuscript.md", result.stdout)
 
+    def test_source_changes_after_acceptance_are_hard_failures(self) -> None:
+        # Each of these passed `check --final` before 1.0.0, because the check only looked
+        # for every chapter's text somewhere inside manuscript.md.
+        self.ws.write("front/preface.md", "# 머리말\n\n이 책의 약속입니다.\n\n읽는 순서입니다.\n")
+        self.ws.write("back/references.md", "# 참고 자료\n\n- 웹훅 문서\n- 결제 문서\n")
+        self.ws.meta.update({"front": ["front/preface.md"], "back": ["back/references.md"]})
+        self.ws.save_meta()
+        self.assertEqual(self.assemble_and_check().returncode, 0)
+        run("accept", str(self.ws.path), "--verdict", "ACCEPT")
+        self.assertEqual(run("check", str(self.ws.path), "--final").returncode, 0)
+        manuscript = (self.ws.path / "manuscript.md").read_bytes()
+        saved_meta = dict(self.ws.meta)
+
+        files = {
+            "last sentence cut": (
+                "chapters/02.md",
+                CHAPTER_2.replace("이제 알림이 두 번 와도 한 번만 처리합니다.\n", ""),
+            ),
+            "first heading cut": ("chapters/01.md", CHAPTER_1.split("\n", 2)[2]),
+            "front matter cut": ("front/preface.md", "# 머리말\n\n이 책의 약속입니다.\n"),
+            "back matter edited": ("back/references.md", "# 참고 자료\n\n- 다른 문서\n"),
+        }
+        metas = {
+            "chapters reordered": {"chapters": ["chapters/02.md", "chapters/01.md"]},
+            "chapter dropped": {"chapters": ["chapters/01.md"]},
+            "title changed": {"title": "다른 제목"},
+            "author changed": {"author": "다른 저자"},
+            "date added": {"date": "2026-12"},
+            "front matter dropped": {"front": []},
+        }
+        for name, (relative, text) in files.items():
+            with self.subTest(name=name):
+                original = (self.ws.path / relative).read_text(encoding="utf-8")
+                self.assertNotEqual(text, original)
+                self.ws.write(relative, text)
+                result = run("check", str(self.ws.path), "--final")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("re-run assemble", result.stdout)
+                self.ws.write(relative, original)
+        for name, change in metas.items():
+            with self.subTest(name=name):
+                self.ws.meta = dict(saved_meta, **change)
+                self.ws.save_meta()
+                result = run("check", str(self.ws.path), "--final")
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("re-run assemble", result.stdout)
+        self.ws.meta = saved_meta
+        self.ws.save_meta()
+        self.assertEqual(run("check", str(self.ws.path), "--final").returncode, 0)
+        self.assertEqual((self.ws.path / "manuscript.md").read_bytes(), manuscript)
+
+    def test_source_comment_edit_does_not_change_the_manuscript(self) -> None:
+        self.assemble_and_check()
+        run("accept", str(self.ws.path), "--verdict", "ACCEPT")
+        self.ws.write("chapters/01.md", CHAPTER_1.replace("src: RA01", "src: RA01, RA02"))
+        self.assertEqual(run("check", str(self.ws.path), "--final").returncode, 0)
+
     def test_hash_lock_after_accept(self) -> None:
         self.assemble_and_check()
         run("accept", str(self.ws.path), "--verdict", "ACCEPT", "--note", "round 1")

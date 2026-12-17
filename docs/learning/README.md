@@ -19,7 +19,7 @@
 | [리뉴얼 중인 저장소를 어떻게 체계적으로 관리할까?](cases/2026-12-17-repository-renewal.md) | 저장소 구조·문서·검증·연구·릴리스 | 미정 | 진행 중. 조사와 [플랜](plans/2026-12-17-repository-renewal.md) 제안과 Codex 리뷰 반영 완료, 권장안 승인, 단계별 실행 중 |
 | [외부 into 스킬을 내 설명 스킬로 들여올까, 바꿔 만들까?](cases/2026-11-28-into-skill-evaluation.md) | 외부 스킬 검토(into), kws-explain 프로토타입, how-it-works | 2026-11-28 | into 미채택. 홀드아웃 결정 지표에서 스킬 없음과 동률이라 기본값은 스킬 없음, kws-explain은 비판·추적 2차 근거로 선택형 프로토타입. 사람 평가 미실행 |
 | [API 연동 안내 문서를 만드는 일을 스킬로 만들까?](cases/2026-11-20-kws-api-guide.md) | kws-api-guide | 2026-11-20 | 소유자 결정으로 추가, 오프라인 검증과 화면 없는 실행 3회(글쓰기 규칙, 보고 언어 시험). 게시와 읽는 사람 평가 미측정. 12월에 로컬 HTML 저장 안내와 검사 보완 |
-| [책 쓰기 스킬을 만든다면 어떻게 설계할까?](cases/2026-11-20-book-writing-skill-design.md) | kws-book-writer | 2026-11-20 | 0.1.0 구현. 스모크 통과, 결함 심기 평가로 게이트 지침 단순화, 파일럿 6장 ACCEPT, 사용자 채택 미측정 |
+| [책 쓰기 스킬을 만든다면 어떻게 설계할까?](cases/2026-11-20-book-writing-skill-design.md) | kws-book-writer | 2026-11-20 | 0.1.0 구현. 스모크 통과, 결함 심기 평가로 게이트 지침 단순화, 파일럿 6장 ACCEPT, 사용자 채택 미측정. 12월에 원고 비교 검사 강화(1.0.0) |
 | [남은 두 스킬에서 어떤 규칙을 줄이고 무엇을 남길까?](cases/2026-10-28-simplify-active-skill-rules.md) | korean-writing-editor, how-it-works | 2026-10-28 | 중복·모순 정리와 전체 검증 완료. 호출 평가·릴리스 fixture 불일치 수정. 새 모델 품질 미측정 |
 | [이미지·동영상 스킬을 종료하고 저장소를 어떻게 줄였는가?](cases/2026-10-28-retire-image-workbench-and-simplify-repository.md) | image-workbench, grok-image, grok-video, 저장소 문서·검증 | 2026-10-28 | 사용자 요청으로 세 제품 제거. 남은 두 제품 기준으로 설치·검증 구성 정리, 과거 연구 보존 |
 | [어워드를 겨냥한 완성본 전략을 어디에 남길까?](cases/2026-10-25-grok-video-finished-piece.md) | grok-video | 2026-10-25 | 사용자 가이드로 남김. 스킬은 클립 하나. 새 생성 없음. 사람·대사·상영본은 미측정 |

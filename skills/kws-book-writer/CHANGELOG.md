@@ -4,6 +4,11 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+- Breaking: `book_check.py check` fails unless `manuscript.md` is exactly what `assemble`
+  would write now. It used to look for each chapter's text inside the manuscript, so a
+  chapter cut at its end, a changed order or title, a dropped chapter, or changed front or
+  back matter still passed `check --final`. Fix: run `assemble` again. If the manuscript
+  changes, it needs the gate again.
 - First version: explicit `/kws-book-writer` invocation in Claude Code drafts a Korean
   technical or nonfiction book in a workspace folder: brief, research ledger, a plan the
   user approves, first-chapter calibration, then the remaining chapters in order, each
@@ -14,9 +19,8 @@ All notable changes to this product are documented in this file.
 - A fresh-subagent acceptance gate returns ACCEPT or BLOCK, allows one fix round, and then
   records the user's decision.
   The gate is a plain review instruction with the workspace files as input.
-- `book_check.py` also fails when a chapter differs from its copy in `manuscript.md`,
-  keeps inline code in table-of-contents headings, and reports bold that will not render
-  before a Korean particle (`**용어(term)**은`). Term-table variants match only at the
-  start of a word.
+- `book_check.py` keeps inline code in table-of-contents headings, and reports bold that
+  will not render before a Korean particle (`**용어(term)**은`). Term-table variants match
+  only at the start of a word.
 - Output is Markdown; EPUB build is not included. The runtime script needs only the Python
   standard library.

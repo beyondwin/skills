@@ -129,8 +129,8 @@ what is left for you to decide.
 
 `book_check.py check` fails hard on leftover markers, a manuscript that changed after
 acceptance (its SHA-256 no longer matches `checks/acceptance.json`), invalid
-`book.json` metadata, or a chapter file that differs from `manuscript.md`. With `--final`
-it also fails without a passing verdict. It reports, without failing, placeholders left
+`book.json` metadata, or a `manuscript.md` that is not what `assemble` would write from the
+current `book.json` and files. With `--final` it also fails without a passing verdict. It reports, without failing, placeholders left
 outside code, chapter cross-references, length ratios, numbers without a source, term
 variants, heading structure, process words visible to readers, bold that will not render,
 and openings or closings repeated across the book.

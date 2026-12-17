@@ -5,8 +5,8 @@ disable-model-invocation: true
 license: Apache-2.0
 compatibility: Requires Claude Code with the Agent tool for fresh subagents, and python3 (3.9 or newer) for scripts/book_check.py.
 metadata:
-  version: "0.1.0"
-  updated_at: "2026-11-20"
+  version: "1.0.0"
+  updated_at: "2026-12-17"
 ---
 
 # kws-book-writer
@@ -73,7 +73,8 @@ python3 <skill-dir>/scripts/book_check.py accept <ws> --verdict ACCEPT|BLOCK|USE
 python3 <skill-dir>/scripts/book_check.py check <ws> --final    # done only when this exits 0
 ```
 
-Any edit to a chapter after assembly means: assemble again, check again. An accepted
+Any edit to a chapter, front or back matter, or `book.json` after assembly means: assemble
+again, check again. An accepted
 manuscript that changes needs the gate again; the script enforces this with the SHA-256 in
 `checks/acceptance.json`.
 

@@ -168,9 +168,8 @@ def clean_for_reader(text: str) -> str:
     return re.sub(r"[ \t]+\n", "\n", text).strip() + "\n"
 
 
-def assemble(workspace: Path) -> Tuple[Path, str]:
-    meta = load_meta(workspace)
-    assert meta is not None
+def build_manuscript(workspace: Path, meta: dict) -> str:
+    """Return the manuscript text for book.json and its files; writes nothing."""
     parts: List[str] = []
     title_block = ["# " + meta["title"]]
     if meta.get("subtitle"):
@@ -197,7 +196,13 @@ def assemble(workspace: Path) -> Tuple[Path, str]:
     parts.extend(chapter_texts)
     for rel in meta.get("back", []):
         parts.append(clean_for_reader(read(workspace / rel)))
-    manuscript = "\n".join(parts)
+    return "\n".join(parts)
+
+
+def assemble(workspace: Path) -> Tuple[Path, str]:
+    meta = load_meta(workspace)
+    assert meta is not None
+    manuscript = build_manuscript(workspace, meta)
     out = workspace / "manuscript.md"
     out.write_text(manuscript, encoding="utf-8")
     return out, sha256_text(manuscript)
@@ -305,12 +310,23 @@ def check(workspace: Path, final: bool) -> Report:
     elif final:
         report.fail("no acceptance record; run the gate and accept first")
 
-    # Hard: assembled manuscript must match the chapter files.
+    # Hard: manuscript.md must be exactly what assemble would write now. Looking for each
+    # chapter inside the manuscript is not enough: a chapter cut at its end is still found.
     if meta is not None:
         chapter_texts = [read(workspace / rel) for rel in meta["chapters"]]
-        for rel, text in zip(meta["chapters"], chapter_texts):
-            if clean_for_reader(text) not in manuscript:
+        if build_manuscript(workspace, meta) != manuscript:
+            listed = meta["chapters"] + meta.get("front", []) + meta.get("back", [])
+            changed = [
+                rel for rel in listed if clean_for_reader(read(workspace / rel)) not in manuscript
+            ]
+            for rel in changed:
                 report.fail("{} differs from manuscript.md; re-run assemble".format(rel))
+            if not changed:
+                report.fail(
+                    "manuscript.md differs from what book.json and its files assemble to "
+                    "(text cut from a file, or a changed title, order, or file list); "
+                    "re-run assemble"
+                )
     else:
         chapter_texts = []
 
