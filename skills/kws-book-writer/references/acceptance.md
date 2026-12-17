@@ -5,10 +5,8 @@ rule on them. Then dispatch one fresh general-purpose subagent with the brief be
 
 ## Gate brief
 
-A plain review instruction with the workspace as input. A longer brief with eight named
-criteria showed no measured difference from a plain review on seeded defects (24/24 versus
-22/24), and this shorter brief also found 24/24, so the criteria list was dropped; see
-`docs/research/2026-11-kws-book-writer-eval/` in the source repository.
+A plain review instruction with the workspace files as input. Leave out a list of criteria: a
+longer brief showed no measured gain in finding defects.
 
 ```text
 {ws}/manuscript.md는 출판을 앞둔 한국어 기술서 원고입니다. 당신은 이 원고를 쓰지 않았습니다.

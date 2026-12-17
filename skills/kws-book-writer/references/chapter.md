@@ -49,5 +49,7 @@ List claims with no src comment that need one, and claims you could not verify, 
 "## 미해결" in the same file. Return the number of fixes and the unresolved list.
 ```
 
-Resolve unresolved items yourself from the sources, or replace them with a marker and tell
-the user in the final report. Only questions the sources cannot answer go to the user.
+Resolve unresolved items and leftover markers yourself from the sources. When the sources
+cannot answer one, rewrite the passage so it does not rest on that claim, log the change in
+`checks/factcheck.md`, and list it in the final report. Do not stop to ask. A marker left in a
+chapter fails `book_check.py check`.

@@ -35,7 +35,9 @@ Manuscripts stay in the user's workspace and are never committed to this reposit
 4. First-chapter calibration, on by default. The user says what to change, and the skill
    records it in `voice.md`. It is skipped when the user says to write to the end.
 5. Remaining chapters, in order, each written by a fresh subagent. A fact pass runs per
-   batch and logs each edit, before and after, in `checks/factcheck.md`.
+   batch and logs each edit, before and after, in `checks/factcheck.md`. A claim the sources
+   cannot settle is written out of the passage and listed in the final report; it does not
+   become a marker or a mid-run question.
 6. Assembly into `manuscript.md` by `scripts/book_check.py assemble`.
 7. `scripts/book_check.py check`.
 8. Acceptance gate by a fresh subagent: ACCEPT or BLOCK. One fix round re-judges only the

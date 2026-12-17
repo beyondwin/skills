@@ -5,8 +5,8 @@ disable-model-invocation: true
 license: Apache-2.0
 compatibility: Requires Claude Code with the Agent tool for fresh subagents, and python3 (3.9 or newer) for scripts/book_check.py.
 metadata:
-  version: "1.0.0"
-  updated_at: "2026-12-17"
+  version: "1.0.1"
+  updated_at: "2026-12-18"
 ---
 
 # kws-book-writer
@@ -85,4 +85,5 @@ The book is done when `check <ws> --final` exits 0. Report to the user in Korean
 - the manuscript path, chapter count, and character count
 - the gate verdicts by round, and any user decision that closed a block
 - open report-only items you chose not to fix, with one reason each
+- claims taken out because the sources could not settle them
 - whether the phase 4 stop was skipped

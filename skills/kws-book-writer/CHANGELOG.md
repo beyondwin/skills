@@ -4,6 +4,12 @@ All notable changes to this product are documented in this file.
 
 ## Unreleased
 
+- Fix a conflict in the fact pass: it told the skill to replace an unresolved claim with a
+  marker, which `book_check.py check` rejects, or to ask the user, which the run rules
+  forbid. Now the passage is rewritten without the claim, and the final report lists it.
+- The gate reference no longer carries evaluation numbers or a path that exists only in the
+  source repository. The gate brief itself is unchanged. No live model run was made.
+
 ## 1.0.0 - 2026-12-18
 
 - Breaking: `book_check.py check` fails unless `manuscript.md` is exactly what `assemble`
